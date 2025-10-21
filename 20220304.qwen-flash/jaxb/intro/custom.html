@@ -1,0 +1,1314 @@
+<!--?xml version="1.0" encoding="utf-8"?--><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en-US" xmlns="http://www.w3.org/1999/xhtml"><head>
+        <title>自定义 JAXB 绑定（Java™ 教程 &gt; XML 绑定架构 (JAXB) &gt; JAXB 简介）</title>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+     <meta content="This JAXB tutorial describes Java Architecture for XML Binding (jaxb), and related XML topics" name="description"/>
+     <meta content="java programming, learn java, java sample code, jaxb, xml, xml binding" name="keywords"/>
+        
+<style type="text/css">
+    body {
+        margin-left:10px;
+        margin-right:10px;
+        line-height: 1.5;
+        FONT-FAMILY: Arial, Helvetica, sans-serif; 
+        font-size: 0.8em;
+    }
+    
+    a:link{text-decoration:none; color:#09569d;}
+    a:visited{text-decoration:none; color: #3a87cf;}
+    a:hover{text-decoration:underline; }
+        
+    code{
+        font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .header-container {
+        background-color: #fff;
+        border-bottom: 1px solid #C1CFDA;
+        -webkit-box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+        box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+    }
+    
+    .bookwrapper {
+        width: auto;
+        margin: auto;
+    }
+    
+    .clearfix {
+    }
+    
+    .clearfloat {
+        clear: both;
+        overflow: auto;
+        height: 0px;
+        font-size: 1px;
+        line-height: 0px;
+    }
+    
+    #brandProdName {
+        width: auto;
+        height: auto;
+    }
+    
+    #logocover {
+        display: block;
+        background: transparent url(../../images/oracle-java-logo.png) 0px 0px no-repeat;
+        height: 50px;
+        width: 229px;
+        float: left;
+    }
+    
+    #productName {
+        font-size: 16px;
+        position: relative;
+        top: 19px;
+        padding-left: 3px;
+        color: #457798;
+        white-space: nowrap;
+        width: 340px;
+    }
+
+
+    .FigureCaption   { 
+        font-family: sans-serif; 
+        text-align: center;
+    }
+    
+    #TopBar_bl {        
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_br {
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_tl {
+        margin-left: -110px;
+        margin-right: -100px;       
+		align: left;
+        height: 60px;
+    }
+    #TopBar_tr {
+        width: 100%;
+        height: 60px;
+    }
+    
+    #TopBar {
+        min-width:700px;
+        padding:25px 100px 10px;
+        margin-bottom:25px;
+        clear:both;
+        
+        border-bottom:1px solid #d2dde5;
+        border-radius: 3px;
+    
+        background:#efefef; /* Old browsers */
+        /* IE9 SVG, needs conditional override of 'filter' to 'none' */
+        background: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiA/Pgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgdmlld0JveD0iMCAwIDEgMSIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJncmFkLXVjZ2ctZ2VuZXJhdGVkIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjAlIiB5MT0iMCUiIHgyPSIwJSIgeTI9IjEwMCUiPgogICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIgc3RvcC1vcGFjaXR5PSIxIi8+CiAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNlMmVmZjkiIHN0b3Atb3BhY2l0eT0iMSIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0idXJsKCNncmFkLXVjZ2ctZ2VuZXJhdGVkKSIgLz4KPC9zdmc+);
+        background: -moz-linear-gradient(top,  #ffffff 0%, #e2eff9 100%); /* FF3.6+ */
+        background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#ffffff), color-stop(100%,#e2eff9)); /* Chrome,Safari4+ */
+        background: -webkit-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Chrome10+,Safari5.1+ */
+        background: -o-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Opera 11.10+ */
+        background: -ms-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* IE10+ */
+        background: linear-gradient(to bottom,  #ffffff 0%,#e2eff9 100%); /* W3C */
+        filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ffffff', endColorstr='#e2eff9',GradientType=0 ); /* IE6-8 */
+        
+    }
+    
+    #TopBar_left {
+        line-height: 14px;
+        position: absolute;
+        padding-top: 30px;
+        padding-right: 30px;
+        padding-left: 30px;
+        text-align: left;
+        font: 13px/20px Arial, Helvetica, sans-serif;
+        font-weight: bold;
+        font-size: 20px;
+        color: #333;
+    }
+    
+    #TopBar_right {
+        line-height: 12px;
+        float: right;
+        padding-top: 10px;
+        padding-right: 30px;
+        text-align: left;
+    }
+    
+
+    @media print {
+        #BreadCrumbs, #Download {
+            display: none;
+        }
+    }
+    
+     
+    @media print {
+        #TopBar_right {
+            display: none;
+        }
+    }
+    #TopBar_right a {
+        font-size: 10px;
+        margin: 3px;
+        padding: 0;
+    }
+ 
+    #BreadCrumbs {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+        float: right;
+    }
+    
+    #BreadCrumbs a {
+        color:#09569d;
+    }
+    
+    #BreadCrumbs a:visited, #BreadCrumbs a:link {
+        text-decoration: none;
+    }
+    
+    #BreadCrumbs a:hover, #BreadCrumbs a:active {
+        text-decoration: underline;
+    }
+    
+    #PageTitle {
+        margin: 0 5px 0.5em 0;
+        color: #F90000;
+    }
+    
+    #PageContent{
+        margin: 0 5px 0 20px;
+    }
+    
+    .LeftBar_shown {
+        width: 13em;
+        float: left;
+    }
+    
+    @media print {
+        .LeftBar_shown {
+            display: none;
+        }
+    }
+    
+    .LeftBar_hidden {
+        display: none;
+    }
+    
+    #Footer {
+        padding-top: 10px;
+        padding-left: 10px;
+        margin-right: 10px;       
+    }
+    
+    .footertext {
+        font-size: 10px;
+        font-family: sans-serif; 
+        margin-top: 1px;
+    }
+
+    .NavBit  {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+    }
+    
+    @media print {
+        .NavBit {
+            display: none;
+        }
+    }
+    
+    #TagNotes {
+        text-align: right;        
+    }
+    
+    @media print {
+        #TagNotes a:visited, #TagNotes a:link {
+            color: #35556B;
+            text-decoration: none;
+        }
+    }
+    
+    #Contents a, .NavBit a, #TagNotes a {
+        color:#09569d;
+    }
+    
+    #TagNotes a:visited, #TagNotes a:link,
+    #Contents a:visited, #Contents a:link,
+    .NavBit a:visited, .NavBit a:link {
+        text-decoration: none;
+    }
+    
+    #TagNotes a:hover, #TagNotes a:active,   
+    #Contents a:hover, #Contents a:active,   
+    .NavBit a:hover, .NavBit a:active {  
+        text-decoration: underline;
+    }
+    
+    #Contents {
+        float: left;
+        font-family: sans-serif; 
+    }
+    @media print {
+        #Contents {
+            display: none;
+        }
+    }
+    @media screen {
+        div.PrintHeaders {
+            display: none;
+        }
+    }
+    .linkLESSON, .nolinkLESSON {
+        margin-left: 0.5em;
+        text-indent: -0.5em;
+    }
+    .linkAHEAD, .nolinkAHEAD, .linkQUESTIONS, .nolinkQUESTIONS   {
+        margin-left: 1.5em; 
+        text-indent: -0.5em
+    }
+    .linkBHEAD, .nolinkBHEAD   {
+        margin-left: 2.5em;
+        text-indent: -0.5em
+    }
+    .linkCHEAD, .nolinkCHEAD   {
+        margin-left: 3.5em;
+        text-indent: -0.5em
+    }
+    .nolinkLESSON, .nolinkAHEAD, .nolinkBHEAD, .nolinkCHEAD,
+    .nolinkQUESTIONS {
+        font-weight: bold;
+        color: #333;
+		
+		
+    }
+    .MainFlow_indented {
+        margin-right: 10px;
+        margin-left: 15em;
+        margin-bottom: 2em;
+
+    }
+    .MainFlow_wide {
+	
+        margin-right: 10px;
+        margin-left: 10px;
+        margin-bottom: 2em;
+
+    }
+    @media print {
+        .MainFlow_indented, .MainFlow_wide {
+            padding-top: 0;
+            margin-top: 10px;
+            margin-right: 10px;
+            margin-left: 0;
+        }
+    }
+    h1, h2, h3, h4, h5 {
+        color: #333;
+        
+    }
+
+    h1 {
+        font-weight: bold;
+        font-size: 20px;
+    }
+
+    h2 {
+        font-weight: bold;
+        font-size: 17px;
+    }
+
+    h3 {
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    h4 {
+        font-size: 15px;
+    }
+
+    h5 {
+        font-size: 12px;
+    }
+
+
+    #ToggleLeft {
+        display: none;
+    }
+    
+    .note {
+        margin: 0 30px 0px 30px;
+    }
+    
+    .codeblock {
+        margin: 0 30px 0px 30px;
+		font-size:12px;
+		font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .tocli {
+        list-style-type:none;
+    }
+
+    .betadraft {
+        color: red;
+    }
+
+</style>
+<script type="text/javascript">
+/* <![CDATA[ */
+    function leftBar() {
+        var nameq = 'tutorial_showLeftBar='
+        var cookies = document.cookie.split(';');
+        for (var i = 0; i < cookies.length; i++) {
+            var cookieString = cookies[i];
+            while (cookieString.charAt(0) == ' ') {
+                cookieString = cookieString.substring(1, cookieString.length);
+            }
+            if (cookieString.indexOf(nameq) == 0) {
+                cookieValue =  cookieString.substring(nameq.length,
+                        cookieString.length);
+                return cookieValue == 'yes';
+            }
+        }
+        return true;
+    }
+
+    function showLeft(b) {
+        var contents = document.getElementById("LeftBar");
+        var main = document.getElementById("MainFlow");
+        var toggle = document.getElementById("ToggleLeft");
+        if (b) {
+            contents.className = "LeftBar_shown";
+            main.className = "MainFlow_indented";
+            toggle.innerHTML = "Hide TOC";
+            document.cookie = 'tutorial_showLeftBar=yes; path=/';
+        } else {
+            contents.className = "LeftBar_hidden";
+            main.className = "MainFlow_wide";
+            toggle.innerHTML = "Show the TOC";
+            document.cookie = 'tutorial_showLeftBar=no; path=/';
+        }
+    }
+
+    function toggleLeft() {
+        showLeft(document.getElementById("LeftBar").className ==
+                "LeftBar_hidden");
+        document.getElementById("ToggleLeft").blur();
+    }
+
+    function load() {
+        showLeft(leftBar());
+        document.getElementById("ToggleLeft").style.display="inline";
+    }
+
+    function showCode(displayCodePage, codePath) {
+        var codePathEls = codePath.split("/");
+        var currDocPathEls = location.href.split("/");
+        //alert ("codePathEls = " + codePathEls + "\n" + "currDocPathEls = " + currDocPathEls);
+        currDocPathEls.pop(); // remove file name at the end
+        while (codePathEls.length > 0) {
+            if (codePathEls[0] == "..") {
+                codePathEls.shift();
+                currDocPathEls.pop();
+            } else {
+                break;
+            }
+        }
+        var fullCodePath = currDocPathEls.join("/") + "/" + codePathEls.join("/");
+        //alert ("fullCodePath = " + fullCodePath );
+        if (codePath.indexOf(".java") != -1 || codePath.indexOf(".jnlp") != -1) {
+            window.location.href = displayCodePage + "?code=" + encodeURI(fullCodePath);
+        } else {
+            window.location.href = fullCodePath;
+        }
+    }
+/* ]]> */    
+</script>
+
+
+    </head>
+<body onload="load()">
+    <noscript>
+        A browser with JavaScript enabled is required for this page to operate properly.
+    </noscript>
+        <!-- header -->
+    <div class="header-container">
+        <div class="bookwrapper clearfix">       
+            <div id="brandProdName">
+                <div id="logocover"></div>
+                <div id="productName">Documentation</div>
+            </div> 
+            <br class="clearfloat"/>
+        </div>
+    </div>
+    
+    <div id="TopBar">
+        <div id="TopBar_tr">
+            <div id="TopBar_tl">
+                <div id="TopBar_br"> <div id="TopBar_bl"> 
+                    <div id="TopBar_left">Java™ 教程</div>
+                        <div id="TopBar_right"><!--
+                            <a href="URL" target="_blank">外部链接</a><br/>
+                            -->
+<script type="text/javascript">function search() { var sform = document.getElementById("searchForm"); var srchelem = document.getElementById("searchField"); var srchelemreal = document.getElementById("keywordreal"); var srchval = srchelem.value; if (srchval.length == 0) { return false; } srchelemreal.value = srchval; sform.action = "http://docs.oracle.com/apps/search/search.jsp"; sform.method = "get"; sform.target = "_blank"; sform.submit(); }</script><form id="searchForm" onsubmit="return search()"><input name="category" type="hidden" value="java"/><input name="product" type="hidden" value="e25407-01"/><input id="keywordreal" name="q" type="hidden" value=""/><label for="searchField"><input id="searchField" onclick="this.value='';" size="30" type="text"/></label><input type="submit" value="搜索"/></form>
+<a href="javascript:toggleLeft()" id="ToggleLeft">隐藏目录</a></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="LeftBar_shown" id="LeftBar">
+        <div id="Contents">
+            <div class="linkLESSON"><a href="index.html">JAXB 简介</a></div>
+<div class="linkAHEAD"><a href="arch.html">JAXB 架构</a></div>
+<div class="linkAHEAD"><a href="repcon.html">表示 XML 内容</a></div>
+<div class="linkAHEAD"><a href="bind.html">绑定 XML 架构</a></div>
+<div class="linkAHEAD"><a href="customize.html">自定义生成的类和 Java 程序元素</a></div>
+<div class="linkAHEAD"><a href="examples.html">JAXB 示例</a></div>
+<div class="linkAHEAD"><a href="basic.html">基本示例</a></div>
+<div class="nolinkAHEAD">自定义 JAXB 绑定</div>
+<div class="linkAHEAD"><a href="j2schema.html">Java-to-Schema 示例</a></div>
+<div class="linkAHEAD"><a href="info.html">获取更多信息</a></div>
+</div>
+    </div>
+    <div class="MainFlow_indented" id="MainFlow">
+    <div class="PrintHeaders"><b>路径：</b> Java Architecture for XML Binding (JAXB)  
+        <br/><b>课程：</b> JAXB 简介</div>
+            <div id="BreadCrumbs"><a href="../../index.html" target="_top">首页</a>
+                &gt;
+                <a href="../index.html" target="_top">Java Architecture for XML Binding (JAXB)</a>
+                &gt;
+                <a href="index.html" target="_top">JAXB 简介</a></div>
+            <div class="NavBit">
+                <a href="basic.html" target="_top">« Previous</a> • <a href="../TOC.html" target="_top">Trail</a> • <a href="j2schema.html" target="_top">Next »</a>
+            </div>
+            <div class="Banner"><p style="background-color: rgb(247, 248, 249); border-width: 1px; padding: 10px; font-style: italic; border-style: solid; border-color: rgb(64, 74, 91);">Java 教程是为 JDK 8 编写的。本页面中描述的示例和实践未利用后续版本引入的改进，可能使用了现已不可用的技术。<br/>有关 Java SE 9 及后续版本中更新的语言特性的概要，请参见<a href="https://docs.oracle.com/pls/topic/lookup?ctx=en/java/javase&amp;id=java_language_changes">Java 语言变更</a>。<br/>有关所有 JDK 版本的新功能、增强功能以及已移除或已弃用选项的信息，请参见<a href="https://www.oracle.com/technetwork/java/javase/jdk-relnotes-index-2162236.html">JDK 版本说明</a>。</p></div>
+            <div id="PageTitle"><h1>自定义 JAXB 绑定</h1></div>
+            <div id="PageContent">
+
+<p>以下部分描述了几个示例，这些示例建立在基础示例中展示的概念之上。</p>
+
+<p>本节的目标是说明如何通过以下两种方式之一进行自定义绑定声明来定制 JAXB 绑定：</p>
+<ul>
+<li>如在 XML 模式中内联的注释</li>
+<li>作为传递给 JAXB 绑定编译器的外部文件中的语句</li>
+</ul>
+<p>与<a class="TutorialLink" href="basic.html" target="_top">基本 JAXB 示例</a>中的例子不同，这些例子关注的是在生成基于模式的 Java 绑定类之前对 XML 模式所做的自定义。</p>
+
+<div class="note"><hr/><strong>注意：</strong> JAXB 绑定自定义目前必须手动完成。JAXB 技术的一个目标是标准化绑定声明的格式，从而能够创建自定义工具，并在 JAXB 实现之间提供标准的交换格式。</div>
+
+<p>本节介绍可对 JAXB 绑定和验证方法进行的自定义。如需了解更多信息，请参阅  
+<a class="OutsideLink" href="http://jaxb.java.net" target="_blank">JAXB 规范</a>。</p>
+
+<h2><a name="bnbbg">为什么要自定义？</a></h2>
+
+<p>在大多数情况下，JAXB 绑定编译器生成的默认绑定已经足够。然而，在某些情况下，您可能希望修改默认绑定。其中一些情况包括：</p>
+<ul>
+<li>为基于模式生成的 JAXB 包、类、方法和常量创建 API 文档：通过向您的模式添加自定义 Javadoc 工具注释，您可以解释与您的实现相关的概念、指南和规则。</li>
+<li>为默认的 XML 名称到 Java 标识符映射无法自动处理的情况提供语义上有意义的自定义名称；例如：<ul>
+	<li>为解决名称冲突（如附录 D.2.1 所述）<i>JAXB 规范</i>）。请注意，JAXB 绑定编译器会检测并报告所有名称冲突。</li>
+	<li>为类型安全的枚举常量提供名称，这些名称不是有效的 Java 标识符；例如，对整数值进行枚举。</li>
+	<li>为了在将未命名模型组绑定到 Java 属性或类时，为其提供更好的 Java 表示名称。</li>
+	<li>为了提供比从目标命名空间URI默认推导出的更有意义的包名称。</li>
+	</ul>
+</li>
+<li>重写默认绑定；例如：<ul>
+	<li>指定模型组必须绑定到类，而不是列表。</li>
+	<li>指定固定属性可以绑定到 Java 常量。</li>
+	<li>重写 XML Schema 内置数据类型到 Java 数据类型的指定默认绑定。在某些情况下，您可能希望引入一个替代的 Java 类，以表示内置 XML Schema 数据类型的额外特性。</li>
+	</ul>
+</li>
+</ul>
+
+<h2><a name="bnbbh"></a>自定义概述</h2>
+<p>本节将介绍一些核心的 JAXB 自定义概念：</p>
+<ul>
+	<li>内联和外部自定义</li>
+	<li>作用域、继承和优先级</li>
+	<li>自定义语法</li>
+	<li>自定义命名空间前缀</li>
+</ul>
+
+<h2><a name="bnbbi"></a>内联和外部自定义</h2>
+<p>对默认 JAXB 绑定的自定义以 <b>绑定声明</b> 的形式提供给 JAXB 绑定编译器。这些绑定声明可以通过以下两种方式之一进行：</p>
+<ul>
+<li>作为源 XML 模式中的内联注释</li>
+<li>作为外部绑定自定义文件中的声明</li>
+</ul>
+<p>对某些人来说，使用内联自定义更方便，因为你可以看到自定义内容在所应用的模式上下文中的情况。相反，使用外部绑定自定义文件可以在不修改源模式的情况下自定义 JAXB 绑定，并且可以轻松地一次性将自定义应用于多个模式文件。</p>
+
+<div class="note"><hr/><strong>注意：</strong> 你可以结合使用这两种自定义方式。例如，你可以在内联注解中包含对外部绑定自定义文件的引用。但是，你不能在同一模式元素上同时声明内联和外部自定义。</div>
+
+<p>这些自定义类型的详细描述见以下各节：</p>
+
+<h3><a name="bnbbj"></a>内联自定义</h3>
+
+<p>通过在 XML 模式文件中使用内联 <b>binding 声明</b> 所做的 JAXB 绑定自定义，其形式为嵌入到模式 <tt>&lt;xsd:annotation&gt;</tt> 元素中的 <tt>&lt;xsd:appinfo&gt;</tt> 元素（<tt>xsd:</tt> 是 W3C <i>XML 模式 Part 1: Structures</i> 中定义的 XML 模式命名空间前缀）。内联自定义的一般形式如下例所示：</p>
+
+<div class="codeblock"><pre>&lt;xs:annotation&gt;
+    &lt;xs:appinfo&gt;
+        &lt;!--
+        ...
+        binding declarations     .
+        ...
+        --&gt;
+    &lt;/xs:appinfo&gt;
+&lt;/xs:annotation&gt;
+</pre></div>
+
+<p>自定义项在它们被声明的模式位置处生效。例如，某个特定元素级别的声明仅适用于该元素。请注意，必须使用 XML 模式命名空间前缀与 <tt>&lt;annotation&gt;</tt> 和 <tt>&lt;appinfo&gt;</tt> 声明标签一起使用。在前面的例子中，使用了 <tt>xs:</tt> 作为命名空间前缀，因此这些声明标记为 <tt>&lt;xs:annotation&gt;</tt> 和 <tt>&lt;xs:appinfo&gt;</tt>。</p>
+
+<h3><a name="bnbbk"></a>外部绑定自定义文件</h3>
+<p>通过使用包含绑定声明的外部文件所进行的 JAXB 绑定自定义，其一般形式如下例所示：</p>
+
+<div class="codeblock"><pre>&lt;jxb:bindings schemaLocation = "xs:anyURI"&gt;
+    &lt;jxb:bindings node = "xs:string"&gt;*
+        &lt;!-- binding declaration --&gt;
+    &lt;jxb:bindings&gt;
+&lt;/jxb:bindings&gt;
+</pre></div>
+<ul>
+	<li><tt>schemaLocation</tt>是远程模式的 URI 引用。</li>
+	<li><tt>node</tt>是一个 XPath 1.0 表达式，用于识别架构节点<tt>schemaLocation</tt>与给定的绑定声明相关联的。</li>
+</ul>
+<p>例如，JAXB 绑定声明文件中的第一个 <tt>schemaLocation</tt>/<tt>node</tt> 声明指定模式名称和根模式节点：</p>
+
+<div class="codeblock"><pre>&lt;jxb:bindings schemaLocation="po.xsd" node="/xs:schema"&gt;
+&lt;/jxb:bindings&gt;
+</pre></div>
+
+<p>后续的 <tt>schemaLocation</tt>/<tt>node</tt> 声明，例如前面模式示例中的名为 <tt>ZipCodeType</tt> 的 <tt>simpleType</tt> 元素，采用以下形式：</p>
+
+<div class="codeblock"><pre>&lt;jxb:bindings node="//xs:simpleType [@name=’ZipCodeType’]"&gt;
+</pre></div>
+
+<h3><a name="bnbbl"></a>绑定自定义文件格式</h3>
+<p>绑定自定义文件必须为 ASCII 文本。名称或扩展名无关紧要；尽管本章中常用的扩展名是 <tt>.xjb</tt>。</p>
+
+<h3><a name="bnbbm"></a>将自定义文件传递给 JAXB 绑定编译器</h3>
+<p>包含绑定声明的自定义文件通过以下语法传递给 JAXB 绑定编译器 <tt>xjc</tt>：</p>
+
+<div class="codeblock"><pre>xjc -b file schema
+</pre></div>
+<p>其中 <i>file</i> 是绑定自定义文件的名称，<i>schema</i> 是您要传递给绑定编译器的架构名称。</p>
+
+<p>您可以使用一个绑定文件来包含多个模式的自定义内容，也可以将自定义内容拆分为多个绑定文件；例如：</p>
+
+<div class="codeblock"><pre>xjc schema1.xsd schema2.xsd schema3.xsd \
+    -b bindings123.xjb
+xjc schema1.xsd schema2.xsd schema3.xsd \
+    -b bindings1.xjb \
+    -b bindings2.xjb \
+    -b bindings3.xjb
+</pre></div>
+
+<p>请注意，命令行中模式文件和绑定文件的顺序无关紧要；尽管每个绑定自定义文件在命令行上必须前面带有其自身的 <tt>-b</tt> 开关。</p>
+
+<p>有关 <tt>xjc</tt> 编译器选项的更多信息，请参阅<a class="TutorialLink" href="examples.html#bnbal" target="_top">JAXB 编译器选项</a>。</p>
+
+<h3><a name="bnbbn"></a>外部绑定自定义的限制</h3>
+<p>在外部绑定自定义文件中声明的绑定规则有若干条，这些规则不适用于在源模式中内联声明的类似声明：</p>
+<ul>
+	<li>绑定自定义文件必须以<tt>jxb:bindings 版本</tt>属性，以及 JAXB 和 XMLSchema 命名空间的属性：<div class="codeblock"><pre>&lt;jxb:bindings version="1.0" 
+    xmlns:jxb="http://java.sun.com/xml/ns/jaxb" 
+    xmlns:xs="http://www.w3.org/2001/XMLSchema"&gt;
+</pre></div>
+</li>
+	<li>绑定声明所适用的远程模式  
+必须使用 XPath 表示法显式标识<tt>jxb:bindings</tt>声明指定<tt>schemaLocation</tt> and <tt>node</tt> attributes:
+	<ul>
+	<li><tt>schemaLocation</tt>指定远程模式的 URI 引用。</li>
+	<li><tt>node</tt>指定一个 XPath 1.0 表达式，用于标识模式节点<tt>schemaLocation</tt>与给定绑定声明相关联的；在初始情况下<tt>jxb:bindings</tt>绑定自定义文件中的声明，此节点通常<tt>"/xs:schema"</tt>.</li>
+	</ul>
+</li>
+</ul>
+
+<p>同样，必须使用 XPath 表示法指定要应用自定义的架构中的各个节点；例如：</p>
+<div class="codeblock"><pre>&lt;jxb:bindings node="//xs:complexType [@name=’USAddress’]"&gt;
+</pre></div>
+
+<p>在这种情况下，绑定编译器会像声明被嵌入到节点的 <tt>&lt;xs:appinfo&gt;</tt> 元素中一样，将自定义应用到该节点。</p>
+
+<p>总结这些规则，外部绑定元素  
+<tt>&lt;jxb:bindings&gt;</tt> 仅在以下三种情况下被 JAXB 绑定编译器识别并处理：</p>
+<ul>
+<li>当其父级为<tt>&lt;xs:appinfo&gt;</tt> element.</li>
+<li>当它是另一个元素的祖先时<tt>&lt;jxb:bindings&gt;</tt>	element.</li>
+<li>当它是文档的根元素时。一个具有<tt>&lt;jxb:bindings&gt;</tt>将其作为根元素的文件被称为外部绑定声明文件。</li>
+</ul>
+
+<h3><a name="bnbbo"></a>作用域、继承和优先级</h3>
+<p>默认的 JAXB 绑定可以在四个不同的级别或<b>作用域</b>进行自定义或覆盖。</p>
+
+<p>下图说明了自定义声明的继承和优先级关系。具体来说，金字塔顶部的声明会继承并覆盖其下方的声明。</p>
+
+<p>组件声明继承并覆盖定义声明；定义声明继承并覆盖模式声明；而模式声明继承并覆盖全局声明。</p>
+
+<p><a name="bnbbp"></a>图：自定义范围继承与优先级</p>
+<center><img align="bottom" alt="Customization Scope Inheritance and Precedence" height="340" src="../../figures/jaxb/jaxb-customInheritance.gif" width="400"/></center><br/><br/>
+<h3>自定义语法</h3>
+<p>以下部分描述了四种 JAXB 绑定声明的语法、XML 到 Java 数据类型绑定声明的语法以及自定义命名空间前缀。</p>
+<ul>
+   <li><a href="#bnbbr">全局绑定声明</a></li>
+   <li><a href="#bnbbs">模式绑定声明</a></li>
+   <li><a href="#bnbbt">类绑定声明</a></li>
+   <li><a href="#bnbbu">属性绑定声明</a></li>
+   <li><a href="#bnbbv">javaType 绑定声明</a></li>
+   <li><a href="#bnbbw">类型安全的枚举绑定声明</a></li>
+   <li><a href="#bnbbx">javadoc 绑定声明</a></li>
+</ul>
+
+<h3><a name="bnbbr"></a>全局绑定声明</h3>
+<p>全局作用域的自定义通过 <tt>&lt;globalBindings&gt;</tt> 声明。全局作用域自定义的语法如下：</p>
+
+<div class="codeblock"><pre>&lt;globalBindings&gt;
+    [ collectionType = "collectionType" ]
+    [ fixedAttributeAsConstantProperty = "true" | "false" | "1" | "0" ]
+    [ generateIsSetMethod = "true" | "false" | "1" | "0" ]
+    [ enableFailFastCheck = "true" | "false" | "1" | "0" ]
+    [ choiceContentProperty = "true" | "false" | "1" | "0" ]
+    [ underscoreBinding = "asWordSeparator" | "asCharInWord" ]
+    [ typesafeEnumBase = "typesafeEnumBase" ]
+    [ typesafeEnumMemberName = "generateName" | "generateError" ]
+    [ enableJavaNamingConventions = "true" | "false" 
+    | "1" | "0" ]
+    [ bindingStyle = "elementBinding" | "modelGroupBinding" ]
+    [ &lt;javaType&gt; ... &lt;/javaType&gt; ]*
+&lt;/globalBindings&gt;
+</pre></div>
+
+<ul>
+	<li><tt>collectionType</tt>可以是任一种<tt>indexed</tt>或任何实现了的完全限定类名<tt>java.util.List</tt>.</li>
+	<li><tt>fixedAttributeAsConstantProperty</tt>可以是<tt>true</tt>, <tt>false</tt>, <tt>1</tt>, or <tt>0</tt>. 		默认值是<tt>false</tt>.</li> 
+	<li><tt>generateIsSetMethod</tt>可以是任一种<tt>true</tt>, <tt>false</tt>, <tt>1</tt>,
+	or <tt>0</tt>。默认值是<tt>false</tt>.</li>
+	<li><tt>enableFailFastCheck</tt>可以是任一种<tt>true</tt>, <tt>false</tt>, <tt>1</tt>,
+	or <tt>0</tt>. If <tt>enableFailFastCheck</tt>
+	is <tt>true</tt> or <tt>1</tt>并且 JAXB 实现支持此可选检查，类型约束检查在设置属性时执行。默认值是<tt>false</tt>请注意，JAXB 实现不支持快速失败验证。</li>
+	<li><tt>choiceContentProperty</tt>可以是任一种<tt>true</tt>, 	<tt>false</tt>, <tt>1</tt>, or <tt>0</tt>。默认值是<tt>false</tt>. <tt>choiceContentProperty</tt>当  
+  时无关<tt>bindingStyle</tt> is <tt>elementBinding</tt>.
+	Therefore, if <tt>bindingStyle</tt>指定为<tt>elementBinding</tt>，然后<tt>choiceContentProperty</tt>必须导致无效的自定义。</li>
+	<li><tt>underscoreBinding</tt>可以是任一种<tt>asWordSeparator</tt> or <tt>asCharInWord</tt>默认值是<tt>asWordSeparator</tt>.</li>
+	<li><tt>typesafeEnumBase</tt>可以是一个列表，  
+	QNames，每个都必须解析为简单类型定义。默认值是<tt>xs:NCName</tt>. See <a href="#bnbbw">类型安全  
+枚举绑定声明</a>有关本地化映射的详细信息<tt>simpleType</tt>定义转换为 Java<tt>类型安全的枚举</tt> classes.</li>
+	<li><tt>typesafeEnumMemberName</tt>可以是任一种<tt>generateError</tt> or <tt>generateName</tt>默认值是<tt>generateError</tt>.</li>
+	<li><tt>enableJavaNamingConventions</tt>可以是任一种<tt>true</tt>, <tt>false</tt>, <tt>1</tt>, or <tt>0</tt>。默认值是<tt>true</tt>.</li>
+	<li><tt>bindingStyle</tt>可以是任一种<tt>elementBinding</tt>, or <tt>modelGroupBinding</tt>默认值是<tt>elementBinding</tt>.</li>
+	<li><tt>&lt;javaType&gt;</tt>可以为零个或多个 javaType 		binding 声明。更多信息，请参见<a href="#bnbbv">javaType 绑定声明</a>.</li>
+</ul>
+<p><tt>&lt;globalBindings&gt;</tt> 声明仅在顶级 <tt>schema</tt> 元素的 <tt>annotation</tt> 元素中有效。在任何给定的模式或绑定声明文件中，只能存在一个 <tt>&lt;globalBindings&gt;</tt> 声明。如果一个源模式包含或导入了第二个源模式，则 <tt>&lt;globalBindings&gt;</tt> 声明必须在第一个源模式中声明。</p>
+
+<h3><a name="bnbbs"></a>模式绑定声明</h3>
+<p>模式范围自定义使用 <tt>&lt;schemaBindings&gt;</tt> 声明。模式范围自定义的语法为：</p>
+
+<div class="codeblock"><pre>&lt;schemaBindings&gt;
+[ &lt;package&gt; package &lt;/package&gt; ]
+[ &lt;nameXmlTransform&gt; ... &lt;/nameXmlTransform&gt; ]*
+&lt;/schemaBindings&gt;
+    
+&lt;package 
+    [ name = "packageName" ]
+    [ &lt;javadoc&gt; ... &lt;/javadoc&gt; ]
+&lt;/package&gt;
+
+&lt;nameXmlTransform&gt;
+[ &lt;typeName 
+    [ suffix="suffix" ]
+    [ prefix="prefix" ] /&gt; ]
+[ &lt;elementName 
+    [ suffix="suffix" ]
+    [ prefix="prefix" ] /&gt; ]
+[ &lt;modelGroupName 
+    [ suffix="suffix" ]
+    [ prefix="prefix" ] /&gt; ]
+[ &lt;anonymousTypeName 
+    [ suffix="suffix" ]
+    [ prefix="prefix" ] /&gt; ]
+&lt;/nameXmlTransform&gt;
+</pre></div>
+
+<p>如上所示，<tt>&lt;schemaBinding&gt;</tt> 声明包含两个子组件：</p>
+<ul>
+	<li><tt>&lt;package&gt;...&lt;/package&gt;</tt>指定包的名称，以及可选的架构派生类的 API 文档位置。</li>
+	<li><tt>&lt;nameXmlTransform&gt;...&lt;/nameXmlTransform&gt;</tt>指定要应用的自定义设置。</li>
+</ul>
+
+<h3><a name="bnbbt"></a>类绑定声明</h3>
+<p><tt>&lt;class&gt;</tt> 绑定声明使您能够自定义架构元素到 Java 内容接口或 Java <tt>Element</tt> 接口的绑定。<tt>&lt;class&gt;</tt> 声明可用于自定义：</p>
+<ul>
+<li>一个由模式派生的 Java 接口的名称</li>
+<li>一个用于架构派生的 Java 内容接口的实现类</li>
+</ul>
+
+<p><tt>&lt;class&gt;</tt> 自定义的语法是：</p>
+
+<div class="codeblock"><pre>&lt;class 
+    [ name = "className"]
+    [ implClass= "implClass" ] &gt;
+    [ &lt;javadoc&gt; ... &lt;/javadoc&gt; ]
+&lt;/class&gt;
+</pre></div>
+
+<ul>
+	<li><tt>name</tt>是派生 Java 接口的名称。它必须是一个有效的 Java 接口名称且不能包含包前缀。包前缀从当前 package 的值继承。</li>
+	<li><tt>implClass</tt>是实现类的名称<i>className</i>并且必须包含完整的包名称。</li>
+	<li>The <tt>&lt;javadoc&gt;</tt>元素指定用于架构派生的 Java 接口的 Javadoc 工具注解。此处输入的字符串必须使用<tt>CDATA</tt> or <tt>&lt;</tt>转义嵌入的 HTML 标签。</li>
+</ul>
+
+<h3><a name="bnbbu"></a>属性绑定声明</h3>
+<p><tt>&lt;property&gt;</tt> 绑定声明使你能够自定义 XML 模式元素与其 Java 表示形式作为属性的绑定。自定义范围可以是定义级别或组件级别，具体取决于 <tt>&lt;property&gt;</tt> 绑定声明的指定位置。</p>
+<p><tt>&lt;property&gt;</tt> 自定义的语法是：</p>
+
+<div class="codeblock"><pre>&lt;property
+    [ name = "propertyName"]
+    [ collectionType = "propertyCollectionType" ]
+    [ fixedAttributeAsConstantProperty = "true" |
+    "false" | "1" | "0" ]
+    [ generateIsSetMethod = "true" | 
+    "false" | "1" | "0" ]
+    [ enableFailFastCheck ="true" | 
+    "false" | "1" | "0" ]
+    [ &lt;baseType&gt; ... &lt;/baseType&gt; ]
+    [ &lt;javadoc&gt; ... &lt;/javadoc&gt; ]
+&lt;/property&gt;
+
+&lt;baseType&gt;
+    &lt;javaType&gt; ... &lt;/javaType&gt;
+&lt;/baseType&gt;
+</pre></div>
+<ul>
+	<li><tt>name</tt>定义自定义值<tt>propertyName</tt>; 它必须是一个有效的 Java 标识符。</li>
+	<li><tt>collectionType</tt>定义自定义值<tt>propertyCollectionType</tt>，这是属性的集合类型<tt>propertyCollectionType</tt>. 如果指定，该属性可以是<tt>indexed</tt>或任何实现了的完全限定类名<tt>java.util.List</tt>.</li>
+	<li><tt>fixedAttributeAsConstantProperty</tt>定义了自定义值<tt>fixedAttributeAsConstantProperty</tt>。该值可以是<tt>true</tt>, <tt>false</tt>, <tt>1</tt>, or 		<tt>0</tt>.</li>
+	<li><tt>generateIsSetMethod</tt>定义了  
+自定义值<tt>generateIsSetMethod</tt>. 该值可以是<tt>true</tt>, <tt>false</tt>,
+	<tt>1</tt>, or <tt>0</tt>.</li>
+	<li><tt>enableFailFastCheck</tt>定义了自定义值<tt>enableFailFastCheck</tt>. 该值可以是<tt>true</tt>, <tt>false</tt>,
+	<tt>1</tt>, or <tt>0</tt>请注意，JAXB 实现不支持快速失败验证。</li>
+	<li><tt>&lt;javadoc&gt;</tt>自定义 Javadoc 工具的属性 getter 方法的注解。</li>
+</ul>
+<h3><a name="bnbbv"></a>javaType 绑定声明</h3>
+
+<p><tt>&lt;javaType&gt;</tt> 声明提供了一种方式，用于自定义 XML 数据类型与 Java 数据类型之间的转换。XML 提供的数据类型比 Java 更多，因此 <tt>&lt;javaType&gt;</tt> 声明使您能够在默认的 JAXB 绑定无法充分表示您的模式时，指定自定义的数据类型绑定。</p>
+<p>目标 Java 数据类型可以是 Java 内置数据类型或应用程序特定的 Java 数据类型。如果将应用程序特定的 Java 数据类型用作目标，则你的实现还必须提供解析和打印方法，以支持反序列化和序列化数据。为此，JAXB 规范支持 <tt>parseMethod</tt> 和 <tt>printMethod</tt>：</p>
+<ul>
+<li>The <tt>parseMethod</tt>在反序列化过程中被调用，用于将输入文档中的字符串转换为目标 Java 数据类型值。</li>
+<li>The <tt>printMethod</tt>在序列化过程中调用，用于将目标类型的值转换为词法表示形式。</li>
+</ul>
+<p>如果您希望定义自己的数据类型转换，JAXB 提供了一个静态类 <tt>DatatypeConverter</tt>，用于协助解析和打印 XML Schema 内置数据类型的合法词法表示形式。</p>
+
+<p><tt>&lt;javaType&gt;</tt> 自定义的语法为：</p>
+<div class="codeblock"><pre>&lt;javaType name= "<i>javaType</i>"
+    [ xmlType= "<i>xmlType</i>" ]
+    [ hasNsContext = "true" | "false" ]
+    [ parseMethod= "<i>parseMethod</i>" ]
+    [ printMethod= "<i>printMethod</i>" ]&gt;
+</pre></div>
+
+<ul>
+	<li><tt>name</tt>是 Java 数据类型<tt>xmlType</tt>将被绑定。</li>
+	<li><tt>xmlType</tt>是 XML Schema 数据类型名称，用于<tt>javaType</tt>将被绑定；此属性为必需项 		当父级为<tt>&lt;javaType&gt;</tt>声明是<tt>&lt;globalBindings&gt;</tt>.</li>
+	<li><tt>hasNsContext</tt>允许将命名空间上下文作为第二个参数指定给 print 或 parse 方法；  
+可以是<tt>true</tt>, <tt>false</tt>, <tt>1</tt>, or 
+	<tt>0</tt>. 默认情况下，此属性为<tt>false</tt>，而且在大多数情况下，无需更改它。</li>
+	<li><tt>parseMethod</tt>是反序列化期间要调用的解析方法的名称。</li>
+	<li><tt>printMethod</tt>在序列化过程中要调用的打印方法的名称。</li>
+</ul>
+<p><tt>&lt;javaType&gt;</tt> 声明可用于：</p>
+<ul>
+	<li>A <tt>&lt;globalBindings&gt;</tt> declaration</li>
+	<li>用于简单类型定义的注解元素，<tt>GlobalBindings</tt>, and <tt>&lt;basetype&gt;</tt>
+	declarations</li>
+	<li>A <tt>&lt;property&gt;</tt> declaration</li>
+</ul>
+
+<p>请参阅<a href="#bnbch"><tt>MyDatatypeConverter</tt> 类</a>，了解如何在自定义数据类型转换器类中实现 <tt>&lt;javaType&gt;</tt> 声明和 <tt>DatatypeConverterInterface</tt> 接口的示例。</p>
+
+<h3><a name="bnbbw"></a>类型安全的枚举绑定声明</h3>
+<p>类型安全的枚举声明提供了一种局部化的方式，将 XML <tt>simpleType</tt> 元素映射到 Java <tt>类型安全枚举</tt> 类。您可以创建两种类型的类型安全枚举声明：</p>
+<ul>
+<li><tt>&lt;typesafeEnumClass&gt;</tt>让您映射整个<tt>simpleType</tt>类到<tt>类型安全的枚举</tt> classes.</li>
+<li><tt>&lt;typesafeEnumMember&gt;</tt>让您仅映射某个类的选定成员<tt>simpleType</tt>类到<tt>类型安全的枚举</tt> classes.</li>
+</ul>
+
+<p>在两种情况下，这种自定义都有两个主要限制：</p>
+<ul>
+<li>Only <tt>simpleType</tt>可以使用此绑定声明自定义带有枚举特性的定义。</li>
+<li>此自定义仅适用于单个<tt>simpleType</tt>一次定义一个。映射一组相似的<tt>simpleType</tt>全局级别的定义，请使用<tt>typesafeEnumBase</tt>属性在 a 中<tt>&lt;globalBindings&gt;</tt>声明，如所述<a href="#bnbbr">全局绑定声明</a>.</li>
+</ul>
+
+<p>`<tt>&lt;typesafeEnumClass&gt;</tt>` 自定义的语法是：</p>
+
+<div class="codeblock"><pre>&lt;typesafeEnumClass 
+    [ name = "enumClassName" ]
+    [ &lt;typesafeEnumMember&gt; ... &lt;/typesafeEnumMember&gt; ]*
+    [ &lt;javadoc&gt; enumClassJavadoc &lt;/javadoc&gt; ]
+&lt;/typesafeEnumClass&gt;
+</pre></div>
+<ul>
+	<li><tt>name</tt>必须是有效的 Java 标识符，且不能有包前缀。</li>
+	<li>您可以有零个或多个<tt>&lt;typesafeEnumMember&gt;</tt>嵌入在 a 中的声明<tt>&lt;typesafeEnumClass&gt;</tt>
+	declaration.</li>
+	<li><tt>&lt;javadoc&gt;</tt>自定义 Javadoc 工具的枚举类注解。</li>
+</ul>
+
+<p><tt>&lt;typesafeEnumMember&gt;</tt> 自定义的语法是：</p>
+
+<div class="codeblock"><pre>&lt;typesafeEnumMember 
+    name = "enumMemberName"&gt;
+    [ value = "enumMemberValue" ]
+    [ &lt;javadoc&gt; enumMemberJavadoc &lt;/javadoc&gt; ]
+&lt;/typesafeEnumMember&gt;
+</pre></div>
+<ul>
+	<li><tt>name</tt>必须始终指定并且必须是有效的 Java 标识符。</li>
+	<li><tt>value</tt>必须是源模式中指定的枚举值。</li>
+	<li><tt>&lt;javadoc&gt;</tt>自定义 Javadoc 工具的枚举常量注解。</li>
+</ul>
+<p>对于内联注解，<tt>&lt;typesafeEnumClass&gt;</tt> 声明必须在 <tt>&lt;simpleType&gt;</tt> 元素的注解元素中指定。<tt>&lt;typesafeEnumMember&gt;</tt> 必须在枚举成员的注解元素中指定。这使得枚举成员可以独立于枚举类进行自定义。</p>
+
+<p>有关类型安全枚举设计模式的信息，请参阅 <a class="OutsideLink" href="http://www.oracle.com/technetwork/java/page1-139488.html" target="_blank">Oracle 技术网络上 Joshua Bloch 的《Effective Java Programming》一书的示例章节。</a></p>
+
+
+<h3><a name="bnbbx"></a>javadoc 绑定声明</h3>
+<p><tt>&lt;javadoc&gt;</tt> 声明允许你向由模式生成的 JAXB 包、类、接口、方法和字段添加自定义 Javadoc 工具注解。请注意，<tt>&lt;javadoc&gt;</tt> 声明不能全局应用；它们仅作为其他绑定自定义项的子元素有效。</p>
+
+<p><tt>&lt;javadoc&gt;</tt> 自定义的语法是：</p>
+
+<div class="codeblock"><pre>&lt;javadoc&gt;
+    Contents in &lt;b&gt;Javadoc&lt;\b&gt; format.
+&lt;/javadoc&gt;
+</pre></div>
+
+<p>or</p>
+<div class="codeblock"><pre>&lt;javadoc&gt;
+    &lt;&lt;![CDATA[Contents in &lt;b&gt;Javadoc&lt;\b&gt; format ]]&gt;
+&lt;/javadoc&gt;
+</pre></div>
+<p>请注意，应用于包级别的 <tt>&lt;javadoc&gt;</tt> 声明中的文档字符串必须包含 <tt>&lt;body&gt;</tt> 开始和结束标签；例如：</p>
+
+<div class="codeblock"><pre>&lt;jxb:package 
+    name="primer.myPo"&gt;
+    &lt;jxb:javadoc&gt;
+        &lt;![CDATA[&lt;body&gt;
+            Package level documentation for generated package primer.myPo.
+        &lt;/body&gt;]]&gt;
+    &lt;/jxb:javadoc&gt;
+&lt;/jxb:package&gt;
+</pre></div>
+
+<h3><a name="bnbby"></a>自定义命名空间前缀</h3>
+<p>所有标准的 JAXB 绑定声明必须以一个映射到 JAXB 命名空间 URI 的命名空间前缀开头  
+<a class="OutsideLink" href="http://java.sun.com/xml/ns/jaxb" target="_blank">http://java.sun.com/xml/ns/jaxb</a>。例如，在此示例中使用了 <tt>jxb:</tt>。为此，您希望使用标准 JAXB 绑定声明进行自定义的任何模式文件 <b>必须</b> 在模式文件顶部包含 JAXB 命名空间声明和 JAXB 版本号。例如，在“内联自定义”示例的 <tt>po.xsd</tt> 中，命名空间声明如下：</p>
+
+<div class="codeblock"><pre>&lt;xsd:schema 
+    xmlns:xsd= "http://www.w3.org/2001/XMLSchema"
+    xmlns:jxb= "http://java.sun.com/xml/ns/jaxb"
+    jxb:version="1.0"&gt;
+</pre></div>
+
+<p>带有 <tt>jxb</tt> 命名空间前缀的绑定声明采用以下形式：</p>
+<div class="codeblock"><pre>&lt;xsd:annotation&gt;
+    &lt;xsd:appinfo&gt;
+    &lt;jxb:globalBindings 
+        <i>binding declarations</i> /&gt;
+    &lt;jxb:schemaBindings&gt;
+        ...
+        <i>binding declarations</i>         .
+        ...
+    &lt;/jxb:schemaBindings&gt;
+    &lt;/xsd:appinfo&gt;
+&lt;/xsd:annotation&gt;
+</pre></div>
+<p>请注意，在此示例中，<tt>globalBindings</tt> 和 <tt>schemaBindings</tt> 声明分别用于指定全局作用域和模式作用域的自定义。这些自定义作用域在<a href="#bnbbo">作用域、继承与优先级</a>中有更详细的描述。</p>
+
+<h4><a name="bnbbz"></a>自定义内联示例</h4>
+<p>Customize Inline 示例通过内联注解展示了对名为 <tt>po.xsd</tt> 的 XML 模式的一些基本自定义。
+此外，此示例还实现了一个自定义数据类型转换器类 <tt>MyDatatypeConverter.java</tt>，该类演示了在 <tt>&lt;javaType&gt;</tt> 自定义中处理自定义数据类型转换的打印和解析方法。</p>
+<p>总结一下这个例子：</p>
+<ol>
+	<li><tt>po.xsd</tt>是一个包含内联绑定自定义的 XML 架构。</li>
+	<li><tt>MyDatatypeConverter.java</tt>是一个 Java 类文件，实现了由<tt>&lt;javaType&gt;</tt>自定义内容<tt>po.xsd</tt>.</li>
+	<li><tt>Main.java</tt>是 Customize Inline 示例中的主类文件，该示例使用了由 JAXB 编译器生成的架构派生类。</li>
+</ol>
+<h3><a name="bnbcb"></a>使用 Ant 构建和运行自定义内联示例</h3>
+<p>要使用 Ant 编译并运行 Customize Inline 示例，请在终端窗口中进入  
+<i>jaxb-ri-install</i><tt>/samples/inline-customize/</tt>  
+目录，然后输入以下命令：</p>
+<div class="codeblock"><pre>ant 
+</pre></div>
+<p>本示例中的关键自定义项以及自定义的 <tt>MyDatatypeConverter.java</tt> 类在下面的章节中有更详细的描述。</p>
+
+<h3><a name="bnbcc"></a>自定义模式</h3>
+<p>自定义内联示例中使用的自定义模式位于文件 <i>jaxb-ri-install</i><tt>/samples/inline-customize/po.xsd</tt> 中。自定义内容位于 <tt>&lt;xsd:annotation&gt;</tt> 标签中。</p>
+
+<h3><a name="bnbcd"></a>全局绑定声明</h3>
+<p>以下代码示例显示了 <tt>po.xsd</tt> 中的 <tt>globalBindings</tt> 声明：</p>
+
+<div class="codeblock"><pre>&lt;jxb:globalBindings
+    fixedAttributeAsConstantProperty="true"
+    collectionType="java.util.Vector"
+    typesafeEnumBase="xsd:NCName"
+    choiceContentProperty="false"
+    typesafeEnumMemberName="generateError"
+    bindingStyle="elementBinding"
+    enableFailFastCheck="false"
+    generateIsSetMethod="false"
+    underscoreBinding="asCharInWord"/&gt;
+</pre></div>
+<p>在此示例中，除 <tt>collectionType</tt> 外，所有值均设置为默认值。</p>
+<ul>
+	<li>Setting <tt>fixedAttributeAsConstantProperty</tt>设为 true 表示应将所有固定属性绑定到 Java 常量。默认情况下，固定属性会被映射到简单属性或集合属性，视哪种更合适而定。</li>
+	<li>Setting <tt>collectionType</tt> to <tt>java.util.Vector</tt>指定生成的实现类中的所有列表在内部均表示为向量。请注意，您为<tt>collectionType</tt>必须实现<tt>java.util.List</tt>并且可被调用<tt>newInstance</tt>. 	 </li>
+	<li>If <tt>typesafeEnumBase</tt>设置为<tt>xsd:string</tt>，它是一种全局指定所有<tt>simple</tt>类型 		直接或间接派生自<tt>xsd:string</tt>并且具有枚举特征的，必须默认绑定到一个<tt>类型安全的枚举</tt>. If <tt>typesafeEnumBase</tt>设置为空字符串（<tt>""</tt>), no <tt>simple</tt>type 		定义与一个<tt>类型安全的枚举</tt>默认情况下为 class。	该值为<tt>typesafeEnumBase</tt>可以是任何原子简单类型定义，除了<tt>xsd:boolean</tt>以及两种二进制类型。</li>
+	<li>JAXB 实现不支持<tt>enableFailFastCheck</tt> attribute.
+	
+<div class="note"><hr/><strong>注意：</strong> 使用类型安全的枚举类可将架构枚举值映射到 Java 常量，从而可以对 Java 常量进行比较，而不是对字符串值进行比较。
+<hr/></div>
+</li>
+</ul>
+
+<h3><a name="bnbce"></a>模式绑定声明</h3>
+<p>以下代码显示了 <tt>po.xsd</tt> 中的模式绑定声明：</p>
+
+<div class="codeblock"><pre>&lt;jxb:schemaBindings&gt;
+&lt;jxb:package name="primer.myPo"&gt;
+    &lt;jxb:javadoc&gt;
+        &lt;![CDATA[&lt;body&gt;
+            Package level documentation for generated package primer.myPo.
+        &lt;/body&gt;]]&gt;
+    &lt;/jxb:javadoc&gt;
+&lt;/jxb:package&gt;
+    &lt;jxb:nameXmlTransform&gt;
+        &lt;jxb:elementName suffix="Element"/&gt;
+    &lt;/jxb:nameXmlTransform&gt;
+&lt;/jxb:schemaBindings&gt;
+</pre></div>
+<ul>
+	<li><tt>&lt;jxb:package name="primer.myPo"/&gt;</tt>指定<tt>primer.myPo</tt>作为生成的 schema 类所在的包。</li>
+	<li><tt>&lt;jxb:nameXmlTransform&gt;</tt>指定所有生成的 Java 元素接口都具有<tt>Element</tt>默认情况下会附加到生成的名称上。  
+例如，当 JAXB 编译器针对此模式运行时，  
+元素接口<tt>CommentElement</tt> 	and
+	<tt>PurchaseOrderElement</tt>会自动生成。相比之下，如果不进行此自定义，默认绑定会生成<tt>Comment</tt> 		and <tt>PurchaseOrder</tt>.  
+此自定义在模式使用相同名称但位于不同符号空间时非常有用；例如，在全局元素和类型定义中。在这种情况下，此自定义可让您通过一个声明解决冲突，而无需为每个冲突单独使用一个绑定声明来解决。</li>
+	<li><tt>&lt;jxb:javadoc&gt;</tt>指定用于自定义 Javadoc 工具注解的<tt>primer.myPo</tt>package。请注意，与<tt>&lt;javadoc&gt;</tt>类级别声明，如以下示例所示，开头和结尾<tt>&lt;body&gt;</tt>标签必须包含 当<tt>&lt;javadoc&gt;</tt>在包级别声明。</li>
+</ul>
+<h3><a name="bnbcf"></a>类绑定声明</h3>
+<p>以下代码显示了 <tt>po.xsd</tt> 中的类绑定声明：</p>
+<div class="codeblock"><pre>&lt;xsd:complexType name="PurchaseOrderType"&gt;
+    &lt;xsd:annotation&gt;
+        &lt;xsd:appinfo&gt;
+            &lt;jxb:class name="POType"&gt;
+                &lt;jxb:javadoc&gt;
+                    A &amp;lt;b&gt;Purchase Order&amp;lt;/b&gt;
+                    consists of addresses and items.
+                &lt;/jxb:javadoc&gt;
+            &lt;/jxb:class&gt;
+        &lt;/xsd:appinfo&gt;
+    &lt;/xsd:annotation&gt;
+    &lt;!-- ... --&gt;
+&lt;/xsd:complexType&gt;
+</pre></div>
+<p>Javadoc 工具为 schema 生成的 <tt>POType</tt> 类所添加的注释将包含描述 <tt>"A
+&amp;lt;b&gt;Purchase Order&amp;lt;/b&gt; consists of addresses and
+items."</tt>。其中使用了 <tt>&amp;lt;</tt> 来转义 <tt>&lt;b&gt;</tt> HTML 标签中的左尖括号。</p>
+
+<div class="note"><hr/><strong>注意：</strong> 当在 <tt>complexType</tt> 定义的 <tt>appinfo</tt> 元素中指定 <tt>&lt;class&gt;</tt> 自定义时，如上例所示，<tt>complexType</tt> 定义将绑定到 Java 内容接口。</div>
+
+<p>在 <tt>po.xsd</tt> 的后面部分，另一个 <tt>&lt;javadoc&gt;</tt> 自定义在该类级别被声明，但这次 HTML 字符串使用 <tt>CDATA</tt> 进行了转义：</p>
+
+<div class="codeblock"><pre>&lt;xsd:annotation&gt;
+    &lt;xsd:appinfo&gt;
+        &lt;jxb:class&gt;
+            &lt;jxb:javadoc&gt;
+                &lt;![CDATA[
+                    First line of documentation for a
+                    &lt;b&gt;USAddress&lt;/b&gt;.]]&gt;
+            &lt;/jxb:javadoc&gt;
+        &lt;/jxb:class&gt;
+    &lt;/xsd:appinfo&gt;
+&lt;/xsd:annotation&gt;
+</pre></div>
+
+<div class="note"><hr/><strong>注意：</strong> 如果要在 <tt>&lt;jaxb:javadoc&gt;</tt> 自定义中包含 HTML 标签，必须将数据包裹在 <tt>CDATA</tt> 段落中，或使用 <tt>&amp;lt;</tt> 转义所有左尖括号。有关更多信息，请参阅 
+<a class="OutsideLink" href="http://www.w3.org/TR/2000/REC-xml-20001006#sec-cdata-sect" target="_blank">XML 1.0 第二版</a>。
+<hr/></div>
+
+<h3><a name="bnbcg"></a>属性绑定声明</h3>
+<p>此处特别值得关注的是 <tt>generateIsSetMethod</tt> 自定义选项，它会生成两个额外的属性方法：<tt>isSetQuantity</tt> 和 <tt>unsetQuantity</tt>。这些方法使客户端应用程序能够区分模式默认值和实例文档中显式出现的值。</p>
+
+<p>例如，在 <tt>po.xsd</tt> 中：</p>
+<div class="codeblock"><pre>&lt;xsd:complexType name="Items"&gt;
+    &lt;xsd:sequence&gt;
+        &lt;xsd:element name="item" 
+            minOccurs="1"  
+            maxOccurs="unbounded"&gt;
+            &lt;xsd:complexType&gt;
+                &lt;xsd:sequence&gt;
+                    &lt;xsd:element 
+                        name="productName" 
+                        type="xsd:string"/&gt;
+                    &lt;xsd:element 
+                        name="quantity" 
+                        default="10"&gt;
+                        &lt;xsd:annotation&gt;
+                            &lt;xsd:appinfo&gt;
+                                &lt;jxb:property 
+                                    generateIsSetMethod="true"/&gt;
+                            &lt;/xsd:appinfo&gt;
+                        &lt;/xsd:annotation&gt;
+                        &lt;!-- ... --&gt;
+                    &lt;/xsd:complexType&gt;
+            &lt;/xsd:element&gt;
+    &lt;/xsd:sequence&gt;
+&lt;/xsd:complexType&gt;
+</pre></div>
+<p><tt>@generateIsSetMethod</tt> 适用于 <tt>quantity</tt> 元素，该元素绑定到 <tt>Items.ItemType</tt> 接口中的一个属性。<tt>unsetQuantity</tt> 和 <tt>isSetQuantity</tt> 方法将在 <tt>Items.ItemType</tt> 接口中生成。</p>
+
+<h3><a name="bnbch"></a><tt>MyDatatypeConverter</tt> Class</h3>
+<p>类 <i>jaxb-ri-install</i><tt>/samples/inline-customize/src/inlinecustomize/primer/MyDatatypeConverter</tt>，如下例所示，提供了一种使用 <tt>&lt;javaType&gt;</tt> 自定义方式来自定义 XML 数据类型与 Java 数据类型之间的转换。</p>
+
+<div class="codeblock"><pre>package primer;
+import java.math.BigInteger;
+import javax.xml.bind.DatatypeConverter;
+
+public class MyDatatypeConverter {
+
+    public static short parseIntegerToShort(String value) {
+        BigInteger result = DatatypeConverter.parseInteger(value);
+        return (short)(result.intValue());
+    }
+
+    public static String printShortToInteger(short value) {
+        BigInteger result = BigInteger.valueOf(value);
+        return DatatypeConverter.printInteger(result);
+    }
+
+    public static int parseIntegerToInt(String value) {
+        BigInteger result = DatatypeConverter.parseInteger(value);
+        return result.intValue();
+    }
+
+    public static String printIntToInteger(int value) {
+        BigInteger result = BigInteger.valueOf(value);
+        return DatatypeConverter.printInteger(result);
+    }
+};
+</pre></div>
+<p>以下代码展示了 <tt>MyDatatypeConverter</tt> 类如何在 <tt>po.xsd</tt> 中的 <tt>&lt;javaType&gt;</tt> 声明里被引用：</p>
+
+<div class="codeblock"><pre>&lt;xsd:simpleType name="ZipCodeType"&gt;
+<b>&lt;xsd:annotation&gt;</b>
+    <b>&lt;xsd:appinfo&gt;</b>
+    <b>&lt;jxb:javaType name="int"</b>
+        <b>parseMethod="primer.MyDatatypeConverter.parseIntegerToInt"</b>
+        <b>printMethod="primer.MyDatatypeConverter.printIntTo Integer" /&gt;</b>
+    <b>&lt;/xsd:appinfo&gt;</b>
+<b>&lt;/xsd:annotation&gt;</b>
+    &lt;xsd:restriction base="xsd:integer"&gt;
+    &lt;xsd:minInclusive value="10000"/&gt;
+    &lt;xsd:maxInclusive value="99999"/&gt;
+    &lt;/xsd:restriction&gt;
+&lt;/xsd:simpleType&gt;
+</pre></div>
+<p>在此示例中，<tt>jxb:javaType</tt> 绑定声明覆盖了该类型的默认 JAXB 绑定 <tt>java.math.BigInteger</tt>。对于自定义内联示例而言，<tt>ZipCodeType</tt> 的限制（特别是有效的美国邮政编码仅限于五位数字）使得所有有效值都可容纳在 Java 原始数据类型 <tt>int</tt> 中。此外，由于 <tt>&lt;jxb:javaType name="int"/&gt;</tt> 声明在 <tt>ZipCodeType</tt> 内部，因此该自定义适用于引用此 <tt>simpleType</tt> 定义的所有 JAXB 属性，包括 <tt>getZip</tt> 和 <tt>setZip</tt> 方法。</p>
+
+<h4><a name="bnbci"></a>数据类型转换器示例</h4>
+<p>DataType 转换器示例与自定义内联示例类似。与自定义内联示例一样，DataType 转换器示例中的自定义是通过在应用程序的 XML 模式 <tt>po.xsd</tt> 中使用内联绑定声明来完成的。</p>
+
+<p>自定义内联和数据类型转换器示例中的全局、架构、包以及大多数类自定义项是相同的。数据类型转换器示例与自定义内联示例的不同之处在于用于将 XML 数据转换为 Java <tt>int</tt> 数据类型的 <tt>parseMethod</tt> 和 <tt>printMethod</tt>。</p>
+
+<p>具体来说，与使用自定义的 <tt>MyDataTypeConverter</tt> 类中的方法来执行这些数据类型转换不同，数据类型转换示例使用了 <tt>javax.xml.bind.DatatypeConverter</tt> 提供的内置方法：</p>
+
+<div class="codeblock"><pre>&lt;xsd:simpleType name="ZipCodeType"&gt;
+    &lt;xsd:annotation&gt;
+        &lt;xsd:appinfo&gt;
+            &lt;jxb:javaType 
+                name="int"
+                parseMethod="javax.xml.bind.DatatypeConverter.parseInt"
+                printMethod="javax.xml.bind.DatatypeConverter.printInt"/&gt;
+        &lt;/xsd:appinfo&gt;
+    &lt;/xsd:annotation&gt;
+    &lt;xsd:restriction base="xsd:integer"&gt;
+        &lt;xsd:minInclusive value="10000"/&gt;
+        &lt;xsd:maxInclusive value="99999"/&gt;
+    &lt;/xsd:restriction&gt;
+&lt;/xsd:simpleType&gt;
+</pre></div>
+<h3><a name="bnbck"></a>使用 Ant 构建和运行数据类型转换示例</h3>
+
+<p>要使用 Ant 编译并运行 DataType Converter 示例，在终端窗口中，进入 <i>jaxb-ri-install</i><tt>/samples/datatypeconverter/</tt> 目录并输入以下命令：</p>
+<div class="codeblock"><pre>ant
+</pre></div>
+
+<h4><a name="bnbcl"></a>绑定声明文件</h4>
+<p>以下各节提供有关绑定声明文件的信息：</p>
+<ul>
+<li><a href="#bnbcm">JAXB 版本、命名空间和模式属性</a>
+</li>
+<li><a href="#bnbcq">全局和架构绑定声明</a></li>
+<li><a href="#bnbcr">类声明</a></li>
+</ul>
+
+<h3><a name="bnbcm"></a>JAXB 版本、命名空间和模式属性</h3>
+<p>所有 JAXB 绑定声明文件必须以以下内容开始：</p>
+<ul>
+	<li>JAXB 版本号</li>
+	<li>命名空间声明</li>
+	<li>模式名称和节点</li>
+</ul>
+<p><tt>bindings.xjb</tt> 中的版本、命名空间和模式声明如下：</p>
+<div class="codeblock"><pre>&lt;jxb:bindings 
+    version="1.0"
+    xmlns:jxb="http://java.sun.com/xml/ns/jaxb"
+    xmlns:xs="http://www.w3.org/2001/XMLSchema"&gt;
+    &lt;jxb:bindings 
+        schemaLocation="po.xsd" 
+        node="/xs:schema"&gt;
+            &lt;!-- ...
+            <i>binding-declarations</i> 
+            ... --&gt;
+    &lt;/jxb:bindings&gt;
+    &lt;!-- 
+    schemaLocation="po.xsd" 
+    node="/xs:schema" --&gt;
+&lt;/jxb:bindings&gt;
+</pre></div>
+
+<h3><a name="bnbcn"></a>JAXB 版本号</h3>
+<p>一个以 <tt>&lt;jaxb:bindings&gt;</tt> 为根元素的 XML 文件被视为外部绑定文件。该根元素必须指定其绑定声明所必须遵守的 JAXB 版本属性；具体来说，根 <tt>&lt;jxb:bindings&gt;</tt> 元素必须包含一个 &lt;<tt>jxb:version&gt;</tt> 声明或一个 <tt>version</tt> 属性。相比之下，在内联声明绑定时，JAXB 版本号则作为 <tt>&lt;xsd:schema&gt;</tt> 声明的一个属性：</p>
+<div class="codeblock"><pre>&lt;xsd:schema 
+    xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+    xmlns:jxb="http://java.sun.com/xml/ns/jaxb"
+    jxb:version="1.0"&gt;
+</pre></div>
+
+<h3><a name="bnbco"></a>命名空间声明</h3>
+<p>如<a href="#bnbcm">JAXB 版本、命名空间和模式属性</a>所示，外部绑定声明文件中的命名空间声明包含 JAXB 命名空间和 XMLSchema 命名空间。请注意，此示例中使用的前缀实际上可以是任意你想要的；重要的是在文件后续的声明中始终一致地使用此处定义的前缀。</p>
+
+<h3><a name="bnbcp"></a>模式名称和模式节点</h3>
+<p><a href="#bnbcm">JAXB 版本、命名空间和模式属性</a> 中代码的第四行指定了此绑定声明文件适用的模式名称，以及自定义将首次生效的模式节点。此文件中的后续绑定声明可以引用模式内的特定节点，但此首个声明应涵盖整个模式；例如，在 <tt>bindings.xjb</tt> 中：</p>
+
+<div class="codeblock"><pre>&lt;jxb:bindings schemaLocation="po.xsd" node="/xs:schema"&gt;
+</pre></div>
+
+<h3><a name="bnbcq"></a>全局和架构绑定声明</h3>
+<p>在 <tt>bindings.xjb</tt> 中的全局模式绑定声明与 DataType Converter 示例中的 <tt>po.xsd</tt> 相同。唯一的区别在于，由于 <tt>po.xsd</tt> 中的声明是内联的，因此必须将它们嵌入到 <tt>&lt;xs:appinfo&gt;</tt> 元素中，而这些元素又必须嵌入到 <tt>&lt;xs:annotation&gt;</tt> 元素中。而在外部绑定文件中，以这种方式嵌入声明是不必要的。</p>
+
+<div class="codeblock"><pre>&lt;jxb:globalBindings
+    fixedAttributeAsConstantProperty="true"
+    collectionType="java.util.Vector"
+    typesafeEnumBase="xs:NCName"
+    choiceContentProperty="false"
+    typesafeEnumMemberName="generateError"
+    bindingStyle="elementBinding"
+    enableFailFastCheck="false"
+    generateIsSetMethod="false"
+    underscoreBinding="asCharInWord"/&gt;
+    &lt;jxb:schemaBindings&gt;
+        &lt;jxb:package name="primer.myPo"&gt;
+            &lt;jxb:javadoc&gt;
+                &lt;![CDATA[&lt;body&gt;
+                    Package level documentation for generated package
+                    primer.myPo.&lt;/body&gt;]]&gt;
+                &lt;/jxb:javadoc&gt;
+        &lt;/jxb:package&gt;
+        &lt;jxb:nameXmlTransform&gt;
+            &lt;jxb:elementName suffix="Element"/&gt;
+        &lt;/jxb:nameXmlTransform&gt;
+    &lt;/jxb:schemaBindings&gt;
+</pre></div>
+<p>相比之下，<tt>po.xsd</tt> 中用于数据类型转换器示例的语法是：</p>
+<div class="codeblock"><pre>&lt;xsd:annotation&gt;
+    &lt;xsd:appinfo&gt;
+        &lt;jxb:globalBindings
+            ...
+            <i>binding-declarations</i>
+            ...
+        &lt;jxb:schemaBindings&gt;
+            ...
+            <i>binding-declarations</i>
+            ...
+        &lt;/jxb:schemaBindings&gt;
+    &lt;/xsd:appinfo&gt;
+&lt;/xsd:annotation&gt;
+</pre></div>
+
+<h3><a name="bnbcr"></a>类声明</h3>
+
+<p>在 <tt>bindings.xjb</tt> 中的类级别绑定声明与 <tt>po.xsd</tt> 中的相应声明在 Datatype Converter 示例中有两点不同：</p>
+<ul>
+<li>与所有其他绑定声明一样<tt>bindings.xjb</tt>，您无需将自定义内容嵌入到架构中<tt>&lt;xsd:appinfo&gt;</tt> elements.</li>
+<li>您必须指定要应用自定义的架构节点。此类声明的一般语法为：<div class="codeblock"><pre>&lt;jxb:bindings node="//<i>node-type</i>[@name=’<i>node-name</i>’]"&gt;
+</pre></div>
+</li>
+</ul>
+<p>例如，以下代码显示了名为 <tt>USAddress</tt> 的 <tt>complexType</tt> 的绑定声明。</p>
+
+<div class="codeblock"><pre>&lt;jxb:bindings node="//xs:complexType [@name=’USAddress’]"&gt;
+    &lt;jxb:class&gt;
+        &lt;jxb:javadoc&gt;
+            &lt;![CDATA[
+                First line of documentation for a &lt;b&gt;USAddress&lt;/b&gt;.
+            ]]&gt;
+        &lt;/jxb:javadoc&gt;
+    &lt;/jxb:class&gt;
+
+&lt;jxb:bindings node=".//xs:element [@name=’name’]"&gt;
+    &lt;jxb:property name="toName"/&gt;
+&lt;/jxb:bindings&gt;
+
+&lt;jxb:bindings node=".//xs:element [@name=’zip’]"&gt;
+    &lt;jxb:property name="zipCode"/&gt;
+&lt;/jxb:bindings&gt;
+&lt;/jxb:bindings&gt;
+&lt;!-- 
+    node="//xs:complexType
+    [@name=’USAddress’]" --&gt;
+</pre></div>
+<p>请注意，在此示例中，<tt>USAddress</tt> 是子元素 <tt>name</tt> 和 <tt>zip</tt> 的父级，因此一个 <tt>&lt;/jxb:bindings&gt;</tt> 标签包围了子元素的 <tt>bindings</tt> 声明以及类级别的 <tt>javadoc</tt> 声明。</p>
+
+<h4><a name="bnbcs"></a>外部自定义示例</h4>
+<p>External Customize 示例与 DataType Converter 示例完全相同，不同之处在于 External Customize 示例使用外部绑定声明文件来定义绑定声明，而不是在源 XML 架构中内联定义。</p>
+<p>在外部自定义示例中使用的绑定自定义文件是 <i>jaxb-ri-install</i><tt>/samples/external-customize/binding.xjb</tt>。</p> 
+<p>本节将 DataType Converter 示例中的 <tt>bindings.xjb</tt> 文件里的自定义声明与相应的 XML 模式声明 <tt>po.xsd</tt> 进行比较。这两组声明实现了完全相同的结果。</p>
+<h3><a name="bnbcu"></a>使用 Ant 构建和运行外部自定义示例</h3>
+<p>要使用 Ant 编译并运行外部自定义示例，请在终端窗口中进入 <i>jaxb-ri-install</i><tt>/samples/external-customize/</tt> 目录，然后输入以下命令：</p>
+<div class="codeblock"><pre>ant
+</pre></div>
+
+        </div>
+        <div class="NavBit">
+            <a href="basic.html" target="_top">« Previous</a>
+            •
+            <a href="../TOC.html" target="_top">Trail</a>
+            •
+            <a href="j2schema.html" target="_top">Next »</a>
+        </div>
+    </div>
+    
+<hr class="clearfloat"/>
+
+<div id="Footer">
+
+<p class="footertext"><a href="https://www.oracle.com/corporate/">关于 Oracle</a> | 
+<a href="https://www.oracle.com/corporate/contact/">联系我们</a> | 
+<a href="https://www.oracle.com/legal/">法律声明</a> | 
+<a href="https://www.oracle.com/legal/terms.html">使用条款</a> | 
+<a href="https://www.oracle.com/legal/privacy/">您的隐私权</a></p>
+
+<p class="footertext"><a href="http://www.oracle.com/pls/topic/lookup?ctx=cpyr&amp;id=en-US">
+版权所有 © 1995, 2022  Oracle 和/或其附属公司。保留所有权利。</a></p>
+       
+</div>    
+    <div class="PrintHeaders"><b>上一页：</b> 基本示例
+        <br/><b>下一页：</b> Java-to-Schema 示例</div>
+
+ 
+</body></html>

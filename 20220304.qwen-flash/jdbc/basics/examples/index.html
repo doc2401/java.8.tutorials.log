@@ -1,0 +1,376 @@
+<html><head></head><body><p>本教程附带的示例代码创建了一个数据库，该数据库由一家名为“咖啡歇息”的小型咖啡馆老板使用，咖啡豆按磅出售，现煮咖啡按杯出售。</p>
+<p>以下步骤将配置一个 JDBC 开发环境，以便您可以编译和运行教程示例：</p>
+<ol><!-- ********************* -->
+<li>
+<p>在您的计算机上安装最新版本的 Java SE SDK。</p>
+<p>确保 Java SE SDK 的 <code>bin</code> 目录的完整路径已包含在您的 <code>PATH</code> 环境变量中，以便您可以从任意目录运行 Java 编译器和 Java 应用程序启动器。</p>
+</li>
+<!-- ********************* -->
+<li>
+<p>如需，请安装您的数据库管理系统（DBMS）。</p>
+
+<p>本教程已针对以下数据库管理系统进行测试：</p>
+<ul>
+<li><p><a href="https://www.oracle.com/java/technologies/javadb.html">Java DB</a></p>
+<p><strong>注意</strong>：Java DB 已不再包含在 JDK 的最新版本中。Java DB 是 Apache Derby 的重新品牌化版本。如果您希望使用 Java DB 请从 <a href="https://db.apache.org/derby/">Apache DB 项目</a> 下载最新版本。</p>
+</li>
+<li><p><a href="https://www.mysql.com/">MySQL</a></p></li>
+</ul>
+<p>请注意，如果你使用的是其他数据库管理系统，可能需要修改教程示例的代码。</p>
+</li>
+<!-- ********************* -->
+<li>
+<p>从数据库供应商处安装 JDBC 驱动。</p>
+<p>如果使用 Java DB，它已自带 JDBC 驱动程序。如果使用 MySQL，请安装最新版本的<a href="http://www.mysql.com/products/connector/">Connector/J</a>。</p>
+<p>联系您的数据库供应商以获取适用于您 DBMS 的 JDBC 驱动程序。</p>
+<p>JDBC 驱动程序有许多可能的实现。这些实现分类如下：</p>
+<ul>
+<li>
+<p><strong>类型 1</strong>：实现 JDBC API 作为到另一个数据访问 API（如 ODBC（开放数据库连接））的映射的驱动程序。这类驱动程序通常依赖于本地库，这限制了它们的可移植性。JDBC-ODBC 桥接器就是一个类型 1 驱动程序的例子。</p>
+<p><strong>注意</strong>：JDBC-ODBC 桥接器应被视为一种过渡性解决方案。Oracle 不支持此方案。仅当您的 DBMS 不提供纯 Java JDBC 驱动程序时，才考虑使用。</p>
+</li>
+<li>
+<p><strong>类型 2</strong>：部分用 Java 编程语言编写，部分用本地代码编写的驱动程序。这些驱动程序使用特定于所连接数据源的本地客户端库。同样，由于使用了本地代码，它们的可移植性受到限制。Oracle 的 OCI（Oracle Call Interface）客户端驱动程序就是一种类型 2 驱动程序的示例。</p>
+</li>
+<li>
+<p><strong>类型 3</strong>：使用纯 Java 客户端并通过与数据库无关的协议与中间件服务器通信的驱动程序。中间件服务器随后将客户端的请求传递给数据源。</p>
+</li>
+<li>
+<p><strong>类型 4</strong>：纯 Java 驱动程序，实现特定数据源的网络协议。客户端直接连接到数据源。</p>
+</li>
+</ul>
+<p>检查您的 DBMS 随带哪些驱动程序类型。Java DB 随带两个 Type 4 驱动程序，一个嵌入式驱动程序和一个网络客户端驱动程序。MySQL Connector/J 是一个 Type 4 驱动程序。</p>
+<p>安装 JDBC 驱动通常包括将驱动复制到您的计算机，然后将其位置添加到类路径中。此外，许多非 Type 4 的 JDBC 驱动还需要您安装客户端 API。通常不需要其他特殊配置。</p>
+</li>
+<!-- ********************* -->
+<li>
+<p>安装 Apache Ant。</p>
+<p>这些步骤使用基于 Java 的工具 Apache Ant 来构建、编译和运行 JDBC 教程示例。请访问以下链接下载 Apache Ant：</p>
+<p><code><a href="http://ant.apache.org/">http://ant.apache.org/</a></code></p>
+<p>确保 Apache Ant 可执行文件位于您的 <code>PATH</code> 环境变量中，以便您可以从任何目录运行它。</p>
+</li>
+<!-- ********************* -->
+<li>
+<p>安装 Apache Xalan。</p>
+<p>如果您的 DBMS 是 Java DB，则示例 <code>RSSFeedsTable.java</code> 需要 Apache Xalan。该示例使用 Apache Xalan-Java。请访问以下链接下载：</p>
+<p><code><a href="http://xml.apache.org/xalan-j/">http://xml.apache.org/xalan-j/</a></code></p>
+</li>
+<!-- ********************* -->
+<li>
+<p>下载示例代码。</p>
+<p>示例代码，<code><a href="zipfiles/JDBCTutorial.zip">JDBCTutorial.zip</a></code>，包含以下文件：</p>
+<ul>
+<li><code>properties</code>
+<ul>
+<li><code>javadb-build-properties.xml</code></li>
+<li><code>javadb-sample-properties.xml</code></li>
+<li><code>mysql-build-properties.xml</code></li>
+<li><code>mysql-sample-properties.xml</code></li>
+</ul>
+</li>
+<li><code>sql</code>
+<ul>
+<li><code>javadb</code>
+<ul>
+<li><code>create-procedures.sql</code></li>
+<li><code>create-tables.sql</code></li>
+<li><code>drop-tables.sql</code></li>
+<li><code>populate-tables.sql</code></li>
+</ul>
+</li>
+<li><code>mysql</code>
+<ul>
+<li><code>create-procedures.sql</code></li>
+<li><code>create-tables.sql</code></li>
+<li><code>drop-tables.sql</code></li>
+<li><code>populate-tables.sql</code></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><code>src/com/oracle/tutorial/jdbc</code>
+<ul>
+<li><code>CachedRowSetSample.java</code></li>
+<li><code>CityFilter.java</code></li>
+<li><code>ClobSample.java</code></li>
+<li><code>CoffeesFrame.java</code></li>
+<li><code>CoffeesTable.java</code></li>
+<li><code>CoffeesTableModel.java</code></li>
+<li><code>DatalinkSample.java</code></li>
+<li><code>ExampleRowSetListener.java</code></li>
+<li><code>FilteredRowSetSample.java</code></li>
+<li><code>JdbcRowSetSample.java</code></li>
+<li><code>JDBCTutorialUtilities.java</code></li>
+<li><code>JoinSample.java</code></li>
+<li><code>ProductInformationTable.java</code></li>
+<li><code>RSSFeedsTable.java</code></li>
+<li><code>StateFilter.java</code></li>
+<li><code>StoredProcedureJavaDBSample.java</code></li>
+<li><code>StoredProcedureMySQLSample.java</code></li>
+<li><code>SuppliersTable.java</code></li>
+<li><code>WebRowSetSample.java</code></li>
+</ul>
+</li>
+<li><code>txt</code>
+<ul>
+<li><code>colombian-description.txt</code></li>
+</ul>
+</li>
+<li><code>xml</code>
+<ul>
+<li><code>rss-coffee-industry-news.xml</code></li>
+<li><code>rss-the-coffee-break-blog.xml</code></li>
+</ul>
+</li>
+<li><code>build.xml</code></li>
+</ul>
+<p>创建一个目录来存放示例的所有文件。这些步骤将此目录称为 <code><em>&lt;JDBC 教程目录&gt;</em></code>。将 <code><a href="zipfiles/JDBCTutorial.zip">JDBCTutorial.zip</a></code> 的内容解压到 <code><em>&lt;JDBC 教程目录&gt;</em></code>。</p>
+<!-- ********************* --></li>
+<li>
+<p>修改 <code>build.xml</code> 文件。</p>
+<p><code>build.xml</code> 文件是 Apache Ant 用于编译和执行 JDBC 示例的构建文件。<code>properties/javadb-build-properties.xml</code> 和 <code>properties/mysql-build-properties.xml</code> 文件分别包含 Java DB 和 MySQL 所需的额外 Apache Ant 属性。<code>properties/javadb-sample-properties.xml</code> 和 <code>properties/mysql-sample-properties.xml</code> 文件包含示例所需的属性。</p>
+<p>按如下方式修改这些 XML 文件：</p>
+<ol style="list-style-type:lower-alpha">
+<li>
+<p>在 <code>build.xml</code> 文件中，将属性 <code>ANTPROPERTIES</code> 修改为指向 <code>properties/javadb-build-properties.xml</code> 或 <code>properties/mysql-build-properties.xml</code>，具体取决于您的 DBMS。例如，如果您使用的是 Java DB，则您的 <code>build.xml</code> 文件将包含以下内容：</p>&lt;property name="ANTPROPERTIES" value="properties/javadb-build-properties.xml"/&gt;
+
+  &lt;import file="${ANTPROPERTIES}"/&gt;<p>同样，如果你使用的是 MySQL，你的 <code>build.xml</code> 文件将包含以下内容：</p>&lt;property name="ANTPROPERTIES" value="properties/mysql-build-properties.xml"/&gt;
+
+  &lt;import file="${ANTPROPERTIES}"/&gt;</li>
+<li>
+<p>在 <code>properties/javadb-build-properties.xml</code> 或 <code>properties/mysql-build-properties.xml</code> 文件（取决于您的 DBMS）中，按照下表所述修改以下属性：</p>
+<table border="1" summary="DBMS-specific build properties">
+<tbody><tr>
+<th id="h1">Property</th>
+<th id="h2">Description</th>
+</tr>
+<tr>
+<td headers="h1"><code>JAVAC</code></td>
+<td headers="h2">您的 Java 编译器的完整路径名，<code>javac</code></td>
+</tr>
+<tr>
+<td headers="h1"><code>JAVA</code></td>
+<td headers="h2">您的 Java 运行时可执行文件的完整路径名，<code>java</code></td>
+</tr>
+<tr>
+<td headers="h1"><code>PROPERTIESFILE</code></td>
+<td headers="h2">属性文件的名称，可以是<code>properties/javadb-sample-properties.xml</code> or <code>properties/mysql-sample-properties.xml</code></td>
+</tr>
+<tr>
+<td headers="h1"><code>MYSQLDRIVER</code></td>
+<td headers="h2">您的 MySQL 驱动程序的完整路径名称。对于 Connector/J，通常是<code><em>&lt;Connector/J installation directory&gt;</em>/mysql-connector-java-<em>version-number</em>.jar</code>.</td>
+</tr>
+<tr>
+<td headers="h1"><code>JAVADBDRIVER</code></td>
+<td headers="h2">您的 Java DB 驱动程序的完整路径名称。这通常是<code><em>&lt;Java DB installation directory&gt;</em>/lib/derby.jar</code>.</td>
+</tr>
+<tr>
+<td headers="h1"><code>XALANDIRECTORY</code></td>
+<td headers="h2">包含 Apache Xalan 的目录的完整路径名。</td>
+</tr>
+<tr>
+<td headers="h1"><code>CLASSPATH</code></td>
+<td headers="h2">JDBC 教程所使用的类路径。<em>您无需更改此值。</em></td>
+</tr>
+<tr>
+<td headers="h1"><code>XALAN</code></td>
+<td headers="h2">文件的完整路径名<code>xalan.jar</code>.</td>
+</tr>
+<tr>
+<td headers="h1"><code>DB.VENDOR</code></td>
+<td headers="h2">一个值为或<code>derby</code> or <code>mysql</code>根据你使用的是 Java DB 还是 MySQL。该教程使用此值来构建连接到 DBMS 所需的 URL，并识别 DBMS 特定的代码和 SQL 语句。</td>
+</tr>
+<tr>
+<td headers="h1"><code>DB.DRIVER</code></td>
+<td headers="h2">JDBC 驱动程序的全限定类名。对于 Java DB，这是<code>org.apache.derby.jdbc.EmbeddedDriver</code>。对于 MySQL，这是<code>com.mysql.cj.jdbc.Driver</code>.</td>
+</tr>
+<tr>
+<td headers="h1"><code>DB.HOST</code></td>
+<td headers="h2">托管您的 DBMS 的计算机的主机名。</td>
+</tr>
+<tr>
+<td headers="h1"><code>DB.PORT</code></td>
+<td headers="h2">托管数据库管理系统的计算机的端口号。</td>
+</tr>
+<tr>
+<td headers="h1"><code>DB.SID</code></td>
+<td headers="h2">教程创建并使用的数据库名称。</td>
+</tr>
+<tr>
+<td headers="h1"><code>DB.URL.NEWDATABASE</code></td>
+<td headers="h2">创建新数据库时用于连接到您的 DBMS 的连接 URL。<em>您无需更改此值。</em></td>
+</tr>
+<tr>
+<td headers="h1"><code>DB.URL</code></td>
+<td headers="h2">用于连接到您的DBMS的连接URL。<em>您无需更改此值。</em></td>
+</tr>
+<tr>
+<td headers="h1"><code>DB.USER</code></td>
+<td headers="h2">在DBMS中具有创建数据库权限的用户的名称。</td>
+</tr>
+<tr>
+<td headers="h1"><code>DB.PASSWORD</code></td>
+<td headers="h2">指定用户的密码<code>DB.USER</code>.</td>
+</tr>
+<tr>
+<td headers="h1"><code>DB.DELIMITER</code></td>
+<td headers="h2">用于分隔 SQL 语句的字符。<em>不要更改此值。</em>应该是分号字符（<code>;</code>).</td>
+</tr>
+</tbody></table>
+</li>
+</ol>
+<!-- ********************* --></li>
+<li>
+<p>修改教程属性文件。</p>
+<p>本教程示例使用 <code>properties/javadb-sample-properties.xml</code> 文件或 <code>properties/mysql-sample-properties.xml</code> 文件中的值（取决于您的 DBMS）来连接数据库管理系统并初始化数据库和表，如以下表格所述：</p>
+<table border="1" summary="DBMS-specific sample properties">
+<tbody><tr>
+<th id="h101">Property</th>
+<th id="h102">Description</th>
+</tr>
+<tr>
+<td headers="h101"><code>dbms</code></td>
+<td headers="h102">一个值为或<code>derby</code> or <code>mysql</code>根据你使用的是 Java DB 还是 MySQL。该教程使用此值来构建连接到 DBMS 所需的 URL，并识别 DBMS 特定的代码和 SQL 语句。</td>
+</tr>
+<tr>
+<td headers="h101"><code>jar_file</code></td>
+<td headers="h102">包含本教程所有类文件的 JAR 文件的完整路径名。</td>
+</tr>
+<tr>
+<td headers="h101"><code>driver</code></td>
+<td headers="h102">JDBC 驱动程序的全限定类名。对于 Java DB，这是<code>org.apache.derby.jdbc.EmbeddedDriver</code>。对于 MySQL，这是<code>com.mysql.cj.jdbc.Driver</code>.</td>
+</tr>
+<tr>
+<td headers="h101"><code>database_name</code></td>
+<td headers="h102">教程创建并使用的数据库名称。</td>
+</tr>
+<tr>
+<td headers="h101"><code>user_name</code></td>
+<td headers="h102">在DBMS中具有创建数据库权限的用户的名称。</td>
+</tr>
+<tr>
+<td headers="h101"><code>password</code></td>
+<td headers="h102">指定用户的密码<code>user_name</code>.</td>
+</tr>
+<tr>
+<td headers="h101"><code>server_name</code></td>
+<td headers="h102">托管您的 DBMS 的计算机的主机名。</td>
+</tr>
+<tr>
+<td headers="h101"><code>port_number</code></td>
+<td headers="h102">托管数据库管理系统的计算机的端口号。</td>
+</tr>
+</tbody></table>
+<p><strong>注意</strong>：为简化 JDBC API 的演示，JDBC 教程示例代码未采用部署系统通常使用的密码管理技术。在生产环境中，您可以遵循 Oracle Database 密码管理指南并禁用任何示例账户。有关密码管理指南及其他安全建议，请参阅 <em>Oracle Database Security Guide</em> 中的 <a href="https://docs.oracle.com/en/database/oracle/oracle-database/20/dbseg/managing-security-for-application-developers.html#GUID-DE90CA6F-F37B-4337-B331-4FA0F7C7599A">应用程序设计中的密码安全</a> 一节。</p>
+</li>
+<!-- ********************* -->
+<li>
+<p>编译并打包示例代码。</p>
+<p>在命令提示符下，将当前目录更改为 <code><em>&lt;JDBC 教程目录&gt;</em></code>。从该目录运行以下命令，编译示例并将它们打包成一个 jar 文件：</p>
+<code>ant jar</code></li>
+<!-- ********************* -->
+<li>
+<p>创建数据库、表，并填充表。</p>
+<p>如果使用 MySQL，请运行以下命令来创建数据库：</p>
+<code>ant create-mysql-database</code>
+<p>如果使用的是 Java DB 或 MySQL，则从同一目录运行以下命令，以删除现有的示例数据库表，重新创建表并填充数据：</p>
+<code>ant setup</code>
+<p><strong>注意</strong>：每次运行示例中的 Java 类之前，您都应该执行命令 <code>ant setup</code>。这些示例中的许多都期望示例数据库表中包含特定数据。</p>
+</li>
+<!-- ********************* -->
+<li>
+<p>运行示例。</p>
+<p><code>build.xml</code> 文件中的每个目标都对应 JDBC 示例中的一个 Java 类或 SQL 脚本。下表列出了 <code>build.xml</code> 文件中的目标，每个目标执行的类或脚本，以及每个目标所需的其他类或文件：</p>
+<table border="1" summary="build.xml targets">
+<tbody><tr>
+<th id="h201">Ant 目标</th>
+<th id="h202">类或 SQL 脚本</th>
+<th id="h203">其他必需的类或文件</th>
+</tr>
+<tr>
+<td headers="h201"><code>javadb-create-procedure</code></td>
+<td headers="h202"><code>javadb/create-procedures.sql</code>; 请参阅<code>build.xml</code>查看其他运行的 SQL 语句的文件</td>
+<td headers="h203">没有其他必需的文件</td>
+</tr>
+<tr>
+<td headers="h201"><code>mysql-create-procedure</code></td>
+<td headers="h202"><code>mysql/create-procedures.sql</code>.</td>
+<td headers="h203">没有其他必需的文件</td>
+</tr>
+<tr>
+<td headers="h201"><code>run</code></td>
+<td headers="h202"><code>JDBCTutorialUtilities</code></td>
+<td headers="h203">没有其他必需的类</td>
+</tr>
+<tr>
+<td headers="h201"><code>runct</code></td>
+<td headers="h202"><code>CoffeesTable</code></td>
+<td headers="h203"><code>JDBCTutorialUtilities</code></td>
+</tr>
+<tr>
+<td headers="h201"><code>runst</code></td>
+<td headers="h202"><code>SuppliersTable</code></td>
+<td headers="h203"><code>JDBCTutorialUtilities</code></td>
+</tr>
+<tr>
+<td headers="h201"><code>runjrs</code></td>
+<td headers="h202"><code>JdbcRowSetSample</code></td>
+<td headers="h203"><code>JDBCTutorialUtilities</code></td>
+</tr>
+<tr>
+<td headers="h201"><code>runcrs</code></td>
+<td headers="h202"><code>CachedRowSetSample</code>, <code>ExampleRowSetListener</code></td>
+<td headers="h203"><code>JDBCTutorialUtilities</code></td>
+</tr>
+<tr>
+<td headers="h201"><code>runjoin</code></td>
+<td headers="h202"><code>JoinSample</code></td>
+<td headers="h203"><code>JDBCTutorialUtilities</code></td>
+</tr>
+<tr>
+<td headers="h201"><code>runfrs</code></td>
+<td headers="h202"><code>FilteredRowSetSample</code></td>
+<td headers="h203"><code>JDBCTutorialUtilities</code>, <code>CityFilter</code>, <code>StateFilter</code></td>
+</tr>
+<tr>
+<td headers="h201"><code>runwrs</code></td>
+<td headers="h202"><code>WebRowSetSample</code></td>
+<td headers="h203"><code>JDBCTutorialUtilities</code></td>
+</tr>
+<tr>
+<td headers="h201"><code>runclob</code></td>
+<td headers="h202"><code>ClobSample</code></td>
+<td headers="h203"><code>JDBCTutorialUtilities</code>, <code>txt/colombian-description.txt</code></td>
+</tr>
+<tr>
+<td headers="h201"><code>runrss</code></td>
+<td headers="h202"><code>RSSFeedsTable</code></td>
+<td headers="h203"><code>JDBCTutorialUtilities</code>，包含在<code>xml</code> directory</td>
+</tr>
+<tr>
+<td headers="h201"><code>rundl</code></td>
+<td headers="h202"><code>DatalinkSample</code></td>
+<td headers="h203"><code>JDBCTutorialUtilities</code></td>
+</tr>
+<tr>
+<td headers="h201"><code>runspjavadb</code></td>
+<td headers="h202"><code>StoredProcedureJavaDBSample</code></td>
+<td headers="h203"><code>JDBCTutorialUtilities</code>, <code>SuppliersTable</code>, <code>CoffeesTable</code></td>
+</tr>
+<tr>
+<td headers="h201"><code>runspmysql</code></td>
+<td headers="h202"><code>StoredProcedureMySQLSample</code></td>
+<td headers="h203"><code>JDBCTutorialUtilities</code>, <code>SuppliersTable</code>, <code>CoffeesTable</code></td>
+</tr>
+<tr>
+<td headers="h201"><code>runframe</code></td>
+<td headers="h202"><code>CoffeesFrame</code></td>
+<td headers="h203"><code>JDBCTutorialUtilities</code>, <code>CoffeesTableModel</code></td>
+</tr>
+</tbody></table>
+<p>例如，要运行类 <code>CoffeesTable</code>，请将当前目录更改为 <code><em>&lt;JDBC 教程目录&gt;</em></code>，然后从该目录运行以下命令：</p>
+<code>ant runct</code></li>
+</ol>
+
+
+</body></html>

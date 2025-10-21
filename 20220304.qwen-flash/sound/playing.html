@@ -1,0 +1,622 @@
+<!--?xml version="1.0" encoding="utf-8"?--><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en-US" xmlns="http://www.w3.org/1999/xhtml"><head>
+        <title>播放音频（Java™ 教程 &gt; 声音）</title>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+     <meta content="This Java tutorial describes the sampled-audio system, the MIDI system, and the Java Sound API packages." name="description"/>
+     <meta content="java programming, learn java, java sample code, java sound API, sampled audio, MIDI, sequencer, audio" name="keywords"/>
+        
+<style type="text/css">
+    body {
+        margin-left:10px;
+        margin-right:10px;
+        line-height: 1.5;
+        FONT-FAMILY: Arial, Helvetica, sans-serif; 
+        font-size: 0.8em;
+    }
+    
+    a:link{text-decoration:none; color:#09569d;}
+    a:visited{text-decoration:none; color: #3a87cf;}
+    a:hover{text-decoration:underline; }
+        
+    code{
+        font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .header-container {
+        background-color: #fff;
+        border-bottom: 1px solid #C1CFDA;
+        -webkit-box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+        box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+    }
+    
+    .bookwrapper {
+        width: auto;
+        margin: auto;
+    }
+    
+    .clearfix {
+    }
+    
+    .clearfloat {
+        clear: both;
+        overflow: auto;
+        height: 0px;
+        font-size: 1px;
+        line-height: 0px;
+    }
+    
+    #brandProdName {
+        width: auto;
+        height: auto;
+    }
+    
+    #logocover {
+        display: block;
+        background: transparent url(../images/oracle-java-logo.png) 0px 0px no-repeat;
+        height: 50px;
+        width: 229px;
+        float: left;
+    }
+    
+    #productName {
+        font-size: 16px;
+        position: relative;
+        top: 19px;
+        padding-left: 3px;
+        color: #457798;
+        white-space: nowrap;
+        width: 340px;
+    }
+
+
+    .FigureCaption   { 
+        font-family: sans-serif; 
+        text-align: center;
+    }
+    
+    #TopBar_bl {        
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_br {
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_tl {
+        margin-left: -110px;
+        margin-right: -100px;       
+		align: left;
+        height: 60px;
+    }
+    #TopBar_tr {
+        width: 100%;
+        height: 60px;
+    }
+    
+    #TopBar {
+        min-width:700px;
+        padding:25px 100px 10px;
+        margin-bottom:25px;
+        clear:both;
+        
+        border-bottom:1px solid #d2dde5;
+        border-radius: 3px;
+    
+        background:#efefef; /* Old browsers */
+        /* IE9 SVG, needs conditional override of 'filter' to 'none' */
+        background: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiA/Pgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgdmlld0JveD0iMCAwIDEgMSIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJncmFkLXVjZ2ctZ2VuZXJhdGVkIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjAlIiB5MT0iMCUiIHgyPSIwJSIgeTI9IjEwMCUiPgogICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIgc3RvcC1vcGFjaXR5PSIxIi8+CiAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNlMmVmZjkiIHN0b3Atb3BhY2l0eT0iMSIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0idXJsKCNncmFkLXVjZ2ctZ2VuZXJhdGVkKSIgLz4KPC9zdmc+);
+        background: -moz-linear-gradient(top,  #ffffff 0%, #e2eff9 100%); /* FF3.6+ */
+        background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#ffffff), color-stop(100%,#e2eff9)); /* Chrome,Safari4+ */
+        background: -webkit-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Chrome10+,Safari5.1+ */
+        background: -o-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Opera 11.10+ */
+        background: -ms-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* IE10+ */
+        background: linear-gradient(to bottom,  #ffffff 0%,#e2eff9 100%); /* W3C */
+        filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ffffff', endColorstr='#e2eff9',GradientType=0 ); /* IE6-8 */
+        
+    }
+    
+    #TopBar_left {
+        line-height: 14px;
+        position: absolute;
+        padding-top: 30px;
+        padding-right: 30px;
+        padding-left: 30px;
+        text-align: left;
+        font: 13px/20px Arial, Helvetica, sans-serif;
+        font-weight: bold;
+        font-size: 20px;
+        color: #333;
+    }
+    
+    #TopBar_right {
+        line-height: 12px;
+        float: right;
+        padding-top: 10px;
+        padding-right: 30px;
+        text-align: left;
+    }
+    
+
+    @media print {
+        #BreadCrumbs, #Download {
+            display: none;
+        }
+    }
+    
+     
+    @media print {
+        #TopBar_right {
+            display: none;
+        }
+    }
+    #TopBar_right a {
+        font-size: 10px;
+        margin: 3px;
+        padding: 0;
+    }
+ 
+    #BreadCrumbs {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+        float: right;
+    }
+    
+    #BreadCrumbs a {
+        color:#09569d;
+    }
+    
+    #BreadCrumbs a:visited, #BreadCrumbs a:link {
+        text-decoration: none;
+    }
+    
+    #BreadCrumbs a:hover, #BreadCrumbs a:active {
+        text-decoration: underline;
+    }
+    
+    #PageTitle {
+        margin: 0 5px 0.5em 0;
+        color: #F90000;
+    }
+    
+    #PageContent{
+        margin: 0 5px 0 20px;
+    }
+    
+    .LeftBar_shown {
+        width: 13em;
+        float: left;
+    }
+    
+    @media print {
+        .LeftBar_shown {
+            display: none;
+        }
+    }
+    
+    .LeftBar_hidden {
+        display: none;
+    }
+    
+    #Footer {
+        padding-top: 10px;
+        padding-left: 10px;
+        margin-right: 10px;       
+    }
+    
+    .footertext {
+        font-size: 10px;
+        font-family: sans-serif; 
+        margin-top: 1px;
+    }
+
+    .NavBit  {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+    }
+    
+    @media print {
+        .NavBit {
+            display: none;
+        }
+    }
+    
+    #TagNotes {
+        text-align: right;        
+    }
+    
+    @media print {
+        #TagNotes a:visited, #TagNotes a:link {
+            color: #35556B;
+            text-decoration: none;
+        }
+    }
+    
+    #Contents a, .NavBit a, #TagNotes a {
+        color:#09569d;
+    }
+    
+    #TagNotes a:visited, #TagNotes a:link,
+    #Contents a:visited, #Contents a:link,
+    .NavBit a:visited, .NavBit a:link {
+        text-decoration: none;
+    }
+    
+    #TagNotes a:hover, #TagNotes a:active,   
+    #Contents a:hover, #Contents a:active,   
+    .NavBit a:hover, .NavBit a:active {  
+        text-decoration: underline;
+    }
+    
+    #Contents {
+        float: left;
+        font-family: sans-serif; 
+    }
+    @media print {
+        #Contents {
+            display: none;
+        }
+    }
+    @media screen {
+        div.PrintHeaders {
+            display: none;
+        }
+    }
+    .linkLESSON, .nolinkLESSON {
+        margin-left: 0.5em;
+        text-indent: -0.5em;
+    }
+    .linkAHEAD, .nolinkAHEAD, .linkQUESTIONS, .nolinkQUESTIONS   {
+        margin-left: 1.5em; 
+        text-indent: -0.5em
+    }
+    .linkBHEAD, .nolinkBHEAD   {
+        margin-left: 2.5em;
+        text-indent: -0.5em
+    }
+    .linkCHEAD, .nolinkCHEAD   {
+        margin-left: 3.5em;
+        text-indent: -0.5em
+    }
+    .nolinkLESSON, .nolinkAHEAD, .nolinkBHEAD, .nolinkCHEAD,
+    .nolinkQUESTIONS {
+        font-weight: bold;
+        color: #333;
+		
+		
+    }
+    .MainFlow_indented {
+        margin-right: 10px;
+        margin-left: 15em;
+        margin-bottom: 2em;
+
+    }
+    .MainFlow_wide {
+	
+        margin-right: 10px;
+        margin-left: 10px;
+        margin-bottom: 2em;
+
+    }
+    @media print {
+        .MainFlow_indented, .MainFlow_wide {
+            padding-top: 0;
+            margin-top: 10px;
+            margin-right: 10px;
+            margin-left: 0;
+        }
+    }
+    h1, h2, h3, h4, h5 {
+        color: #333;
+        
+    }
+
+    h1 {
+        font-weight: bold;
+        font-size: 20px;
+    }
+
+    h2 {
+        font-weight: bold;
+        font-size: 17px;
+    }
+
+    h3 {
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    h4 {
+        font-size: 15px;
+    }
+
+    h5 {
+        font-size: 12px;
+    }
+
+
+    #ToggleLeft {
+        display: none;
+    }
+    
+    .note {
+        margin: 0 30px 0px 30px;
+    }
+    
+    .codeblock {
+        margin: 0 30px 0px 30px;
+		font-size:12px;
+		font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .tocli {
+        list-style-type:none;
+    }
+
+    .betadraft {
+        color: red;
+    }
+
+</style>
+<script type="text/javascript">
+/* <![CDATA[ */
+    function leftBar() {
+        var nameq = 'tutorial_showLeftBar='
+        var cookies = document.cookie.split(';');
+        for (var i = 0; i < cookies.length; i++) {
+            var cookieString = cookies[i];
+            while (cookieString.charAt(0) == ' ') {
+                cookieString = cookieString.substring(1, cookieString.length);
+            }
+            if (cookieString.indexOf(nameq) == 0) {
+                cookieValue =  cookieString.substring(nameq.length,
+                        cookieString.length);
+                return cookieValue == 'yes';
+            }
+        }
+        return true;
+    }
+
+    function showLeft(b) {
+        var contents = document.getElementById("LeftBar");
+        var main = document.getElementById("MainFlow");
+        var toggle = document.getElementById("ToggleLeft");
+        if (b) {
+            contents.className = "LeftBar_shown";
+            main.className = "MainFlow_indented";
+            toggle.innerHTML = "Hide TOC";
+            document.cookie = 'tutorial_showLeftBar=yes; path=/';
+        } else {
+            contents.className = "LeftBar_hidden";
+            main.className = "MainFlow_wide";
+            toggle.innerHTML = "Show the TOC";
+            document.cookie = 'tutorial_showLeftBar=no; path=/';
+        }
+    }
+
+    function toggleLeft() {
+        showLeft(document.getElementById("LeftBar").className ==
+                "LeftBar_hidden");
+        document.getElementById("ToggleLeft").blur();
+    }
+
+    function load() {
+        showLeft(leftBar());
+        document.getElementById("ToggleLeft").style.display="inline";
+    }
+
+    function showCode(displayCodePage, codePath) {
+        var codePathEls = codePath.split("/");
+        var currDocPathEls = location.href.split("/");
+        //alert ("codePathEls = " + codePathEls + "\n" + "currDocPathEls = " + currDocPathEls);
+        currDocPathEls.pop(); // remove file name at the end
+        while (codePathEls.length > 0) {
+            if (codePathEls[0] == "..") {
+                codePathEls.shift();
+                currDocPathEls.pop();
+            } else {
+                break;
+            }
+        }
+        var fullCodePath = currDocPathEls.join("/") + "/" + codePathEls.join("/");
+        //alert ("fullCodePath = " + fullCodePath );
+        if (codePath.indexOf(".java") != -1 || codePath.indexOf(".jnlp") != -1) {
+            window.location.href = displayCodePage + "?code=" + encodeURI(fullCodePath);
+        } else {
+            window.location.href = fullCodePath;
+        }
+    }
+/* ]]> */    
+</script>
+
+
+    </head>
+<body onload="load()">
+    <noscript>
+        A browser with JavaScript enabled is required for this page to operate properly.
+    </noscript>
+        <!-- header -->
+    <div class="header-container">
+        <div class="bookwrapper clearfix">       
+            <div id="brandProdName">
+                <div id="logocover"></div>
+                <div id="productName">Documentation</div>
+            </div> 
+            <br class="clearfloat"/>
+        </div>
+    </div>
+    
+    <div id="TopBar">
+        <div id="TopBar_tr">
+            <div id="TopBar_tl">
+                <div id="TopBar_br"> <div id="TopBar_bl"> 
+                    <div id="TopBar_left">Java™ 教程</div>
+                        <div id="TopBar_right"><!--
+                            <a href="URL" target="_blank">外部链接</a><br/>
+                            -->
+<script type="text/javascript">function search() { var sform = document.getElementById("searchForm"); var srchelem = document.getElementById("searchField"); var srchelemreal = document.getElementById("keywordreal"); var srchval = srchelem.value; if (srchval.length == 0) { return false; } srchelemreal.value = srchval; sform.action = "http://docs.oracle.com/apps/search/search.jsp"; sform.method = "get"; sform.target = "_blank"; sform.submit(); }</script><form id="searchForm" onsubmit="return search()"><input name="category" type="hidden" value="java"/><input name="product" type="hidden" value="e25407-01"/><input id="keywordreal" name="q" type="hidden" value=""/><label for="searchField"><input id="searchField" onclick="this.value='';" size="30" type="text"/></label><input type="submit" value="搜索"/></form>
+<a href="javascript:toggleLeft()" id="ToggleLeft">隐藏目录</a></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="LeftBar_shown" id="LeftBar">
+        <div id="Contents">
+            <div class="linkAHEAD"><a href="sampled-overview.html">Sampled 包概述</a></div>
+<div class="linkAHEAD"><a href="accessing.html">访问音频系统资源</a></div>
+<div class="nolinkAHEAD">播放音频</div>
+<div class="linkAHEAD"><a href="capturing.html">捕获音频</a></div>
+<div class="linkAHEAD"><a href="controls.html">使用控件处理音频</a></div>
+<div class="linkAHEAD"><a href="converters.html">使用文件和格式转换器</a></div>
+<div class="linkAHEAD"><a href="overview-MIDI.html">MIDI 包概述</a></div>
+<div class="linkAHEAD"><a href="accessing-MIDI.html">访问 MIDI 系统资源</a></div>
+<div class="linkAHEAD"><a href="MIDI-messages.html">发送和接收 MIDI 消息</a></div>
+<div class="linkAHEAD"><a href="MIDI-seq-intro.html">序列器简介</a></div>
+<div class="linkAHEAD"><a href="MIDI-seq-methods.html">使用 Sequencer 方法</a></div>
+<div class="linkAHEAD"><a href="MIDI-seq-adv.html">使用高级序列器功能</a></div>
+<div class="linkAHEAD"><a href="MIDI-synth.html">合成声音</a></div>
+<div class="linkAHEAD"><a href="SPI-intro.html">服务提供者接口简介</a></div>
+<div class="linkAHEAD"><a href="SPI-providing-sampled.html">提供采样音频服务</a></div>
+<div class="linkAHEAD"><a href="SPI-providing-MIDI.html">提供 MIDI 服务</a></div>
+</div>
+    </div>
+    <div class="MainFlow_indented" id="MainFlow">
+    <div class="PrintHeaders">
+        <b>Trail:</b> Sound
+    </div>
+            <div id="BreadCrumbs"><a href="../index.html" target="_top">首页</a>
+                &gt;
+                <a href="./index.html" target="_top">声音</a></div>
+            <div class="NavBit">
+                <a href="accessing.html" target="_top">« Previous</a> • <a href="./TOC.html" target="_top">Trail</a> • <a href="capturing.html" target="_top">Next »</a>
+            </div>
+            <div class="Banner"><p style="background-color: rgb(247, 248, 249); border-width: 1px; padding: 10px; font-style: italic; border-style: solid; border-color: rgb(64, 74, 91);">Java 教程是为 JDK 8 编写的。本页面中描述的示例和实践未利用后续版本引入的改进，可能使用了现已不可用的技术。<br/>有关 Java SE 9 及后续版本中更新的语言特性的概要，请参见<a href="https://docs.oracle.com/pls/topic/lookup?ctx=en/java/javase&amp;id=java_language_changes">Java 语言变更</a>。<br/>有关所有 JDK 版本的新功能、增强功能以及已移除或已弃用选项的信息，请参见<a href="https://www.oracle.com/technetwork/java/javase/jdk-relnotes-index-2162236.html">JDK 发行说明</a>。</p></div>
+            <div id="PageTitle"><h1>播放音频</h1></div>
+            <div id="PageContent">
+
+<p>播放有时被称为 <em>呈现</em> 或 <em>渲染</em>。这些是通用术语，适用于声音以外的其他媒体类型。其核心特征是数据序列被传送到某处以供用户最终感知。如果数据是基于时间的，如声音一样，就必须以正确的速率进行传输。与视频相比，声音对数据流速率的保持尤为重要，因为声音播放中断通常会产生刺耳的点击声或令人烦躁的失真。Java Sound API 的设计旨在帮助应用程序平滑且连续地播放声音，即使是非常长的声音也是如此。</p>
+<p><a name="113599"></a> 之前你已经了解了如何从音频系统或混音器中获取一条线路。现在你将学习如何通过一条线路播放声音。</p>
+<p><a name="113601"></a> 如您所知，播放声音时有两种类型的线可以使用：  
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/sound/sampled/Clip.html" target="_blank"><code>Clip</code></a> 和  
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/sound/sampled/SourceDataLine.html" target="_blank"><code>SourceDataLine</code></a>。两者之间的主要区别在于，使用 <code>Clip</code> 时需要在播放前一次性指定所有声音数据，而使用 <code>SourceDataLine</code> 时则需要在播放过程中持续不断地写入新的数据缓冲区。尽管在许多情况下，您可以选择使用 <code>Clip</code> 或 <code>SourceDataLine</code>，但以下标准有助于判断哪种类型的线更适合特定情况：</p>
+<ul>
+<li><a name="113603"></a>使用一个<code>Clip</code>当您拥有非实时音频数据并且可以预先加载到内存中时。<a name="115889"></a>
+<p>例如，您可以将一个短音频文件读入一个片段中。如果需要多次播放声音，使用 <code>Clip</code> 比使用 <code>SourceDataLine</code> 更方便，特别是当您希望播放循环（反复播放声音的全部或部分）时。如果您需要在声音中的任意位置开始播放，<code>Clip</code> 接口提供了简便的方法来实现这一点。最后，从 <code>Clip</code> 播放通常比通过 <code>SourceDataLine</code> 缓冲播放具有更低的延迟。换句话说，由于声音已预先加载到片段中，播放可以立即开始，而无需等待缓冲区填满。</p>
+</li>
+<li><a name="113605"></a>使用一个<code>SourceDataLine</code>用于流式数据，例如无法一次性全部加载到内存中的长音频文件，或在播放前无法预先知道其数据的音频。<a name="115858"></a>
+<p>作为后一种情况的一个例子，假设你正在监控声音输入——也就是实时捕获声音并立即播放出来。如果你的混音器无法将输入音频直接通过输出端口回放，那么你的应用程序就必须获取捕获的数据并将其发送到音频输出混音器。在这种情况下，使用 <code>SourceDataLine</code> 比使用 <code>Clip</code> 更为合适。另一个无法预先确定的声音示例是，当根据用户的输入交互式地合成或处理声音数据时。例如，想象一个游戏，当用户移动鼠标时，会从一种声音“变形”到另一种声音，以提供听觉反馈。这种声音变换的动态特性要求应用程序在播放过程中持续更新声音数据，而不是在播放开始前一次性提供全部数据。</p>
+</li>
+</ul>
+<p><a name="113609"></a></p>
+<h2>使用剪辑</h2>
+<p><a name="117625"></a> 如前所述，您可以通过<a class="TutorialLink" href="accessing.html#113154" target="_top">获取所需类型的 Line</a> 获取一个 <code>Clip</code>；使用 <code>Clip.class</code> 作为第一个参数构造一个 <code>DataLine.Info</code> 对象，并将此 <code>DataLine.Info</code> 作为参数传递给 <code>AudioSystem</code> 或 <code>Mixer</code> 的 <code>getLine</code> 方法。</p>
+<p><a name="113615"></a> 获取一条线路仅仅意味着你已经获得了一种引用它的方法；<code>getLine</code> 并不会实际为你保留这条线路。由于混音器可能可用的指定类型线路数量有限，有可能在你调用 <code>getLine</code> 获取音频片段后，另一个应用程序抢先一步获取了该片段，而你尚未准备好开始播放。要真正使用该片段，你需要通过调用以下 <code>Clip</code> 方法之一，将其为你程序的独占使用保留：</p>
+<div class="codeblock"><pre>void open(AudioInputStream stream)
+void open(AudioFormat format, byte[] data, int offset, int bufferSize)
+</pre></div>
+<p>尽管上述第二个 <code>open</code> 方法中的 <code>bufferSize</code> 参数，<code>Clip</code>（与 <code>SourceDataLine</code> 不同）并不包含向缓冲区写入新数据的方法。<code>bufferSize</code> 参数在此处仅指定要加载到剪辑中的字节数组的大小。它并不是一个你可以随后加载更多数据的缓冲区，就像你可以对 <code>SourceDataLine</code> 的缓冲区那样。</p>
+<p><a name="113623"></a> 打开剪辑后，您可以使用 <code>Clip</code> 的 <code>setFramePosition</code> 或 <code>setMicroSecondPosition</code> 方法指定从数据的哪个位置开始播放。否则，它将从开头开始播放。您还可以使用 <code>setLoopPoints</code> 方法配置播放重复循环。</p>
+<p><a name="113628"></a> 准备开始播放时，只需调用 <code>start</code> 方法。要停止或暂停音频片段，请调用 <code>stop</code> 方法，要恢复播放则再次调用 <code>start</code>。该片段会记住停止播放时的媒体位置，因此无需显式地提供暂停和恢复方法。如果不想从上次停止的位置继续播放，可以使用上述的帧定位或微秒定位方法将片段“倒带”到开头（或任意其他位置）。</p>
+<p><a name="113630"></a> 可通过调用 <code>DataLine</code> 方法 <code>getLevel</code> 和 <code>isActive</code> 分别监控 <code>Clip</code> 的音量级别和活动状态（活跃与非活跃）。一个活跃的 <code>Clip</code> 是指当前正在播放声音的 <code>Clip</code>。</p>
+<p><a name="113634"></a></p>
+<h2>使用 SourceDataLine</h2>
+<p><a name="116360"></a> 获取 <code>SourceDataLine</code> 的方式与获取 <code>Clip</code> 类似。<a name="116365"></a> 打开 <code>SourceDataLine</code> 的方式也与打开 <code>Clip</code> 类似，其目的同样是预留该线路。不过，您需要使用从 <code>DataLine</code> 继承的另一种方法：</p>
+<div class="codeblock"><pre>void open(AudioFormat format)
+</pre></div>
+<p>请注意，当你打开一个 <code>SourceDataLine</code> 时，你尚未将任何音频数据与该行关联，这与打开一个 <code>Clip</code> 不同。相反，你只需指定想要播放的音频数据格式。系统会自动选择一个默认缓冲区长度。</p>
+<p>您还可以使用此变体指定特定的缓冲区长度（以字节为单位）：</p>
+<p><a name="113648"></a></p>
+<div class="codeblock"><pre>void open(AudioFormat format, int bufferSize)
+</pre></div>
+<p>为与类似方法保持一致，<code>bufferSize</code> 参数以字节为单位表示，但必须对应整数帧数。</p>
+<p><a name="113660"></a> 除了使用上述的 open 方法之外，也可以使用 <code>Line</code> 的 <code>open()</code> 方法（不带参数）来打开一个 <code>SourceDataLine</code>。在这种情况下，该音频行将以其默认的音频格式和缓冲区大小打开。但之后无法更改这些设置。如果想要了解该音频行的默认音频格式和缓冲区大小，可以在音频行从未被打开的情况下调用 <code>DataLine</code> 的 <code>getFormat</code> 和 <code>getBufferSize</code> 方法。</p>
+<p><a name="113663"></a> <code>SourceDataLine</code> 打开后，你就可以开始播放声音了。你可以通过调用 <code>DataLine</code> 的 <code>start</code> 方法，然后反复将数据写入线路的播放缓冲区来实现。</p>
+<p><a name="113667"></a> `start` 方法允许在缓冲区中有任何数据时立即开始播放声音。您可以通过以下方法向缓冲区中放置数据：</p>
+<div class="codeblock"><pre>int write(byte[] b, int offset, int length)
+</pre></div>
+<p>数组中的偏移量以字节为单位表示，数组的长度也是如此。</p>
+<p><a name="113673"></a> 该行会尽可能早地开始向混音器发送数据。当混音器将数据传递给其目标时，<code>SourceDataLine</code> 会生成一个 <code>START</code> 事件。（在 Java Sound API 的典型实现中，源行将数据传递给混音器与混音器将数据传递给目标之间的时间延迟可以忽略不计，即远小于一个采样的时间。）此 <code>START</code> 事件会发送给该行的监听器，如下面 <a href="#113711">监控行的状态</a> 所述。此时该行被视为处于活动状态，因此 <code>DataLine</code> 的 <code>isActive</code> 方法将返回 <code>true</code>。请注意，只有当缓冲区中包含要播放的数据时才会发生上述情况，并非在调用 start 方法时立即发生。如果你在新的 <code>SourceDataLine</code> 上调用了 <code>start</code> 但从未向缓冲区写入数据，则该行永远不会处于活动状态，也不会发送 <code>START</code> 事件。（然而，在这种情况下，<code>DataLine</code> 的 <code>isRunning</code> 方法将返回 <code>true</code>。）</p>
+<p><a name="113675"></a> 那么，你如何知道要向缓冲区写入多少数据，以及何时发送第二批数据呢？幸运的是，你不需要精确地控制第二次调用 `write` 的时机来与第一个缓冲区的结束同步！相反，你可以利用 <code>write</code> 方法的阻塞行为：</p>
+<ul>
+<li><a name="113676"></a>该方法在数据写入缓冲区后立即返回。它不会等待缓冲区中的所有数据播放完毕。（如果它这样做，你可能没有足够时间写入下一个缓冲区，从而导致音频出现不连续。）</li>
+<li><a name="113677"></a>可以尝试写入比缓冲区容量更多的数据。在这种情况下，该方法会阻塞（不返回），直到你请求的所有数据实际上都已放入缓冲区为止。换句话说，每次将一个缓冲区大小的数据写入缓冲区并播放，直到剩余的数据都能容纳在缓冲区中，此时方法才会返回。无论该方法是否阻塞，它都会在本次调用的最后一个缓冲区大小的数据可以被写入时立即返回。再次强调，这意味着你的代码很可能会在最后一个缓冲区大小的数据播放完成之前就重新获得控制权。</li>
+<li><a name="113678"></a>虽然在许多情况下写入超过缓冲区容量的数据是可以接受的但如果希望确保下一个写入操作不会阻塞可以将要写入的字节数限制为缓冲区中剩余的空间大小<code>DataLine's</code> <code>available</code>方法返回。</li>
+</ul>
+<p><a name="113680"></a> 以下是遍历从流中读取的数据块并逐块写入 <code>SourceDataLine</code> 以进行播放的示例：</p>
+<div class="codeblock"><pre>// read chunks from a stream and write them to a source data 
+line 
+line.start();
+while (total &lt; totalToRead &amp;&amp; !stopped)}
+    numBytesRead = stream.read(myData, 0, numBytesToRead);
+    if (numBytesRead == -1) break;
+    total += numBytesRead; 
+    line.write(myData, 0, numBytesRead);
+
+}
+</pre></div>
+<p>如果不想让 <code>write</code> 方法阻塞，可以在循环中先调用 <code>available</code> 方法，以确定在不发生阻塞的情况下可以写入多少字节，然后将 <code>numBytesToRead</code> 变量限制为该数值，再从流中读取数据。不过在给出的例子中，阻塞的影响并不大，因为 <code>write</code> 方法是在一个循环中被调用的，该循环直到最后一次循环迭代完成最后一个缓冲区的写入才会结束。无论是否使用阻塞技术，你可能都希望将此播放循环放在与应用程序其他部分分离的线程中，这样当播放较长的声音时，程序就不会显得卡住。在每次循环迭代中，你可以检查用户是否请求停止播放。这种请求需要将上述代码中使用的 <code>stopped</code> 布尔变量设置为 <code>true</code>。</p>
+<p><a name="113696"></a> 由于 `write` 在所有数据播放完成之前就返回了，那么该如何得知播放实际上已经完成呢？一种方法是在写入最后一块数据后调用 `DataLine` 的 `drain` 方法。该方法会阻塞，直到所有数据都已播放完毕。当控制权返回到你的程序时，你可以放心地释放该线路，而无需担心过早中断任何音频样本的播放：</p>
+<div class="codeblock"><pre>line.write(b, offset, numBytesToWrite); 
+//this is the final invocation of write
+line.drain();
+line.stop();
+line.close();
+line = null;
+</pre></div>
+<p>当然，你可以有意地提前停止播放。例如，应用程序可以为用户提供一个“停止”按钮。调用 <code>DataLine 的 stop</code> 方法可立即停止播放，即使在缓冲区中间也是如此。这会保留缓冲区中未播放的数据，因此如果你随后调用 <code>start</code>，播放将从停止处继续。如果这不是你想要的效果，可以通过调用 <code>flush</code> 来丢弃缓冲区中剩余的数据。</p>
+<p><a name="113708"></a> 当数据流停止时，<code>SourceDataLine</code> 会生成一个 <code>STOP</code> 事件，无论该停止是由 drain 方法、stop 方法或 flush 方法引发的，还是因为在应用程序程序再次调用 <code>write</code> 提供新数据之前已到达播放缓冲区的末尾。<code>STOP</code> 事件并不一定意味着调用了 <code>stop</code> 方法，也不一定意味着后续调用 <code>isRunning</code> 会返回 <code>false</code>。然而，它确实意味着 <code>isActive</code> 将返回 <code>false</code>。（当调用了 <code>start</code> 方法后，即使生成了 <code>STOP</code> 事件，<code>isRunning</code> 方法仍会返回 <code>true</code>，只有在调用 <code>stop</code> 方法后才会开始返回 <code>false</code>。）重要的是要认识到，<code>START</code> 和 <code>STOP</code> 事件对应的是 <code>isActive</code>，而不是 <code>isRunning</code>。</p>
+<p><a name="113711"></a></p>
+<h2>监控线路状态</h2>
+<p><a name="113713"></a> 启动声音播放后，如何得知它何时结束？我们上面看到一种解决方案，即在写入最后一个数据缓冲区后调用 <code>drain</code> 方法，但这种方法仅适用于 <code>SourceDataLine</code>。另一种方法适用于 <code>SourceDataLines</code> 和 <code>Clips</code>，即注册接收来自线路的状态变化通知。这些通知以 <code>LineEvent</code> 对象的形式生成，共有四种类型：<code>OPEN</code>、<code>CLOSE</code>、<code>START</code> 和 <code>STOP</code>。</p>
+<p><a name="113715"></a> 您程序中的任何实现了 <code>LineListener</code> 接口的对象都可以注册以接收此类通知。要实现 <code>LineListener</code> 接口，该对象只需有一个接受 <code>LineEvent</code> 参数的 update 方法。要将此对象注册为线路的监听器之一，请调用以下 <code>Line</code> 方法：</p>
+<p><a name="113717"></a></p>
+<div class="codeblock"><pre>public void addLineListener(LineListener listener)
+</pre></div>
+<p>每当线路打开、关闭、开始或停止时，它都会向所有监听器发送一个 <code>update</code> 消息。您的对象可以查询接收到的 <code>LineEvent</code>。首先您可以调用 <code>LineEvent.getLine</code> 来确保停止的线路正是您关心的那个。在我们讨论的情况中，您想知道声音是否已播放完毕，因此需要检查 <code>LineEvent</code> 的类型是否为 <code>STOP</code>。如果是，则可以检查声音的当前位置，该位置也存储在 <code>LineEvent</code> 对象中，并与声音的长度（如果已知）进行比较，以判断是否到达了结尾且未被其他方式停止（例如用户点击了停止按钮，尽管您可能在代码的其他地方就能确定这种原因）。</p>
+<p><a name="113721"></a> 同样地，如果你需要知道某一行何时被打开、关闭或启动，可以使用相同的机制。<code>LineEvents</code> 由各种类型的行生成，而不仅仅是 <code>Clips</code> 和 <code>SourceDataLines</code>。然而，在 <code>Port</code> 的情况下，你不能依赖收到事件来了解行的打开或关闭状态。例如，<code>Port</code> 在创建时可能是初始打开的，因此你不会调用 <code>open</code> 方法，<code>Port</code> 也就永远不会生成 <code>OPEN</code> 事件。（参见前面关于 
+<a class="TutorialLink" href="accessing.html#113216" target="_top">选择输入和输出端口</a>）的讨论。</p>
+<p><a name="113725"></a></p>
+<h2>在多条线路之间同步播放</h2>
+<p><a name="113727"></a> 如果你同时播放多个音频轨道，可能希望它们完全同步地开始和停止。某些混音器通过其 <code>synchronize</code> 方法支持这种行为，该方法允许你使用单个命令对一组数据线执行诸如 <code>open</code>、<code>close</code>、<code>start</code> 和 <code>stop</code> 等操作，而无需单独控制每条线路。此外，还可以控制这些操作应用于线路时的精确度。</p>
+<p><a name="113729"></a> 要确定某个特定混音器是否为指定的数据线组提供此功能，请调用 <code>Mixer</code> 接口的 <code>isSynchronizationSupported</code> 方法：</p>
+<p><a name="113731"></a></p>
+<div class="codeblock"><pre>boolean isSynchronizationSupported(Line[] lines, boolean  maintainSync)
+</pre></div>
+<p>第一个参数指定一组特定的数据行，第二个参数表示同步必须保持的精度。如果第二个参数为 <code>true</code>，则查询是在询问混音器是否能够在控制指定行时始终具备样本级精度；否则，仅在开始和停止操作期间需要精确同步，播放过程中无需如此。</p>
+<p><a name="113736"></a></p>
+<h2>处理传出音频</h2>
+<p><a name="113738"></a> 某些源数据行具有信号处理控制，例如增益、平衡、混响和采样率控制。输出端口也可能存在类似的控制，尤其是增益控制。有关如何确定某一行是否具有此类控制，以及如果存在该如何使用它们的更多信息，请参见  
+<a class="TutorialLink" href="controls.html" target="_top">使用控制处理音频</a>。</p>
+
+
+        </div>
+        <div class="NavBit">
+            <a href="accessing.html" target="_top">« Previous</a>
+            •
+            <a href="./TOC.html" target="_top">Trail</a>
+            •
+            <a href="capturing.html" target="_top">Next »</a>
+        </div>
+    </div>
+    
+<hr class="clearfloat"/>
+
+<div id="Footer">
+
+<p class="footertext"><a href="https://www.oracle.com/corporate/">关于 Oracle</a> | 
+<a href="https://www.oracle.com/corporate/contact/">联系我们</a> | 
+<a href="https://www.oracle.com/legal/">法律声明</a> | 
+<a href="https://www.oracle.com/legal/terms.html">使用条款</a> | 
+<a href="https://www.oracle.com/legal/privacy/">您的隐私权</a></p>
+
+<p class="footertext"><a href="http://www.oracle.com/pls/topic/lookup?ctx=cpyr&amp;id=en-US">
+版权所有 © 1995, 2022  Oracle 和/或其附属公司。保留所有权利。</a></p>
+       
+</div>    
+    <div class="PrintHeaders"><b>上一页：</b>访问音频系统资源
+        <br/><b>下一页：</b>捕获音频</div>
+
+ 
+</body></html>

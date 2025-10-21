@@ -1,0 +1,801 @@
+<!--?xml version="1.0" encoding="utf-8"?--><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en-US" xmlns="http://www.w3.org/1999/xhtml"><head>
+        <title>使用 DataSource 对象连接（Java™ 教程 &gt; JDBC 数据库访问 &gt; JDBC 基础）</title>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+     <meta content="This JDBC Java tutorial describes how to use JDBC API to create, insert into, update, and query tables. You will also learn how to use simple and prepared statements, stored procedures and perform transactions" name="description"/>
+     <meta content="java programming, learn java, java sample code, jdbc, prepared statement, result set, database, sql, transaction" name="keywords"/>
+        
+<style type="text/css">
+    body {
+        margin-left:10px;
+        margin-right:10px;
+        line-height: 1.5;
+        FONT-FAMILY: Arial, Helvetica, sans-serif; 
+        font-size: 0.8em;
+    }
+    
+    a:link{text-decoration:none; color:#09569d;}
+    a:visited{text-decoration:none; color: #3a87cf;}
+    a:hover{text-decoration:underline; }
+        
+    code{
+        font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .header-container {
+        background-color: #fff;
+        border-bottom: 1px solid #C1CFDA;
+        -webkit-box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+        box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+    }
+    
+    .bookwrapper {
+        width: auto;
+        margin: auto;
+    }
+    
+    .clearfix {
+    }
+    
+    .clearfloat {
+        clear: both;
+        overflow: auto;
+        height: 0px;
+        font-size: 1px;
+        line-height: 0px;
+    }
+    
+    #brandProdName {
+        width: auto;
+        height: auto;
+    }
+    
+    #logocover {
+        display: block;
+        background: transparent url(../../images/oracle-java-logo.png) 0px 0px no-repeat;
+        height: 50px;
+        width: 229px;
+        float: left;
+    }
+    
+    #productName {
+        font-size: 16px;
+        position: relative;
+        top: 19px;
+        padding-left: 3px;
+        color: #457798;
+        white-space: nowrap;
+        width: 340px;
+    }
+
+
+    .FigureCaption   { 
+        font-family: sans-serif; 
+        text-align: center;
+    }
+    
+    #TopBar_bl {        
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_br {
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_tl {
+        margin-left: -110px;
+        margin-right: -100px;       
+		align: left;
+        height: 60px;
+    }
+    #TopBar_tr {
+        width: 100%;
+        height: 60px;
+    }
+    
+    #TopBar {
+        min-width:700px;
+        padding:25px 100px 10px;
+        margin-bottom:25px;
+        clear:both;
+        
+        border-bottom:1px solid #d2dde5;
+        border-radius: 3px;
+    
+        background:#efefef; /* Old browsers */
+        /* IE9 SVG, needs conditional override of 'filter' to 'none' */
+        background: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiA/Pgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgdmlld0JveD0iMCAwIDEgMSIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJncmFkLXVjZ2ctZ2VuZXJhdGVkIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjAlIiB5MT0iMCUiIHgyPSIwJSIgeTI9IjEwMCUiPgogICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIgc3RvcC1vcGFjaXR5PSIxIi8+CiAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNlMmVmZjkiIHN0b3Atb3BhY2l0eT0iMSIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0idXJsKCNncmFkLXVjZ2ctZ2VuZXJhdGVkKSIgLz4KPC9zdmc+);
+        background: -moz-linear-gradient(top,  #ffffff 0%, #e2eff9 100%); /* FF3.6+ */
+        background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#ffffff), color-stop(100%,#e2eff9)); /* Chrome,Safari4+ */
+        background: -webkit-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Chrome10+,Safari5.1+ */
+        background: -o-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Opera 11.10+ */
+        background: -ms-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* IE10+ */
+        background: linear-gradient(to bottom,  #ffffff 0%,#e2eff9 100%); /* W3C */
+        filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ffffff', endColorstr='#e2eff9',GradientType=0 ); /* IE6-8 */
+        
+    }
+    
+    #TopBar_left {
+        line-height: 14px;
+        position: absolute;
+        padding-top: 30px;
+        padding-right: 30px;
+        padding-left: 30px;
+        text-align: left;
+        font: 13px/20px Arial, Helvetica, sans-serif;
+        font-weight: bold;
+        font-size: 20px;
+        color: #333;
+    }
+    
+    #TopBar_right {
+        line-height: 12px;
+        float: right;
+        padding-top: 10px;
+        padding-right: 30px;
+        text-align: left;
+    }
+    
+
+    @media print {
+        #BreadCrumbs, #Download {
+            display: none;
+        }
+    }
+    
+     
+    @media print {
+        #TopBar_right {
+            display: none;
+        }
+    }
+    #TopBar_right a {
+        font-size: 10px;
+        margin: 3px;
+        padding: 0;
+    }
+ 
+    #BreadCrumbs {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+        float: right;
+    }
+    
+    #BreadCrumbs a {
+        color:#09569d;
+    }
+    
+    #BreadCrumbs a:visited, #BreadCrumbs a:link {
+        text-decoration: none;
+    }
+    
+    #BreadCrumbs a:hover, #BreadCrumbs a:active {
+        text-decoration: underline;
+    }
+    
+    #PageTitle {
+        margin: 0 5px 0.5em 0;
+        color: #F90000;
+    }
+    
+    #PageContent{
+        margin: 0 5px 0 20px;
+    }
+    
+    .LeftBar_shown {
+        width: 13em;
+        float: left;
+    }
+    
+    @media print {
+        .LeftBar_shown {
+            display: none;
+        }
+    }
+    
+    .LeftBar_hidden {
+        display: none;
+    }
+    
+    #Footer {
+        padding-top: 10px;
+        padding-left: 10px;
+        margin-right: 10px;       
+    }
+    
+    .footertext {
+        font-size: 10px;
+        font-family: sans-serif; 
+        margin-top: 1px;
+    }
+
+    .NavBit  {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+    }
+    
+    @media print {
+        .NavBit {
+            display: none;
+        }
+    }
+    
+    #TagNotes {
+        text-align: right;        
+    }
+    
+    @media print {
+        #TagNotes a:visited, #TagNotes a:link {
+            color: #35556B;
+            text-decoration: none;
+        }
+    }
+    
+    #Contents a, .NavBit a, #TagNotes a {
+        color:#09569d;
+    }
+    
+    #TagNotes a:visited, #TagNotes a:link,
+    #Contents a:visited, #Contents a:link,
+    .NavBit a:visited, .NavBit a:link {
+        text-decoration: none;
+    }
+    
+    #TagNotes a:hover, #TagNotes a:active,   
+    #Contents a:hover, #Contents a:active,   
+    .NavBit a:hover, .NavBit a:active {  
+        text-decoration: underline;
+    }
+    
+    #Contents {
+        float: left;
+        font-family: sans-serif; 
+    }
+    @media print {
+        #Contents {
+            display: none;
+        }
+    }
+    @media screen {
+        div.PrintHeaders {
+            display: none;
+        }
+    }
+    .linkLESSON, .nolinkLESSON {
+        margin-left: 0.5em;
+        text-indent: -0.5em;
+    }
+    .linkAHEAD, .nolinkAHEAD, .linkQUESTIONS, .nolinkQUESTIONS   {
+        margin-left: 1.5em; 
+        text-indent: -0.5em
+    }
+    .linkBHEAD, .nolinkBHEAD   {
+        margin-left: 2.5em;
+        text-indent: -0.5em
+    }
+    .linkCHEAD, .nolinkCHEAD   {
+        margin-left: 3.5em;
+        text-indent: -0.5em
+    }
+    .nolinkLESSON, .nolinkAHEAD, .nolinkBHEAD, .nolinkCHEAD,
+    .nolinkQUESTIONS {
+        font-weight: bold;
+        color: #333;
+		
+		
+    }
+    .MainFlow_indented {
+        margin-right: 10px;
+        margin-left: 15em;
+        margin-bottom: 2em;
+
+    }
+    .MainFlow_wide {
+	
+        margin-right: 10px;
+        margin-left: 10px;
+        margin-bottom: 2em;
+
+    }
+    @media print {
+        .MainFlow_indented, .MainFlow_wide {
+            padding-top: 0;
+            margin-top: 10px;
+            margin-right: 10px;
+            margin-left: 0;
+        }
+    }
+    h1, h2, h3, h4, h5 {
+        color: #333;
+        
+    }
+
+    h1 {
+        font-weight: bold;
+        font-size: 20px;
+    }
+
+    h2 {
+        font-weight: bold;
+        font-size: 17px;
+    }
+
+    h3 {
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    h4 {
+        font-size: 15px;
+    }
+
+    h5 {
+        font-size: 12px;
+    }
+
+
+    #ToggleLeft {
+        display: none;
+    }
+    
+    .note {
+        margin: 0 30px 0px 30px;
+    }
+    
+    .codeblock {
+        margin: 0 30px 0px 30px;
+		font-size:12px;
+		font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .tocli {
+        list-style-type:none;
+    }
+
+    .betadraft {
+        color: red;
+    }
+
+</style>
+<script type="text/javascript">
+/* <![CDATA[ */
+    function leftBar() {
+        var nameq = 'tutorial_showLeftBar='
+        var cookies = document.cookie.split(';');
+        for (var i = 0; i < cookies.length; i++) {
+            var cookieString = cookies[i];
+            while (cookieString.charAt(0) == ' ') {
+                cookieString = cookieString.substring(1, cookieString.length);
+            }
+            if (cookieString.indexOf(nameq) == 0) {
+                cookieValue =  cookieString.substring(nameq.length,
+                        cookieString.length);
+                return cookieValue == 'yes';
+            }
+        }
+        return true;
+    }
+
+    function showLeft(b) {
+        var contents = document.getElementById("LeftBar");
+        var main = document.getElementById("MainFlow");
+        var toggle = document.getElementById("ToggleLeft");
+        if (b) {
+            contents.className = "LeftBar_shown";
+            main.className = "MainFlow_indented";
+            toggle.innerHTML = "Hide TOC";
+            document.cookie = 'tutorial_showLeftBar=yes; path=/';
+        } else {
+            contents.className = "LeftBar_hidden";
+            main.className = "MainFlow_wide";
+            toggle.innerHTML = "Show the TOC";
+            document.cookie = 'tutorial_showLeftBar=no; path=/';
+        }
+    }
+
+    function toggleLeft() {
+        showLeft(document.getElementById("LeftBar").className ==
+                "LeftBar_hidden");
+        document.getElementById("ToggleLeft").blur();
+    }
+
+    function load() {
+        showLeft(leftBar());
+        document.getElementById("ToggleLeft").style.display="inline";
+    }
+
+    function showCode(displayCodePage, codePath) {
+        var codePathEls = codePath.split("/");
+        var currDocPathEls = location.href.split("/");
+        //alert ("codePathEls = " + codePathEls + "\n" + "currDocPathEls = " + currDocPathEls);
+        currDocPathEls.pop(); // remove file name at the end
+        while (codePathEls.length > 0) {
+            if (codePathEls[0] == "..") {
+                codePathEls.shift();
+                currDocPathEls.pop();
+            } else {
+                break;
+            }
+        }
+        var fullCodePath = currDocPathEls.join("/") + "/" + codePathEls.join("/");
+        //alert ("fullCodePath = " + fullCodePath );
+        if (codePath.indexOf(".java") != -1 || codePath.indexOf(".jnlp") != -1) {
+            window.location.href = displayCodePage + "?code=" + encodeURI(fullCodePath);
+        } else {
+            window.location.href = fullCodePath;
+        }
+    }
+/* ]]> */    
+</script>
+
+
+    </head>
+<body onload="load()">
+    <noscript>
+        A browser with JavaScript enabled is required for this page to operate properly.
+    </noscript>
+        <!-- header -->
+    <div class="header-container">
+        <div class="bookwrapper clearfix">       
+            <div id="brandProdName">
+                <div id="logocover"></div>
+                <div id="productName">Documentation</div>
+            </div> 
+            <br class="clearfloat"/>
+        </div>
+    </div>
+    
+    <div id="TopBar">
+        <div id="TopBar_tr">
+            <div id="TopBar_tl">
+                <div id="TopBar_br"> <div id="TopBar_bl"> 
+                    <div id="TopBar_left">Java™ 教程</div>
+                        <div id="TopBar_right"><!--
+                            <a href="URL" target="_blank">外部链接</a><br/>
+                            -->
+<script type="text/javascript">function search() { var sform = document.getElementById("searchForm"); var srchelem = document.getElementById("searchField"); var srchelemreal = document.getElementById("keywordreal"); var srchval = srchelem.value; if (srchval.length == 0) { return false; } srchelemreal.value = srchval; sform.action = "http://docs.oracle.com/apps/search/search.jsp"; sform.method = "get"; sform.target = "_blank"; sform.submit(); }</script><form id="searchForm" onsubmit="return search()"><input name="category" type="hidden" value="java"/><input name="product" type="hidden" value="e25407-01"/><input id="keywordreal" name="q" type="hidden" value=""/><label for="searchField"><input id="searchField" onclick="this.value='';" size="30" type="text"/></label><input type="submit" value="搜索"/></form>
+<a href="javascript:toggleLeft()" id="ToggleLeft">隐藏目录</a></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="LeftBar_shown" id="LeftBar">
+        <div id="Contents">
+            <div class="linkLESSON"><a href="index.html">JDBC 基础</a></div>
+<div class="linkAHEAD"><a href="gettingstarted.html">入门指南</a></div>
+<div class="linkAHEAD"><a href="processingsqlstatements.html">使用 JDBC 处理 SQL 语句</a></div>
+<div class="linkAHEAD"><a href="connecting.html">建立连接</a></div>
+<div class="nolinkAHEAD">与 DataSource 对象连接</div>
+<div class="linkAHEAD"><a href="sqlexception.html">处理 SQLException</a></div>
+<div class="linkAHEAD"><a href="tables.html">设置表格</a></div>
+<div class="linkAHEAD"><a href="retrieving.html">从结果集中检索和修改值</a></div>
+<div class="linkAHEAD"><a href="prepared.html">使用预处理语句</a></div>
+<div class="linkAHEAD"><a href="transactions.html">使用事务</a></div>
+<div class="linkAHEAD"><a href="rowset.html">使用 RowSet 对象</a></div>
+<div class="linkAHEAD"><a href="jdbcrowset.html">使用 JdbcRowSet 对象</a></div>
+<div class="linkAHEAD"><a href="cachedrowset.html">使用 CachedRowSet 对象</a></div>
+<div class="linkAHEAD"><a href="joinrowset.html">使用 JoinRowSet 对象</a></div>
+<div class="linkAHEAD"><a href="filteredrowset.html">使用 FilteredRowSet 对象</a></div>
+<div class="linkAHEAD"><a href="webrowset.html">使用 WebRowSet 对象</a></div>
+<div class="linkAHEAD"><a href="sqltypes.html">使用高级数据类型</a></div>
+<div class="linkAHEAD"><a href="blob.html">使用大对象</a></div>
+<div class="linkAHEAD"><a href="sqlxml.html">使用 SQLXML 对象</a></div>
+<div class="linkAHEAD"><a href="array.html">使用数组对象</a></div>
+<div class="linkAHEAD"><a href="distinct.html">使用 DISTINCT 数据类型</a></div>
+<div class="linkAHEAD"><a href="sqlstructured.html">使用结构化对象</a></div>
+<div class="linkAHEAD"><a href="sqlcustommapping.html">使用自定义类型映射</a></div>
+<div class="linkAHEAD"><a href="sqldatalink.html">使用 Datalink 对象</a></div>
+<div class="linkAHEAD"><a href="sqlrowid.html">使用 RowId 对象</a></div>
+<div class="linkAHEAD"><a href="storedprocedures.html">使用存储过程</a></div>
+<div class="linkAHEAD"><a href="jdbcswing.html">使用 JDBC 与 GUI API</a></div>
+</div>
+    </div>
+    <div class="MainFlow_indented" id="MainFlow">
+    <div class="PrintHeaders"><b>路径：</b> JDBC 数据库访问  
+        <br/><b>课程：</b> JDBC 基础</div>
+            <div id="BreadCrumbs"><a href="../../index.html" target="_top">首页</a>
+                &gt;
+                <a href="../index.html" target="_top">JDBC 数据库访问</a>
+                &gt;
+                <a href="index.html" target="_top">JDBC 基础</a></div>
+            <div class="NavBit">
+                <a href="connecting.html" target="_top">« Previous</a> • <a href="../TOC.html" target="_top">Trail</a> • <a href="sqlexception.html" target="_top">Next »</a>
+            </div>
+            <div class="Banner"><p style="background-color: rgb(247, 248, 249); border-width: 1px; padding: 10px; font-style: italic; border-style: solid; border-color: rgb(64, 74, 91);">Java 教程是为 JDK 8 编写的。本页面中描述的示例和实践未利用后续版本引入的改进，可能使用了现已不可用的技术。<br/>有关 Java SE 9 及后续版本中更新的语言特性的摘要，请参见<a href="https://docs.oracle.com/pls/topic/lookup?ctx=en/java/javase&amp;id=java_language_changes">Java 语言变更</a>。<br/>有关所有 JDK 版本的新功能、增强功能以及已移除或已弃用选项的信息，请参见<a href="https://www.oracle.com/technetwork/java/javase/jdk-relnotes-index-2162236.html">JDK 版本说明</a>。</p></div>
+            <div id="PageTitle"><h1>连接 DataSource 对象</h1></div>
+            <div id="PageContent">
+
+<!-- <h3>Connecting with DataSource Objects</h3> -->
+<p>本节介绍 <code>DataSource</code> 对象，它们是获取数据源连接的首选方式。除了稍后将解释的其他优点外 <code>DataSource</code> 对象还能提供连接池和分布式事务功能。这些功能对于企业级数据库计算至关重要，特别是对 Enterprise JavaBeans（EJB）技术而言不可或缺。</p>
+<p>本节将向您展示如何使用 <code>DataSource</code> 接口获取连接，以及如何使用分布式事务和连接池。这两项功能在您的 JDBC 应用程序中只需进行少量代码更改即可实现。</p>
+<p>部署实现这些操作的类所进行的工作，系统管理员通常使用工具（如 Apache Tomcat 或 Oracle WebLogic Server）完成，具体操作因要部署的 <code>DataSource</code> 对象类型而异。因此，本节的大部分内容都用于展示系统管理员如何设置环境，以便程序员能够使用 <code>DataSource</code> 对象获取连接。</p>
+<p>涵盖以下主题：</p>
+<ul>
+<li><a href="#datasource_connection">使用 DataSource 对象获取连接</a></li>
+<li><a href="#deploy_datasource">部署基本的 DataSource 对象</a></li>
+<li><a href="#datasource_implementation">部署其他 DataSource 实现</a></li>
+<li><a href="#pooled_connection">获取和使用池化连接</a></li>
+<li><a href="#deployment_distributed_transactions">部署分布式事务</a></li>
+<li><a href="#using_connections_distributed_transactions">使用连接进行分布式事务</a></li>
+</ul>
+<!-- ************************************ -->
+<h2><a id="datasource_connection" name="datasource_connection">使用 DataSource 对象获取连接</a></h2>
+<p>在<a href="connecting.html">建立连接</a>中，你学习了如何使用<code>DriverManager</code>类获取连接。本节将展示如何使用<code>DataSource</code>对象获取到数据源的连接，这是推荐的方式。</p>
+<p>由实现 <code>DataSource</code> 接口的类实例化的对象代表特定的 DBMS 或其他数据源，例如文件。一个 <code>DataSource</code> 对象代表特定的 DBMS 或其他数据源，例如文件。如果一家公司使用多个数据源，则会为每个数据源部署一个独立的 <code>DataSource</code> 对象。<code>DataSource</code> 接口由驱动程序供应商实现。它可以以三种不同方式实现：</p>
+<ul>
+<li>一个基本的<code>DataSource</code>实现产生标准<code>Connection</code>未池化或未用于分布式事务的对象。</li>
+<li>A <code>DataSource</code>支持连接池的实现会产生<code>Connection</code>参与连接池的对象，即可以被重用的连接。</li>
+<li>A <code>DataSource</code>支持分布式事务的实现会产生<code>Connection</code>可以在分布式事务中使用的对象，即访问两个或更多DBMS服务器的事务。</li>
+</ul>
+<p>JDBC 驱动程序应至少包含一个基本的 <code>DataSource</code> 实现。例如，Java DB JDBC 驱动程序包含实现 <code>org.apache.derby.jdbc.ClientDataSource</code>，而 MySQL 的实现为 <code>com.mysql.jdbc.jdbc2.optional.MysqlDataSource</code>。如果您的客户端在 Java 8 compact profile 2 上运行，则 Java DB JDBC 驱动程序为 <code>org.apache.derby.jdbc.BasicClientDataSource40</code>。本教程的示例需要 compact profile 3 或更高版本。</p>
+<p>一个支持分布式事务的 <code>DataSource</code> 类通常也实现了连接池支持。例如，由 EJB 供应商提供的 <code>DataSource</code> 类几乎总是同时支持连接池和分布式事务。</p>
+<p>假设之前例子中那家经营良好的 The Coffee Break 连锁店的店主决定进一步扩展业务，通过互联网销售咖啡。由于预计会有大量的在线业务，店主肯定需要使用连接池。打开和关闭连接涉及大量开销，而店主预计这个在线订购系统将需要大量查询和更新操作。通过使用连接池，可以反复使用一组连接，避免为每次数据库访问都创建新连接所带来的成本。此外，店主现在还拥有第二个 DBMS，其中包含最近收购的咖啡烘焙公司的数据。这意味着店主希望能够编写使用旧的 DBMS 服务器和新的 DBMS 服务器的分布式事务。</p>
+<p>连锁店老板已重新配置计算机系统以服务更大规模的客户群体。老板购买了最新的 JDBC 驱动程序以及与之兼容的 EJB 应用服务器，以便使用分布式事务并获得连接池带来的性能提升。目前有多种 JDBC 驱动程序与新购入的 EJB 服务器兼容。现在，系统采用三层架构，中间层包含新的 EJB 应用服务器和 JDBC 驱动程序，第三层为两台 DBMS 服务器。发出请求的客户端计算机构成第一层。</p>
+<!-- ************************************ -->
+<h2><a id="deploy_datasource" name="deploy_datasource">部署基本的 DataSource 对象</a></h2>
+<p>系统管理员需要部署 <code>DataSource</code> 对象，以便 The Coffee Break 的编程团队能够开始使用它们。部署 <code>DataSource</code> 对象包括三个任务：</p>
+<ol>
+<li>创建一个实例<code>DataSource</code> class</li>
+<li>设置其属性</li>
+<li>将其注册到使用 Java 命名和目录接口（JNDI）API 的命名服务中</li>
+</ol>
+<p>首先，考虑最基础的情况，即使用 <code>DataSource</code> 接口的基本实现，也就是不支持连接池或分布式事务的实现。在这种情况下，只需要部署一个 <code>DataSource</code> 对象。<code>DataSource</code> 的基本实现所产生的连接类型与 <code>DriverManager</code> 类产生的连接类型相同。</p>
+<!-- ====================================== -->
+<h3>创建 DataSource 类的实例并设置其属性</h3>
+<p>假设一家公司希望仅使用 <code>DataSource</code> 的基本实现，于是从 JDBC 供应商 DB Access, Inc. 购买了驱动程序。该驱动程序包含实现了 <code>DataSource</code> 接口的类 <code>com.dbaccess.BasicDataSource</code>。以下代码片段创建了 <code>BasicDataSource</code> 类的实例并设置了其属性。在 <code>BasicDataSource</code> 实例部署后，程序员可以调用 <code>DataSource.getConnection</code> 方法来获取与该公司数据库 <code>CUSTOMER_ACCOUNTS</code> 的连接。首先，系统管理员使用默认构造函数创建 <code>BasicDataSource</code> 对象 <code><em>ds</em></code>。然后，系统管理员设置三个属性。请注意，以下代码通常由部署工具执行：</p>
+<div class="codeblock"><pre>com.dbaccess.BasicDataSource ds = new com.dbaccess.BasicDataSource();
+ds.setServerName("grinder");
+ds.setDatabaseName("CUSTOMER_ACCOUNTS");
+ds.setDescription("Customer accounts database for billing");
+</pre></div>
+<p>变量 <code><em>ds</em></code> 现在表示安装在服务器上的数据库 <code>CUSTOMER_ACCOUNTS</code>。由 <code>BasicDataSource</code> 对象 <code><em>ds</em></code> 生成的任何连接都将指向数据库 <code>CUSTOMER_ACCOUNTS</code>。</p>
+<!-- ====================================== -->
+<h3>使用 JNDI API 的命名服务注册 DataSource 对象</h3>
+<p>设置属性后，系统管理员可以将 <code>BasicDataSource</code> 对象注册到 JNDI（Java 命名和目录接口）命名服务中。所使用的特定命名服务通常由一个系统属性决定，此处未显示。以下代码片段将 <code>BasicDataSource</code> 对象注册并绑定到逻辑名称 <code>jdbc/billingDB</code>：</p>
+<div class="codeblock"><pre>Context ctx = new InitialContext();
+ctx.bind("jdbc/billingDB", ds);
+</pre></div>
+<p>这段代码使用了 JNDI API。第一行创建了一个 <code>InitialContext</code> 对象，它作为名称的起点，类似于文件系统中的根目录。第二行将 <code>BasicDataSource</code> 对象 <code><em>ds</em></code> 关联（或绑定）到逻辑名称 <code>jdbc/billingDB</code>。在接下来的代码片段中，您向命名服务提供这个逻辑名称，它会返回 <code>BasicDataSource</code> 对象。逻辑名称可以是任意字符串。在此情况下，公司决定使用名称 <code>billingDB</code> 作为 <code>CUSTOMER_ACCOUNTS</code> 数据库的逻辑名称。</p>
+<p>在前面的例子中，<code>jdbc</code> 是初始上下文下的一个子上下文，就像根目录下的一个子目录一样。<code>jdbc/billingDB</code> 这个名称类似于路径名，其中路径的最后一个部分相当于文件名。在这种情况下，<code>billingDB</code> 是分配给 <code>BasicDataSource</code> 对象 <code><em>ds</em></code> 的逻辑名称。子上下文 <code>jdbc</code> 保留用于将逻辑名称绑定到 <code>DataSource</code> 对象，因此 <code>jdbc</code> 将始终是数据源逻辑名称的第一部分。</p>
+<h3>使用已部署的数据源对象</h3>
+<p>系统管理员部署一个基本的 <code>DataSource</code> 实现后，程序员即可使用。这意味着程序员可以提供绑定到 <code>DataSource</code> 类实例的逻辑数据源名称，JNDI 命名服务将返回该 <code>DataSource</code> 类的实例。然后可以在该 <code>DataSource</code> 对象上调用 <code>getConnection</code> 方法，以获取代表该数据源的连接。例如，程序员可能编写以下两行代码，以获得一个生成到数据库 <code>CUSTOMER_ACCOUNTS</code> 连接的 <code>DataSource</code> 对象。</p>
+<div class="codeblock"><pre>Context ctx = new InitialContext();
+DataSource ds = (DataSource)ctx.lookup("jdbc/billingDB");
+</pre></div>
+<p>第一行代码获取一个初始上下文，作为检索 <code>DataSource</code> 对象的起点。当你向方法 <code>lookup</code> 提供逻辑名称 <code>jdbc/billingDB</code> 时，该方法会返回系统管理员在部署时绑定到 <code>jdbc/billingDB</code> 的 <code>DataSource</code> 对象。由于方法 <code>lookup</code> 的返回值是 Java <code>Object</code> 类型，我们必须将其强制转换为更具体的 <code>DataSource</code> 类型，然后才能赋值给变量 <code><em>ds</em></code>。</p>
+<p>变量 <code><em>ds</em></code> 是类 <code>com.dbaccess.BasicDataSource</code> 的一个实例，该类实现了 <code>DataSource</code> 接口。调用方法 <code><em>ds</em>.getConnection</code> 会建立到 <code>CUSTOMER_ACCOUNTS</code> 数据库的连接。</p>
+<div class="codeblock"><pre>Connection con = ds.getConnection("fernanda","brewed");
+</pre></div>
+<p>`getConnection` 方法只需要用户名和密码，因为变量 `ds` 的属性中已经包含了连接到 `CUSTOMER_ACCOUNTS` 数据库所需的所有其他信息，例如数据库名称和位置。</p>
+<h3>DataSource 对象的优势</h3>
+<p>由于其特性，<code>DataSource</code> 对象比 <code>DriverManager</code> 类更适合作为获取连接的替代方案。程序员不再需要在应用程序中硬编码驱动程序名称或 JDBC URL，这使得应用程序更具可移植性。此外，<code>DataSource</code> 的属性使代码维护更加简便。如果发生更改系统管理员只需更新数据源属性而无需担心修改每个连接到该数据源的应用程序。例如，如果数据源被移动到另一台服务器上，系统管理员只需将 <code>serverName</code> 属性设置为新的服务器名称即可。</p>
+<p>除了可移植性和易于维护之外，使用 <code>DataSource</code> 对象获取连接还可以带来其他优势。当 <code>DataSource</code> 接口实现为与 <code>ConnectionPoolDataSource</code> 实现配合使用时，该 <code>DataSource</code> 类的实例所产生的所有连接将自动成为池化连接。同样地，当 <code>DataSource</code> 实现与 <code>XADataSource</code> 类配合使用时，它所产生的所有连接将自动成为可用于分布式事务的连接。下一节将展示如何部署这类 <code>DataSource</code> 实现。</p>
+<!-- ************************************ -->
+<h2><a id="datasource_implementation" name="datasource_implementation">部署其他 DataSource 实现</a></h2>
+<p>系统管理员或其他相关人员可以部署一个 <code>DataSource</code> 对象，以便它生成的连接为池化连接。为此，他或她首先部署一个 <code>ConnectionPoolDataSource</code> 对象，然后部署一个与之配合使用的 <code>DataSource</code> 对象。<code>ConnectionPoolDataSource</code> 对象的属性被设置为表示将要生成连接的数据源。在 <code>ConnectionPoolDataSource</code> 对象注册到 JNDI 命名服务之后，再部署 <code>DataSource</code> 对象。通常只需为 <code>DataSource</code> 对象设置两个属性：<code>description</code> 和 <code>dataSourceName</code>。<code>dataSourceName</code> 属性的值是之前已部署的 <code>ConnectionPoolDataSource</code> 对象的逻辑名称，该对象包含建立连接所需的属性。</p>
+<p>在部署了 <code>ConnectionPoolDataSource</code> 和 <code>DataSource</code> 对象后，您可以调用 <code>DataSource</code> 对象上的 <code>DataSource.getConnection</code> 方法来获取一个连接池连接。该连接将指向 <code>ConnectionPoolDataSource</code> 对象属性中指定的数据源。</p>
+<p>以下示例描述了 The Coffee Break 的系统管理员如何部署一个实现为提供连接池的 <code>DataSource</code> 对象。系统管理员通常会使用部署工具，因此本节中显示的代码片段是部署工具将执行的代码。</p>
+<p>为了获得更好的性能，The Coffee Break 公司从 DB Access, Inc. 购买了 JDBC 驱动程序，其中包含实现了 <code>ConnectionPoolDataSource</code> 接口的类 <code>com.dbaccess.ConnectionPoolDS</code>。系统管理员创建了该类的实例，设置其属性，并将其注册到 JNDI 命名服务中。The Coffee Break 公司从其 EJB 服务器供应商 Application Logic, Inc. 购买了其 <code>DataSource</code> 类 <code>com.applogic.PooledDataSource</code>。类 <code>com.applogic.PooledDataSource</code> 通过使用底层由 <code>ConnectionPoolDataSource</code> 类 <code>com.dbaccess.ConnectionPoolDS</code> 提供的支持来实现连接池功能。</p>
+<p>必须首先部署 <code>ConnectionPoolDataSource</code> 对象。以下代码创建了 <code>com.dbaccess.ConnectionPoolDS</code> 的实例并设置其属性：</p>
+<div class="codeblock"><pre>com.dbaccess.ConnectionPoolDS cpds = new com.dbaccess.ConnectionPoolDS();
+cpds.setServerName("creamer");
+cpds.setDatabaseName("COFFEEBREAK");
+cpds.setPortNumber(9040);
+cpds.setDescription("Connection pooling for " + "COFFEEBREAK DBMS");
+</pre></div>
+<p><code>ConnectionPoolDataSource</code> 对象部署之后，系统管理员将部署 <code>DataSource</code> 对象。以下代码将 <code>com.dbaccess.ConnectionPoolDS</code> 对象 <code><em>cpds</em></code> 注册到 JNDI 命名服务中。请注意，与 <code><em>cpds</em></code> 变量关联的逻辑名称在 <code>jdbc</code> 子上下文下添加了子上下文 <code>pool</code>，这类似于在分层文件系统中的一个子目录下添加另一个子目录。任何 <code>com.dbaccess.ConnectionPoolDS</code> 类实例的逻辑名称都将始终以 <code>jdbc/pool</code> 开头。Oracle 建议将所有 <code>ConnectionPoolDataSource</code> 对象置于子上下文 <code>jdbc/pool</code> 下：</p>
+<div class="codeblock"><pre>Context ctx = new InitialContext();
+ctx.bind("jdbc/pool/fastCoffeeDB", cpds);
+</pre></div>
+<p>接下来，部署了用于与 <code>cpds</code> 变量及其他 <code>com.dbaccess.ConnectionPoolDS</code> 类实例交互的 <code>DataSource</code> 类。以下代码创建了该类的一个实例并设置其属性。请注意，仅为此 <code>com.applogic.PooledDataSource</code> 实例设置了两个属性。<code>description</code> 属性被设置，因为这是始终必需的。另一个设置的属性 <code>dataSourceName</code> 为 <code><em>cpds</em></code> 提供了逻辑 JNDI 名称，<code><em>cpds</em></code> 是 <code>com.dbaccess.ConnectionPoolDS</code> 类的一个实例。换句话说，<code><em>cpds</em></code> 代表将为 <code>DataSource</code> 对象实现连接池的 <code>ConnectionPoolDataSource</code> 对象。</p>
+<p>以下代码可能由部署工具执行，用于创建一个 <code>PooledDataSource</code> 对象，设置其属性，并将其绑定到逻辑名称 <code>jdbc/fastCoffeeDB</code>：</p>
+<div class="codeblock"><pre>com.applogic.PooledDataSource ds = new com.applogic.PooledDataSource();
+ds.setDescription("produces pooled connections to COFFEEBREAK");
+ds.setDataSourceName("jdbc/pool/fastCoffeeDB");
+Context ctx = new InitialContext();
+ctx.bind("jdbc/fastCoffeeDB", ds);
+</pre></div>
+<p>此时，已部署一个 <code>DataSource</code> 对象，应用程序可从中获取到数据库 <code>COFFEEBREAK</code> 的连接池连接。</p>
+<!-- ************************************ -->
+<h2><a id="pooled_connection" name="pooled_connection">获取和使用池化连接</a></h2>
+<p><em>连接池</em> 是数据库连接对象的缓存。这些对象代表可用于应用程序连接数据库的物理数据库连接。运行时，应用程序会从池中请求一个连接。如果池中存在可以满足请求的连接，则将其返回给应用程序。如果没有找到连接，则创建一个新的连接并返回给应用程序。应用程序使用该连接在数据库上执行一些操作，然后将对象返回到池中。这样，连接就可供下一个连接请求使用。</p>
+<p>连接池促进了连接对象的重用并减少了连接对象的创建次数。由于创建连接对象在时间和资源方面都成本较高，因此连接池显著提升了数据库密集型应用的性能。</p>
+<p>现在这些 <code>DataSource</code> 和 <code>ConnectionPoolDataSource</code> 对象已部署完毕，程序员就可以使用 <code>DataSource</code> 对象获取一个连接池连接。获取连接池连接的代码与获取非连接池连接的代码完全相同，如下两行所示：</p>
+<div class="codeblock"><pre>ctx = new InitialContext();
+ds = (DataSource)ctx.lookup("jdbc/fastCoffeeDB");
+</pre></div>
+<p>变量 <code><em>ds</em></code> 表示一个 <code>DataSource</code> 对象，该对象可生成到数据库 <code>COFFEEBREAK</code> 的连接池连接。您只需获取此 <code>DataSource</code> 对象一次，因为您可以使用它生成所需数量的池化连接。对 <code><em>ds</em></code> 变量调用 <code>getConnection</code> 方法会自动产生一个池化连接，因为 <code><em>ds</em></code> 变量所表示的 <code>DataSource</code> 对象已配置为生成池化连接。</p>
+<p>连接池对程序员来说通常是透明的。使用池化连接时，你只需要做两件事：</p>
+<ol>
+<li>
+<p>使用 <code>DataSource</code> 对象而非 <code>DriverManager</code> 类来获取连接。在下面的代码行中，<code><em>ds</em></code> 是一个已实现并部署的 <code>DataSource</code> 对象，用于创建连接池连接，而 <code>username</code> 和 <code>password</code> 是表示具有数据库访问权限的用户凭据的变量：</p>
+<div class="codeblock"><pre>Connection con = ds.getConnection(username, password);
+</pre></div>
+</li>
+<li>
+<p>使用 <code>finally</code> 语句关闭池化连接。以下的 <code>finally</code> 块应出现在应用了池化连接的代码的 <code>try/catch</code> 块之后：</p>
+<div class="codeblock"><pre>try {
+    Connection con = ds.getConnection(username, password);
+    // ... code to use the pooled
+    // connection con
+} catch (Exception ex {
+    // ... code to handle exceptions
+} finally {
+    if (con != null) con.close();
+}
+</pre></div>
+</li>
+</ol>
+<p>否则，使用连接池的应用程序与使用常规连接的应用程序完全相同。应用程序程序员可能注意到的另一点是，当进行连接池操作时，性能会更好。</p>
+<p>以下示例代码获取一个 <code>DataSource</code> 对象，该对象用于连接到数据库 <code>COFFEEBREAK</code>，并使用它来更新表 <code>COFFEES</code> 中的价格：</p>
+<div class="codeblock"><pre>import java.sql.*;
+import javax.sql.*;
+import javax.ejb.*;
+import javax.naming.*;
+
+public class ConnectionPoolingBean implements SessionBean {
+
+    // ...
+
+    public void ejbCreate() throws CreateException {
+        ctx = new InitialContext();
+        ds = (DataSource)ctx.lookup("jdbc/fastCoffeeDB");
+    }
+
+    public void updatePrice(float price, String cofName,
+                            String username, String password)
+        throws SQLException{
+
+        Connection con;
+        PreparedStatement pstmt;
+        try {
+            con = ds.getConnection(username, password);
+            con.setAutoCommit(false);
+            pstmt = con.prepareStatement("UPDATE COFFEES " +
+                        "SET PRICE = ? " +
+                        "WHERE COF_NAME = ?");
+            pstmt.setFloat(1, price);
+            pstmt.setString(2, cofName);
+            pstmt.executeUpdate();
+
+            con.commit();
+            pstmt.close();
+
+        } finally {
+            if (con != null) con.close();
+        }
+    }
+
+    private DataSource ds = null;
+    private Context ctx = null;
+}
+
+</pre></div>
+<p>此代码示例中的连接参与连接池，因为以下条件为真：</p>
+<ul>
+<li>一个实现类的实例<code>ConnectionPoolDataSource</code>已部署。</li>
+<li>一个实现类的实例<code>DataSource</code>已部署，其设置的值为<code>dataSourceName</code>property 是之前部署时绑定的逻辑名称<code>ConnectionPoolDataSource</code> object.</li>
+</ul>
+<p>请注意，尽管这段代码与您之前见过的代码非常相似，但它有以下不同之处：</p>
+<ul>
+<li>
+<p>它还导入了 <code>javax.sql</code>、<code>javax.ejb</code> 和 <code>javax.naming</code> 包，以及 <code>java.sql</code> 包。</p>
+<p><code>DataSource</code> 和 <code>ConnectionPoolDataSource</code> 接口位于 <code>javax.sql</code> 包中，而 JNDI 构造函数 <code>InitialContext</code> 以及方法 <code>Context.lookup</code> 属于 <code>javax.naming</code> 包。此示例代码以 EJB 组件的形式呈现，使用了 <code>javax.ejb</code> 包中的 API。本示例的目的是说明，您使用池化连接的方式与使用非池化连接相同，因此无需担心理解 EJB API。</p>
+</li>
+<li>
+<p>它使用 <code>DataSource</code> 对象获取连接，而不是使用 <code>DriverManager</code> 功能。</p>
+</li>
+<li>
+<p>它使用 <code>finally</code> 块来确保连接已关闭。</p>
+</li>
+</ul>
+<p>获取和使用池化连接与获取和使用常规连接类似。当系统管理员正确部署了 <code>ConnectionPoolDataSource</code> 对象和 <code>DataSource</code> 对象后，应用程序便使用该 <code>DataSource</code> 对象来获取池化连接。然而，应用程序应使用 <code>finally</code> 块来关闭池化连接。为简化起见，前面的例子使用了 <code>finally</code> 块但没有使用 <code>catch</code> 块。如果 <code>try</code> 块中的方法抛出异常，则默认会抛出该异常，且 <code>finally</code> 子句无论如何都会被执行。</p>
+<!-- ************************************ -->
+<h2><a id="deployment_distributed_transactions" name="deployment_distributed_transactions">部署分布式事务</a></h2>
+<p><code>DataSource</code> 对象可以部署以获取可用于分布式事务的连接。与连接池一样，必须部署两个不同的类实例：一个 <code>XADataSource</code> 对象和一个实现为与其配合工作的 <code>DataSource</code> 对象。</p>
+<p>假设这位咖啡馆创业者购买的 EJB 服务器包含 <code>DataSource</code> 类 <code>com.applogic.TransactionalDS</code>，该类可与 <code>XADataSource</code> 类（如 <code>com.dbaccess.XATransactionalDS</code>）协同工作。由于它能与任何 <code>XADataSource</code> 类配合使用，因此该 EJB 服务器可在不同的 JDBC 驱动之间移植。当 <code>DataSource</code> 和 <code>XADataSource</code> 对象被部署后，所产生的连接将能够参与分布式事务。在这种情况下，<code>com.applogic.TransactionalDS</code> 类的实现方式使得所产生的连接也是连接池连接，这通常是作为 EJB 服务器实现一部分提供的 <code>DataSource</code> 类的常见情况。</p>
+<p>必须首先部署 <code>XADataSource</code> 对象。以下代码创建了 <code>com.dbaccess.XATransactionalDS</code> 的实例并设置其属性：</p>
+<div class="codeblock"><pre>com.dbaccess.XATransactionalDS xads = new com.dbaccess.XATransactionalDS();
+xads.setServerName("creamer");
+xads.setDatabaseName("COFFEEBREAK");
+xads.setPortNumber(9040);
+xads.setDescription("Distributed transactions for COFFEEBREAK DBMS");
+</pre></div>
+<p>以下代码将 <code>com.dbaccess.XATransactionalDS</code> 对象 <code><em>xads</em></code> 注册到 JNDI 命名服务。请注意，与 <code><em>xads</em></code> 关联的逻辑名称在 <code>jdbc</code> 下添加了子上下文 <code>xa</code>。Oracle 建议任何 <code>com.dbaccess.XATransactionalDS</code> 类实例的逻辑名称都应以 <code>jdbc/xa</code> 开头。</p>
+<div class="codeblock"><pre>Context ctx = new InitialContext();
+ctx.bind("jdbc/xa/distCoffeeDB", xads);
+</pre></div>
+<p>接下来，将实现为与 <code>xa ds</code> 及其他 <code>XADataSource</code> 对象交互的 <code>DataSource</code> 对象进行部署。请注意，<code>DataSource</code> 类 <code>com.applogic.TransactionalDS</code> 可以与任何 JDBC 驱动程序供应商的 <code>XADataSource</code> 类一起使用。部署 <code>DataSource</code> 对象涉及创建 <code>com.applogic.TransactionalDS</code> 类的实例并设置其属性。<code>dataSourceName</code> 属性被设置为 <code>jdbc/xa/distCoffeeDB</code>，这是与 <code>com.dbaccess.XATransactionalDS</code> 关联的逻辑名称。这是实现 <code>DataSource</code> 类分布式事务功能的 <code>XADataSource</code> 类。以下代码部署了 <code>DataSource</code> 类的实例：</p>
+<div class="codeblock"><pre>com.applogic.TransactionalDS ds = new com.applogic.TransactionalDS();
+ds.setDescription("Produces distributed transaction " +
+                  "connections to COFFEEBREAK");
+ds.setDataSourceName("jdbc/xa/distCoffeeDB");
+Context ctx = new InitialContext();
+ctx.bind("jdbc/distCoffeeDB", ds);
+</pre></div>
+<p>现在，<code>com.applogic.TransactionalDS</code> 和 <code>com.dbaccess.XATransactionalDS</code> 类的实例已经部署完成，应用程序就可以调用 <code>TransactionalDS</code> 类实例的 <code>getConnection</code> 方法，获取可用于分布式事务的 <code>COFFEEBREAK</code> 数据库连接。</p>
+<!-- ************************************ -->
+<h2><a id="using_connections_distributed_transactions" name="using_connections_distributed_transactions">使用连接进行分布式事务</a></h2>
+<p>要获取可用于分布式事务的连接，必须使用已正确实现并部署的 <code>DataSource</code> 对象，如 <a href="#deployment_distributed_transactions">部署分布式事务</a> 一节所示。使用此类 <code>DataSource</code> 对象，调用其 <code>getConnection</code> 方法。获得连接后，即可像使用其他连接一样使用它。由于 <code>jdbc/distCoffeesDB</code> 已在 JNDI 命名服务中与 <code>XADataSource</code> 对象关联，因此以下代码将生成一个可用于分布式事务的 <code>Connection</code> 对象：</p>
+<div class="codeblock"><pre>Context ctx = new InitialContext();
+DataSource ds = (DataSource)ctx.lookup("jdbc/distCoffeesDB");
+Connection con = ds.getConnection();
+</pre></div>
+<p>在连接参与分布式事务期间，对其使用有一些细微但重要的限制。事务管理器控制分布式事务的开始以及提交或回滚的时间；因此，应用程序代码不应调用 <code>Connection.commit</code> 或 <code>Connection.rollback</code> 方法。应用程序也不应调用 <code>Connection.setAutoCommit(true)</code>，因为这会启用自动提交模式，同样会干扰事务管理器对事务边界的控制。这就解释了为什么在分布式事务范围内创建的新连接，默认情况下其自动提交模式是禁用的。请注意，这些限制仅在连接参与分布式事务时适用；当连接不参与分布式事务时，没有任何限制。</p>
+<p>在下面的例子中，假设一份咖啡订单已经发货，这会触发对位于不同 DBMS 服务器上的两个表的更新。第一个表是一个新的 <code>INVENTORY</code> 表，第二个表是 <code>COFFEES</code> 表。由于这两个表位于不同的 DBMS 服务器上，涉及它们的事务将是一个分布式事务。下面示例中的代码，获取连接、更新 <code>COFFEES</code> 表并关闭连接，是分布式事务的第二部分。</p>
+<p>请注意，该代码并未显式提交或回滚更新，因为分布式事务的范围由中间层服务器的基础系统基础设施进行控制。此外，假设用于分布式事务的连接是连接池中的连接，应用程序使用 <code>finally</code> 块来关闭连接。这确保了即使抛出异常，也会关闭有效的连接，从而保证连接被返回到连接池以供重用。</p>
+<p>以下代码示例展示了一个企业 Bean，它是一个类，实现了可由客户端计算机调用的方法。此示例的目的是说明分布式事务的应用程序代码与其他代码并无不同，唯一的区别在于它不会调用 <code>Connection</code> 方法 <code>commit</code>、<code>rollback</code> 或 <code>setAutoCommit(true)</code>。因此，您无需担心理解所使用的 EJB API。</p>
+<div class="codeblock"><pre>import java.sql.*;
+import javax.sql.*;
+import javax.ejb.*;
+import javax.naming.*;
+
+public class DistributedTransactionBean implements SessionBean {
+
+    // ...
+
+    public void ejbCreate() throws CreateException {
+
+        ctx = new InitialContext();
+        ds = (DataSource)ctx.lookup("jdbc/distCoffeesDB");
+    }
+
+    public void updateTotal(int incr, String cofName, String username,
+                            String password)
+        throws SQLException {
+
+        Connection con;
+        PreparedStatement pstmt;
+
+        try {
+            con = ds.getConnection(username, password);
+            pstmt = con.prepareStatement("UPDATE COFFEES " +
+                        "SET TOTAL = TOTAL + ? " +
+                        "WHERE COF_NAME = ?");
+            pstmt.setInt(1, incr);
+            pstmt.setString(2, cofName);
+            pstmt.executeUpdate();
+            stmt.close();
+        } finally {
+            if (con != null) con.close();
+        }
+    }
+
+    private DataSource ds = null;
+    private Context ctx = null;
+}
+</pre></div>
+
+
+        </div>
+        <div class="NavBit">
+            <a href="connecting.html" target="_top">« Previous</a>
+            •
+            <a href="../TOC.html" target="_top">Trail</a>
+            •
+            <a href="sqlexception.html" target="_top">Next »</a>
+        </div>
+    </div>
+    
+<hr class="clearfloat"/>
+
+<div id="Footer">
+
+<p class="footertext"><a href="https://www.oracle.com/corporate/">关于 Oracle</a> | 
+<a href="https://www.oracle.com/corporate/contact/">联系我们</a> | 
+<a href="https://www.oracle.com/legal/">法律声明</a> | 
+<a href="https://www.oracle.com/legal/terms.html">使用条款</a> | 
+<a href="https://www.oracle.com/legal/privacy/">您的隐私权利</a></p>
+
+<p class="footertext"><a href="http://www.oracle.com/pls/topic/lookup?ctx=cpyr&amp;id=en-US">
+版权所有 © 1995, 2022  Oracle 及其附属公司。保留所有权利。</a></p>
+       
+</div>    
+    <div class="PrintHeaders"><b>上一页：</b>建立连接
+        <br/><b>下一页：</b>处理 SQLException</div>
+
+ 
+</body></html>

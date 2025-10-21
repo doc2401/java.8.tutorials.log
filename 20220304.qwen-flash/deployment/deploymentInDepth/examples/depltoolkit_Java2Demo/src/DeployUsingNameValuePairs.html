@@ -1,0 +1,22 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<html lang="en-US"><head>
+	<title>作为属性和参数名称-值对指定的 Applet 部署选项</title>
+
+</head>
+<body>
+<h1>作为属性和参数名称-值对指定的 Applet 部署选项</h1>
+
+<script src="https://www.java.com/js/deployJava.js"></script>
+<script>
+    var attributes = {code:'java2d.Java2DemoApplet.class',
+                      archive:'Java2Demo.jar',
+                      width:710, height:540};
+    var parameters = {fontSize:16, permissions:'sandbox'};
+    var version = '1.4' ;
+
+    deployJava.runApplet(attributes, parameters, version);
+</script>
+<noscript>This page requires JavaScript.</noscript>
+
+
+</body></html>

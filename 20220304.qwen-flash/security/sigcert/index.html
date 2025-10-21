@@ -1,0 +1,575 @@
+<!--?xml version="1.0" encoding="utf-8"?--><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en-US" xmlns="http://www.w3.org/1999/xhtml"><head>
+        <title>课程：安全代码与文件交换的 API 和工具使用（Java™ 教程 &gt; Java SE 中的安全功能）</title>
+        <meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+     <meta content="This security Java tutorial describes usage of digital signatures, keys, and cryptography services" name="description"/>
+     <meta content="java programming, learn java, java sample code, java security, cryptography, digital signature, verifying signature, signing code, key, policy" name="keywords"/>
+        
+<style type="text/css">
+    body {
+        margin-left:10px;
+        margin-right:10px;
+        line-height: 1.5;
+        FONT-FAMILY: Arial, Helvetica, sans-serif; 
+        font-size: 0.8em;
+    }
+    
+    a:link{text-decoration:none; color:#09569d;}
+    a:visited{text-decoration:none; color: #3a87cf;}
+    a:hover{text-decoration:underline; }
+        
+    code{
+        font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .header-container {
+        background-color: #fff;
+        border-bottom: 1px solid #C1CFDA;
+        -webkit-box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+        box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+    }
+    
+    .bookwrapper {
+        width: auto;
+        margin: auto;
+    }
+    
+    .clearfix {
+    }
+    
+    .clearfloat {
+        clear: both;
+        overflow: auto;
+        height: 0px;
+        font-size: 1px;
+        line-height: 0px;
+    }
+    
+    #brandProdName {
+        width: auto;
+        height: auto;
+    }
+    
+    #logocover {
+        display: block;
+        background: transparent url(../../images/oracle-java-logo.png) 0px 0px no-repeat;
+        height: 50px;
+        width: 229px;
+        float: left;
+    }
+    
+    #productName {
+        font-size: 16px;
+        position: relative;
+        top: 19px;
+        padding-left: 3px;
+        color: #457798;
+        white-space: nowrap;
+        width: 340px;
+    }
+
+
+    .FigureCaption   { 
+        font-family: sans-serif; 
+        text-align: center;
+    }
+    
+    #TopBar_bl {        
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_br {
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_tl {
+        margin-left: -110px;
+        margin-right: -100px;       
+		align: left;
+        height: 60px;
+    }
+    #TopBar_tr {
+        width: 100%;
+        height: 60px;
+    }
+    
+    #TopBar {
+        min-width:700px;
+        padding:25px 100px 10px;
+        margin-bottom:25px;
+        clear:both;
+        
+        border-bottom:1px solid #d2dde5;
+        border-radius: 3px;
+    
+        background:#efefef; /* Old browsers */
+        /* IE9 SVG, needs conditional override of 'filter' to 'none' */
+        background: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiA/Pgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgdmlld0JveD0iMCAwIDEgMSIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJncmFkLXVjZ2ctZ2VuZXJhdGVkIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjAlIiB5MT0iMCUiIHgyPSIwJSIgeTI9IjEwMCUiPgogICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIgc3RvcC1vcGFjaXR5PSIxIi8+CiAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNlMmVmZjkiIHN0b3Atb3BhY2l0eT0iMSIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0idXJsKCNncmFkLXVjZ2ctZ2VuZXJhdGVkKSIgLz4KPC9zdmc+);
+        background: -moz-linear-gradient(top,  #ffffff 0%, #e2eff9 100%); /* FF3.6+ */
+        background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#ffffff), color-stop(100%,#e2eff9)); /* Chrome,Safari4+ */
+        background: -webkit-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Chrome10+,Safari5.1+ */
+        background: -o-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Opera 11.10+ */
+        background: -ms-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* IE10+ */
+        background: linear-gradient(to bottom,  #ffffff 0%,#e2eff9 100%); /* W3C */
+        filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ffffff', endColorstr='#e2eff9',GradientType=0 ); /* IE6-8 */
+        
+    }
+    
+    #TopBar_left {
+        line-height: 14px;
+        position: absolute;
+        padding-top: 30px;
+        padding-right: 30px;
+        padding-left: 30px;
+        text-align: left;
+        font: 13px/20px Arial, Helvetica, sans-serif;
+        font-weight: bold;
+        font-size: 20px;
+        color: #333;
+    }
+    
+    #TopBar_right {
+        line-height: 12px;
+        float: right;
+        padding-top: 10px;
+        padding-right: 30px;
+        text-align: left;
+    }
+    
+
+    @media print {
+        #BreadCrumbs, #Download {
+            display: none;
+        }
+    }
+    
+     
+    @media print {
+        #TopBar_right {
+            display: none;
+        }
+    }
+    #TopBar_right a {
+        font-size: 10px;
+        margin: 3px;
+        padding: 0;
+    }
+ 
+    #BreadCrumbs {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+        float: right;
+    }
+    
+    #BreadCrumbs a {
+        color:#09569d;
+    }
+    
+    #BreadCrumbs a:visited, #BreadCrumbs a:link {
+        text-decoration: none;
+    }
+    
+    #BreadCrumbs a:hover, #BreadCrumbs a:active {
+        text-decoration: underline;
+    }
+    
+    #PageTitle {
+        margin: 0 5px 0.5em 0;
+        color: #F90000;
+    }
+    
+    #PageContent{
+        margin: 0 5px 0 20px;
+    }
+    
+    .LeftBar_shown {
+        width: 13em;
+        float: left;
+    }
+    
+    @media print {
+        .LeftBar_shown {
+            display: none;
+        }
+    }
+    
+    .LeftBar_hidden {
+        display: none;
+    }
+    
+    #Footer {
+        padding-top: 10px;
+        padding-left: 10px;
+        margin-right: 10px;       
+    }
+    
+    .footertext {
+        font-size: 10px;
+        font-family: sans-serif; 
+        margin-top: 1px;
+    }
+
+    .NavBit  {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+    }
+    
+    @media print {
+        .NavBit {
+            display: none;
+        }
+    }
+    
+    #TagNotes {
+        text-align: right;        
+    }
+    
+    @media print {
+        #TagNotes a:visited, #TagNotes a:link {
+            color: #35556B;
+            text-decoration: none;
+        }
+    }
+    
+    #Contents a, .NavBit a, #TagNotes a {
+        color:#09569d;
+    }
+    
+    #TagNotes a:visited, #TagNotes a:link,
+    #Contents a:visited, #Contents a:link,
+    .NavBit a:visited, .NavBit a:link {
+        text-decoration: none;
+    }
+    
+    #TagNotes a:hover, #TagNotes a:active,   
+    #Contents a:hover, #Contents a:active,   
+    .NavBit a:hover, .NavBit a:active {  
+        text-decoration: underline;
+    }
+    
+    #Contents {
+        float: left;
+        font-family: sans-serif; 
+    }
+    @media print {
+        #Contents {
+            display: none;
+        }
+    }
+    @media screen {
+        div.PrintHeaders {
+            display: none;
+        }
+    }
+    .linkLESSON, .nolinkLESSON {
+        margin-left: 0.5em;
+        text-indent: -0.5em;
+    }
+    .linkAHEAD, .nolinkAHEAD, .linkQUESTIONS, .nolinkQUESTIONS   {
+        margin-left: 1.5em; 
+        text-indent: -0.5em
+    }
+    .linkBHEAD, .nolinkBHEAD   {
+        margin-left: 2.5em;
+        text-indent: -0.5em
+    }
+    .linkCHEAD, .nolinkCHEAD   {
+        margin-left: 3.5em;
+        text-indent: -0.5em
+    }
+    .nolinkLESSON, .nolinkAHEAD, .nolinkBHEAD, .nolinkCHEAD,
+    .nolinkQUESTIONS {
+        font-weight: bold;
+        color: #333;
+		
+		
+    }
+    .MainFlow_indented {
+        margin-right: 10px;
+        margin-left: 15em;
+        margin-bottom: 2em;
+
+    }
+    .MainFlow_wide {
+	
+        margin-right: 10px;
+        margin-left: 10px;
+        margin-bottom: 2em;
+
+    }
+    @media print {
+        .MainFlow_indented, .MainFlow_wide {
+            padding-top: 0;
+            margin-top: 10px;
+            margin-right: 10px;
+            margin-left: 0;
+        }
+    }
+    h1, h2, h3, h4, h5 {
+        color: #333;
+        
+    }
+
+    h1 {
+        font-weight: bold;
+        font-size: 20px;
+    }
+
+    h2 {
+        font-weight: bold;
+        font-size: 17px;
+    }
+
+    h3 {
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    h4 {
+        font-size: 15px;
+    }
+
+    h5 {
+        font-size: 12px;
+    }
+
+
+    #ToggleLeft {
+        display: none;
+    }
+    
+    .note {
+        margin: 0 30px 0px 30px;
+    }
+    
+    .codeblock {
+        margin: 0 30px 0px 30px;
+		font-size:12px;
+		font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .tocli {
+        list-style-type:none;
+    }
+
+    .betadraft {
+        color: red;
+    }
+
+</style>
+    </head>
+<body>
+    <noscript>
+        A browser with JavaScript enabled is required for this page to operate properly.
+    </noscript>
+    <!-- ixheader -->
+    <div class="header-container">
+        <div class="bookwrapper clearfix">       
+            <div id="brandProdName">
+                <div id="logocover"></div>
+                <div id="productName">Documentation</div>
+            </div> 
+            <br class="clearfloat"/>
+        </div>
+    </div>
+    
+    <div id="TopBar">
+        <div id="TopBar_tr"> <div id="TopBar_tl"> <div id="TopBar_br"> <div id="TopBar_bl"> 
+                    <div id="TopBar_left">Java™ 教程</div>
+                    <div id="TopBar_right">
+<script type="text/javascript">function search() { var sform = document.getElementById("searchForm"); var srchelem = document.getElementById("searchField"); var srchelemreal = document.getElementById("keywordreal"); var srchval = srchelem.value; if (srchval.length == 0) { return false; } srchelemreal.value = srchval; sform.action = "http://docs.oracle.com/apps/search/search.jsp"; sform.method = "get"; sform.target = "_blank"; sform.submit(); }</script><form id="searchForm" onsubmit="return search()"><input name="category" type="hidden" value="java"/><input name="product" type="hidden" value="e25407-01"/><input id="keywordreal" name="q" type="hidden" value=""/><label for="searchField"><input id="searchField" onclick="this.value='';" size="30" type="text"/></label><input type="submit" value="Search"/></form>                    
+                    </div> 
+      </div> </div> </div> </div> </div>
+
+    <div class="MainFlow_wide">
+        <div class="PrintHeaders"><b>路径：</b> Java SE 中的安全功能</div>
+        <div id="BreadCrumbs"><a href="../../index.html" target="_top">首页</a>
+        &gt;
+            <a href="../index.html" target="_top">Java SE 中的安全功能</a></div>
+        <div class="NavBit">
+                <a href="../tour2/index.html" target="_top">« Previous</a> • <a href="../TOC.html" target="_top">Trail</a> • <a href="../toolsign/index.html" target="_top">Next »</a>
+        </div>
+        <div class="Banner"><p style="background-color: rgb(247, 248, 249); border-width: 1px; padding: 10px; font-style: italic; border-style: solid; border-color: rgb(64, 74, 91);">Java 教程是为 JDK 8 编写的。本页面中描述的示例和实践未利用后续版本引入的改进，可能使用了已不再可用的技术。<br/>有关 Java SE 9 及后续版本中更新的语言功能的摘要，请参见<a href="https://docs.oracle.com/pls/topic/lookup?ctx=en/java/javase&amp;id=java_language_changes">Java 语言变更</a>。<br/>有关所有 JDK 版本的新功能、改进以及已移除或已弃用选项的信息，请参见<a href="https://www.oracle.com/technetwork/java/javase/jdk-relnotes-index-2162236.html">JDK 版本说明</a>。</p></div>
+        <div id="PageTitle"><h1>课程：安全代码与文件交换的 API 和工具使用</h1></div>
+        <div id="PageContent">
+
+<p>本课程解释了为何需要数字签名、证书和密钥库。课程还比较了使用工具与 JDK 安全 API 在生成签名方面的差异。下一课将演示工具的使用，  
+<a class="TutorialLink" href="../toolsign/index.html" target="_top">签名代码并授予其权限</a> 和  
+<a class="TutorialLink" href="../toolfilex/index.html" target="_top">文件交换</a>。API 的使用将在  
+<a class="TutorialLink" href="../apisign/index.html" target="_top">生成和验证签名</a> 一课中进行演示。</p>
+<p>本课程包含以下部分</p>
+<ul>
+<li><a href="#Intro">代码与文档安全</a></li>
+<li><a href="#Notes">工具和 API 说明</a></li>
+<li><a href="#API">使用 JDK 安全 API 签署文档</a></li>
+<li><a href="#Tools">使用工具对代码或文档进行签名</a></li>
+</ul>
+<h2><a id="Intro" name="Intro">代码与文档安全</a></h2>
+<p>如果你通过电子方式发送重要文档（或多个文档）或一个小程序或应用程序供运行，接收方需要一种方法来验证该文档或代码确实来自你且在传输过程中未被修改（例如，未被恶意用户截获）。数字签名、证书和密钥库都有助于确保你发送文件的安全性。</p>
+<h3><a name="Sigs">数字签名</a></h3>
+<p>使用数字签名的基本思想如下。</p>
+<ol>
+<li>您使用自己的密钥对文档或代码进行“签名”<b>私钥</b>，您可以使用来生成<code>keytool</code>或安全API方法。也就是说，您使用该密钥对文档或代码生成数字签名<code>jarsigner</code>工具或 Security API 方法。</li>
+<li>您将已签名的文档发送给接收者。</li>
+<li>您还向收件人提供您的<b>公钥。</b>此公钥对应您最初用于生成签名的私钥。</li>
+<li>您的收件人使用您的公钥来验证您的文档确实来自您且在送达他/她之前未被修改。</li>
+</ol>
+<p>接收方在使用您的公钥验证签名真实性之前，必须确保您的公钥本身是真实的。因此，您通常会提供一个<b>证书</b>，其中包含您的公钥以及可证明您的密钥真实性的<b>证书颁发机构</b>的密钥。详情请参见下一节。</p>
+<p>有关签名和验证的术语与概念的更多信息，以及优势的进一步说明，请参阅“将程序打包为 JAR 文件”课程中的<a class="TutorialLink" href="../../deployment/jar/signing.html" target="_top">签名 JAR 文件</a>部分。</p>
+<h3>Certificates</h3>
+<p>证书包含：</p>
+<ul>
+<li>公钥。</li>
+<li>该证书所属实体（人员、公司等）的“可区分名称”信息。此实体被称为证书主体<i>subject</i>, or <i>owner</i>. 专有名称信息包括以下属性（或其子集）：实体名称、组织单位、组织、城市或地区、州或省以及国家代码。</li>
+<li>数字签名。证书由一个实体签名，该实体的<i>issuer</i>，以证明所附公钥确实是另一实体的真实公钥，该<i>owner</i>.</li>
+<li>签名者（发行者）的可分辨名称信息。</li>
+</ul>
+<p>接收方验证证书是否有效的一种方法是使用其颁发者（签名者）的公钥来验证该证书的数字签名。该公钥本身可以存储在另一个证书中，而该证书的签名也可以通过下一个证书的颁发者的公钥进行验证，而该公钥也可能存储在另一个证书中，依此类推。当您到达一个已信任的公钥时即可停止检查，并使用该公钥来验证对应证书上的签名。</p>
+<p>如果接收方无法建立信任链，则他/她可以使用 `keytool` 的 `-import` 或 `-printcert` 命令计算证书的 <b>指纹</b>。指纹是一个相对较短的数字，能够唯一且可靠地标识证书。（从技术上讲，指纹是使用消息摘要函数对证书信息进行哈希运算得到的值。）接收方随后可以致电证书所有者，将接收到的证书的指纹值与发送的证书的指纹值进行比对。如果指纹相同，则说明两个证书相同。</p>
+<p>因此，您可以确保证书在传输过程中未被修改。在处理证书时另一个潜在的不确定性是发送方的身份。有时一个证书是<b>自签名</b>的，即使用与证书中公钥对应的私钥进行签名；此时颁发者与主体相同。</p>
+<p>自签名证书在开发和测试应用程序时非常有用。然而，在部署给用户之前，请从受信任的第三方获取证书，这被称为证书颁发机构（CA）。为此，您需要将自签名证书签名请求（CSR）发送给 CA。CA 会验证 CSR 上的签名以及您的身份，可能通过检查您的驾照或其他信息来确认。然后，CA 会通过使用自己的（即 CA 的）私钥签署证书，来证明您是公钥的所有者。任何信任该颁发 CA 公钥的人都可以验证证书上的签名。在许多情况下，颁发 CA 本身也可能拥有来自更高层级 CA 的证书，从而形成<b>证书链</b>。</p>
+<p>您信任的实体的证书通常被导入到您的密钥库中作为“<b>受信任的证书</b>”。这些证书中的公钥可用于验证使用相应私钥生成的签名。此类验证可通过以下方式完成：</p>
+<ul>
+<li>the <code>jarsigner</code>工具（如果文档/代码和签名出现在 JAR 文件中），</li>
+<li>API 方法，或</li>
+<li>运行时系统在尝试访问资源时，如果策略文件指定允许该代码访问资源，则前提是该代码的签名是真实的。代码的类文件及其签名必须位于 JAR 文件中。</li>
+</ul>
+<p>如果您要将已签名的代码或文档发送给他人，则需要提供包含与用于签名代码/文档的私钥相对应的公钥的证书。您可以使用 <code>keytool</code> <code>-export</code> 命令或 API 方法将您的证书从密钥库导出到文件，然后将其发送给需要该证书的任何人。收到证书的人可以使用 API 方法或 <code>keytool</code> <code>-import</code> 命令将该证书导入到其密钥库中作为受信任的证书。</p>
+<p>如果您使用 <code>jarsigner</code> 工具为 JAR 文件生成签名，该工具会从您的密钥库中获取您的证书及其支持的证书链。然后，该工具将它们连同签名一起存储在 JAR 文件中。</p>
+<h3><a id="Keystores" name="Keystores">Keystores</a></h3>
+<p>私钥及其关联的公钥证书存储在受密码保护的数据库中，称为<b>密钥库</b>。密钥库可以包含两种类型的条目：上文讨论的受信任证书条目，以及密钥/证书条目，每个条目包含一个私钥和相应的公钥证书。密钥库中的每个条目都由一个<em>别名</em>标识。</p>
+<p>密钥库所有者可以在密钥库中拥有多个密钥，通过不同的别名进行访问。别名通常以密钥库所有者使用该关联密钥的特定角色命名。别名也可以标识密钥的用途。例如，别名 <code>signPersonalEmail</code> 可能用于标识一个私钥用于签署个人电子邮件的密钥库条目，而别名 <code>signJarFiles</code> 可能用于标识一个私钥用于签署 JAR 文件的条目。</p>
+<p><code>keytool</code> 工具可用于</p>
+<ul>
+<li>创建私钥及其关联的公钥证书</li>
+<li>发出证书请求，您需将其发送至相应的认证机构</li>
+<li>导入从您联系的证书颁发机构获取的证书回复</li>
+<li>导入其他方的公钥证书作为受信任的证书</li>
+<li>管理您的密钥库</li>
+</ul>
+<p>API 方法也可用于访问和修改密钥库。</p>
+<h2><a id="Notes" name="Notes">工具和 API 说明</a></h2>
+<p>请注意有关使用工具及与数字签名相关的 API 的以下事项。</p>
+<ul>
+<li>您可以使用 JDK 安全 API、工具或两者的组合来生成密钥和签名并导入证书。您可以使用这些 API 或工具功能与他人安全地交换文档。</li>
+<li>要使用<i>tools</i>对于文档交换，文档必须放置在 JAR（Java 归档）文件中，该文件可通过以下方式创建<code>jar</code>工具。JAR 文件是将多个文件封装在一起的好方法。当一个文件被“签名”时，生成的数字签名字节需要存储在某个地方。当对 JAR 文件进行签名时，签名可以存储在 JAR 文件内部。这就是你使用<code>jarsigner</code>用于签署 JAR 文件的工具。</li>
+<li>如果你正在创建将要签名的小程序代码，它需要放在 JAR 文件中。如果你正在创建可能因使用安全管理器运行而受到类似限制的应用程序代码，情况也是一样。你需要 JAR 文件的原因是，当策略文件指定由某个特定实体签名的代码被允许执行一个或多个操作（例如特定的文件读取或写入）时，这些代码应来自一个已签名的 JAR 文件。（“已签名代码”一词是“位于类文件中的代码，该类文件出现在已签名的 JAR 文件中”的简写形式。）</li>
+<li>为了使运行时系统能够检查代码签名，将运行该代码的个人/组织首先需要将其密钥库中导入一个证书，该证书用于验证用于签署代码的私钥所对应的公钥。</li>
+<li>为了使<code>jarsigner</code>用于验证 JAR 文件签名真实性的工具，接收 JAR 文件的个人/组织首先需要将其密钥库中导入一个证书，该证书用于验证用于签署代码的私钥所对应的公钥。</li>
+<li>此时没有用于证书创建的 API。</li>
+</ul>
+<h2><a id="API" name="API">使用 JDK 安全 API 签署文档</a></h2>
+<p><a class="TutorialLink" href="../apisign/index.html" target="_top">生成和验证签名</a> 向您展示如何使用 JDK 安全 API 对文档进行签名。本课程演示了拥有原始文档的人员所执行的一个程序会做什么</p>
+<ul>
+<li>生成密钥，</li>
+<li>使用私钥为数据生成数字签名，并</li>
+<li>将公钥和签名导出到文件。</li>
+</ul>
+<p>然后它展示了一个由数据、签名和公钥接收方执行的另一个程序的示例。它展示了该程序</p>
+<ul>
+<li>导入公钥</li>
+<li>验证签名的真实性。</li>
+</ul>
+<p>本课程还向您展示了导入和提供密钥的其他方法，包括证书。</p>
+<h2><a id="Tools" name="Tools">使用工具对代码或文档进行签名</a></h2>
+<p><a class="TutorialLink" href="../toolsign/index.html" target="_top">签名代码并授予其权限</a> 一课展示了如何使用 Java 安全工具将您的代码放入 JAR 文件中进行签名，并导出您的公钥。然后，它演示了您的接收方如何使用这些相同的 Java 工具导入您的公钥证书，并向策略文件添加条目，从而授予您的代码访问由接收方控制的系统资源所需的权限。</p>
+<p><a class="TutorialLink" href="../toolfilex/index.html" target="_top">文件交换</a> 课程教你如何使用 Java 安全工具对文档进行签名，然后使用 <code>keytool</code> 导出与用于签署该文档的私钥对应的公钥证书。接着，它展示了收件人如何通过安装你的公钥证书，然后使用 <code>jarsigner</code> 工具来验证你的签名。</p>
+<p>这两课有很多共同之处。在两种情况下，代码或文档发送方的前两个步骤都是：</p>
+<ul>
+<li>使用<code>jar</code> tool.</li>
+<li>生成密钥（如果它们尚不存在），使用<code>keytool</code> <code>-genkey</code> command.</li>
+</ul>
+<p>接下来的两个步骤是可选的：</p>
+<ul>
+<li>使用<code>keytool</code> <code>-certreq</code>命令；然后将生成的证书签名请求发送给证书颁发机构（CA），例如 VeriSign。</li>
+<li>使用<code>keytool</code> <code>-import</code>导入 CA 响应的命令。</li>
+</ul>
+<p>接下来的两个步骤是必需的：</p>
+<ul>
+<li>使用<code>jarsigner</code>工具和之前生成的私钥。</li>
+<li>使用<code>keytool</code> <code>-export</code>然后提供签名后的 JAR 文件和证书给接收方。</li>
+</ul>
+<p>在两种情况下，接收签名 JAR 文件和证书的用户都应使用 <code>keytool</code> 的 <code>-import</code> 命令将证书导入为受信任的证书。<code>keytool</code> 将尝试从要导入的证书构建一条信任链，直到 keystore 中已有的受信任证书。如果失败，<code>keytool</code> 将显示证书指纹并提示您进行验证。</p>
+<p>如果发送的内容是代码，则接收方还需要修改策略文件，以允许由导入证书中公钥对应的私钥签名的代码访问所需资源。可以使用<b>策略工具</b>来完成此操作。</p>
+<p>如果发送的内容是一个或多个文档，接收方需要使用 <code>jarsigner</code> 工具验证 JAR 文件签名的真实性。</p>
+<p>本课讨论了两个可选步骤。其他步骤将在接下来的两课中介绍，  
+<a class="TutorialLink" href="../toolsign/index.html" target="_top">签名代码并授予其权限</a> 和  
+<a class="TutorialLink" href="../toolfilex/index.html" target="_top">交换文件</a>。</p>
+<h3><a id="GenCSR" name="GenCSR">为公钥证书生成证书签名请求（CSR）</a></h3>
+<p>当使用 <code>keytool</code> 生成公钥/私钥对时，它会创建一个密钥库条目，其中包含一个私钥和一个自签名证书（用于公钥）。（也就是说，该证书是使用相应的私钥进行签名的。）在开发和测试应用程序时，这已经足够了。</p>
+<p>然而，如果证书由证书颁发机构（CA）签名，则更有可能被他人信任。要获取由 CA 签名的证书，您首先需要通过类似以下命令生成证书签名请求（CSR）：</p>
+<div class="codeblock"><pre>keytool -certreq -alias <i>alias</i> -file <i>csrFile</i> 
+</pre></div>
+<p>这里 <i>alias</i> 用于访问包含私钥和公钥证书的密钥库条目，<i>csrFile</i> 指定此命令创建的 CSR 所使用的名称。</p>
+<p>然后，您将此文件提交给证书颁发机构（CA），例如 VeriSign, Inc。CA 会验证您（请求者，“主体”）的身份，然后对证书进行签名并返回给您，以认证您的公钥。通过签署证书，CA 担保您是该公钥的所有者。</p>
+<p>在某些情况下，CA 会返回一个证书链，其中每个证书都用于验证链中前一个证书签名者的公钥。</p>
+<h3>从 CA 导入响应</h3>
+<p>提交证书签名请求（CSR）给证书颁发机构（CA）后，您需要通过导入CA返回的证书（或证书链）来替换密钥库中的原始自签名证书。</p>
+<p>但首先，您需要在密钥库（或下面描述的 <code>cacerts</code> 密钥库文件）中有一个“受信任的证书”条目，用于验证 <i>CA</i> 的公钥。有了这样的条目，就可以验证 CA 的签名。也就是说，可以验证 CA 对证书的签名，或者验证 CA 在响应您的 CSR 时发送给您的证书链中的最终证书上的签名。</p>
+<h3><a id="ImportCA" name="ImportCA">从CA导入证书作为“受信任的证书”</a></h3>
+<p>在导入来自 CA 的证书回复之前，您需要在密钥库中或 <code>cacerts</code> 文件中拥有一个或多个“受信任的证书”。</p>
+<ul>
+<li>如果证书回复是一个证书链，你只需要链中的最高级证书——即认证该CA公钥的“根”CA证书。</li>
+<li>如果证书回复是单个证书，则需要颁发该证书的 CA 的证书（即为其签名的证书）。如果该证书不是自签名的，则需要其签发者的证书，依此类推，直到最终的自签名“根”CA 证书。</li>
+</ul>
+<p><code>cacerts</code> 文件表示一个包含 CA 证书的系统级密钥库。该文件位于 JRE 安全属性目录 <code><i>java.home</i>/lib/security</code> 中，其中 <i>java.home</i> 为 JRE 安装目录。</p>
+<hr/>
+<p><b>重要：验证您的 <code>cacerts</code> 文件</b><br/>
+由于您信任 <code>cacerts</code> 文件中的 CA 作为为其他实体签发和颁发证书的实体，因此必须谨慎管理 <code>cacerts</code> 文件。<code>cacerts</code> 文件中应仅包含您信任的 CA 的证书。您有责任验证 <code>cacerts</code> 文件中捆绑的受信任根 CA 证书并自行做出信任决策。若要从 <code>cacerts</code> 文件中移除不受信任的 CA 证书，请使用 <code>keytool</code> 命令的 delete 选项。您可以在 JRE 安装目录中找到 <code>cacerts</code> 文件。如果您没有权限编辑此文件，请联系您的系统管理员。</p>
+<hr/>
+<p><code>cacerts</code> 文件包含多个受信任的 CA 证书。如果您将 CSR 发送给这些受信任的供应商之一（例如 VeriSign），则无需将供应商的根证书导入到您的密钥库中作为受信任证书；您可以继续前往<a href="#ImportReply">下一</a>部分，了解如何导入 CA 的证书回复。</p>
+<p>证书由CA颁发，通常为自签名证书或由另一CA签名的证书，如果是后者，则还需要一个用于验证该CA公钥的证书。假设ABC公司是一家CA，您获得了一个名为<code>ABCCA.cer</code>的文件，据称是来自ABC的自签名证书，用于验证该CA的公钥。</p>
+<p>在导入证书为“受信任”证书之前，请务必确保该证书有效！请先查看证书（使用 <code>keytool</code> <code>-printcert</code> 命令或不带 <code>-noprompt</code> 选项的 <code>keytool</code> <code>-import</code> 命令），并确认显示的证书指纹与预期的一致。您可以联系发送证书的人，将您看到的指纹与他们展示的指纹或安全公钥仓库中显示的指纹进行比对。只有当指纹完全一致时，才能保证该证书在传输过程中未被他人（例如攻击者）替换。如果发生了此类攻击且您在导入前未检查证书，那么您将可能信任攻击者所签署的任何内容。</p>
+<p>如果信任该证书有效，可以通过类似以下的命令将其添加到您的密钥库中：</p>
+<div class="codeblock"><pre>keytool -import -alias <i>alias</i> -file ABCCA.cer -keystore <i>storefile</i> 
+</pre></div>
+<p>该命令在密钥库中创建一个“受信任的证书”条目，其名称由 <i>storefile</i> 指定。该条目包含文件 <code>ABCCA.cer</code> 的数据，并分配了指定的别名。</p>
+<h3><a id="ImportReply" name="ImportReply">从 CA 导入证书回复</a></h3>
+<p>导入所需的受信任证书后，如前一节所述，或它们已存在于您的密钥库中，或存在于 <code>cacerts</code> 文件中，您就可以导入证书回复，从而用证书链替换您的自签名证书。该证书链将要么是证书颁发机构（CA）在响应您的请求时返回的链（如果 CA 回复是一个链），要么是由证书回复和密钥库或 <code>cacerts</code> 密钥库文件中已有的受信任证书构建而成的链（如果 CA 回复是一个单个证书）。</p>
+<p>例如，假设您已将证书签名请求发送给 VeriSign。然后您可以使用以下方法导入回复，该方法假设返回的证书位于由 <i>certReplyFile</i> 指定的文件中：</p>
+<div class="codeblock"><pre>keytool -import -trustcacerts
+    -keystore <i>storefile</i>
+    -alias <i>alias </i>
+    -file <i>certReplyFile</i> 
+</pre></div>
+<p>在一行中输入此命令。</p>
+<p>证书回复通过使用密钥库中的受信任证书进行验证，并且可选地通过使用配置在 <code>cacerts</code> 密钥库文件中的证书进行验证（如果指定了 <code>-trustcacerts</code> 选项）。链中的每个证书都会使用链中下一级的证书进行验证。您只需信任链中的顶级“根”CA 证书即可。如果您尚未信任顶级证书，<code>keytool</code> 将显示该证书的指纹并询问您是否要信任它。</p>
+<p>指定（通过 <i>alias</i>）条目的新证书链将替换与此条目关联的旧证书（或证书链）。只有提供了有效的 <i>keypass</i>（用于保护条目私钥的密码）时，才能替换旧的证书链。如果没有提供密码且私钥密码与密钥库密码不同，则会提示用户输入。</p>
+<p>有关生成证书签名请求（CSRs）和导入证书回复的更详细信息，请参阅 <code>keytool</code> 文档：</p>
+<ul>
+<li>
+<a class="OutsideLink" href="https://docs.oracle.com/javase/8/docs/technotes/tools/windows/keytool.html" target="_blank">keytool 文档，含 Windows 示例</a></li>
+<li>
+<a class="OutsideLink" href="https://docs.oracle.com/javase/8/docs/technotes/tools/unix/keytool.html" target="_blank">keytool 文档及 UNIX 示例</a></li>
+</ul>
+
+
+        </div>
+    <div class="NavBit">
+        <a href="../tour2/index.html">« Previous</a>
+        •
+        <a href="../TOC.html">Trail</a>
+        •
+        <a href="../toolsign/index.html">Next »</a>
+    </div>
+    </div>
+   
+<hr class="clearfloat"/>
+
+<div id="Footer">
+
+<p class="footertext"><a href="https://www.oracle.com/corporate/">关于 Oracle</a> | 
+<a href="https://www.oracle.com/corporate/contact/">联系我们</a> | 
+<a href="https://www.oracle.com/legal/">法律声明</a> | 
+<a href="https://www.oracle.com/legal/terms.html">使用条款</a> | 
+<a href="https://www.oracle.com/legal/privacy/">您的隐私权</a></p>
+
+<p class="footertext"><a href="http://www.oracle.com/pls/topic/lookup?ctx=cpyr&amp;id=en-US">
+版权所有 © 1995, 2022  Oracle 和/或其附属公司。保留所有权利。</a></p>
+       
+</div>   
+    <div class="PrintHeaders"><b>上一页：</b> 上一课
+        <br/><b>下一页：</b> 签署代码并授予其权限</div>
+
+ 
+</body></html>

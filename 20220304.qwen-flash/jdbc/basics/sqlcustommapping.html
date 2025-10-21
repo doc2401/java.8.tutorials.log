@@ -1,0 +1,657 @@
+<!--?xml version="1.0" encoding="utf-8"?--><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en-US" xmlns="http://www.w3.org/1999/xhtml"><head>
+        <title>使用自定义类型映射（Java™ 教程 &gt; JDBC 数据库访问 &gt; JDBC 基础）</title>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+     <meta content="This JDBC Java tutorial describes how to use JDBC API to create, insert into, update, and query tables. You will also learn how to use simple and prepared statements, stored procedures and perform transactions" name="description"/>
+     <meta content="java programming, learn java, java sample code, jdbc, prepared statement, result set, database, sql, transaction" name="keywords"/>
+        
+<style type="text/css">
+    body {
+        margin-left:10px;
+        margin-right:10px;
+        line-height: 1.5;
+        FONT-FAMILY: Arial, Helvetica, sans-serif; 
+        font-size: 0.8em;
+    }
+    
+    a:link{text-decoration:none; color:#09569d;}
+    a:visited{text-decoration:none; color: #3a87cf;}
+    a:hover{text-decoration:underline; }
+        
+    code{
+        font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .header-container {
+        background-color: #fff;
+        border-bottom: 1px solid #C1CFDA;
+        -webkit-box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+        box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+    }
+    
+    .bookwrapper {
+        width: auto;
+        margin: auto;
+    }
+    
+    .clearfix {
+    }
+    
+    .clearfloat {
+        clear: both;
+        overflow: auto;
+        height: 0px;
+        font-size: 1px;
+        line-height: 0px;
+    }
+    
+    #brandProdName {
+        width: auto;
+        height: auto;
+    }
+    
+    #logocover {
+        display: block;
+        background: transparent url(../../images/oracle-java-logo.png) 0px 0px no-repeat;
+        height: 50px;
+        width: 229px;
+        float: left;
+    }
+    
+    #productName {
+        font-size: 16px;
+        position: relative;
+        top: 19px;
+        padding-left: 3px;
+        color: #457798;
+        white-space: nowrap;
+        width: 340px;
+    }
+
+
+    .FigureCaption   { 
+        font-family: sans-serif; 
+        text-align: center;
+    }
+    
+    #TopBar_bl {        
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_br {
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_tl {
+        margin-left: -110px;
+        margin-right: -100px;       
+		align: left;
+        height: 60px;
+    }
+    #TopBar_tr {
+        width: 100%;
+        height: 60px;
+    }
+    
+    #TopBar {
+        min-width:700px;
+        padding:25px 100px 10px;
+        margin-bottom:25px;
+        clear:both;
+        
+        border-bottom:1px solid #d2dde5;
+        border-radius: 3px;
+    
+        background:#efefef; /* Old browsers */
+        /* IE9 SVG, needs conditional override of 'filter' to 'none' */
+        background: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiA/Pgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgdmlld0JveD0iMCAwIDEgMSIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJncmFkLXVjZ2ctZ2VuZXJhdGVkIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjAlIiB5MT0iMCUiIHgyPSIwJSIgeTI9IjEwMCUiPgogICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIgc3RvcC1vcGFjaXR5PSIxIi8+CiAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNlMmVmZjkiIHN0b3Atb3BhY2l0eT0iMSIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0idXJsKCNncmFkLXVjZ2ctZ2VuZXJhdGVkKSIgLz4KPC9zdmc+);
+        background: -moz-linear-gradient(top,  #ffffff 0%, #e2eff9 100%); /* FF3.6+ */
+        background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#ffffff), color-stop(100%,#e2eff9)); /* Chrome,Safari4+ */
+        background: -webkit-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Chrome10+,Safari5.1+ */
+        background: -o-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Opera 11.10+ */
+        background: -ms-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* IE10+ */
+        background: linear-gradient(to bottom,  #ffffff 0%,#e2eff9 100%); /* W3C */
+        filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ffffff', endColorstr='#e2eff9',GradientType=0 ); /* IE6-8 */
+        
+    }
+    
+    #TopBar_left {
+        line-height: 14px;
+        position: absolute;
+        padding-top: 30px;
+        padding-right: 30px;
+        padding-left: 30px;
+        text-align: left;
+        font: 13px/20px Arial, Helvetica, sans-serif;
+        font-weight: bold;
+        font-size: 20px;
+        color: #333;
+    }
+    
+    #TopBar_right {
+        line-height: 12px;
+        float: right;
+        padding-top: 10px;
+        padding-right: 30px;
+        text-align: left;
+    }
+    
+
+    @media print {
+        #BreadCrumbs, #Download {
+            display: none;
+        }
+    }
+    
+     
+    @media print {
+        #TopBar_right {
+            display: none;
+        }
+    }
+    #TopBar_right a {
+        font-size: 10px;
+        margin: 3px;
+        padding: 0;
+    }
+ 
+    #BreadCrumbs {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+        float: right;
+    }
+    
+    #BreadCrumbs a {
+        color:#09569d;
+    }
+    
+    #BreadCrumbs a:visited, #BreadCrumbs a:link {
+        text-decoration: none;
+    }
+    
+    #BreadCrumbs a:hover, #BreadCrumbs a:active {
+        text-decoration: underline;
+    }
+    
+    #PageTitle {
+        margin: 0 5px 0.5em 0;
+        color: #F90000;
+    }
+    
+    #PageContent{
+        margin: 0 5px 0 20px;
+    }
+    
+    .LeftBar_shown {
+        width: 13em;
+        float: left;
+    }
+    
+    @media print {
+        .LeftBar_shown {
+            display: none;
+        }
+    }
+    
+    .LeftBar_hidden {
+        display: none;
+    }
+    
+    #Footer {
+        padding-top: 10px;
+        padding-left: 10px;
+        margin-right: 10px;       
+    }
+    
+    .footertext {
+        font-size: 10px;
+        font-family: sans-serif; 
+        margin-top: 1px;
+    }
+
+    .NavBit  {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+    }
+    
+    @media print {
+        .NavBit {
+            display: none;
+        }
+    }
+    
+    #TagNotes {
+        text-align: right;        
+    }
+    
+    @media print {
+        #TagNotes a:visited, #TagNotes a:link {
+            color: #35556B;
+            text-decoration: none;
+        }
+    }
+    
+    #Contents a, .NavBit a, #TagNotes a {
+        color:#09569d;
+    }
+    
+    #TagNotes a:visited, #TagNotes a:link,
+    #Contents a:visited, #Contents a:link,
+    .NavBit a:visited, .NavBit a:link {
+        text-decoration: none;
+    }
+    
+    #TagNotes a:hover, #TagNotes a:active,   
+    #Contents a:hover, #Contents a:active,   
+    .NavBit a:hover, .NavBit a:active {  
+        text-decoration: underline;
+    }
+    
+    #Contents {
+        float: left;
+        font-family: sans-serif; 
+    }
+    @media print {
+        #Contents {
+            display: none;
+        }
+    }
+    @media screen {
+        div.PrintHeaders {
+            display: none;
+        }
+    }
+    .linkLESSON, .nolinkLESSON {
+        margin-left: 0.5em;
+        text-indent: -0.5em;
+    }
+    .linkAHEAD, .nolinkAHEAD, .linkQUESTIONS, .nolinkQUESTIONS   {
+        margin-left: 1.5em; 
+        text-indent: -0.5em
+    }
+    .linkBHEAD, .nolinkBHEAD   {
+        margin-left: 2.5em;
+        text-indent: -0.5em
+    }
+    .linkCHEAD, .nolinkCHEAD   {
+        margin-left: 3.5em;
+        text-indent: -0.5em
+    }
+    .nolinkLESSON, .nolinkAHEAD, .nolinkBHEAD, .nolinkCHEAD,
+    .nolinkQUESTIONS {
+        font-weight: bold;
+        color: #333;
+		
+		
+    }
+    .MainFlow_indented {
+        margin-right: 10px;
+        margin-left: 15em;
+        margin-bottom: 2em;
+
+    }
+    .MainFlow_wide {
+	
+        margin-right: 10px;
+        margin-left: 10px;
+        margin-bottom: 2em;
+
+    }
+    @media print {
+        .MainFlow_indented, .MainFlow_wide {
+            padding-top: 0;
+            margin-top: 10px;
+            margin-right: 10px;
+            margin-left: 0;
+        }
+    }
+    h1, h2, h3, h4, h5 {
+        color: #333;
+        
+    }
+
+    h1 {
+        font-weight: bold;
+        font-size: 20px;
+    }
+
+    h2 {
+        font-weight: bold;
+        font-size: 17px;
+    }
+
+    h3 {
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    h4 {
+        font-size: 15px;
+    }
+
+    h5 {
+        font-size: 12px;
+    }
+
+
+    #ToggleLeft {
+        display: none;
+    }
+    
+    .note {
+        margin: 0 30px 0px 30px;
+    }
+    
+    .codeblock {
+        margin: 0 30px 0px 30px;
+		font-size:12px;
+		font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .tocli {
+        list-style-type:none;
+    }
+
+    .betadraft {
+        color: red;
+    }
+
+</style>
+<script type="text/javascript">
+/* <![CDATA[ */
+    function leftBar() {
+        var nameq = 'tutorial_showLeftBar='
+        var cookies = document.cookie.split(';');
+        for (var i = 0; i < cookies.length; i++) {
+            var cookieString = cookies[i];
+            while (cookieString.charAt(0) == ' ') {
+                cookieString = cookieString.substring(1, cookieString.length);
+            }
+            if (cookieString.indexOf(nameq) == 0) {
+                cookieValue =  cookieString.substring(nameq.length,
+                        cookieString.length);
+                return cookieValue == 'yes';
+            }
+        }
+        return true;
+    }
+
+    function showLeft(b) {
+        var contents = document.getElementById("LeftBar");
+        var main = document.getElementById("MainFlow");
+        var toggle = document.getElementById("ToggleLeft");
+        if (b) {
+            contents.className = "LeftBar_shown";
+            main.className = "MainFlow_indented";
+            toggle.innerHTML = "Hide TOC";
+            document.cookie = 'tutorial_showLeftBar=yes; path=/';
+        } else {
+            contents.className = "LeftBar_hidden";
+            main.className = "MainFlow_wide";
+            toggle.innerHTML = "Show the TOC";
+            document.cookie = 'tutorial_showLeftBar=no; path=/';
+        }
+    }
+
+    function toggleLeft() {
+        showLeft(document.getElementById("LeftBar").className ==
+                "LeftBar_hidden");
+        document.getElementById("ToggleLeft").blur();
+    }
+
+    function load() {
+        showLeft(leftBar());
+        document.getElementById("ToggleLeft").style.display="inline";
+    }
+
+    function showCode(displayCodePage, codePath) {
+        var codePathEls = codePath.split("/");
+        var currDocPathEls = location.href.split("/");
+        //alert ("codePathEls = " + codePathEls + "\n" + "currDocPathEls = " + currDocPathEls);
+        currDocPathEls.pop(); // remove file name at the end
+        while (codePathEls.length > 0) {
+            if (codePathEls[0] == "..") {
+                codePathEls.shift();
+                currDocPathEls.pop();
+            } else {
+                break;
+            }
+        }
+        var fullCodePath = currDocPathEls.join("/") + "/" + codePathEls.join("/");
+        //alert ("fullCodePath = " + fullCodePath );
+        if (codePath.indexOf(".java") != -1 || codePath.indexOf(".jnlp") != -1) {
+            window.location.href = displayCodePage + "?code=" + encodeURI(fullCodePath);
+        } else {
+            window.location.href = fullCodePath;
+        }
+    }
+/* ]]> */    
+</script>
+
+
+    </head>
+<body onload="load()">
+    <noscript>
+        A browser with JavaScript enabled is required for this page to operate properly.
+    </noscript>
+        <!-- header -->
+    <div class="header-container">
+        <div class="bookwrapper clearfix">       
+            <div id="brandProdName">
+                <div id="logocover"></div>
+                <div id="productName">Documentation</div>
+            </div> 
+            <br class="clearfloat"/>
+        </div>
+    </div>
+    
+    <div id="TopBar">
+        <div id="TopBar_tr">
+            <div id="TopBar_tl">
+                <div id="TopBar_br"> <div id="TopBar_bl"> 
+                    <div id="TopBar_left">Java™ 教程</div>
+                        <div id="TopBar_right"><!--
+                            <a href="URL" target="_blank">外部链接</a><br/>
+                            -->
+<script type="text/javascript">function search() { var sform = document.getElementById("searchForm"); var srchelem = document.getElementById("searchField"); var srchelemreal = document.getElementById("keywordreal"); var srchval = srchelem.value; if (srchval.length == 0) { return false; } srchelemreal.value = srchval; sform.action = "http://docs.oracle.com/apps/search/search.jsp"; sform.method = "get"; sform.target = "_blank"; sform.submit(); }</script><form id="searchForm" onsubmit="return search()"><input name="category" type="hidden" value="java"/><input name="product" type="hidden" value="e25407-01"/><input id="keywordreal" name="q" type="hidden" value=""/><label for="searchField"><input id="searchField" onclick="this.value='';" size="30" type="text"/></label><input type="submit" value="搜索"/></form>
+<a href="javascript:toggleLeft()" id="ToggleLeft">隐藏目录</a></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="LeftBar_shown" id="LeftBar">
+        <div id="Contents">
+            <div class="linkLESSON"><a href="index.html">JDBC 基础</a></div>
+<div class="linkAHEAD"><a href="gettingstarted.html">入门指南</a></div>
+<div class="linkAHEAD"><a href="processingsqlstatements.html">使用 JDBC 处理 SQL 语句</a></div>
+<div class="linkAHEAD"><a href="connecting.html">建立连接</a></div>
+<div class="linkAHEAD"><a href="sqldatasources.html">使用 DataSource 对象连接</a></div>
+<div class="linkAHEAD"><a href="sqlexception.html">处理 SQLException</a></div>
+<div class="linkAHEAD"><a href="tables.html">设置表格</a></div>
+<div class="linkAHEAD"><a href="retrieving.html">从结果集中检索和修改值</a></div>
+<div class="linkAHEAD"><a href="prepared.html">使用预处理语句</a></div>
+<div class="linkAHEAD"><a href="transactions.html">使用事务</a></div>
+<div class="linkAHEAD"><a href="rowset.html">使用 RowSet 对象</a></div>
+<div class="linkAHEAD"><a href="jdbcrowset.html">使用 JdbcRowSet 对象</a></div>
+<div class="linkAHEAD"><a href="cachedrowset.html">使用 CachedRowSet 对象</a></div>
+<div class="linkAHEAD"><a href="joinrowset.html">使用 JoinRowSet 对象</a></div>
+<div class="linkAHEAD"><a href="filteredrowset.html">使用 FilteredRowSet 对象</a></div>
+<div class="linkAHEAD"><a href="webrowset.html">使用 WebRowSet 对象</a></div>
+<div class="linkAHEAD"><a href="sqltypes.html">使用高级数据类型</a></div>
+<div class="linkAHEAD"><a href="blob.html">使用大对象</a></div>
+<div class="linkAHEAD"><a href="sqlxml.html">使用 SQLXML 对象</a></div>
+<div class="linkAHEAD"><a href="array.html">使用数组对象</a></div>
+<div class="linkAHEAD"><a href="distinct.html">使用 DISTINCT 数据类型</a></div>
+<div class="linkAHEAD"><a href="sqlstructured.html">使用结构化对象</a></div>
+<div class="nolinkAHEAD">使用自定义类型映射</div>
+<div class="linkAHEAD"><a href="sqldatalink.html">使用 Datalink 对象</a></div>
+<div class="linkAHEAD"><a href="sqlrowid.html">使用 RowId 对象</a></div>
+<div class="linkAHEAD"><a href="storedprocedures.html">使用存储过程</a></div>
+<div class="linkAHEAD"><a href="jdbcswing.html">使用 JDBC 与 GUI API</a></div>
+</div>
+    </div>
+    <div class="MainFlow_indented" id="MainFlow">
+    <div class="PrintHeaders"><b>路径：</b> JDBC 数据库访问  
+        <br/><b>课程：</b> JDBC 基础</div>
+            <div id="BreadCrumbs"><a href="../../index.html" target="_top">首页</a>
+                &gt;
+                <a href="../index.html" target="_top">JDBC 数据库访问</a>
+                &gt;
+                <a href="index.html" target="_top">JDBC 基础</a></div>
+            <div class="NavBit">
+                <a href="sqlstructured.html" target="_top">« Previous</a> • <a href="../TOC.html" target="_top">Trail</a> • <a href="sqldatalink.html" target="_top">Next »</a>
+            </div>
+            <div class="Banner"><p style="background-color: rgb(247, 248, 249); border-width: 1px; padding: 10px; font-style: italic; border-style: solid; border-color: rgb(64, 74, 91);">Java 教程是为 JDK 8 编写的。本页面中描述的示例和实践未利用后续版本引入的改进，可能使用了现已不可用的技术。<br/>有关 Java SE 9 及后续版本中更新的语言特性的摘要，请参见<a href="https://docs.oracle.com/pls/topic/lookup?ctx=en/java/javase&amp;id=java_language_changes">Java 语言变更</a>。<br/>有关所有 JDK 版本的新功能、增强功能以及已移除或已弃用选项的信息，请参见<a href="https://www.oracle.com/technetwork/java/javase/jdk-relnotes-index-2162236.html">JDK 发行说明</a>。</p></div>
+            <div id="PageTitle"><h1>使用自定义类型映射</h1></div>
+            <div id="PageContent">
+
+<!-- <h3>Using Custom Mapping</h3> -->
+<p><strong>注意</strong>：MySQL 当前不支持用户定义的类型。MySQL 和 Java DB 当前不支持结构化类型，或 <code>DISTINCT</code> SQL 数据类型。没有可用的 JDBC 教程示例来演示本节所述的功能。</p>
+<p>随着业务蓬勃发展，The Coffee Break 的老板正不断开设新门店并对数据库进行修改。老板决定为结构化类型 <code>ADDRESS</code> 使用自定义映射。这使得老板能够对映射 <code>ADDRESS</code> 类型的 Java 类进行修改。该 Java 类将为 <code>ADDRESS</code> 的每个属性设置一个字段。类名及其字段名可以是任何有效的 Java 标识符。</p>
+<p>以下主题已涵盖：</p>
+<ul>
+<li><a href="#implementing_sqldata">实现 SQLData</a></li>
+<li><a href="#using_connection_type_map">使用 Connection 的类型映射</a></li>
+<li><a href="#using_your_own_type_map">使用您自己的类型映射</a></li>
+</ul>
+<!-- ****************************************************** -->
+<h2><a id="implementing_sqldata" name="implementing_sqldata">实现 SQLData</a></h2>
+<p>自定义映射所需的首要步骤是创建一个实现 <code>SQLData</code> 接口的类。</p>
+<p>结构类型 <code>ADDRESS</code> 的 SQL 定义如下：</p>
+<div class="codeblock"><pre>
+  CREATE TYPE ADDRESS
+  (
+    NUM INTEGER,
+    STREET VARCHAR(40),
+    CITY VARCHAR(40),
+    STATE CHAR(2),
+    ZIP CHAR(5)
+  );
+
+</pre></div>
+<p>实现 <code>SQLData</code> 接口的类，用于自定义映射 <code>ADDRESS</code> 类型，可能如下所示：</p>
+<div class="codeblock"><pre>public class Address implements SQLData {
+    public int num;
+    public String street;
+    public String city;
+    public String state;
+    public String zip;
+    private String sql_type;
+    
+    public String getSQLTypeName() {
+        return sql_type;
+    }
+
+    public void readSQL(SQLInput stream, String type)
+        throws SQLException {
+        sql_type = type;
+        num = stream.readInt();
+        street = stream.readString();
+        city = stream.readString();
+        state = stream.readString();
+        zip = stream.readString();
+    }
+
+    public void writeSQL(SQLOutput stream)
+        throws SQLException {
+        stream.writeInt(num);
+        stream.writeString(street);
+        stream.writeString(city);
+        stream.writeString(state);
+        stream.writeString(zip);
+    }
+}
+</pre></div>
+<!-- ****************************************************** -->
+<h2><a id="using_connection_type_map" name="using_connection_type_map">使用 Connection 的类型映射</a></h2>
+<p>编写一个实现 <code>SQLData</code> 接口的类后，设置自定义映射所需的唯一其他操作就是在类型映射中添加一条记录。对于本例来说，这意味着输入 <code>ADDRESS</code> 类型的完全限定 SQL 名称以及 <code>Address</code> 类的 <code>Class</code> 对象。类型映射是 <code>java.util.Map</code> 接口的一个实例，每个新创建的连接都会关联一个这样的映射，因此可以使用该映射。假设 <code>con</code> 是当前活动的连接，以下代码片段将为 UDT <code>ADDRESS</code> 向与 <code>con</code> 关联的类型映射中添加一条记录。</p>
+<div class="codeblock"><pre>java.util.Map map = con.getTypeMap();
+map.put("SchemaName.ADDRESS", Class.forName("Address"));
+con.setTypeMap(map);
+</pre></div>
+<p>每次你调用 <code>getObject</code> 方法来获取 <code>ADDRESS</code> 类型的实例时，驱动程序会检查与连接关联的类型映射并发现其中包含 <code>ADDRESS</code> 的条目。驱动程序将记录 <code>Address</code> 类的 <code>Class</code> 对象，创建该类的一个实例，并在后台执行许多其他操作以实现 <code>ADDRESS</code> 到 <code>Address</code> 的映射。你只需生成用于映射的类，然后在类型映射中添加一条目，让驱动程序知道存在自定义映射即可。其余所有工作都由驱动程序完成。</p>
+<p>对于具有自定义映射的结构化类型，情况类似。当你调用 <code>setObject</code> 方法时，驱动程序会检查要设置的值是否为实现了 <code>SQLData</code> 接口的类的实例。如果是（即存在自定义映射），驱动程序将使用自定义映射在将其返回到数据库之前将该值转换为其对应的 SQL 形式。同样，驱动程序会在后台完成自定义映射；你只需向 <code>setObject</code> 方法提供一个具有自定义映射的参数即可。本节稍后将展示一个示例。</p>
+<p>看看使用标准映射、<code>Struct</code> 对象以及自定义映射、Java 编程语言中的类之间的区别。下面的代码片段展示了映射到 <code>Struct</code> 对象的标准映射方式，当连接的类型映射中没有条目时，驱动程序会使用这种映射。</p>
+<div class="codeblock"><pre>ResultSet rs = stmt.executeQuery(
+    "SELECT LOCATION " +
+    "WHERE STORE_NO = 100003");
+rs.next();
+Struct address = (Struct)rs.getObject("LOCATION");
+</pre></div>
+<p>变量 <code>address</code> 包含以下属性值：<code>4344</code>，<code>"First_Street"</code>，<code>"Verona"</code>，<code>"CA"</code>，<code>"94545"</code>。</p>
+<p>下面的代码片段展示了当连接的类型映射中包含结构化类型 <code>ADDRESS</code> 的条目时会发生什么。请记住，列 <code>LOCATION</code> 存储的是 <code>ADDRESS</code> 类型的值。</p>
+<div class="codeblock"><pre>ResultSet rs = stmt.executeQuery(
+    "SELECT LOCATION " +
+    "WHERE STORE_NO = 100003");
+rs.next();
+Address store_3 = (Address)rs.getObject("LOCATION");
+</pre></div>
+<p>变量 <code>store_3</code> 现在是类 <code>Address</code> 的一个实例，其每个属性值都是 <code>Address</code> 类中某个字段的当前值。请注意，在将 <code>getObject</code> 方法获取的对象赋值给 <code>store_3</code> 之前，必须先将其转换为 <code>Address</code> 对象。同时请注意，<code>store_3</code> 必须是一个 <code>Address</code> 对象。</p>
+<p>将使用 <code>Struct</code> 对象的方式与使用 <code>Address</code> 类实例的方式进行比较。假设商店搬到了邻镇更好的位置因此必须更新数据库。使用自定义映射，重置 <code>store_3</code> 的字段，如以下代码片段所示：</p>
+<div class="codeblock"><pre>ResultSet rs = stmt.executeQuery(
+    "SELECT LOCATION " +
+    "WHERE STORE_NO = 100003");
+rs.next();
+Address store_3 = (Address)rs.getObject("LOCATION");
+store_3.num = 1800;
+store_3.street = "Artsy_Alley";
+store_3.city = "Arden";
+store_3.state = "CA";
+store_3.zip = "94546";
+PreparedStatement pstmt = con.prepareStatement(
+    "UPDATE STORES " +
+    "SET LOCATION = ? " +
+    "WHERE STORE_NO = 100003");
+pstmt.setObject(1, store_3);
+pstmt.executeUpdate();
+</pre></div>
+<p><code>LOCATION</code> 列中的值是 <code>ADDRESS</code> 类型的实例。驱动程序检查连接的类型映射，发现存在一个条目将 <code>ADDRESS</code> 与类 <code>Address</code> 关联，因此使用 <code>Address</code> 中指定的自定义映射。当代码调用 <code>setObject</code> 方法并将变量 <code><em>store_3</em></code> 作为第二个参数时，驱动程序检查并发现 <code><em>store_3</em></code> 代表 <code>Address</code> 类的实例，该类实现了用于结构化类型 <code>ADDRESS</code> 的接口 <code>SQLData</code>，于是再次自动使用自定义映射。</p>
+<p>如果没有为 <code>ADDRESS</code> 定义自定义映射，更新操作看起来会更像这样：</p>
+<div class="codeblock"><pre>PreparedStatement pstmt = con.prepareStatement(
+    "UPDATE STORES " +
+    "SET LOCATION.NUM = 1800, " +
+    "LOCATION.STREET = 'Artsy_Alley', " + 
+    "LOCATION.CITY = 'Arden', " +
+    "LOCATION.STATE = 'CA', " +
+    "LOCATION.ZIP = '94546' " +
+    "WHERE STORE_NO = 100003");
+pstmt.executeUpdate;
+</pre></div>
+<!-- ****************************************************** -->
+<h2><a id="using_your_own_type_map" name="using_your_own_type_map">使用您自己的类型映射</a></h2>
+<p>到目前为止，您仅使用了与连接关联的类型映射进行自定义映射。通常情况下，这正是大多数程序员所使用的唯一类型映射。然而，也可以创建一个类型映射并将其传递给某些方法，从而使驱动程序使用该类型映射而不是与连接关联的类型映射。这允许为同一个用户定义类型（UDT）设置两种不同的映射。事实上，只要每个映射都由实现 <code>SQLData</code> 接口的类和类型映射中的条目组成，就可以为同一个 UDT 设置多个自定义映射。如果您未向可接受类型映射的方法传递类型映射，驱动程序将默认使用与连接关联的类型映射。</p>
+<p>很少有情况需要使用与连接关联的类型映射以外的类型映射。例如，如果多个程序员在开发 JDBC 应用程序时将各自的组件整合在一起并使用相同的连接，就可能需要向方法提供类型映射。如果两个或更多程序员为相同的 SQL UDT 创建了自定义映射，则每个人都需要提供自己的类型映射，从而覆盖连接的类型映射。</p>
+
+
+        </div>
+        <div class="NavBit">
+            <a href="sqlstructured.html" target="_top">« Previous</a>
+            •
+            <a href="../TOC.html" target="_top">Trail</a>
+            •
+            <a href="sqldatalink.html" target="_top">Next »</a>
+        </div>
+    </div>
+    
+<hr class="clearfloat"/>
+
+<div id="Footer">
+
+<p class="footertext"><a href="https://www.oracle.com/corporate/">关于 Oracle</a> | 
+<a href="https://www.oracle.com/corporate/contact/">联系我们</a> | 
+<a href="https://www.oracle.com/legal/">法律声明</a> | 
+<a href="https://www.oracle.com/legal/terms.html">使用条款</a> | 
+<a href="https://www.oracle.com/legal/privacy/">您的隐私权益</a></p>
+
+<p class="footertext"><a href="http://www.oracle.com/pls/topic/lookup?ctx=cpyr&amp;id=en-US">
+版权所有 © 1995, 2022  Oracle 和/或其附属公司。保留所有权利。</a></p>
+       
+</div>    
+    <div class="PrintHeaders"><b>上一页：</b>使用结构化对象
+        <br/><b>下一页：</b>使用数据链接对象</div>
+
+ 
+</body></html>

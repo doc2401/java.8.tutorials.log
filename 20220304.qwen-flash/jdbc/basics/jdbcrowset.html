@@ -1,0 +1,693 @@
+<!--?xml version="1.0" encoding="utf-8"?--><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en-US" xmlns="http://www.w3.org/1999/xhtml"><head>
+        <title>使用 JdbcRowSet 对象（Java™ 教程 &gt; JDBC 数据库访问 &gt; JDBC 基础）</title>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+     <meta content="This JDBC Java tutorial describes how to use JDBC API to create, insert into, update, and query tables. You will also learn how to use simple and prepared statements, stored procedures and perform transactions" name="description"/>
+     <meta content="java programming, learn java, java sample code, jdbc, prepared statement, result set, database, sql, transaction" name="keywords"/>
+        
+<style type="text/css">
+    body {
+        margin-left:10px;
+        margin-right:10px;
+        line-height: 1.5;
+        FONT-FAMILY: Arial, Helvetica, sans-serif; 
+        font-size: 0.8em;
+    }
+    
+    a:link{text-decoration:none; color:#09569d;}
+    a:visited{text-decoration:none; color: #3a87cf;}
+    a:hover{text-decoration:underline; }
+        
+    code{
+        font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .header-container {
+        background-color: #fff;
+        border-bottom: 1px solid #C1CFDA;
+        -webkit-box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+        box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+    }
+    
+    .bookwrapper {
+        width: auto;
+        margin: auto;
+    }
+    
+    .clearfix {
+    }
+    
+    .clearfloat {
+        clear: both;
+        overflow: auto;
+        height: 0px;
+        font-size: 1px;
+        line-height: 0px;
+    }
+    
+    #brandProdName {
+        width: auto;
+        height: auto;
+    }
+    
+    #logocover {
+        display: block;
+        background: transparent url(../../images/oracle-java-logo.png) 0px 0px no-repeat;
+        height: 50px;
+        width: 229px;
+        float: left;
+    }
+    
+    #productName {
+        font-size: 16px;
+        position: relative;
+        top: 19px;
+        padding-left: 3px;
+        color: #457798;
+        white-space: nowrap;
+        width: 340px;
+    }
+
+
+    .FigureCaption   { 
+        font-family: sans-serif; 
+        text-align: center;
+    }
+    
+    #TopBar_bl {        
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_br {
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_tl {
+        margin-left: -110px;
+        margin-right: -100px;       
+		align: left;
+        height: 60px;
+    }
+    #TopBar_tr {
+        width: 100%;
+        height: 60px;
+    }
+    
+    #TopBar {
+        min-width:700px;
+        padding:25px 100px 10px;
+        margin-bottom:25px;
+        clear:both;
+        
+        border-bottom:1px solid #d2dde5;
+        border-radius: 3px;
+    
+        background:#efefef; /* Old browsers */
+        /* IE9 SVG, needs conditional override of 'filter' to 'none' */
+        background: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiA/Pgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgdmlld0JveD0iMCAwIDEgMSIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJncmFkLXVjZ2ctZ2VuZXJhdGVkIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjAlIiB5MT0iMCUiIHgyPSIwJSIgeTI9IjEwMCUiPgogICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIgc3RvcC1vcGFjaXR5PSIxIi8+CiAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNlMmVmZjkiIHN0b3Atb3BhY2l0eT0iMSIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0idXJsKCNncmFkLXVjZ2ctZ2VuZXJhdGVkKSIgLz4KPC9zdmc+);
+        background: -moz-linear-gradient(top,  #ffffff 0%, #e2eff9 100%); /* FF3.6+ */
+        background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#ffffff), color-stop(100%,#e2eff9)); /* Chrome,Safari4+ */
+        background: -webkit-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Chrome10+,Safari5.1+ */
+        background: -o-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Opera 11.10+ */
+        background: -ms-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* IE10+ */
+        background: linear-gradient(to bottom,  #ffffff 0%,#e2eff9 100%); /* W3C */
+        filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ffffff', endColorstr='#e2eff9',GradientType=0 ); /* IE6-8 */
+        
+    }
+    
+    #TopBar_left {
+        line-height: 14px;
+        position: absolute;
+        padding-top: 30px;
+        padding-right: 30px;
+        padding-left: 30px;
+        text-align: left;
+        font: 13px/20px Arial, Helvetica, sans-serif;
+        font-weight: bold;
+        font-size: 20px;
+        color: #333;
+    }
+    
+    #TopBar_right {
+        line-height: 12px;
+        float: right;
+        padding-top: 10px;
+        padding-right: 30px;
+        text-align: left;
+    }
+    
+
+    @media print {
+        #BreadCrumbs, #Download {
+            display: none;
+        }
+    }
+    
+     
+    @media print {
+        #TopBar_right {
+            display: none;
+        }
+    }
+    #TopBar_right a {
+        font-size: 10px;
+        margin: 3px;
+        padding: 0;
+    }
+ 
+    #BreadCrumbs {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+        float: right;
+    }
+    
+    #BreadCrumbs a {
+        color:#09569d;
+    }
+    
+    #BreadCrumbs a:visited, #BreadCrumbs a:link {
+        text-decoration: none;
+    }
+    
+    #BreadCrumbs a:hover, #BreadCrumbs a:active {
+        text-decoration: underline;
+    }
+    
+    #PageTitle {
+        margin: 0 5px 0.5em 0;
+        color: #F90000;
+    }
+    
+    #PageContent{
+        margin: 0 5px 0 20px;
+    }
+    
+    .LeftBar_shown {
+        width: 13em;
+        float: left;
+    }
+    
+    @media print {
+        .LeftBar_shown {
+            display: none;
+        }
+    }
+    
+    .LeftBar_hidden {
+        display: none;
+    }
+    
+    #Footer {
+        padding-top: 10px;
+        padding-left: 10px;
+        margin-right: 10px;       
+    }
+    
+    .footertext {
+        font-size: 10px;
+        font-family: sans-serif; 
+        margin-top: 1px;
+    }
+
+    .NavBit  {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+    }
+    
+    @media print {
+        .NavBit {
+            display: none;
+        }
+    }
+    
+    #TagNotes {
+        text-align: right;        
+    }
+    
+    @media print {
+        #TagNotes a:visited, #TagNotes a:link {
+            color: #35556B;
+            text-decoration: none;
+        }
+    }
+    
+    #Contents a, .NavBit a, #TagNotes a {
+        color:#09569d;
+    }
+    
+    #TagNotes a:visited, #TagNotes a:link,
+    #Contents a:visited, #Contents a:link,
+    .NavBit a:visited, .NavBit a:link {
+        text-decoration: none;
+    }
+    
+    #TagNotes a:hover, #TagNotes a:active,   
+    #Contents a:hover, #Contents a:active,   
+    .NavBit a:hover, .NavBit a:active {  
+        text-decoration: underline;
+    }
+    
+    #Contents {
+        float: left;
+        font-family: sans-serif; 
+    }
+    @media print {
+        #Contents {
+            display: none;
+        }
+    }
+    @media screen {
+        div.PrintHeaders {
+            display: none;
+        }
+    }
+    .linkLESSON, .nolinkLESSON {
+        margin-left: 0.5em;
+        text-indent: -0.5em;
+    }
+    .linkAHEAD, .nolinkAHEAD, .linkQUESTIONS, .nolinkQUESTIONS   {
+        margin-left: 1.5em; 
+        text-indent: -0.5em
+    }
+    .linkBHEAD, .nolinkBHEAD   {
+        margin-left: 2.5em;
+        text-indent: -0.5em
+    }
+    .linkCHEAD, .nolinkCHEAD   {
+        margin-left: 3.5em;
+        text-indent: -0.5em
+    }
+    .nolinkLESSON, .nolinkAHEAD, .nolinkBHEAD, .nolinkCHEAD,
+    .nolinkQUESTIONS {
+        font-weight: bold;
+        color: #333;
+		
+		
+    }
+    .MainFlow_indented {
+        margin-right: 10px;
+        margin-left: 15em;
+        margin-bottom: 2em;
+
+    }
+    .MainFlow_wide {
+	
+        margin-right: 10px;
+        margin-left: 10px;
+        margin-bottom: 2em;
+
+    }
+    @media print {
+        .MainFlow_indented, .MainFlow_wide {
+            padding-top: 0;
+            margin-top: 10px;
+            margin-right: 10px;
+            margin-left: 0;
+        }
+    }
+    h1, h2, h3, h4, h5 {
+        color: #333;
+        
+    }
+
+    h1 {
+        font-weight: bold;
+        font-size: 20px;
+    }
+
+    h2 {
+        font-weight: bold;
+        font-size: 17px;
+    }
+
+    h3 {
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    h4 {
+        font-size: 15px;
+    }
+
+    h5 {
+        font-size: 12px;
+    }
+
+
+    #ToggleLeft {
+        display: none;
+    }
+    
+    .note {
+        margin: 0 30px 0px 30px;
+    }
+    
+    .codeblock {
+        margin: 0 30px 0px 30px;
+		font-size:12px;
+		font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .tocli {
+        list-style-type:none;
+    }
+
+    .betadraft {
+        color: red;
+    }
+
+</style>
+<script type="text/javascript">
+/* <![CDATA[ */
+    function leftBar() {
+        var nameq = 'tutorial_showLeftBar='
+        var cookies = document.cookie.split(';');
+        for (var i = 0; i < cookies.length; i++) {
+            var cookieString = cookies[i];
+            while (cookieString.charAt(0) == ' ') {
+                cookieString = cookieString.substring(1, cookieString.length);
+            }
+            if (cookieString.indexOf(nameq) == 0) {
+                cookieValue =  cookieString.substring(nameq.length,
+                        cookieString.length);
+                return cookieValue == 'yes';
+            }
+        }
+        return true;
+    }
+
+    function showLeft(b) {
+        var contents = document.getElementById("LeftBar");
+        var main = document.getElementById("MainFlow");
+        var toggle = document.getElementById("ToggleLeft");
+        if (b) {
+            contents.className = "LeftBar_shown";
+            main.className = "MainFlow_indented";
+            toggle.innerHTML = "Hide TOC";
+            document.cookie = 'tutorial_showLeftBar=yes; path=/';
+        } else {
+            contents.className = "LeftBar_hidden";
+            main.className = "MainFlow_wide";
+            toggle.innerHTML = "Show the TOC";
+            document.cookie = 'tutorial_showLeftBar=no; path=/';
+        }
+    }
+
+    function toggleLeft() {
+        showLeft(document.getElementById("LeftBar").className ==
+                "LeftBar_hidden");
+        document.getElementById("ToggleLeft").blur();
+    }
+
+    function load() {
+        showLeft(leftBar());
+        document.getElementById("ToggleLeft").style.display="inline";
+    }
+
+    function showCode(displayCodePage, codePath) {
+        var codePathEls = codePath.split("/");
+        var currDocPathEls = location.href.split("/");
+        //alert ("codePathEls = " + codePathEls + "\n" + "currDocPathEls = " + currDocPathEls);
+        currDocPathEls.pop(); // remove file name at the end
+        while (codePathEls.length > 0) {
+            if (codePathEls[0] == "..") {
+                codePathEls.shift();
+                currDocPathEls.pop();
+            } else {
+                break;
+            }
+        }
+        var fullCodePath = currDocPathEls.join("/") + "/" + codePathEls.join("/");
+        //alert ("fullCodePath = " + fullCodePath );
+        if (codePath.indexOf(".java") != -1 || codePath.indexOf(".jnlp") != -1) {
+            window.location.href = displayCodePage + "?code=" + encodeURI(fullCodePath);
+        } else {
+            window.location.href = fullCodePath;
+        }
+    }
+/* ]]> */    
+</script>
+
+
+    </head>
+<body onload="load()">
+    <noscript>
+        A browser with JavaScript enabled is required for this page to operate properly.
+    </noscript>
+        <!-- header -->
+    <div class="header-container">
+        <div class="bookwrapper clearfix">       
+            <div id="brandProdName">
+                <div id="logocover"></div>
+                <div id="productName">Documentation</div>
+            </div> 
+            <br class="clearfloat"/>
+        </div>
+    </div>
+    
+    <div id="TopBar">
+        <div id="TopBar_tr">
+            <div id="TopBar_tl">
+                <div id="TopBar_br"> <div id="TopBar_bl"> 
+                    <div id="TopBar_left">Java™ 教程</div>
+                        <div id="TopBar_right"><!--
+                            <a href="URL" target="_blank">外部链接</a><br/>
+                            -->
+<script type="text/javascript">function search() { var sform = document.getElementById("searchForm"); var srchelem = document.getElementById("searchField"); var srchelemreal = document.getElementById("keywordreal"); var srchval = srchelem.value; if (srchval.length == 0) { return false; } srchelemreal.value = srchval; sform.action = "http://docs.oracle.com/apps/search/search.jsp"; sform.method = "get"; sform.target = "_blank"; sform.submit(); }</script><form id="searchForm" onsubmit="return search()"><input name="category" type="hidden" value="java"/><input name="product" type="hidden" value="e25407-01"/><input id="keywordreal" name="q" type="hidden" value=""/><label for="searchField"><input id="searchField" onclick="this.value='';" size="30" type="text"/></label><input type="submit" value="搜索"/></form>
+<a href="javascript:toggleLeft()" id="ToggleLeft">隐藏目录</a></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="LeftBar_shown" id="LeftBar">
+        <div id="Contents">
+            <div class="linkLESSON"><a href="index.html">JDBC 基础</a></div>
+<div class="linkAHEAD"><a href="gettingstarted.html">入门指南</a></div>
+<div class="linkAHEAD"><a href="processingsqlstatements.html">使用 JDBC 处理 SQL 语句</a></div>
+<div class="linkAHEAD"><a href="connecting.html">建立连接</a></div>
+<div class="linkAHEAD"><a href="sqldatasources.html">使用 DataSource 对象连接</a></div>
+<div class="linkAHEAD"><a href="sqlexception.html">处理 SQLException</a></div>
+<div class="linkAHEAD"><a href="tables.html">设置表格</a></div>
+<div class="linkAHEAD"><a href="retrieving.html">从结果集中检索和修改值</a></div>
+<div class="linkAHEAD"><a href="prepared.html">使用预处理语句</a></div>
+<div class="linkAHEAD"><a href="transactions.html">使用事务</a></div>
+<div class="linkAHEAD"><a href="rowset.html">使用 RowSet 对象</a></div>
+<div class="nolinkAHEAD">使用 JdbcRowSet 对象</div>
+<div class="linkAHEAD"><a href="cachedrowset.html">使用 CachedRowSet 对象</a></div>
+<div class="linkAHEAD"><a href="joinrowset.html">使用 JoinRowSet 对象</a></div>
+<div class="linkAHEAD"><a href="filteredrowset.html">使用 FilteredRowSet 对象</a></div>
+<div class="linkAHEAD"><a href="webrowset.html">使用 WebRowSet 对象</a></div>
+<div class="linkAHEAD"><a href="sqltypes.html">使用高级数据类型</a></div>
+<div class="linkAHEAD"><a href="blob.html">使用大对象</a></div>
+<div class="linkAHEAD"><a href="sqlxml.html">使用 SQLXML 对象</a></div>
+<div class="linkAHEAD"><a href="array.html">使用数组对象</a></div>
+<div class="linkAHEAD"><a href="distinct.html">使用 DISTINCT 数据类型</a></div>
+<div class="linkAHEAD"><a href="sqlstructured.html">使用结构化对象</a></div>
+<div class="linkAHEAD"><a href="sqlcustommapping.html">使用自定义类型映射</a></div>
+<div class="linkAHEAD"><a href="sqldatalink.html">使用 Datalink 对象</a></div>
+<div class="linkAHEAD"><a href="sqlrowid.html">使用 RowId 对象</a></div>
+<div class="linkAHEAD"><a href="storedprocedures.html">使用存储过程</a></div>
+<div class="linkAHEAD"><a href="jdbcswing.html">使用 JDBC 与 GUI API</a></div>
+</div>
+    </div>
+    <div class="MainFlow_indented" id="MainFlow">
+    <div class="PrintHeaders"><b>路径：</b> JDBC 数据库访问  
+        <br/><b>课程：</b> JDBC 基础</div>
+            <div id="BreadCrumbs"><a href="../../index.html" target="_top">首页</a>
+                &gt;
+                <a href="../index.html" target="_top">JDBC 数据库访问</a>
+                &gt;
+                <a href="index.html" target="_top">JDBC 基础</a></div>
+            <div class="NavBit">
+                <a href="rowset.html" target="_top">« Previous</a> • <a href="../TOC.html" target="_top">Trail</a> • <a href="cachedrowset.html" target="_top">Next »</a>
+            </div>
+            <div class="Banner"><p style="background-color: rgb(247, 248, 249); border-width: 1px; padding: 10px; font-style: italic; border-style: solid; border-color: rgb(64, 74, 91);">Java 教程是为 JDK 8 编写的。本页面中描述的示例和实践未利用后续版本引入的改进，可能使用了现已不可用的技术。<br/>有关 Java SE 9 及后续版本中更新的语言特性的摘要，请参见<a href="https://docs.oracle.com/pls/topic/lookup?ctx=en/java/javase&amp;id=java_language_changes">Java 语言变更</a>。<br/>有关所有 JDK 版本的新功能、改进以及已移除或已弃用选项的信息，请参见<a href="https://www.oracle.com/technetwork/java/javase/jdk-relnotes-index-2162236.html">JDK 版本说明</a>。</p></div>
+            <div id="PageTitle"><h1>使用 JdbcRowSet 对象</h1></div>
+            <div id="PageContent">
+
+<p>一个 <code>JdbcRowSet</code> 对象是一个增强的 <code>ResultSet</code> 对象。它与 <code>ResultSet</code> 对象一样，保持与数据源的连接。主要区别在于，它具有一组属性和监听器通知机制，使其成为一个 JavaBeans 组件。</p>
+<p><code>JdbcRowSet</code> 对象的一个主要用途是，使 <code>ResultSet</code> 对象具备可滚动和可更新的特性，即使它本身不具备这些功能。</p>
+<p>本节涵盖以下主题：</p>
+<ul>
+<li><a href="#creating-jdbcrowset-object">创建 JdbcRowSet 对象</a></li>
+<li><a href="#default-jdbcrowset-objects">默认的 JdbcRowSet 对象</a></li>
+<li><a href="#setting-properties">设置属性</a></li>
+<li><a href="#using-jdbcrowset-object">使用 JdbcRowSet 对象</a></li>
+<li><a href="#code-sample">代码示例</a></li>
+</ul>
+<!-- ********************************************************** -->
+<h2><a id="creating-jdbcrowset-object" name="creating-jdbcrowset-object">创建 JdbcRowSet 对象</a></h2>
+<p>通过使用从 <code>RowSetProvider</code> 类创建的 <code>RowSetFactory</code> 实例来创建一个 <code>JdbcRowSet</code> 对象。以下示例来自
+<a class="SourceLink" href="examples/JDBCTutorial/src/com/oracle/tutorial/jdbc/JdbcRowSetSample.java" onclick="showCode('../../displayCode.html', 'examples/JDBCTutorial/src/com/oracle/tutorial/jdbc/JdbcRowSetSample.java'); return false;" target="_blank"><code>JdbcRowSetSample.java</code></a>：</p>
+
+<div class="codeblock"><pre>    RowSetFactory factory = RowSetProvider.newFactory();
+
+    try (JdbcRowSet jdbcRs = factory.createJdbcRowSet()) {
+      jdbcRs.setUrl(this.settings.urlString);
+      jdbcRs.setUsername(this.settings.userName);
+      jdbcRs.setPassword(this.settings.password);
+      jdbcRs.setCommand("select * from COFFEES");
+      jdbcRs.execute();
+      // ...
+</pre></div>
+
+<p><code>RowSetFactory</code> 接口包含用于创建不同类型的 <code>RowSet</code> 实现的方法：</p>
+<ul>
+<li><code>createCachedRowSet</code></li>
+<li><code>createFilteredRowSet</code></li>
+<li><code>createJdbcRowSet</code></li>
+<li><code>createJoinRowSet</code></li>
+<li><code>createWebRowSet</code></li>
+</ul>
+<!-- ********************************************************** -->
+
+<h2><a id="default-jdbcrowset-objects" name="default-jdbcrowset-objects">默认的 JdbcRowSet 对象</a></h2>
+
+<p>当你使用 <code>RowSetFactory</code> 的实例创建一个 <code>JdbcRowSet</code> 对象时，新创建的 <code>JdbcRowSet</code> 对象将具有以下属性：</p>
+
+<ul>
+<li><code>type</code>: <code>ResultSet.TYPE_SCROLL_INSENSITIVE</code>（具有可滚动的光标）</li>
+<li><code>concurrency</code>: <code>ResultSet.CONCUR_UPDATABLE</code>（可更新）</li>
+<li><code>escapeProcessing</code>: <code>true</code>（驱动程序将执行转义处理；当启用转义处理时，驱动程序会扫描任何转义语法并将其转换为特定数据库所理解的代码）</li>
+<li><code>maxRows</code>: <code>0</code>（行数无限制）</li>
+<li><code>maxFieldSize</code>: <code>0</code>（列值的字节数没有限制；仅适用于存储<code>BINARY</code>, <code>VARBINARY</code>, <code>LONGVARBINARY</code>, <code>CHAR</code>, <code>VARCHAR</code>, and <code>LONGVARCHAR</code> values)</li>
+<li><code>queryTimeout</code>: <code>0</code>（查询执行时间没有限制）</li>
+<li><code>showDeleted</code>: <code>false</code>（已删除的行不可见）</li>
+<li><code>transactionIsolation</code>: <code>Connection.TRANSACTION_READ_COMMITTED</code>（仅读取已提交的数据）</li>
+<li><code>typeMap</code>: <code>null</code>（与一个相关的类型映射<code>Connection</code>此使用的对象<code>RowSet</code>对象是<code>null</code>)</li>
+</ul>
+
+<p>从这个列表中你必须记住的主要一点是，<code>JdbcRowSet</code> 和所有其他 <code>RowSet</code> 对象默认都是可滚动且可更新的，除非你为这些属性设置了其他值。</p>
+<!-- ********************************************************** -->
+<h2><a id="setting-properties" name="setting-properties">设置属性</a></h2>
+
+<p><a href="#default-jdbcrowset-objects">默认 JdbcRowSet 对象</a> 部分列出了创建新的 <code>JdbcRowSet</code> 对象时默认设置的属性。如果您使用默认构造函数，则必须在将数据填充到新的 <code>JdbcRowSet</code> 对象之前设置一些额外的属性。</p>
+
+<p>为了获取其数据，<code>JdbcRowSet</code> 对象首先需要连接到数据库。以下四个属性保存了用于建立数据库连接的信息。</p>
+
+<ul>
+<li><code>username</code>: 用户为获得访问权限而提供给数据库的名称</li>
+<li><code>password</code>: 用户的数据库密码</li>
+<li><code>url</code>: 用户想要连接的数据库的 JDBC URL</li>
+<li><code>datasourceName</code>: 用于检索的名称<code>DataSource</code>已注册到 JNDI 命名服务的对象</li>
+</ul>
+
+<p>您设置哪些属性取决于您将如何建立连接。推荐的方式是使用 <code>DataSource</code> 对象，但您可能无法将 <code>DataSource</code> 对象注册到 JNDI 命名服务中，这通常由系统管理员完成。因此，所有代码示例均使用 <code>DriverManager</code> 机制来获取连接，此时您使用的是 <code>url</code> 属性而非 <code>datasourceName</code> 属性。</p>
+
+<p>您必须设置的另一个属性是 <code>command</code> 属性。此属性是确定 <code>JdbcRowSet</code> 对象将包含哪些数据的查询。例如，以下代码行使用一个查询来设置 <code>command</code> 属性，该查询生成一个包含表 <code>COFFEES</code> 中所有数据的 <code>ResultSet</code> 对象：</p>
+
+<div class="codeblock"><pre>jdbcRs.setCommand("select * from COFFEES");
+</pre></div>
+
+<p>设置好 <code>command</code> 属性以及建立连接所需的属性后，您就可以通过调用 <code>execute</code> 方法来填充 <code>jdbcRs</code> 对象中的数据了。</p>
+
+<div class="codeblock"><pre>jdbcRs.execute();
+</pre></div>
+
+<p><code>execute</code> 方法在后台为您完成许多事情：</p>
+<ul>
+<li>使用您分配给的值建立与数据库的连接<code>url</code>, <code>username</code>, and <code>password</code> properties.</li>
+<li>它执行您在中设置的查询<code>command</code> property.</li>
+<li>它从结果中读取数据<code>ResultSet</code>对象转为<code>jdbcRs</code> object.</li>
+</ul>
+<!-- ********************************************************** -->
+
+<h2><a id="using-jdbcrowset-object" name="using-jdbcrowset-object">使用 JdbcRowSet 对象</a></h2>
+<p>您更新、插入和删除 <code>JdbcRowSet</code> 对象中的一行数据的方式，与更新、插入和删除可更新的 <code>ResultSet</code> 对象中的一行数据的方式相同。同样地，您导航 <code>JdbcRowSet</code> 对象的方式也与导航可滚动的 <code>ResultSet</code> 对象的方式相同。</p>
+<p>咖啡时光连锁咖啡馆收购了另一家咖啡馆连锁品牌，现在拥有了一个不支持结果集滚动或更新的旧数据库。换句话说，该旧数据库生成的任何 <code>ResultSet</code> 对象都不具备可滚动的游标，其中的数据也无法修改。然而，通过创建一个由 <code>ResultSet</code> 对象数据填充的 <code>JdbcRowSet</code> 对象，你实际上可以使 <code>ResultSet</code> 对象具备可滚动和可更新的功能。</p>
+<p>如前所述，<code>JdbcRowSet</code> 对象默认是可滚动且可更新的。由于其内容与 <code>ResultSet</code> 对象中的内容完全相同，对 <code>JdbcRowSet</code> 对象的操作等同于直接对 <code>ResultSet</code> 对象本身进行操作。并且由于 <code>JdbcRowSet</code> 对象与数据库保持持续连接，它对其自身数据所做的更改也会反映到数据库中的数据上。</p>
+<p>本节涵盖以下主题：</p>
+<ul>
+<li><a href="#navigating-jdbcrowset-object">导航 JdbcRowSet 对象</a></li>
+<li><a href="#updating-column-value">更新列值</a></li>
+<li><a href="#inserting-row">插入行</a></li>
+<li><a href="#deleting-row">删除行</a></li>
+</ul>
+<!-- ********************************************************** -->
+<h3><a id="navigating-jdbcrowset-object" name="navigating-jdbcrowset-object">导航 JdbcRowSet 对象</a></h3>
+<p>一个不可滚动的 <code>ResultSet</code> 对象只能使用 <code>next</code> 方法向前移动其游标，并且只能从第一行移动到最后一行。然而，默认的 <code>JdbcRowSet</code> 对象可以使用 <code>ResultSet</code> 接口中定义的所有游标移动方法。</p>
+<p>一个 <code>JdbcRowSet</code> 对象可以调用 <code>next</code> 方法，也可以调用任何其他 <code>ResultSet</code> 光标移动方法。例如，以下代码行将光标移动到 <code>jdbcRs</code> 对象的第四行，然后再返回到第三行：</p>
+<div class="codeblock"><pre>jdbcRs.absolute(4);
+jdbcRs.previous();
+</pre></div>
+<p>方法 <code>previous</code> 与方法 <code>next</code> 类似，都可以在 <code>while</code> 循环中使用来按顺序遍历所有行。不同之处在于，您必须将游标移动到最后一行之后的位置，然后 <code>previous</code> 会将游标向开头移动。</p>
+<!-- ********************************************************** -->
+<h3><a id="updating-column-value" name="updating-column-value">更新列值</a></h3>
+<p>您更新 <code>JdbcRowSet</code> 对象中的数据的方式与更新 <code>ResultSet</code> 对象中的数据的方式相同。</p>
+<p>假设咖啡休息室的老板想要提高意式浓缩咖啡每磅的价格。如果老板知道意式浓缩咖啡位于 <code>jdbcRs</code> 对象的第三行，那么执行此操作的代码可能如下所示：</p>
+<div class="codeblock"><pre>jdbcRs.absolute(3);
+jdbcRs.updateFloat("PRICE", 10.99f);
+jdbcRs.updateRow();
+</pre></div>
+<p>该代码将光标移动到第三行并将列 <code>PRICE</code> 的值更改为 10.99，然后使用新价格更新数据库。</p>
+<p>调用方法 <code>updateRow</code> 会更新数据库，因为 <code>jdbcRs</code> 保持了与数据库的连接。对于断开连接的 <code>RowSet</code> 对象，情况则不同。</p>
+<!-- ********************************************************** -->
+<h3><a id="inserting-row" name="inserting-row">插入行</a></h3>
+<p>如果 Coffee Break 连锁店的店主想要增加一种或多种咖啡供销售，他需要为每种新咖啡向 <code>COFFEES</code> 表添加一行，如 <code>JdbcRowSetSample.java</code> 中以下代码片段所示。请注意，由于 <code>jdbcRs</code> 对象始终与数据库保持连接，因此向 <code>JdbcRowSet</code> 对象插入一行与向 <code>ResultSet</code> 对象插入一行相同：你将光标移动到插入行，使用适当的更新方法为每一列设置值，然后调用 <code>insertRow</code> 方法：</p>
+<div class="codeblock"><pre>jdbcRs.moveToInsertRow();
+jdbcRs.updateString("COF_NAME", "HouseBlend");
+jdbcRs.updateInt("SUP_ID", 49);
+jdbcRs.updateFloat("PRICE", 7.99f);
+jdbcRs.updateInt("SALES", 0);
+jdbcRs.updateInt("TOTAL", 0);
+jdbcRs.insertRow();
+
+jdbcRs.moveToInsertRow();
+jdbcRs.updateString("COF_NAME", "HouseDecaf");
+jdbcRs.updateInt("SUP_ID", 49);
+jdbcRs.updateFloat("PRICE", 8.99f);
+jdbcRs.updateInt("SALES", 0);
+jdbcRs.updateInt("TOTAL", 0);
+jdbcRs.insertRow();
+</pre></div>
+<p>调用方法 <code>insertRow</code> 时，新行会被插入到 <code>jdbcRs</code> 对象中，同时也被插入到数据库中。前面的代码片段执行此过程两次，因此有两个新行被插入到 <code>jdbcRs</code> 对象和数据库中。</p>
+<!-- ********************************************************** -->
+<h3><a id="deleting-row" name="deleting-row">删除行</a></h3>
+<p>正如更新数据和插入新行一样，删除一行对于 <code>JdbcRowSet</code> 对象与 <code>ResultSet</code> 对象也是一样的。所有者希望停止销售法式烘焙的脱咖啡因咖啡，这正是 <code>jdbcRs</code> 对象中的最后一行。在下面的代码行中，第一行将光标移动到最后一行，第二行从 <code>jdbcRs</code> 对象和数据库中删除最后一行：</p>
+<div class="codeblock"><pre>jdbcRs.last();
+jdbcRs.deleteRow();
+</pre></div>
+<!-- ********************************************************** -->
+<h2><a id="code-sample" name="code-sample">代码示例</a></h2>
+<p>该示例
+<a class="SourceLink" href="examples/JDBCTutorial/src/com/oracle/tutorial/jdbc/JdbcRowSetSample.java" onclick="showCode('../../displayCode.html', 'examples/JDBCTutorial/src/com/oracle/tutorial/jdbc/JdbcRowSetSample.java'); return false;" target="_blank"><code>JdbcRowSetSample.java</code></a> 执行以下操作：</p>
+<ul>
+<li>创建一个新<code>JdbcRowSet</code>使用以下内容初始化的对象<code>ResultSet</code>由查询执行生成的、检索出所有行的对象<code>COFFEES</code> table</li>
+<li>将光标移动到第三行<code>COFFEES</code>表格并更新<code>PRICE</code>该行中的列</li>
+<li>插入两行新数据，其中一行用于<code>HouseBlend</code>以及一个用于<code>HouseDecaf</code></li>
+<li>将光标移动到最后一行并将其删除</li>
+</ul>
+
+
+        </div>
+        <div class="NavBit">
+            <a href="rowset.html" target="_top">« Previous</a>
+            •
+            <a href="../TOC.html" target="_top">Trail</a>
+            •
+            <a href="cachedrowset.html" target="_top">Next »</a>
+        </div>
+    </div>
+    
+<hr class="clearfloat"/>
+
+<div id="Footer">
+
+<p class="footertext"><a href="https://www.oracle.com/corporate/">关于 Oracle</a> | 
+<a href="https://www.oracle.com/corporate/contact/">联系我们</a> | 
+<a href="https://www.oracle.com/legal/">法律声明</a> | 
+<a href="https://www.oracle.com/legal/terms.html">使用条款</a> | 
+<a href="https://www.oracle.com/legal/privacy/">您的隐私权益</a></p>
+
+<p class="footertext"><a href="http://www.oracle.com/pls/topic/lookup?ctx=cpyr&amp;id=en-US">
+版权所有 © 1995, 2022  Oracle 和/或其附属公司。保留所有权利。</a></p>
+       
+</div>    
+    <div class="PrintHeaders"><b>上一页：</b> 使用 RowSet 对象
+        <br/><b>下一页：</b> 使用 CachedRowSet 对象</div>
+
+ 
+</body></html>

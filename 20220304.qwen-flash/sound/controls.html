@@ -1,0 +1,675 @@
+<!--?xml version="1.0" encoding="utf-8"?--><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en-US" xmlns="http://www.w3.org/1999/xhtml"><head>
+        <title>使用控件处理音频（Java™ 教程 &gt; 声音）</title>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+     <meta content="This Java tutorial describes the sampled-audio system, the MIDI system, and the Java Sound API packages." name="description"/>
+     <meta content="java programming, learn java, java sample code, java sound API, sampled audio, MIDI, sequencer, audio" name="keywords"/>
+        
+<style type="text/css">
+    body {
+        margin-left:10px;
+        margin-right:10px;
+        line-height: 1.5;
+        FONT-FAMILY: Arial, Helvetica, sans-serif; 
+        font-size: 0.8em;
+    }
+    
+    a:link{text-decoration:none; color:#09569d;}
+    a:visited{text-decoration:none; color: #3a87cf;}
+    a:hover{text-decoration:underline; }
+        
+    code{
+        font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .header-container {
+        background-color: #fff;
+        border-bottom: 1px solid #C1CFDA;
+        -webkit-box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+        box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+    }
+    
+    .bookwrapper {
+        width: auto;
+        margin: auto;
+    }
+    
+    .clearfix {
+    }
+    
+    .clearfloat {
+        clear: both;
+        overflow: auto;
+        height: 0px;
+        font-size: 1px;
+        line-height: 0px;
+    }
+    
+    #brandProdName {
+        width: auto;
+        height: auto;
+    }
+    
+    #logocover {
+        display: block;
+        background: transparent url(../images/oracle-java-logo.png) 0px 0px no-repeat;
+        height: 50px;
+        width: 229px;
+        float: left;
+    }
+    
+    #productName {
+        font-size: 16px;
+        position: relative;
+        top: 19px;
+        padding-left: 3px;
+        color: #457798;
+        white-space: nowrap;
+        width: 340px;
+    }
+
+
+    .FigureCaption   { 
+        font-family: sans-serif; 
+        text-align: center;
+    }
+    
+    #TopBar_bl {        
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_br {
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_tl {
+        margin-left: -110px;
+        margin-right: -100px;       
+		align: left;
+        height: 60px;
+    }
+    #TopBar_tr {
+        width: 100%;
+        height: 60px;
+    }
+    
+    #TopBar {
+        min-width:700px;
+        padding:25px 100px 10px;
+        margin-bottom:25px;
+        clear:both;
+        
+        border-bottom:1px solid #d2dde5;
+        border-radius: 3px;
+    
+        background:#efefef; /* Old browsers */
+        /* IE9 SVG, needs conditional override of 'filter' to 'none' */
+        background: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiA/Pgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgdmlld0JveD0iMCAwIDEgMSIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJncmFkLXVjZ2ctZ2VuZXJhdGVkIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjAlIiB5MT0iMCUiIHgyPSIwJSIgeTI9IjEwMCUiPgogICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIgc3RvcC1vcGFjaXR5PSIxIi8+CiAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNlMmVmZjkiIHN0b3Atb3BhY2l0eT0iMSIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0idXJsKCNncmFkLXVjZ2ctZ2VuZXJhdGVkKSIgLz4KPC9zdmc+);
+        background: -moz-linear-gradient(top,  #ffffff 0%, #e2eff9 100%); /* FF3.6+ */
+        background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#ffffff), color-stop(100%,#e2eff9)); /* Chrome,Safari4+ */
+        background: -webkit-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Chrome10+,Safari5.1+ */
+        background: -o-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Opera 11.10+ */
+        background: -ms-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* IE10+ */
+        background: linear-gradient(to bottom,  #ffffff 0%,#e2eff9 100%); /* W3C */
+        filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ffffff', endColorstr='#e2eff9',GradientType=0 ); /* IE6-8 */
+        
+    }
+    
+    #TopBar_left {
+        line-height: 14px;
+        position: absolute;
+        padding-top: 30px;
+        padding-right: 30px;
+        padding-left: 30px;
+        text-align: left;
+        font: 13px/20px Arial, Helvetica, sans-serif;
+        font-weight: bold;
+        font-size: 20px;
+        color: #333;
+    }
+    
+    #TopBar_right {
+        line-height: 12px;
+        float: right;
+        padding-top: 10px;
+        padding-right: 30px;
+        text-align: left;
+    }
+    
+
+    @media print {
+        #BreadCrumbs, #Download {
+            display: none;
+        }
+    }
+    
+     
+    @media print {
+        #TopBar_right {
+            display: none;
+        }
+    }
+    #TopBar_right a {
+        font-size: 10px;
+        margin: 3px;
+        padding: 0;
+    }
+ 
+    #BreadCrumbs {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+        float: right;
+    }
+    
+    #BreadCrumbs a {
+        color:#09569d;
+    }
+    
+    #BreadCrumbs a:visited, #BreadCrumbs a:link {
+        text-decoration: none;
+    }
+    
+    #BreadCrumbs a:hover, #BreadCrumbs a:active {
+        text-decoration: underline;
+    }
+    
+    #PageTitle {
+        margin: 0 5px 0.5em 0;
+        color: #F90000;
+    }
+    
+    #PageContent{
+        margin: 0 5px 0 20px;
+    }
+    
+    .LeftBar_shown {
+        width: 13em;
+        float: left;
+    }
+    
+    @media print {
+        .LeftBar_shown {
+            display: none;
+        }
+    }
+    
+    .LeftBar_hidden {
+        display: none;
+    }
+    
+    #Footer {
+        padding-top: 10px;
+        padding-left: 10px;
+        margin-right: 10px;       
+    }
+    
+    .footertext {
+        font-size: 10px;
+        font-family: sans-serif; 
+        margin-top: 1px;
+    }
+
+    .NavBit  {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+    }
+    
+    @media print {
+        .NavBit {
+            display: none;
+        }
+    }
+    
+    #TagNotes {
+        text-align: right;        
+    }
+    
+    @media print {
+        #TagNotes a:visited, #TagNotes a:link {
+            color: #35556B;
+            text-decoration: none;
+        }
+    }
+    
+    #Contents a, .NavBit a, #TagNotes a {
+        color:#09569d;
+    }
+    
+    #TagNotes a:visited, #TagNotes a:link,
+    #Contents a:visited, #Contents a:link,
+    .NavBit a:visited, .NavBit a:link {
+        text-decoration: none;
+    }
+    
+    #TagNotes a:hover, #TagNotes a:active,   
+    #Contents a:hover, #Contents a:active,   
+    .NavBit a:hover, .NavBit a:active {  
+        text-decoration: underline;
+    }
+    
+    #Contents {
+        float: left;
+        font-family: sans-serif; 
+    }
+    @media print {
+        #Contents {
+            display: none;
+        }
+    }
+    @media screen {
+        div.PrintHeaders {
+            display: none;
+        }
+    }
+    .linkLESSON, .nolinkLESSON {
+        margin-left: 0.5em;
+        text-indent: -0.5em;
+    }
+    .linkAHEAD, .nolinkAHEAD, .linkQUESTIONS, .nolinkQUESTIONS   {
+        margin-left: 1.5em; 
+        text-indent: -0.5em
+    }
+    .linkBHEAD, .nolinkBHEAD   {
+        margin-left: 2.5em;
+        text-indent: -0.5em
+    }
+    .linkCHEAD, .nolinkCHEAD   {
+        margin-left: 3.5em;
+        text-indent: -0.5em
+    }
+    .nolinkLESSON, .nolinkAHEAD, .nolinkBHEAD, .nolinkCHEAD,
+    .nolinkQUESTIONS {
+        font-weight: bold;
+        color: #333;
+		
+		
+    }
+    .MainFlow_indented {
+        margin-right: 10px;
+        margin-left: 15em;
+        margin-bottom: 2em;
+
+    }
+    .MainFlow_wide {
+	
+        margin-right: 10px;
+        margin-left: 10px;
+        margin-bottom: 2em;
+
+    }
+    @media print {
+        .MainFlow_indented, .MainFlow_wide {
+            padding-top: 0;
+            margin-top: 10px;
+            margin-right: 10px;
+            margin-left: 0;
+        }
+    }
+    h1, h2, h3, h4, h5 {
+        color: #333;
+        
+    }
+
+    h1 {
+        font-weight: bold;
+        font-size: 20px;
+    }
+
+    h2 {
+        font-weight: bold;
+        font-size: 17px;
+    }
+
+    h3 {
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    h4 {
+        font-size: 15px;
+    }
+
+    h5 {
+        font-size: 12px;
+    }
+
+
+    #ToggleLeft {
+        display: none;
+    }
+    
+    .note {
+        margin: 0 30px 0px 30px;
+    }
+    
+    .codeblock {
+        margin: 0 30px 0px 30px;
+		font-size:12px;
+		font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .tocli {
+        list-style-type:none;
+    }
+
+    .betadraft {
+        color: red;
+    }
+
+</style>
+<script type="text/javascript">
+/* <![CDATA[ */
+    function leftBar() {
+        var nameq = 'tutorial_showLeftBar='
+        var cookies = document.cookie.split(';');
+        for (var i = 0; i < cookies.length; i++) {
+            var cookieString = cookies[i];
+            while (cookieString.charAt(0) == ' ') {
+                cookieString = cookieString.substring(1, cookieString.length);
+            }
+            if (cookieString.indexOf(nameq) == 0) {
+                cookieValue =  cookieString.substring(nameq.length,
+                        cookieString.length);
+                return cookieValue == 'yes';
+            }
+        }
+        return true;
+    }
+
+    function showLeft(b) {
+        var contents = document.getElementById("LeftBar");
+        var main = document.getElementById("MainFlow");
+        var toggle = document.getElementById("ToggleLeft");
+        if (b) {
+            contents.className = "LeftBar_shown";
+            main.className = "MainFlow_indented";
+            toggle.innerHTML = "Hide TOC";
+            document.cookie = 'tutorial_showLeftBar=yes; path=/';
+        } else {
+            contents.className = "LeftBar_hidden";
+            main.className = "MainFlow_wide";
+            toggle.innerHTML = "Show the TOC";
+            document.cookie = 'tutorial_showLeftBar=no; path=/';
+        }
+    }
+
+    function toggleLeft() {
+        showLeft(document.getElementById("LeftBar").className ==
+                "LeftBar_hidden");
+        document.getElementById("ToggleLeft").blur();
+    }
+
+    function load() {
+        showLeft(leftBar());
+        document.getElementById("ToggleLeft").style.display="inline";
+    }
+
+    function showCode(displayCodePage, codePath) {
+        var codePathEls = codePath.split("/");
+        var currDocPathEls = location.href.split("/");
+        //alert ("codePathEls = " + codePathEls + "\n" + "currDocPathEls = " + currDocPathEls);
+        currDocPathEls.pop(); // remove file name at the end
+        while (codePathEls.length > 0) {
+            if (codePathEls[0] == "..") {
+                codePathEls.shift();
+                currDocPathEls.pop();
+            } else {
+                break;
+            }
+        }
+        var fullCodePath = currDocPathEls.join("/") + "/" + codePathEls.join("/");
+        //alert ("fullCodePath = " + fullCodePath );
+        if (codePath.indexOf(".java") != -1 || codePath.indexOf(".jnlp") != -1) {
+            window.location.href = displayCodePage + "?code=" + encodeURI(fullCodePath);
+        } else {
+            window.location.href = fullCodePath;
+        }
+    }
+/* ]]> */    
+</script>
+
+
+    </head>
+<body onload="load()">
+    <noscript>
+        A browser with JavaScript enabled is required for this page to operate properly.
+    </noscript>
+        <!-- header -->
+    <div class="header-container">
+        <div class="bookwrapper clearfix">       
+            <div id="brandProdName">
+                <div id="logocover"></div>
+                <div id="productName">Documentation</div>
+            </div> 
+            <br class="clearfloat"/>
+        </div>
+    </div>
+    
+    <div id="TopBar">
+        <div id="TopBar_tr">
+            <div id="TopBar_tl">
+                <div id="TopBar_br"> <div id="TopBar_bl"> 
+                    <div id="TopBar_left">Java™ 教程</div>
+                        <div id="TopBar_right"><!--
+                            <a href="URL" target="_blank">外部链接</a><br/>
+                            -->
+<script type="text/javascript">function search() { var sform = document.getElementById("searchForm"); var srchelem = document.getElementById("searchField"); var srchelemreal = document.getElementById("keywordreal"); var srchval = srchelem.value; if (srchval.length == 0) { return false; } srchelemreal.value = srchval; sform.action = "http://docs.oracle.com/apps/search/search.jsp"; sform.method = "get"; sform.target = "_blank"; sform.submit(); }</script><form id="searchForm" onsubmit="return search()"><input name="category" type="hidden" value="java"/><input name="product" type="hidden" value="e25407-01"/><input id="keywordreal" name="q" type="hidden" value=""/><label for="searchField"><input id="searchField" onclick="this.value='';" size="30" type="text"/></label><input type="submit" value="搜索"/></form>
+<a href="javascript:toggleLeft()" id="ToggleLeft">隐藏目录</a></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="LeftBar_shown" id="LeftBar">
+        <div id="Contents">
+            <div class="linkAHEAD"><a href="sampled-overview.html">Sampled 包概述</a></div>
+<div class="linkAHEAD"><a href="accessing.html">访问音频系统资源</a></div>
+<div class="linkAHEAD"><a href="playing.html">播放音频</a></div>
+<div class="linkAHEAD"><a href="capturing.html">捕获音频</a></div>
+<div class="nolinkAHEAD">使用控件处理音频</div>
+<div class="linkAHEAD"><a href="converters.html">使用文件和格式转换器</a></div>
+<div class="linkAHEAD"><a href="overview-MIDI.html">MIDI 包概述</a></div>
+<div class="linkAHEAD"><a href="accessing-MIDI.html">访问 MIDI 系统资源</a></div>
+<div class="linkAHEAD"><a href="MIDI-messages.html">发送和接收 MIDI 消息</a></div>
+<div class="linkAHEAD"><a href="MIDI-seq-intro.html">序列器简介</a></div>
+<div class="linkAHEAD"><a href="MIDI-seq-methods.html">使用 Sequencer 方法</a></div>
+<div class="linkAHEAD"><a href="MIDI-seq-adv.html">使用高级序列器功能</a></div>
+<div class="linkAHEAD"><a href="MIDI-synth.html">合成声音</a></div>
+<div class="linkAHEAD"><a href="SPI-intro.html">服务提供者接口简介</a></div>
+<div class="linkAHEAD"><a href="SPI-providing-sampled.html">提供采样音频服务</a></div>
+<div class="linkAHEAD"><a href="SPI-providing-MIDI.html">提供 MIDI 服务</a></div>
+</div>
+    </div>
+    <div class="MainFlow_indented" id="MainFlow">
+    <div class="PrintHeaders">
+        <b>Trail:</b> Sound
+    </div>
+            <div id="BreadCrumbs"><a href="../index.html" target="_top">首页</a>
+                &gt;
+                <a href="./index.html" target="_top">声音</a></div>
+            <div class="NavBit">
+                <a href="capturing.html" target="_top">« Previous</a> • <a href="./TOC.html" target="_top">Trail</a> • <a href="converters.html" target="_top">Next »</a>
+            </div>
+            <div class="Banner"><p style="background-color: rgb(247, 248, 249); border-width: 1px; padding: 10px; font-style: italic; border-style: solid; border-color: rgb(64, 74, 91);">Java 教程是为 JDK 8 编写的。本页面中描述的示例和实践未利用后续版本引入的改进，可能使用了现已不可用的技术。<br/>有关 Java SE 9 及后续版本中更新的语言特性的概要，请参见<a href="https://docs.oracle.com/pls/topic/lookup?ctx=en/java/javase&amp;id=java_language_changes">Java 语言变更</a>。<br/>有关所有 JDK 版本的新功能、改进以及已移除或已弃用选项的信息，请参见<a href="https://www.oracle.com/technetwork/java/javase/jdk-relnotes-index-2162236.html">JDK 版本说明</a>。</p></div>
+            <div id="PageTitle"><h1>使用控件处理音频</h1></div>
+            <div id="PageContent">
+
+<p>前面的章节讨论了如何播放或捕获音频样本。隐含的目标是尽可能忠实地传递样本，不做任何修改（除了可能与其他音频线路的样本混合）。然而，有时您可能希望对信号进行修改。用户可能希望声音更响亮、更轻柔、更丰满、混响更强、音调更高或更低等等。本页将讨论 Java Sound API 提供的这些信号处理功能。</p>
+<p><a name="114172"></a> 有两种应用信号处理的方法：</p>
+<ul>
+<li><a name="114174"></a>您可以查询使用混音器或其组件线路支持的任何处理方式<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/sound/sampled/Control.html" target="_blank"><code>Control</code></a>对象，然后设置用户所需的控制项。混音器和线路支持的典型控制包括音量、平衡和混响控制。</li>
+<li><a name="114175"></a>如果混音器或其线路不提供所需的处理类型，您的程序可以直接对音频字节进行操作，按需进行处理。</li>
+</ul>
+<p><a name="114177"></a> 本页将详细介绍第一种技术，因为第二种技术没有特殊的 API。</p>
+<p><a name="114180"></a></p>
+<h2>控件简介</h2>
+<p><a name="114182"></a> 混音器可以在其部分或全部线路中具有各种类型的信号处理控制。例如，用于音频捕获的混音器可能具有带增益控制的输入端口，以及带有增益和平衡控制的目标数据线路。用于音频播放的混音器可能在其源数据线路中具有采样率控制。在每种情况下，这些控制都是通过 <code>Line</code> 接口的方法来访问的。</p>
+<p><a name="114185"></a> 由于 <code>Mixer</code> 接口扩展了 <code>Line</code>，混音器本身可以拥有自己的控制项。这些控制项可能作为主控项，影响混音器的所有源线路或目标线路。例如，混音器可能具有一个主增益控制，其分贝值会加到其目标线路上各个增益控制的值上。</p>
+<p>混音器自身的其他控制可能会影响一条特殊的线路，这条线路既不是源也不是目标，而是混音器内部处理所用的。例如，全局混响控制可以选择对输入信号混合后的效果应用何种混响，而这种“湿”（混响后）的信号会在送达混音器的目标线路之前与“干”信号再次混合。</p>
+<p><a name="114187"></a> 如果混音器或其任意一条线路具有控制功能，您可能希望在程序的用户界面中通过图形对象来暴露这些控制功能，以便用户可以根据需要调整音频特性。控制功能本身并不是图形化的；它们仅用于获取和更改设置。至于在程序中使用何种图形表示（如滑块、按钮等），完全由您自行决定。</p>
+<p><a name="114189"></a> 所有控件均实现为抽象类 <code>Control</code> 的具体子类。许多典型的音频处理控件可以通过基于数据类型（如布尔型、枚举型或浮点型）的 <code>Control</code> 抽象子类来描述。例如，布尔型控件表示二元状态控件，如静音或混响的开/关控制。而浮点型控件则非常适合表示连续可变的控件，如平衡、左右声像或音量。</p>
+<p><a name="114191"></a> Java Sound API 指定了以下 <code>Control</code> 的抽象子类：</p>
+<ul>
+<li><a name="114193"></a> 
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/sound/sampled/BooleanControl.html" target="_blank"><code>BooleanControl</code></a>— 表示一个二元状态（真或假）的控件。例如，静音、独奏和开关按钮都是合适的候选对象。<code>BooleanControls</code>. <a name="114194"></a></li>
+<li>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/sound/sampled/FloatControl.html" target="_blank"><code>FloatControl</code></a>— 提供对一系列浮点数值的控制的数据模型。例如，音量和平衡控制<code>FloatControls</code>可以通过旋钮或滑块进行操作。</li>
+<li><a name="114195"></a> 
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/sound/sampled/EnumControl.html" target="_blank"><code>EnumControl</code></a>— 从一组对象中提供选择。例如，您可以将用户界面中的按钮集合与一个<code>EnumControl</code>选择几个预设混响设置之一。</li>
+<li><a name="114196"></a> 
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/sound/sampled/CompoundControl.html" target="_blank"><code>CompoundControl</code></a>—提供对一组相关项的访问，其中每一项本身都是一个实例<code>Control</code> subclass. <code>CompoundControls</code>表示多控制模块，例如图形均衡器。（图形均衡器通常用一组滑块来表示，每个滑块影响一个）<code>FloatControl</code>.)</li>
+</ul>
+<p><a name="114198"></a> <code>Control</code> 的每个子类都有适用于其底层数据类型的相应方法。大多数类都包含用于设置和获取控件当前值的方法、获取控件标签的方法等。</p>
+<p><a name="115790"></a> 当然，每个类都有其特有的方法以及该类所表示的数据模型。例如，<code>EnumControl</code> 有一个方法可让您获取其所有可能值的集合，而 <code>FloatControl</code> 则允许您获取其最小值和最大值，以及控制的精度（增量或步长）。</p>
+<p><a name="114976"></a> 每个 <code>Control</code> 的子类都有一个对应的 <code>Control.Type</code> 子类，其中包含用于标识特定控件的静态实例。</p>
+<p><a name="115785"></a> 下表显示了每个 <code>Control</code> 子类、其对应的 <code>Control.Type</code> 子类，以及表示特定类型控件的静态实例：</p>
+<p><a name="115028"></a></p>
+<table align="center" border="2" summary="Control, Control.Type and static instances" width="90%">
+<tbody><tr>
+<th id="h1"><a name="114979"></a> <code>Control</code></th>
+<th id="h2"><a name="114981"></a> <code>Control.Type</code></th>
+<th id="h3"><a name="114983"></a> <code>Control.Type</code> <b>instances</b></th>
+</tr>
+<tr valign="top">
+<td headers="h1"><a name="114985"></a> <code>BooleanControl</code></td>
+<td headers="h2"><a name="114987"></a> <code>BooleanControl.Type</code></td>
+<td headers="h3"><code>MUTE</code>– 线路的静音状态<br/>
+<code>APPLY_REVERB</code> – <a name="114990"></a>混响 开/关</td>
+</tr>
+<tr>
+<td headers="h1"><a name="114992"></a> <code>CompoundControl</code></td>
+<td headers="h2"><a name="114994"></a> <code>CompoundControl.Type</code></td>
+<td headers="h3"><a name="114996"></a> (none)</td>
+</tr>
+<tr valign="top">
+<td headers="h1"><a name="114998"></a> <code>EnumControl</code></td>
+<td headers="h2"><a name="115000"></a> <code>EnumControl.Type</code></td>
+<td headers="h3"><a name="115002"></a> <code>REVERB</code> – <a name="115003"></a>对混响设置的访问（每个都是 ReverbType 的实例）</td>
+</tr>
+<tr valign="top">
+<td headers="h1"><a name="115006"></a> <code>FloatControl</code></td>
+<td headers="h2"><a name="115008"></a> <code>FloatControl.Type</code></td>
+<td headers="h3"><a name="115010"></a> <code>AUX_RETURN</code> – <a name="115011"></a>线路的辅助返回增益<br/>
+<a name="115012"></a> <code>AUX_SEND</code> – <a name="115134"></a>线路的辅助发送增益<br/>
+<a name="115174"></a> <code>BALANCE</code> – <a name="115175"></a>左右声道音量平衡<br/>
+<a name="115176"></a> <code>MASTER_GAIN</code> – <a name="115016"></a>线路总增益<br/>
+<a name="115202"></a> <code>PAN</code> – <a name="115018"></a>左右位置<br/>
+<a name="115019"></a> <code>REVERB_RETURN</code> – <a name="115020"></a>线路的混响后增益<br/>
+<a name="115021"></a> <code>REVERB_SEND</code> – <a name="115022"></a>线路预混响增益<br/>
+<a name="115023"></a> <code>SAMPLE_RATE</code> – <a name="115024"></a>播放采样率<br/>
+<a name="115025"></a> <code>VOLUME</code> – <a name="115256"></a>线路音量</td>
+</tr>
+</tbody></table>
+<p><a name="115029"></a></p>
+<p><a name="117861"></a> Java Sound API 的实现可以在其混音器和线路中提供上述任意或全部控制类型。它还可以提供 Java Sound API 中未定义的额外控制类型。这些控制类型可以通过这四个抽象子类中的任意一个的具体子类来实现，也可以通过不继承自这四个抽象子类的额外 <code>Control</code> 子类来实现。应用程序可以查询每条线路以了解其支持的控制类型。</p>
+<p><a name="117862"></a></p>
+<h3>获取包含所需控件的行</h3>
+<p><a name="114235"></a> 在许多情况下，应用程序将简单地显示相关行所支持的任何控件。如果该行没有任何控件，那就这样吧。但如果需要找到具有特定控件的行，该怎么办呢？在这种情况下，可以使用 <code>Line.Info</code> 来获取具有合适特性的行，如前所述的 
+<a class="TutorialLink" href="accessing.html#113154" target="_top">获取所需类型的行</a>。</p>
+<p><a name="114237"></a> 例如，假设您更倾向于使用一个输入端口，让用户设置声音输入的音量。下面的代码片段展示了如何查询默认混音器，以确定它是否具有所需的端口和控制功能：</p>
+<div class="codeblock"><pre>Port lineIn;
+FloatControl volCtrl;
+try {
+  mixer = AudioSystem.getMixer(null);
+  lineIn = (Port)mixer.getLine(Port.Info.LINE_IN);
+  lineIn.open();
+  volCtrl = (FloatControl) lineIn.getControl(<br/>
+      FloatControl.Type.VOLUME);
+
+  // Assuming getControl call succeeds, 
+  // we now have our LINE_IN VOLUME control.
+} catch (Exception e) {
+  System.out.println("Failed trying to find LINE_IN"
+    + " VOLUME control: exception = " + e);
+}
+if (volCtrl != null)
+  // ...
+</pre></div>
+<h3>从行获取控件</h3>
+<p><a name="114257"></a> 一个需要在其用户界面中暴露控件的应用程序，可以简单地查询可用的线路和控件，然后为每条感兴趣线路上的每个控件显示适当的用户界面元素。在这种情况下，程序的唯一任务是为用户提供对控件的“操作把手”；而无需了解这些控件对音频信号的具体作用。只要程序知道如何将线路的控件映射为用户界面元素，Java Sound API 的 <code>Mixer</code>、<code>Line</code> 和 <code>Control</code> 架构通常就能处理其余部分。</p>
+<p><a name="117125"></a> 例如，假设您的程序正在回放声音。您使用的是一个 <code>SourceDataLine</code>，该对象已如前所述，在 
+<a class="TutorialLink" href="accessing.html#113154" target="_top">获取所需类型的 Line</a> 中获得。您可以通过调用以下 <code>Line</code> 方法来访问该 Line 的控制项：</p>
+<div class="codeblock"><pre>Control[] getControls()
+</pre></div>
+<p>然后，对于此返回数组中的每个控件，您将使用以下 <code>Control</code> 方法来获取控件的类型：</p>
+<div class="codeblock"><pre>Control.Type getType()
+</pre></div>
+<p>知道具体的 <code>Control.Type</code> 实例后，您的程序可以显示相应的用户界面元素。当然，为特定的 <code>Control.Type</code> 选择“相应的用户界面元素”取决于您程序所采用的方法。一方面，您可以使用同一种元素来表示同一类的所有 <code>Control.Type</code> 实例。这需要您使用例如 <code>Object.getClass</code> 方法查询 <code>Control.Type</code> 实例的 <em>类</em>。假设结果匹配 <code>BooleanControl.Type</code>，那么您的程序可能会显示一个通用的复选框或切换按钮；但如果其类匹配 <code>FloatControl.Type</code>，那么您可能会显示一个图形滑块。</p>
+<p>另一方面，您的程序可能会区分同一类的不同类型的控件，并为每种类型使用不同的用户界面元素。这需要您测试由 `Control` 的 `getType` 方法返回的 <em>实例</em>。例如，如果该类型匹配 `BooleanControl.Type.APPLY_REVERB`，您的程序可能会显示一个复选框；而如果该类型匹配 `BooleanControl.Type.MUTE`，则可能改用切换按钮。</p>
+<p><a name="116401"></a></p>
+<h3>使用控件更改音频信号</h3>
+<p><a name="116402"></a> 既然您已经知道如何访问控件并确定其类型，本节将介绍如何使用 <code>Controls</code> 来改变音频信号的某些方面。本节并未涵盖所有可用的控件；而是提供了一些示例，帮助您入门。这些示例包括：</p>
+<ul>
+<li><a name="114276"></a>控制音轨的静音状态</li>
+<li><a name="114277"></a>更改某行的音量</li>
+<li><a name="114278"></a>在各种混响预设中进行选择</li>
+</ul>
+<p><a name="114280"></a> 假设你的程序已经访问了所有混音器、它们的线路以及线路上的控制项，并且有一个数据结构来管理控制项与其对应的用户界面元素之间的逻辑关联。那么，将用户对这些控制项的操作转换为相应的 <code>Control</code> 方法调用就变得相当直接了。</p>
+<p><a name="114282"></a> 下列小节描述了一些必须调用的方法，以影响特定控件的更改。</p>
+<p><a name="114284"></a></p>
+<h3>控制线路静音状态</h3>
+<p><a name="114286"></a> 控制任意线路的静音状态只需调用以下 <code>BooleanControl</code> 方法即可：</p>
+<div class="codeblock"><pre>void setValue(boolean value)
+</pre></div>
+<p>（程序通过查阅其控制管理数据结构，大概知道静音是一个 <code>BooleanControl</code> 的实例。）要静音正在通过该线路传输的信号，程序调用上述方法，并将值指定为 <code>true</code>。要取消静音，允许信号通过线路传输，程序则将参数设为 <code>false</code> 来调用该方法。<a name="114292"></a></p>
+<h3>更改行的音量</h3>
+<p><a name="114294"></a> 假设你的程序将某个图形滑块与某条音轨的音量控制关联起来。音量控制（即 <code>FloatControl.Type.VOLUME</code>）的值是通过以下 <code>FloatControl</code> 方法设置的：</p>
+<div class="codeblock"><pre>void setValue(float newValue)
+</pre></div>
+<p>检测到用户移动了滑块，程序会获取滑块的当前值，并将该值作为参数 <code>newValue</code> 传递给上述方法。这会改变“拥有”该控件的线路中信号的音量。 <a name="114300"></a></p>
+<h3>在多种混响预设中进行选择</h3>
+<p><a name="114302"></a> 假设我们的程序有一个混音器，其某条线路具有类型为 <code>EnumControl.Type.REVERB</code> 的控制项。调用 <code>EnumControl</code> 方法：</p>
+<div class="codeblock"><pre>java.lang.Objects[] getValues()
+</pre></div>
+<p>该控件生成一个 <code>ReverbType</code> 对象数组。如果需要，可以使用以下 <code>ReverbType</code> 方法访问这些对象的各个参数设置：</p>
+<div class="codeblock"><pre>int getDecayTime() 
+int getEarlyReflectionDelay() 
+float getEarlyReflectionIntensity() 
+int getLateReflectionDelay() 
+float getLateReflectionIntensity() 
+</pre></div>
+<p>例如，如果一个程序只需要一种听起来像洞穴的混响设置，它可以遍历 <code>ReverbType</code> 对象，直到找到一个 <code>getDecayTime</code> 返回值大于 2000 的对象。有关这些方法的详细说明，包括代表性返回值的表格，请参阅 <code>javax.sound.sampled.ReverbType</code> 的 API 参考文档。</p>
+<p><a name="114316"></a> 通常情况下，程序会为 `getValues` 方法返回的数组中的每个 `ReverbType` 对象创建一个用户界面元素，例如单选按钮。当用户点击其中一个单选按钮时，程序会调用 `EnumControl` 方法</p>
+<div class="codeblock"><pre>void setValue(java.lang.Object value) 
+</pre></div>
+<p>其中 <code>value</code> 被设置为对应于新激活按钮的 <code>ReverbType</code>。通过“拥有”此 <code>EnumControl</code> 的线路发送的音频信号将根据构成控件当前 <code>ReverbType</code> 的参数设置进行混响（即，<code>setValue</code> 方法的 <code>value</code> 参数中指定的特定 <code>ReverbType</code>）。</p>
+<p><a name="114323"></a> 从我们的应用程序的角度来看，让用户在一种混响预设（即 ReverbType）之间切换，只需将 <code>getValues</code> 返回的数组中的每个元素连接到一个独立的单选按钮即可。</p>
+<p><a name="114326"></a></p>
+<h3>直接操作音频数据</h3>
+<p><a name="114328"></a> <code>Control</code> API 允许 Java Sound API 的实现，或混音器的第三方提供者，通过控制来提供各种类型的信号处理。但如果没有任何混音器提供你需要的信号处理呢？这需要更多工作，但你可以在自己的程序中实现信号处理。由于 Java Sound API 会将音频数据以字节数组的形式提供给你，你可以随意修改这些字节。</p>
+<p><a name="114330"></a> 如果你正在处理输入的音频，可以从 <code>TargetDataLine</code> 读取字节然后对其进行操作。一个算法上非常简单的例子是将声音帧按相反顺序排列从而实现反向播放，这可能会产生听觉上引人入胜的效果。虽然这个简单的例子可能对你的程序用处不大，但有许多复杂的数字信号处理（DSP）技术可能更适合你的需求。一些例子包括均衡、动态范围压缩、峰值限制、时间拉伸或压缩，以及延迟、合唱、镶边、失真等特殊效果。</p>
+<p><a name="114332"></a> 要回放处理过的音频，可以将处理后的字节数组放入 <code>SourceDataLine</code> 或 <code>Clip</code> 中。当然，该字节数组不必源自现有音频。你可以从头开始合成音频，但这需要一些声学知识，或者需要访问声音合成函数。无论是进行处理还是合成，你可能需要查阅音频数字信号处理（DSP）教材以获取感兴趣的算法，或者在程序中导入第三方信号处理函数库。对于合成音频的回放，不妨考虑 <code>javax.sound.midi</code> 包中的 <code>Synthesizer</code> API 是否能满足你的需求。稍后在 
+<a class="TutorialLink" href="MIDI-synth.html" target="_top">合成声音</a> 一节中，你将了解更多关于 <code>javax.sound.midi</code> 的内容。</p>
+
+
+        </div>
+        <div class="NavBit">
+            <a href="capturing.html" target="_top">« Previous</a>
+            •
+            <a href="./TOC.html" target="_top">Trail</a>
+            •
+            <a href="converters.html" target="_top">Next »</a>
+        </div>
+    </div>
+    
+<hr class="clearfloat"/>
+
+<div id="Footer">
+
+<p class="footertext"><a href="https://www.oracle.com/corporate/">关于 Oracle</a> | 
+<a href="https://www.oracle.com/corporate/contact/">联系我们</a> | 
+<a href="https://www.oracle.com/legal/">法律声明</a> | 
+<a href="https://www.oracle.com/legal/terms.html">使用条款</a> | 
+<a href="https://www.oracle.com/legal/privacy/">您的隐私权</a></p>
+
+<p class="footertext"><a href="http://www.oracle.com/pls/topic/lookup?ctx=cpyr&amp;id=en-US">
+版权所有 © 1995, 2022  Oracle 及其附属公司。保留所有权利。</a></p>
+       
+</div>    
+    <div class="PrintHeaders"><b>上一页：</b>捕获音频
+        <br/><b>下一页：</b>使用文件和格式转换器</div>
+
+ 
+</body></html>

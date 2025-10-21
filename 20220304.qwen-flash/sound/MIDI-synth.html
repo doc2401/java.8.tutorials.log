@@ -1,0 +1,682 @@
+<!--?xml version="1.0" encoding="utf-8"?--><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en-US" xmlns="http://www.w3.org/1999/xhtml"><head>
+        <title>合成声音（Java™ 教程 &gt; 声音）</title>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+     <meta content="This Java tutorial describes the sampled-audio system, the MIDI system, and the Java Sound API packages." name="description"/>
+     <meta content="java programming, learn java, java sample code, java sound API, sampled audio, MIDI, sequencer, audio" name="keywords"/>
+        
+<style type="text/css">
+    body {
+        margin-left:10px;
+        margin-right:10px;
+        line-height: 1.5;
+        FONT-FAMILY: Arial, Helvetica, sans-serif; 
+        font-size: 0.8em;
+    }
+    
+    a:link{text-decoration:none; color:#09569d;}
+    a:visited{text-decoration:none; color: #3a87cf;}
+    a:hover{text-decoration:underline; }
+        
+    code{
+        font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .header-container {
+        background-color: #fff;
+        border-bottom: 1px solid #C1CFDA;
+        -webkit-box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+        box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+    }
+    
+    .bookwrapper {
+        width: auto;
+        margin: auto;
+    }
+    
+    .clearfix {
+    }
+    
+    .clearfloat {
+        clear: both;
+        overflow: auto;
+        height: 0px;
+        font-size: 1px;
+        line-height: 0px;
+    }
+    
+    #brandProdName {
+        width: auto;
+        height: auto;
+    }
+    
+    #logocover {
+        display: block;
+        background: transparent url(../images/oracle-java-logo.png) 0px 0px no-repeat;
+        height: 50px;
+        width: 229px;
+        float: left;
+    }
+    
+    #productName {
+        font-size: 16px;
+        position: relative;
+        top: 19px;
+        padding-left: 3px;
+        color: #457798;
+        white-space: nowrap;
+        width: 340px;
+    }
+
+
+    .FigureCaption   { 
+        font-family: sans-serif; 
+        text-align: center;
+    }
+    
+    #TopBar_bl {        
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_br {
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_tl {
+        margin-left: -110px;
+        margin-right: -100px;       
+		align: left;
+        height: 60px;
+    }
+    #TopBar_tr {
+        width: 100%;
+        height: 60px;
+    }
+    
+    #TopBar {
+        min-width:700px;
+        padding:25px 100px 10px;
+        margin-bottom:25px;
+        clear:both;
+        
+        border-bottom:1px solid #d2dde5;
+        border-radius: 3px;
+    
+        background:#efefef; /* Old browsers */
+        /* IE9 SVG, needs conditional override of 'filter' to 'none' */
+        background: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiA/Pgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgdmlld0JveD0iMCAwIDEgMSIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJncmFkLXVjZ2ctZ2VuZXJhdGVkIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjAlIiB5MT0iMCUiIHgyPSIwJSIgeTI9IjEwMCUiPgogICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIgc3RvcC1vcGFjaXR5PSIxIi8+CiAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNlMmVmZjkiIHN0b3Atb3BhY2l0eT0iMSIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0idXJsKCNncmFkLXVjZ2ctZ2VuZXJhdGVkKSIgLz4KPC9zdmc+);
+        background: -moz-linear-gradient(top,  #ffffff 0%, #e2eff9 100%); /* FF3.6+ */
+        background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#ffffff), color-stop(100%,#e2eff9)); /* Chrome,Safari4+ */
+        background: -webkit-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Chrome10+,Safari5.1+ */
+        background: -o-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Opera 11.10+ */
+        background: -ms-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* IE10+ */
+        background: linear-gradient(to bottom,  #ffffff 0%,#e2eff9 100%); /* W3C */
+        filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ffffff', endColorstr='#e2eff9',GradientType=0 ); /* IE6-8 */
+        
+    }
+    
+    #TopBar_left {
+        line-height: 14px;
+        position: absolute;
+        padding-top: 30px;
+        padding-right: 30px;
+        padding-left: 30px;
+        text-align: left;
+        font: 13px/20px Arial, Helvetica, sans-serif;
+        font-weight: bold;
+        font-size: 20px;
+        color: #333;
+    }
+    
+    #TopBar_right {
+        line-height: 12px;
+        float: right;
+        padding-top: 10px;
+        padding-right: 30px;
+        text-align: left;
+    }
+    
+
+    @media print {
+        #BreadCrumbs, #Download {
+            display: none;
+        }
+    }
+    
+     
+    @media print {
+        #TopBar_right {
+            display: none;
+        }
+    }
+    #TopBar_right a {
+        font-size: 10px;
+        margin: 3px;
+        padding: 0;
+    }
+ 
+    #BreadCrumbs {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+        float: right;
+    }
+    
+    #BreadCrumbs a {
+        color:#09569d;
+    }
+    
+    #BreadCrumbs a:visited, #BreadCrumbs a:link {
+        text-decoration: none;
+    }
+    
+    #BreadCrumbs a:hover, #BreadCrumbs a:active {
+        text-decoration: underline;
+    }
+    
+    #PageTitle {
+        margin: 0 5px 0.5em 0;
+        color: #F90000;
+    }
+    
+    #PageContent{
+        margin: 0 5px 0 20px;
+    }
+    
+    .LeftBar_shown {
+        width: 13em;
+        float: left;
+    }
+    
+    @media print {
+        .LeftBar_shown {
+            display: none;
+        }
+    }
+    
+    .LeftBar_hidden {
+        display: none;
+    }
+    
+    #Footer {
+        padding-top: 10px;
+        padding-left: 10px;
+        margin-right: 10px;       
+    }
+    
+    .footertext {
+        font-size: 10px;
+        font-family: sans-serif; 
+        margin-top: 1px;
+    }
+
+    .NavBit  {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+    }
+    
+    @media print {
+        .NavBit {
+            display: none;
+        }
+    }
+    
+    #TagNotes {
+        text-align: right;        
+    }
+    
+    @media print {
+        #TagNotes a:visited, #TagNotes a:link {
+            color: #35556B;
+            text-decoration: none;
+        }
+    }
+    
+    #Contents a, .NavBit a, #TagNotes a {
+        color:#09569d;
+    }
+    
+    #TagNotes a:visited, #TagNotes a:link,
+    #Contents a:visited, #Contents a:link,
+    .NavBit a:visited, .NavBit a:link {
+        text-decoration: none;
+    }
+    
+    #TagNotes a:hover, #TagNotes a:active,   
+    #Contents a:hover, #Contents a:active,   
+    .NavBit a:hover, .NavBit a:active {  
+        text-decoration: underline;
+    }
+    
+    #Contents {
+        float: left;
+        font-family: sans-serif; 
+    }
+    @media print {
+        #Contents {
+            display: none;
+        }
+    }
+    @media screen {
+        div.PrintHeaders {
+            display: none;
+        }
+    }
+    .linkLESSON, .nolinkLESSON {
+        margin-left: 0.5em;
+        text-indent: -0.5em;
+    }
+    .linkAHEAD, .nolinkAHEAD, .linkQUESTIONS, .nolinkQUESTIONS   {
+        margin-left: 1.5em; 
+        text-indent: -0.5em
+    }
+    .linkBHEAD, .nolinkBHEAD   {
+        margin-left: 2.5em;
+        text-indent: -0.5em
+    }
+    .linkCHEAD, .nolinkCHEAD   {
+        margin-left: 3.5em;
+        text-indent: -0.5em
+    }
+    .nolinkLESSON, .nolinkAHEAD, .nolinkBHEAD, .nolinkCHEAD,
+    .nolinkQUESTIONS {
+        font-weight: bold;
+        color: #333;
+		
+		
+    }
+    .MainFlow_indented {
+        margin-right: 10px;
+        margin-left: 15em;
+        margin-bottom: 2em;
+
+    }
+    .MainFlow_wide {
+	
+        margin-right: 10px;
+        margin-left: 10px;
+        margin-bottom: 2em;
+
+    }
+    @media print {
+        .MainFlow_indented, .MainFlow_wide {
+            padding-top: 0;
+            margin-top: 10px;
+            margin-right: 10px;
+            margin-left: 0;
+        }
+    }
+    h1, h2, h3, h4, h5 {
+        color: #333;
+        
+    }
+
+    h1 {
+        font-weight: bold;
+        font-size: 20px;
+    }
+
+    h2 {
+        font-weight: bold;
+        font-size: 17px;
+    }
+
+    h3 {
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    h4 {
+        font-size: 15px;
+    }
+
+    h5 {
+        font-size: 12px;
+    }
+
+
+    #ToggleLeft {
+        display: none;
+    }
+    
+    .note {
+        margin: 0 30px 0px 30px;
+    }
+    
+    .codeblock {
+        margin: 0 30px 0px 30px;
+		font-size:12px;
+		font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .tocli {
+        list-style-type:none;
+    }
+
+    .betadraft {
+        color: red;
+    }
+
+</style>
+<script type="text/javascript">
+/* <![CDATA[ */
+    function leftBar() {
+        var nameq = 'tutorial_showLeftBar='
+        var cookies = document.cookie.split(';');
+        for (var i = 0; i < cookies.length; i++) {
+            var cookieString = cookies[i];
+            while (cookieString.charAt(0) == ' ') {
+                cookieString = cookieString.substring(1, cookieString.length);
+            }
+            if (cookieString.indexOf(nameq) == 0) {
+                cookieValue =  cookieString.substring(nameq.length,
+                        cookieString.length);
+                return cookieValue == 'yes';
+            }
+        }
+        return true;
+    }
+
+    function showLeft(b) {
+        var contents = document.getElementById("LeftBar");
+        var main = document.getElementById("MainFlow");
+        var toggle = document.getElementById("ToggleLeft");
+        if (b) {
+            contents.className = "LeftBar_shown";
+            main.className = "MainFlow_indented";
+            toggle.innerHTML = "Hide TOC";
+            document.cookie = 'tutorial_showLeftBar=yes; path=/';
+        } else {
+            contents.className = "LeftBar_hidden";
+            main.className = "MainFlow_wide";
+            toggle.innerHTML = "Show the TOC";
+            document.cookie = 'tutorial_showLeftBar=no; path=/';
+        }
+    }
+
+    function toggleLeft() {
+        showLeft(document.getElementById("LeftBar").className ==
+                "LeftBar_hidden");
+        document.getElementById("ToggleLeft").blur();
+    }
+
+    function load() {
+        showLeft(leftBar());
+        document.getElementById("ToggleLeft").style.display="inline";
+    }
+
+    function showCode(displayCodePage, codePath) {
+        var codePathEls = codePath.split("/");
+        var currDocPathEls = location.href.split("/");
+        //alert ("codePathEls = " + codePathEls + "\n" + "currDocPathEls = " + currDocPathEls);
+        currDocPathEls.pop(); // remove file name at the end
+        while (codePathEls.length > 0) {
+            if (codePathEls[0] == "..") {
+                codePathEls.shift();
+                currDocPathEls.pop();
+            } else {
+                break;
+            }
+        }
+        var fullCodePath = currDocPathEls.join("/") + "/" + codePathEls.join("/");
+        //alert ("fullCodePath = " + fullCodePath );
+        if (codePath.indexOf(".java") != -1 || codePath.indexOf(".jnlp") != -1) {
+            window.location.href = displayCodePage + "?code=" + encodeURI(fullCodePath);
+        } else {
+            window.location.href = fullCodePath;
+        }
+    }
+/* ]]> */    
+</script>
+
+
+    </head>
+<body onload="load()">
+    <noscript>
+        A browser with JavaScript enabled is required for this page to operate properly.
+    </noscript>
+        <!-- header -->
+    <div class="header-container">
+        <div class="bookwrapper clearfix">       
+            <div id="brandProdName">
+                <div id="logocover"></div>
+                <div id="productName">Documentation</div>
+            </div> 
+            <br class="clearfloat"/>
+        </div>
+    </div>
+    
+    <div id="TopBar">
+        <div id="TopBar_tr">
+            <div id="TopBar_tl">
+                <div id="TopBar_br"> <div id="TopBar_bl"> 
+                    <div id="TopBar_left">Java™ 教程</div>
+                        <div id="TopBar_right"><!--
+                            <a href="URL" target="_blank">外部链接</a><br/>
+                            -->
+<script type="text/javascript">function search() { var sform = document.getElementById("searchForm"); var srchelem = document.getElementById("searchField"); var srchelemreal = document.getElementById("keywordreal"); var srchval = srchelem.value; if (srchval.length == 0) { return false; } srchelemreal.value = srchval; sform.action = "http://docs.oracle.com/apps/search/search.jsp"; sform.method = "get"; sform.target = "_blank"; sform.submit(); }</script><form id="searchForm" onsubmit="return search()"><input name="category" type="hidden" value="java"/><input name="product" type="hidden" value="e25407-01"/><input id="keywordreal" name="q" type="hidden" value=""/><label for="searchField"><input id="searchField" onclick="this.value='';" size="30" type="text"/></label><input type="submit" value="搜索"/></form>
+<a href="javascript:toggleLeft()" id="ToggleLeft">隐藏目录</a></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="LeftBar_shown" id="LeftBar">
+        <div id="Contents">
+            <div class="linkAHEAD"><a href="sampled-overview.html">Sampled 包概述</a></div>
+<div class="linkAHEAD"><a href="accessing.html">访问音频系统资源</a></div>
+<div class="linkAHEAD"><a href="playing.html">播放音频</a></div>
+<div class="linkAHEAD"><a href="capturing.html">捕获音频</a></div>
+<div class="linkAHEAD"><a href="controls.html">使用控件处理音频</a></div>
+<div class="linkAHEAD"><a href="converters.html">使用文件和格式转换器</a></div>
+<div class="linkAHEAD"><a href="overview-MIDI.html">MIDI 包概述</a></div>
+<div class="linkAHEAD"><a href="accessing-MIDI.html">访问 MIDI 系统资源</a></div>
+<div class="linkAHEAD"><a href="MIDI-messages.html">发送和接收 MIDI 消息</a></div>
+<div class="linkAHEAD"><a href="MIDI-seq-intro.html">序列器简介</a></div>
+<div class="linkAHEAD"><a href="MIDI-seq-methods.html">使用 Sequencer 方法</a></div>
+<div class="linkAHEAD"><a href="MIDI-seq-adv.html">使用高级序列器功能</a></div>
+<div class="nolinkAHEAD">合成声音</div>
+<div class="linkAHEAD"><a href="SPI-intro.html">服务提供者接口简介</a></div>
+<div class="linkAHEAD"><a href="SPI-providing-sampled.html">提供采样音频服务</a></div>
+<div class="linkAHEAD"><a href="SPI-providing-MIDI.html">提供 MIDI 服务</a></div>
+</div>
+    </div>
+    <div class="MainFlow_indented" id="MainFlow">
+    <div class="PrintHeaders">
+        <b>Trail:</b> Sound
+    </div>
+            <div id="BreadCrumbs"><a href="../index.html" target="_top">首页</a>
+                &gt;
+                <a href="./index.html" target="_top">声音</a></div>
+            <div class="NavBit">
+                <a href="MIDI-seq-adv.html" target="_top">« Previous</a> • <a href="./TOC.html" target="_top">Trail</a> • <a href="SPI-intro.html" target="_top">Next »</a>
+            </div>
+            <div class="Banner"><p style="background-color: rgb(247, 248, 249); border-width: 1px; padding: 10px; font-style: italic; border-style: solid; border-color: rgb(64, 74, 91);">Java 教程是为 JDK 8 编写的。本页面中描述的示例和实践并未利用后续版本引入的改进，可能使用了现已不可用的技术。<br/>有关 Java SE 9 及后续版本中更新的语言特性的概要，请参见<a href="https://docs.oracle.com/pls/topic/lookup?ctx=en/java/javase&amp;id=java_language_changes">Java 语言变更</a>。<br/>有关所有 JDK 版本的新功能、改进以及已移除或已弃用选项的信息，请参见<a href="https://www.oracle.com/technetwork/java/javase/jdk-relnotes-index-2162236.html">JDK 版本说明</a>。</p></div>
+            <div id="PageTitle"><h1>合成声音</h1></div>
+            <div id="PageContent">
+
+<p><a name="121725"></a> 大多数利用 Java Sound API 的 MIDI 包的程序都是为了合成声音。之前讨论过的 MIDI 文件、事件、序列和序列器的整个机制，几乎总是旨在最终将音乐数据发送到合成器以转换为音频。（可能的例外情况包括将 MIDI 转换为乐谱的程序，这些乐谱可供音乐家阅读，以及向外部 MIDI 控制设备（如混音台）发送消息的程序。）</p>
+<p><a name="121727"></a> 因此，<code>Synthesizer</code> 接口是 MIDI 包的核心。本页将展示如何操作合成器来播放声音。许多程序只需使用序列器将 MIDI 文件数据发送到合成器，而无需直接调用大量 <code>Synthesizer</code> 方法。然而，如本页末尾所述，也可以不使用序列器甚至 <code>MidiMessage</code> 对象，直接控制合成器。</p>
+<p><a name="121729"></a> 对于不熟悉 MIDI 的读者来说，合成架构可能看起来比较复杂。其 API 包含三个接口：</p>
+<ul>
+<li><a name="121730"></a> 
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/sound/midi/Synthesizer.html" target="_blank"><code>Synthesizer</code></a></li>
+<li><a name="121731"></a> 
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/sound/midi/MidiChannel.html" target="_blank"><code>MidiChannel</code></a></li>
+<li><a name="121732"></a> 
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/sound/midi/Soundbank.html" target="_blank"><code>Soundbank</code></a></li>
+</ul>
+<p><a name="121733"></a> 以及四个类：</p>
+<ul>
+<li><a name="121734"></a> 
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/sound/midi/Instrument.html" target="_blank"><code>Instrument</code></a></li>
+<li><a name="121735"></a> 
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/sound/midi/Patch.html" target="_blank"><code>Patch</code></a></li>
+<li><a name="121736"></a> 
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/sound/midi/SoundbankResource.html" target="_blank"><code>SoundbankResource</code></a></li>
+<li><a name="121737"></a> 
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/sound/midi/VoiceStatus.html" target="_blank"><code>VoiceStatus</code></a></li>
+</ul>
+<p><a name="121739"></a>为了帮助理解此 API，下一节将介绍 MIDI 合成的一些基础知识以及它们在 Java Sound API 中的体现。后续各节将更详细地介绍该 API。</p>
+<p><a name="121742"></a></p>
+<h2>了解 MIDI 合成</h2>
+<p><a name="121745"></a> 合成器如何生成声音？这取决于其具体实现，可能使用一种或多种声音合成技术。例如，许多合成器使用波表合成。波表合成器从内存中读取存储的音频片段，以不同的采样率播放并循环这些片段，从而生成不同音高和时长的音符。例如，要合成一个萨克斯管演奏C#4（MIDI音符编号61）的声音，合成器可能会访问一段来自萨克斯管演奏中央C（MIDI音符编号60）录音的极短音频片段，然后以略高于原始录制速度的采样率反复循环播放该片段，从而产生一个音高略高的长音。其他合成器则使用频率调制（FM）、加法合成或物理建模等技术，这些技术不依赖于存储的音频，而是通过不同的算法从零开始生成音频。</p>
+<p><a name="121747"></a></p>
+<h3>Instruments</h3>
+<p><a name="123181"></a> 所有合成技术的共同之处在于能够生成各种类型的音色。不同的算法，或同一算法中不同参数设置，会产生不同的声音效果。一个<em>乐器</em>是用于合成某种特定音色的规范。这种音色可以模仿传统乐器，如钢琴或小提琴；也可以模仿其他类型的声源，例如电话或直升机的声音；或者根本不会模仿任何“现实世界”的声音。一种称为通用MIDI的规范定义了128种标准乐器列表，但大多数合成器也允许使用其他乐器。许多合成器提供一组内置乐器，这些乐器始终可供使用；一些合成器还支持加载额外乐器的机制。</p>
+<p><a name="123190"></a> 一种音色可能是厂商特定的——也就是说，仅适用于某一款合成器或同一厂商的几款型号。当两种不同的合成器使用不同的声音合成技术，或者即使基本技术相同但内部算法和参数不同，就会产生不兼容性。由于合成技术的细节通常是专有的，因此不兼容性很常见。Java Sound API 提供了检测指定合成器是否支持给定音色的方法。</p>
+<p><a name="121753"></a> 通常可以将一个乐器视为预设；你无需了解产生其声音的合成技术的细节。然而，你仍然可以改变其声音的某些方面。每个 Note On 消息指定了单个音符的音高和音量。你还可以通过其他 MIDI 命令（如控制器消息或系统专属消息）来改变声音。</p>
+<p><a name="121755"></a></p>
+<h3>Channels</h3>
+<p><a name="121759"></a> 许多合成器都是 <em>多音色</em>（有时称为 <em>多重音色</em>）的，这意味着它们可以同时演奏不同乐器的音符。（<em>音色</em> 是指听众能够区分一种乐器与其它乐器的声音特征。）多音色合成器可以模拟整个现实世界乐器合奏，而不仅仅是同时演奏一种乐器。MIDI 合成器通常通过利用 MIDI 规范允许传输数据的不同 MIDI 通道来实现此功能。在这种情况下，合成器实际上是一组声音生成单元，每个单元模拟不同的乐器并独立响应来自不同 MIDI 通道的消息。由于 MIDI 规范仅提供 16 个通道，典型的 MIDI 合成器最多可同时播放 16 种不同乐器。合成器接收一串 MIDI 命令，其中许多是通道命令。（通道命令针对特定的 MIDI 通道；有关更多信息，请参阅 MIDI 规范。）如果合成器支持多音色，则会根据命令中指示的通道号将每个通道命令路由到正确的声源单元。</p>
+<p><a name="121761"></a> 在 Java Sound API 中，这些生成声音的单元是实现 <code>MidiChannel</code> 接口的类的实例。一个 <code>synthesizer</code> 对象至少包含一个 <code>MidiChannel</code> 对象。如果合成器支持多音色，则会包含多个，通常是 16 个。每个 <code>MidiChannel</code> 代表一个独立的声音生成单元。</p>
+<p><a name="121763"></a> 由于合成器的 <code>MidiChannel</code> 对象在某种程度上是相互独立的，因此分配给通道的乐器不必唯一。例如，所有 16 个通道都可以演奏钢琴音色，就好像有 16 架钢琴组成的合奏一样。任何分组都是可能的——例如，通道 1、5 和 8 可以演奏吉他音色，而通道 2 和 3 演奏打击乐，通道 12 则演奏低音音色。可以在某个 MIDI 通道上动态地更改正在演奏的乐器；这被称为 <em>程序变更</em>。</p>
+<p>尽管大多数合成器在同一时间只允许16个或更少的乐器处于激活状态，但这些乐器通常可以从更大的选择范围内选取，并根据需要分配到特定通道。</p>
+<p><a name="121767"></a></p>
+<h3>音效库和音色</h3>
+<p>合成器中的音色按音色组编号和音色编号进行层次化组织。音色组和音色可以看作是一个二维表格中的行和列。音色组是一组音色的集合。MIDI 规范允许每个音色组最多包含 128 个音色，最多支持 128 个音色组。然而，特定的合成器可能仅支持一个音色组或少数几个音色组，并且每个音色组可能支持少于 128 个音色。</p>
+<p><a name="121771"></a> 在 Java Sound API 中，有一个更高层次的结构：音色库（soundbank）。音色库最多可以包含 128 个音色组，每个音色组最多包含 128 个乐器。某些合成器可以将整个音色库加载到内存中。</p>
+<p><a name="121773"></a> 要从当前音色库中选择一个乐器，您需要指定一个音色库编号和一个程序编号。MIDI 规范通过两个 MIDI 命令来实现这一点：音色库选择和程序变更。在 Java Sound API 中，音色库编号和程序编号的组合封装在 <code>Patch</code> 对象中。您通过指定一个新的音色来更改 MIDI 通道的当前乐器。该音色可以被视为当前音色库中乐器的二维索引。</p>
+<p>你可能会好奇，音色库是否也按数字索引。答案是否定的；MIDI 规范并未提供这种功能。在 Java Sound API 中，可以通过读取音色库文件来获取一个 <code>Soundbank</code> 对象。如果合成器支持该音色库，其音色可以按需单独加载到合成器中，也可以一次性全部加载。许多合成器都内置或默认包含一个音色库；该音色库中的音色始终可供合成器使用。</p>
+<p><a name="121777"></a></p>
+<h3>Voices</h3>
+<p><a name="121779"></a> 区分合成器能够同时播放的<em>音色</em>数量和能够同时播放的<em>音符</em>数量非常重要。前者已在“通道”一节中描述。能够同时播放多个音符的能力称为<em>多音性</em>。即使一个合成器不是多音色的，通常也能同时播放多个音符（具有相同的音色但音高不同）。例如，演奏任何和弦，如G大三和弦或B小七和弦，都需要多音性。任何实时生成声音的合成器在同时合成的音符数量上都有限制。在Java Sound API中，合成器通过<code>getMaxPolyphony</code>方法报告这一限制。</p>
+<p><a name="121783"></a> <em>音色</em> 是一系列单个音符的连续，例如一个人可以唱出的旋律。复调音乐由多个音色组成，比如合唱团演唱的不同声部。例如，一个32音色的合成器可以同时播放32个音符。（然而，一些MIDI文献中使用“音色”一词时含义不同，类似于“乐器”或“音色”的意思。）</p>
+<p><a name="121785"></a> 将传入的 MIDI 音符分配给特定音色的过程称为 <em>音色分配</em>。合成器维护一个音色列表，记录哪些音色处于活动状态（即当前正在发声）。当一个音符停止发声时，对应的音色就变为非活动状态，意味着它现在可以接收下一个音符开启请求。传入的 MIDI 命令流可能要求同时播放的音符数量超过合成器能够生成的数量。当所有合成器的音色都处于活动状态时，接下来的音符开启请求应如何处理？合成器可以采用不同的策略：忽略最近请求的音符；或者通过中断另一个音符来播放该音符，例如中断最久未开始的音符。</p>
+<p><a name="121787"></a> 尽管 MIDI 规范并未要求，合成器可以公开其每个音色的内容。Java Sound API 包含一个 <code>VoiceStatus</code> 类用于此目的。</p>
+<p><a name="121788"></a> <code>VoiceStatus</code> 报告语音的当前激活或非激活状态、MIDI 通道、音色库和程序号、MIDI 音符号以及 MIDI 音量。</p>
+<p><a name="121790"></a> 在此背景之下，让我们来具体分析 Java Sound API 的合成功能。</p>
+<p><a name="121793"></a></p>
+<h2>管理乐器和音色库</h2>
+<p><a name="121795"></a> 在许多情况下，程序可以使用 <code>Synthesizer</code> 对象而无需显式调用几乎任何合成 API。例如，假设您正在播放一个标准的 MIDI 文件。您将它加载到一个 <code>Sequence</code> 对象中，然后通过播放器将数据发送到默认的合成器。序列中的数据按预期控制合成器，正确地在适当的时间播放所有音符。</p>
+<p><a name="121797"></a> 然而，有时这种简单的情况并不够用。乐曲的音轨包含正确的音乐，但乐器的声音却全都不对！这种情况很可能是因为 MIDI 文件的创建者所设想的乐器与当前加载到合成器中的乐器不同。</p>
+<p><a name="123339"></a> MIDI 1.0 规范提供了音色库选择和程序变更命令，这些命令会影响每个 MIDI 通道当前播放的乐器。然而，该规范并未定义每个音色位置（音色库和程序号）应包含哪种乐器。较新的通用 MIDI 规范通过定义一个包含 128 个程序的音色库来解决此问题，这些程序对应特定的乐器声音。通用 MIDI 合成器使用 128 个与该指定集合匹配的乐器。不同的通用 MIDI 合成器在播放应为同一乐器时，听起来可能大不相同。然而，无论使用哪个通用 MIDI 合成器播放，MIDI 文件在大多数情况下听起来都应相似（即使不完全相同）。</p>
+<p><a name="123341"></a> 尽管如此，并非所有 MIDI 文件创作者都希望局限于通用 MIDI 定义的 128 种音色。本节将展示如何更改合成器自带的默认音色集中的乐器。（如果没有默认音色，即访问合成器时未加载任何乐器，则无论如何都必须使用此 API 来开始操作。）</p>
+<p><a name="121803"></a></p>
+<h3>了解已加载的仪器</h3>
+<p><a name="121805"></a> 要了解当前加载到合成器中的音色是否符合您的需求，可以调用此 <code>Synthesizer</code> 方法：</p>
+<div class="codeblock"><pre>Instrument[] getLoadedInstruments() 
+</pre></div>
+<p>然后遍历返回的数组，查看当前加载了哪些乐器。你很可能需要在用户界面中显示乐器名称（使用 <code>Instrument</code> 的 <code>getName</code> 方法），并让用户决定是否使用这些乐器或加载其他乐器。<code>Instrument</code> API 包含一个方法，用于报告该乐器属于哪个音色库。音色库的名称可能有助于你的程序或用户准确识别乐器的具体信息。</p>
+<p><a name="123382"></a> This <code>Synthesizer</code> method:</p>
+<div class="codeblock"><pre>Soundbank getDefaultSoundbank() 
+</pre></div>
+<p>为您提供默认的音色库。`Soundbank` API 包含用于获取音色库名称、供应商和版本号的方法，程序或用户可通过这些信息验证音色库的身份。然而，您不能假设在首次获取合成器时，默认音色库中的乐器已加载到合成器中。例如，合成器可能拥有大量内置乐器可供使用，但由于内存有限，它可能不会自动加载这些乐器。<a name="121824"></a></p>
+<h3>加载不同的仪器</h3>
+<p><a name="122802"></a> 用户可能会决定加载与当前不同的音色（或者你也可以通过程序来做出此决定）。以下方法可告知你合成器自带哪些音色（而不是必须从音色库文件中加载）：</p>
+<div class="codeblock"><pre>Instrument[] getAvailableInstruments()
+</pre></div>
+<p>您可以调用以下方法加载任何这些仪器：</p>
+<div class="codeblock"><pre>boolean loadInstrument(Instrument instrument) 
+</pre></div>
+<p>该音色会加载到合成器中的位置，该位置由音色的 <code>Patch</code> 对象指定（可使用 <code>Instrument</code> 的 <code>getPatch</code> 方法获取）。</p>
+<p><a name="121836"></a> 要从其他音色库加载音色，首先调用 <code>Synthesizer</code> 的 <code>isSupportedSoundbank</code> 方法，确保该音色库与当前合成器兼容（如果不兼容，可以遍历系统中的所有合成器，尝试找到支持该音色库的一个）。然后可以调用以下方法之一，从音色库加载音色：</p>
+<div class="codeblock"><pre>boolean loadAllInstruments(Soundbank soundbank) 
+boolean loadInstruments(Soundbank soundbank, 
+  Patch[] patchList) 
+</pre></div>
+<p>正如名称所示，前一种方法会从指定的声音库中加载全部乐器，后一种方法则仅加载声音库中的选定乐器。您也可以使用 <code>Soundbank</code> 的 <code>getInstruments</code> 方法获取所有乐器，然后遍历这些乐器，逐个使用 <code>loadInstrument</code> 加载选定的乐器。</p>
+<p><a name="121843"></a> 并不需要您加载的所有乐器都来自同一个音色库。您可以使用 <code>loadInstrument</code> 或 <code>loadInstruments</code> 从一个音色库加载某些乐器，再从另一个音色库加载另一组乐器，依此类推。</p>
+<p>每个乐器都有其自身的 <code>Patch</code> 对象，用于指定乐器在合成器中应加载的位置。该位置由音色库编号和程序编号定义。目前没有 API 可通过更改音色的音色库或程序编号来改变其位置。</p>
+<p><a name="121852"></a> 然而，可以使用 <code>Synthesizer</code> 的以下方法将乐器加载到与其音色指定位置不同的位置：</p>
+<div class="codeblock"><pre>boolean remapInstrument(Instrument from, Instrument to) 
+</pre></div>
+<p>该方法将第一个参数从合成器中卸载，并将其第二个参数放入第一个参数原先所在的合成器音色位置。 <a name="121858"></a></p>
+<h3>卸载仪器</h3>
+<p><a name="123434"></a> 将乐器加载到程序位置时，会自动卸载该位置上已有的任何乐器。您也可以显式地卸载乐器，而无需用新乐器替换它们。<code>Synthesizer</code> 包含三种与三种加载方法相对应的卸载方法。如果合成器接收到一个程序变更消息，而该消息选择的程序位置当前没有加载乐器，则在发送该程序变更消息的 MIDI 通道上将不会发出任何声音。</p>
+<p><a name="123435"></a></p>
+<h3>访问 Soundbank 资源</h3>
+<p><a name="123439"></a> 某些合成器除了音色之外还会在音色库中存储其他信息。例如，波表合成器会存储音频样本，这些样本可供一个或多个音色访问。由于这些样本可能被多个音色共享，因此它们会被独立于任何音色地存储在音色库中。`Soundbank` 接口和 `Instrument` 类都提供了一个方法调用 `getSoundbankResources`，该方法返回一个 `SoundbankResource` 对象列表。这些对象的详细信息取决于为特定合成器设计的音色库。在波表合成的情况下，一个资源可能是一个封装了从一段声音录音中提取的一系列音频样本的对象。使用其他合成技术的合成器可能会在合成器的 `SoundbankResources` 数组中存储其他类型的对象。</p>
+<p><a name="123441"></a></p>
+<h2>查询合成器的功能和当前状态</h2>
+<p><a name="121873"></a> <code>Synthesizer</code> 接口包含返回有关合成器功能信息的方法：</p>
+<div class="codeblock"><pre>    public long getLatency()
+    public int getMaxPolyphony()
+</pre></div>
+<p>延迟衡量的是 MIDI 消息被传送到合成器到合成器实际产生相应结果之间最坏情况下的延迟时间。例如，合成器在接收到音符开启事件后可能需要几毫秒才能开始生成音频。</p>
+<p><a name="121880"></a> <code>getMaxPolyphony</code> 方法表示合成器可以同时发出多少个音符，如前所述的 <a href="#121777">音色</a> 部分所述。正如在同一讨论中提到的，合成器可以提供有关其音色的信息。这是通过以下方法实现的：</p>
+<div class="codeblock"><pre>public VoiceStatus[] getVoiceStatus()
+</pre></div>
+<p>返回数组中的每个 <code>VoiceStatus</code> 报告语音的当前激活或非激活状态、MIDI 通道、音色库和程序号、MIDI 音符号以及 MIDI 音量。数组的长度通常应与 <code>getMaxPolyphony</code> 返回的数量相同。如果合成器未播放，则其所有 <code>VoiceStatus</code> 对象的 active 字段均设置为 <code>false</code>。</p>
+<p><a name="121886"></a> 您可以通过获取合成器的 <code>MidiChannel</code> 对象并查询其状态来了解有关当前状态的其他信息。这将在下一节中进一步讨论。</p>
+<p><a name="121890"></a></p>
+<h2>使用 Channels</h2>
+<p><a name="121892"></a> 有时直接访问合成器的 <code>MidiChannel</code> 对象是有用的或必要的。本节讨论了这些情况。</p>
+<p><a name="121894"></a></p>
+<h3>不使用音序器控制合成器</h3>
+<p><a name="121896"></a> 使用序列时，例如从 MIDI 文件读取的序列，您无需自行向合成器发送 MIDI 命令。相反，您只需将序列加载到播放器中，将播放器连接到合成器，然后让它运行即可。播放器负责安排事件，结果就是可预测的音乐演奏。当所需的音乐事先已知时，这种场景非常适用，这在从文件读取音乐时是成立的。</p>
+<p><a name="121898"></a> 然而，在某些情况下，音乐是在播放时实时生成的。例如，用户界面可能会显示一个虚拟钢琴键盘或吉他品柱，让用户通过鼠标点击来随意演奏音符。再如，某个应用程序可能使用合成器并非为了播放音乐，而是根据用户的操作生成音效。这种情况在游戏应用中非常典型。最后一种情况是，应用程序确实正在从文件读取音乐，但用户界面允许用户与音乐进行交互，动态地修改音乐内容。在所有这些情况下，应用程序会直接向合成器发送命令，因为 MIDI 消息需要立即传递，而不是被安排在未来的某个确定时间点执行。</p>
+<p><a name="121900"></a> 有两种方法可以在不使用序列器的情况下向合成器发送 MIDI 消息。第一种是构造一个 <code>MidiMessage</code>，然后通过 <code>Receiver</code> 的 send 方法将其传递给合成器。例如，要立即在 MIDI 通道 5（从 1 开始计数）上发出中央 C（MIDI 音符编号 60），可以执行以下操作：</p>
+<div class="codeblock"><pre>    ShortMessage myMsg = new ShortMessage();
+    // Play the note Middle C (60) moderately loud
+    // (velocity = 93)on channel 4 (zero-based).
+    myMsg.setMessage(ShortMessage.NOTE_ON, 4, 60, 93); 
+    Synthesizer synth = MidiSystem.getSynthesizer();
+    Receiver synthRcvr = synth.getReceiver();
+    synthRcvr.send(myMsg, -1); // -1 means no time stamp
+</pre></div>
+<p>第二种方法是完全绕过消息传递层（即 <code>MidiMessage</code> 和 <code>Receiver</code> API），直接与合成器的 <code>MidiChannel</code> 对象进行交互。首先，您需要使用以下 <code>Synthesizer</code> 方法获取合成器的 <code>MidiChannel</code> 对象：</p>
+<div class="codeblock"><pre>public MidiChannel[] getChannels()
+</pre></div>
+<p>之后，您可以直接调用所需的 <code>MidiChannel</code> 方法。这比将相应的 <code>MidiMessages</code> 发送到合成器的 <code>Receiver</code> 并让合成器处理与自身 <code>MidiChannels</code> 的通信更为直接。例如，对应前面示例的代码将是：</p>
+<div class="codeblock"><pre>    Synthesizer synth = MidiSystem.getSynthesizer();
+    MidiChannel chan[] = synth.getChannels(); 
+    // Check for null; maybe not all 16 channels exist.
+    if (chan[4] != null) {
+         chan[4].noteOn(60, 93); 
+    }
+</pre></div>
+<h3>获取 Channel 的当前状态</h3>
+<p><a name="121939"></a> <code>MidiChannel</code> 接口提供了一些方法，这些方法与 MIDI 规范定义的每个“通道语音”或“通道模式”消息一一对应。我们在前面的例子中已经看到使用 <code>noteOn</code> 方法的情况。然而，除了这些标准方法之外，Java Sound API 的 <code>MidiChannel</code> 接口还添加了一些“get”方法，用于获取由相应的语音或模式“set”方法最近设置的值：</p>
+<div class="codeblock"><pre>    int       getChannelPressure()
+    int       getController(int controller)
+    boolean   getMono()
+    boolean   getOmni() 
+    int       getPitchBend() 
+    int       getPolyPressure(int noteNumber)
+    int       getProgram()
+</pre></div>
+<p>这些方法可能有助于向用户显示通道状态，或用于决定后续发送到通道的值。 <a name="121953"></a></p>
+<h3>静音和独奏通道</h3>
+<p><a name="123492"></a> Java Sound API 添加了每通道独奏和静音的概念，这些并非 MIDI 规范所要求。它们类似于 MIDI 序列轨道上的独奏和静音。</p>
+<p><a name="123493"></a> 如果静音开启，此通道将无声，但其他通道不受影响。如果独奏开启，此通道以及任何其他处于独奏状态的通道将会发声（前提是未被静音），但其他通道将不会发声。一个既被独奏又静音的通道将不会发声。`MidiChannel` API 包含四个方法：</p>
+<div class="codeblock"><pre>    boolean      getMute() 
+    boolean      getSolo()
+    void         setMute(boolean muteState) 
+    void         setSolo(boolean soloState)
+</pre></div>
+<h2>播放合成声音的权限</h2>
+<p><a name="123505"></a> 任何已安装的 MIDI 合成器所产生的音频通常会通过采样音频系统进行路由。如果您的程序没有播放音频的权限，将听不到合成器的声音，并且会抛出安全异常。有关音频权限的更多信息，请参阅前面关于 <a class="TutorialLink" href="accessing.html#113223" target="_top">使用音频资源的权限</a> 的讨论。</p>
+<p><a name="121968"></a></p>
+
+
+        </div>
+        <div class="NavBit">
+            <a href="MIDI-seq-adv.html" target="_top">« Previous</a>
+            •
+            <a href="./TOC.html" target="_top">Trail</a>
+            •
+            <a href="SPI-intro.html" target="_top">Next »</a>
+        </div>
+    </div>
+    
+<hr class="clearfloat"/>
+
+<div id="Footer">
+
+<p class="footertext"><a href="https://www.oracle.com/corporate/">关于 Oracle</a> | 
+<a href="https://www.oracle.com/corporate/contact/">联系我们</a> |
+<a href="https://www.oracle.com/legal/">法律声明</a> | 
+<a href="https://www.oracle.com/legal/terms.html">使用条款</a> |
+<a href="https://www.oracle.com/legal/privacy/">您的隐私权</a></p>
+
+<p class="footertext"><a href="http://www.oracle.com/pls/topic/lookup?ctx=cpyr&amp;id=en-US">
+版权所有 © 1995, 2022  Oracle 和/或其附属公司。保留所有权利。</a></p>
+       
+</div>    
+    <div class="PrintHeaders"><b>上一页：</b> 使用高级序列器功能
+        <br/><b>下一页：</b> 服务提供者接口简介</div>
+
+ 
+</body></html>

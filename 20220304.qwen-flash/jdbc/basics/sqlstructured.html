@@ -1,0 +1,1068 @@
+<!--?xml version="1.0" encoding="utf-8"?--><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en-US" xmlns="http://www.w3.org/1999/xhtml"><head>
+        <title>使用结构化对象（Java™ 教程 &gt; JDBC 数据库访问 &gt; JDBC 基础）</title>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+     <meta content="This JDBC Java tutorial describes how to use JDBC API to create, insert into, update, and query tables. You will also learn how to use simple and prepared statements, stored procedures and perform transactions" name="description"/>
+     <meta content="java programming, learn java, java sample code, jdbc, prepared statement, result set, database, sql, transaction" name="keywords"/>
+        
+<style type="text/css">
+    body {
+        margin-left:10px;
+        margin-right:10px;
+        line-height: 1.5;
+        FONT-FAMILY: Arial, Helvetica, sans-serif; 
+        font-size: 0.8em;
+    }
+    
+    a:link{text-decoration:none; color:#09569d;}
+    a:visited{text-decoration:none; color: #3a87cf;}
+    a:hover{text-decoration:underline; }
+        
+    code{
+        font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .header-container {
+        background-color: #fff;
+        border-bottom: 1px solid #C1CFDA;
+        -webkit-box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+        box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+    }
+    
+    .bookwrapper {
+        width: auto;
+        margin: auto;
+    }
+    
+    .clearfix {
+    }
+    
+    .clearfloat {
+        clear: both;
+        overflow: auto;
+        height: 0px;
+        font-size: 1px;
+        line-height: 0px;
+    }
+    
+    #brandProdName {
+        width: auto;
+        height: auto;
+    }
+    
+    #logocover {
+        display: block;
+        background: transparent url(../../images/oracle-java-logo.png) 0px 0px no-repeat;
+        height: 50px;
+        width: 229px;
+        float: left;
+    }
+    
+    #productName {
+        font-size: 16px;
+        position: relative;
+        top: 19px;
+        padding-left: 3px;
+        color: #457798;
+        white-space: nowrap;
+        width: 340px;
+    }
+
+
+    .FigureCaption   { 
+        font-family: sans-serif; 
+        text-align: center;
+    }
+    
+    #TopBar_bl {        
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_br {
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_tl {
+        margin-left: -110px;
+        margin-right: -100px;       
+		align: left;
+        height: 60px;
+    }
+    #TopBar_tr {
+        width: 100%;
+        height: 60px;
+    }
+    
+    #TopBar {
+        min-width:700px;
+        padding:25px 100px 10px;
+        margin-bottom:25px;
+        clear:both;
+        
+        border-bottom:1px solid #d2dde5;
+        border-radius: 3px;
+    
+        background:#efefef; /* Old browsers */
+        /* IE9 SVG, needs conditional override of 'filter' to 'none' */
+        background: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiA/Pgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgdmlld0JveD0iMCAwIDEgMSIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJncmFkLXVjZ2ctZ2VuZXJhdGVkIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjAlIiB5MT0iMCUiIHgyPSIwJSIgeTI9IjEwMCUiPgogICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIgc3RvcC1vcGFjaXR5PSIxIi8+CiAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNlMmVmZjkiIHN0b3Atb3BhY2l0eT0iMSIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0idXJsKCNncmFkLXVjZ2ctZ2VuZXJhdGVkKSIgLz4KPC9zdmc+);
+        background: -moz-linear-gradient(top,  #ffffff 0%, #e2eff9 100%); /* FF3.6+ */
+        background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#ffffff), color-stop(100%,#e2eff9)); /* Chrome,Safari4+ */
+        background: -webkit-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Chrome10+,Safari5.1+ */
+        background: -o-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Opera 11.10+ */
+        background: -ms-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* IE10+ */
+        background: linear-gradient(to bottom,  #ffffff 0%,#e2eff9 100%); /* W3C */
+        filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ffffff', endColorstr='#e2eff9',GradientType=0 ); /* IE6-8 */
+        
+    }
+    
+    #TopBar_left {
+        line-height: 14px;
+        position: absolute;
+        padding-top: 30px;
+        padding-right: 30px;
+        padding-left: 30px;
+        text-align: left;
+        font: 13px/20px Arial, Helvetica, sans-serif;
+        font-weight: bold;
+        font-size: 20px;
+        color: #333;
+    }
+    
+    #TopBar_right {
+        line-height: 12px;
+        float: right;
+        padding-top: 10px;
+        padding-right: 30px;
+        text-align: left;
+    }
+    
+
+    @media print {
+        #BreadCrumbs, #Download {
+            display: none;
+        }
+    }
+    
+     
+    @media print {
+        #TopBar_right {
+            display: none;
+        }
+    }
+    #TopBar_right a {
+        font-size: 10px;
+        margin: 3px;
+        padding: 0;
+    }
+ 
+    #BreadCrumbs {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+        float: right;
+    }
+    
+    #BreadCrumbs a {
+        color:#09569d;
+    }
+    
+    #BreadCrumbs a:visited, #BreadCrumbs a:link {
+        text-decoration: none;
+    }
+    
+    #BreadCrumbs a:hover, #BreadCrumbs a:active {
+        text-decoration: underline;
+    }
+    
+    #PageTitle {
+        margin: 0 5px 0.5em 0;
+        color: #F90000;
+    }
+    
+    #PageContent{
+        margin: 0 5px 0 20px;
+    }
+    
+    .LeftBar_shown {
+        width: 13em;
+        float: left;
+    }
+    
+    @media print {
+        .LeftBar_shown {
+            display: none;
+        }
+    }
+    
+    .LeftBar_hidden {
+        display: none;
+    }
+    
+    #Footer {
+        padding-top: 10px;
+        padding-left: 10px;
+        margin-right: 10px;       
+    }
+    
+    .footertext {
+        font-size: 10px;
+        font-family: sans-serif; 
+        margin-top: 1px;
+    }
+
+    .NavBit  {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+    }
+    
+    @media print {
+        .NavBit {
+            display: none;
+        }
+    }
+    
+    #TagNotes {
+        text-align: right;        
+    }
+    
+    @media print {
+        #TagNotes a:visited, #TagNotes a:link {
+            color: #35556B;
+            text-decoration: none;
+        }
+    }
+    
+    #Contents a, .NavBit a, #TagNotes a {
+        color:#09569d;
+    }
+    
+    #TagNotes a:visited, #TagNotes a:link,
+    #Contents a:visited, #Contents a:link,
+    .NavBit a:visited, .NavBit a:link {
+        text-decoration: none;
+    }
+    
+    #TagNotes a:hover, #TagNotes a:active,   
+    #Contents a:hover, #Contents a:active,   
+    .NavBit a:hover, .NavBit a:active {  
+        text-decoration: underline;
+    }
+    
+    #Contents {
+        float: left;
+        font-family: sans-serif; 
+    }
+    @media print {
+        #Contents {
+            display: none;
+        }
+    }
+    @media screen {
+        div.PrintHeaders {
+            display: none;
+        }
+    }
+    .linkLESSON, .nolinkLESSON {
+        margin-left: 0.5em;
+        text-indent: -0.5em;
+    }
+    .linkAHEAD, .nolinkAHEAD, .linkQUESTIONS, .nolinkQUESTIONS   {
+        margin-left: 1.5em; 
+        text-indent: -0.5em
+    }
+    .linkBHEAD, .nolinkBHEAD   {
+        margin-left: 2.5em;
+        text-indent: -0.5em
+    }
+    .linkCHEAD, .nolinkCHEAD   {
+        margin-left: 3.5em;
+        text-indent: -0.5em
+    }
+    .nolinkLESSON, .nolinkAHEAD, .nolinkBHEAD, .nolinkCHEAD,
+    .nolinkQUESTIONS {
+        font-weight: bold;
+        color: #333;
+		
+		
+    }
+    .MainFlow_indented {
+        margin-right: 10px;
+        margin-left: 15em;
+        margin-bottom: 2em;
+
+    }
+    .MainFlow_wide {
+	
+        margin-right: 10px;
+        margin-left: 10px;
+        margin-bottom: 2em;
+
+    }
+    @media print {
+        .MainFlow_indented, .MainFlow_wide {
+            padding-top: 0;
+            margin-top: 10px;
+            margin-right: 10px;
+            margin-left: 0;
+        }
+    }
+    h1, h2, h3, h4, h5 {
+        color: #333;
+        
+    }
+
+    h1 {
+        font-weight: bold;
+        font-size: 20px;
+    }
+
+    h2 {
+        font-weight: bold;
+        font-size: 17px;
+    }
+
+    h3 {
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    h4 {
+        font-size: 15px;
+    }
+
+    h5 {
+        font-size: 12px;
+    }
+
+
+    #ToggleLeft {
+        display: none;
+    }
+    
+    .note {
+        margin: 0 30px 0px 30px;
+    }
+    
+    .codeblock {
+        margin: 0 30px 0px 30px;
+		font-size:12px;
+		font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .tocli {
+        list-style-type:none;
+    }
+
+    .betadraft {
+        color: red;
+    }
+
+</style>
+<script type="text/javascript">
+/* <![CDATA[ */
+    function leftBar() {
+        var nameq = 'tutorial_showLeftBar='
+        var cookies = document.cookie.split(';');
+        for (var i = 0; i < cookies.length; i++) {
+            var cookieString = cookies[i];
+            while (cookieString.charAt(0) == ' ') {
+                cookieString = cookieString.substring(1, cookieString.length);
+            }
+            if (cookieString.indexOf(nameq) == 0) {
+                cookieValue =  cookieString.substring(nameq.length,
+                        cookieString.length);
+                return cookieValue == 'yes';
+            }
+        }
+        return true;
+    }
+
+    function showLeft(b) {
+        var contents = document.getElementById("LeftBar");
+        var main = document.getElementById("MainFlow");
+        var toggle = document.getElementById("ToggleLeft");
+        if (b) {
+            contents.className = "LeftBar_shown";
+            main.className = "MainFlow_indented";
+            toggle.innerHTML = "Hide TOC";
+            document.cookie = 'tutorial_showLeftBar=yes; path=/';
+        } else {
+            contents.className = "LeftBar_hidden";
+            main.className = "MainFlow_wide";
+            toggle.innerHTML = "Show the TOC";
+            document.cookie = 'tutorial_showLeftBar=no; path=/';
+        }
+    }
+
+    function toggleLeft() {
+        showLeft(document.getElementById("LeftBar").className ==
+                "LeftBar_hidden");
+        document.getElementById("ToggleLeft").blur();
+    }
+
+    function load() {
+        showLeft(leftBar());
+        document.getElementById("ToggleLeft").style.display="inline";
+    }
+
+    function showCode(displayCodePage, codePath) {
+        var codePathEls = codePath.split("/");
+        var currDocPathEls = location.href.split("/");
+        //alert ("codePathEls = " + codePathEls + "\n" + "currDocPathEls = " + currDocPathEls);
+        currDocPathEls.pop(); // remove file name at the end
+        while (codePathEls.length > 0) {
+            if (codePathEls[0] == "..") {
+                codePathEls.shift();
+                currDocPathEls.pop();
+            } else {
+                break;
+            }
+        }
+        var fullCodePath = currDocPathEls.join("/") + "/" + codePathEls.join("/");
+        //alert ("fullCodePath = " + fullCodePath );
+        if (codePath.indexOf(".java") != -1 || codePath.indexOf(".jnlp") != -1) {
+            window.location.href = displayCodePage + "?code=" + encodeURI(fullCodePath);
+        } else {
+            window.location.href = fullCodePath;
+        }
+    }
+/* ]]> */    
+</script>
+
+
+    </head>
+<body onload="load()">
+    <noscript>
+        A browser with JavaScript enabled is required for this page to operate properly.
+    </noscript>
+        <!-- header -->
+    <div class="header-container">
+        <div class="bookwrapper clearfix">       
+            <div id="brandProdName">
+                <div id="logocover"></div>
+                <div id="productName">Documentation</div>
+            </div> 
+            <br class="clearfloat"/>
+        </div>
+    </div>
+    
+    <div id="TopBar">
+        <div id="TopBar_tr">
+            <div id="TopBar_tl">
+                <div id="TopBar_br"> <div id="TopBar_bl"> 
+                    <div id="TopBar_left">Java™ 教程</div>
+                        <div id="TopBar_right"><!--
+                            <a href="URL" target="_blank">外部链接</a><br/>
+                            -->
+<script type="text/javascript">function search() { var sform = document.getElementById("searchForm"); var srchelem = document.getElementById("searchField"); var srchelemreal = document.getElementById("keywordreal"); var srchval = srchelem.value; if (srchval.length == 0) { return false; } srchelemreal.value = srchval; sform.action = "http://docs.oracle.com/apps/search/search.jsp"; sform.method = "get"; sform.target = "_blank"; sform.submit(); }</script><form id="searchForm" onsubmit="return search()"><input name="category" type="hidden" value="java"/><input name="product" type="hidden" value="e25407-01"/><input id="keywordreal" name="q" type="hidden" value=""/><label for="searchField"><input id="searchField" onclick="this.value='';" size="30" type="text"/></label><input type="submit" value="搜索"/></form>
+<a href="javascript:toggleLeft()" id="ToggleLeft">隐藏目录</a></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="LeftBar_shown" id="LeftBar">
+        <div id="Contents">
+            <div class="linkLESSON"><a href="index.html">JDBC 基础</a></div>
+<div class="linkAHEAD"><a href="gettingstarted.html">入门指南</a></div>
+<div class="linkAHEAD"><a href="processingsqlstatements.html">使用 JDBC 处理 SQL 语句</a></div>
+<div class="linkAHEAD"><a href="connecting.html">建立连接</a></div>
+<div class="linkAHEAD"><a href="sqldatasources.html">使用 DataSource 对象连接</a></div>
+<div class="linkAHEAD"><a href="sqlexception.html">处理 SQLException</a></div>
+<div class="linkAHEAD"><a href="tables.html">设置表格</a></div>
+<div class="linkAHEAD"><a href="retrieving.html">从结果集中检索和修改值</a></div>
+<div class="linkAHEAD"><a href="prepared.html">使用预处理语句</a></div>
+<div class="linkAHEAD"><a href="transactions.html">使用事务</a></div>
+<div class="linkAHEAD"><a href="rowset.html">使用 RowSet 对象</a></div>
+<div class="linkAHEAD"><a href="jdbcrowset.html">使用 JdbcRowSet 对象</a></div>
+<div class="linkAHEAD"><a href="cachedrowset.html">使用 CachedRowSet 对象</a></div>
+<div class="linkAHEAD"><a href="joinrowset.html">使用 JoinRowSet 对象</a></div>
+<div class="linkAHEAD"><a href="filteredrowset.html">使用 FilteredRowSet 对象</a></div>
+<div class="linkAHEAD"><a href="webrowset.html">使用 WebRowSet 对象</a></div>
+<div class="linkAHEAD"><a href="sqltypes.html">使用高级数据类型</a></div>
+<div class="linkAHEAD"><a href="blob.html">使用大对象</a></div>
+<div class="linkAHEAD"><a href="sqlxml.html">使用 SQLXML 对象</a></div>
+<div class="linkAHEAD"><a href="array.html">使用数组对象</a></div>
+<div class="linkAHEAD"><a href="distinct.html">使用 DISTINCT 数据类型</a></div>
+<div class="nolinkAHEAD">使用结构化对象</div>
+<div class="linkAHEAD"><a href="sqlcustommapping.html">使用自定义类型映射</a></div>
+<div class="linkAHEAD"><a href="sqldatalink.html">使用 Datalink 对象</a></div>
+<div class="linkAHEAD"><a href="sqlrowid.html">使用 RowId 对象</a></div>
+<div class="linkAHEAD"><a href="storedprocedures.html">使用存储过程</a></div>
+<div class="linkAHEAD"><a href="jdbcswing.html">使用 JDBC 与 GUI API</a></div>
+</div>
+    </div>
+    <div class="MainFlow_indented" id="MainFlow">
+    <div class="PrintHeaders"><b>路径：</b> JDBC 数据库访问  
+        <br/><b>课程：</b> JDBC 基础</div>
+            <div id="BreadCrumbs"><a href="../../index.html" target="_top">首页</a>
+                &gt;
+                <a href="../index.html" target="_top">JDBC 数据库访问</a>
+                &gt;
+                <a href="index.html" target="_top">JDBC 基础</a></div>
+            <div class="NavBit">
+                <a href="distinct.html" target="_top">« Previous</a> • <a href="../TOC.html" target="_top">Trail</a> • <a href="sqlcustommapping.html" target="_top">Next »</a>
+            </div>
+            <div class="Banner"><p style="background-color: rgb(247, 248, 249); border-width: 1px; padding: 10px; font-style: italic; border-style: solid; border-color: rgb(64, 74, 91);">Java 教程是为 JDK 8 编写的。本页面中描述的示例和实践未利用后续版本引入的改进，可能使用了现已不可用的技术。<br/>有关 Java SE 9 及后续版本中更新的语言特性的概要，请参见<a href="https://docs.oracle.com/pls/topic/lookup?ctx=en/java/javase&amp;id=java_language_changes">Java 语言变更</a>。<br/>有关所有 JDK 版本的新功能、改进以及已移除或已弃用选项的信息，请参见<a href="https://www.oracle.com/technetwork/java/javase/jdk-relnotes-index-2162236.html">JDK 发行说明</a>。</p></div>
+            <div id="PageTitle"><h1>使用结构化对象</h1></div>
+            <div id="PageContent">
+
+<!-- Creating a SQL Structured Type -->
+<p><strong>注意</strong>：MySQL 和 Java DB 当前不支持用户定义的类型。因此，无法提供 JDBC 教程示例来演示本节所述的功能。</p>
+<p>以下主题已涵盖：</p>
+<ul>
+<li><a href="#overview_structured">结构化类型的概述</a></li>
+<li><a href="#using_distinct_in_structured">在结构化类型中使用 DISTINCT 类型</a></li>
+<li><a href="#references_structured">使用对结构化类型的引用</a></li>
+<li><a href="#code_ref">创建 SQL REF 对象的示例代码</a></li>
+<li><a href="#udt_column_values">使用用户定义的类型作为列值</a></li>
+<li><a href="#insert_udt">将用户定义的类型插入表中</a></li>
+</ul>
+<h2><a id="overview_structured" name="overview_structured">结构化类型的概述</a></h2>
+<p>SQL 结构化类型和 <code>DISTINCT</code> 类型是用户可以在 SQL 中定义的两种数据类型。它们通常被称为 UDT（用户定义类型），您可以通过 SQL <code>CREATE</code> <code>TYPE</code> 语句来创建它们。</p>
+<p>回到《咖啡休息》的例子，假设店主的成功超出了所有预期，并且正在不断开设新分店。店主决定在数据库中添加一个<code>STORES</code>表，用于存储每家门店的信息。<code>STORES</code>将包含四个列：</p>
+<ul>
+<li><code>STORE_NO</code>每个商店的识别号码</li>
+<li><code>LOCATION</code>用于其地址</li>
+<li><code>COF_TYPES</code>它所销售的咖啡</li>
+<li><code>MGR</code>用于商店经理的姓名</li>
+</ul>
+<p>所有者使列 <code>LOCATION</code> 成为 SQL 结构化类型，列 <code>COF_TYPES</code> 成为 SQL <code>ARRAY</code>，列 <code>MGR</code> 成为 <code>REF(MANAGER)</code>，其中 <code>MANAGER</code> 是一个 SQL 结构化类型。</p>
+<p>所有者必须首先定义地址和经理的新结构化类型。SQL 结构化类型类似于 Java 编程语言中的结构化类型，因为它具有成员，称为 <em>属性</em>，这些属性可以是任何数据类型。所有者编写以下 SQL 语句来创建新的数据类型 <code>ADDRESS</code>：</p>
+<div class="codeblock"><pre>CREATE TYPE ADDRESS
+(
+    NUM INTEGER,
+    STREET VARCHAR(40),
+    CITY VARCHAR(40),
+    STATE CHAR(2),
+    ZIP CHAR(5)
+);
+</pre></div>
+<p>在此语句中，新类型 <code>ADDRESS</code> 具有五个属性，这些属性类似于 Java 类中的字段。属性 <code>NUM</code> 是一个 <code>INTEGER</code>，属性 <code>STREET</code> 是一个 <code>VARCHAR(40)</code>，属性 <code>CITY</code> 是一个 <code>VARCHAR(40)</code>，属性 <code>STATE</code> 是一个 <code>CHAR(2)</code>，属性 <code>ZIP</code> 是一个 <code>CHAR(5)</code>。</p>
+<p>以下代码片段中，<code>con</code> 是一个有效的 <code>Connection</code> 对象，将 <code>ADDRESS</code> 的定义发送到数据库：</p>
+<div class="codeblock"><pre>String createAddress =
+    "CREATE TYPE ADDRESS " +
+    "(NUM INTEGER, STREET VARCHAR(40), " +
+    "CITY VARCHAR(40), STATE CHAR(2), ZIP CHAR(5))";
+Statement stmt = con.createStatement();
+stmt.executeUpdate(createAddress);
+</pre></div>
+<p>现在，<code>ADDRESS</code> 结构化类型已注册为数据库的数据类型，所有者可将其用作表列的数据类型或结构化类型的属性。</p>
+<!-- ************************************************** -->
+<h2><a id="using_distinct_in_structured" name="using_distinct_in_structured">使用结构化类型中的 DISTINCT 类型</a></h2>
+<p>The owner of The Coffee Break plans to include the manager's telephone number as one of the attributes in the new structured type <code>MANAGER</code>. Since the owner will always list the telephone number as a 10-digit number (to ensure it includes the area code) and will never treat it as a number, the owner decides to define a new type called <code>PHONE_NO</code> consisting of 10 characters. The SQL definition of this data type, which can be considered a structured type with only one attribute, looks like this:</p>
+
+<div class="codeblock"><pre>CREATE TYPE PHONE_NO AS CHAR(10);
+</pre></div>
+
+<p>或者，如前所述，对于某些驱动程序，定义可能如下所示：</p>
+
+<div class="codeblock"><pre>CREATE DISTINCT TYPE PHONE_NO AS CHAR(10);
+</pre></div>
+
+<p><code>DISTINCT</code> 类型始终基于另一种数据类型，而该类型必须是预定义类型。换句话说，<code>DISTINCT</code> 类型不能基于用户定义类型（UDT）。要检索或设置 <code>DISTINCT</code> 类型的值，请使用其基础类型（即所基于的类型）的相应方法。例如，要检索基于 <code>CHAR</code> 类型的 <code>PHONE_NO</code> 实例，应使用 <code>getString</code> 方法，因为这是用于检索 <code>CHAR</code> 类型的方法。</p>
+<p>假设类型为 <code>PHONE_NO</code> 的值位于 <code>ResultSet</code> 对象 <code><em>rs</em></code> 当前行的第四列，则以下代码行将检索该值：</p>
+
+<div class="codeblock"><pre>String phoneNumber = rs.getString(4);
+</pre></div>
+
+<p>同样，以下代码行将一个类型为 <code>PHONE_NO</code> 的输入参数设置为发送到数据库的预处理语句：</p>
+
+<div class="codeblock"><pre>pstmt.setString(1, phoneNumber);
+</pre></div>
+
+<p>在前面代码片段的基础上，<code>PHONE_NO</code> 的定义将通过以下代码行发送到数据库：</p>
+
+<div class="codeblock"><pre>stmt.executeUpdate(
+    "CREATE TYPE PHONE_NO AS CHAR(10)");
+</pre></div>
+
+<p>注册类型 <code>PHONE_NO</code> 到数据库后，所有者可以在表中将其用作列类型，或用作结构化类型中属性的数据类型。以下 SQL 语句中 <code>MANAGER</code> 的定义将 <code>PHONE_NO</code> 用作属性 <code>PHONE</code> 的数据类型：</p>
+
+<div class="codeblock"><pre>CREATE TYPE MANAGER
+(
+    MGR_ID INTEGER,
+    LAST_NAME VARCHAR(40),
+    FIRST_NAME VARCHAR(40),
+    PHONE PHONE_NO
+);
+</pre></div>
+
+<p>重用之前定义的 <code><em>stmt</em></code>，以下代码片段将结构化类型 <code>MANAGER</code> 的定义发送到数据库：</p>
+
+<div class="codeblock"><pre>  String createManager =
+    "CREATE TYPE MANAGER " +
+    "(MGR_ID INTEGER, LAST_NAME " +
+    "VARCHAR(40), " +
+    "FIRST_NAME VARCHAR(40), " +
+    "PHONE PHONE_NO)";
+  stmt.executeUpdate(createManager);
+</pre></div>
+<!-- ************************************** -->
+<h2><a id="references_structured" name="references_structured">使用对结构化类型的引用</a></h2>
+<p>The Coffee Break 的所有者创建了三种新的数据类型，用作数据库中的列类型或属性类型：结构化类型 <code>LOCATION</code> 和 <code>MANAGER</code>，以及 <code>DISTINCT</code> 类型 <code>PHONE_NO</code>。这位企业家已将 <code>PHONE_NO</code> 用作新类型 <code>MANAGER</code> 中属性 <code>PHONE</code> 的类型，并将 <code>ADDRESS</code> 用作表 <code>STORES</code> 中列 <code>LOCATION</code> 的数据类型。虽然 <code>MANAGER</code> 类型可作为列 <code>MGR</code> 的类型使用，但企业家更倾向于使用类型 <code>REF(MANAGER)</code>，因为这位企业家经常遇到一个人管理两家或三家门店的情况。使用 <code>REF(MANAGER)</code> 作为列类型可以避免当一个人管理多个门店时重复存储 <code>MANAGER</code> 的全部数据。</p>
+<p>在已创建结构化类型 <code>MANAGER</code> 的情况下，所有者现在可以创建包含 <code>MANAGER</code> 实例的表，这些实例可以被引用。对 <code>MANAGER</code> 实例的引用将具有 <code>REF(MANAGER)</code> 类型。SQL <code>REF</code> 仅是一个指向结构化类型的逻辑指针，因此 <code>REF(MANAGER)</code> 的实例充当指向 <code>MANAGER</code> 实例的逻辑指针。</p>
+<p>由于 SQL <code>REF</code> 值需要与所引用的结构类型实例永久关联，因此它被存储在一张特殊表中，该表还包含其关联的实例。程序员不会直接创建 <code>REF</code> 类型，而是创建将存储特定结构类型实例的表，这些实例可以被引用。每个要被引用的结构类型都将拥有自己的表。当您将结构类型实例插入表中时，数据库会自动创建一个 <code>REF</code> 实例。例如，为了存储可被引用的 <code>MANAGER</code> 实例，所有者使用 SQL 创建了以下特殊表：</p>
+<div class="codeblock"><pre>  CREATE TABLE MANAGERS OF MANAGER
+  (OID REF(MANAGER)
+  VALUES ARE SYSTEM GENERATED);
+</pre></div>
+<p>该语句创建了一个包含特殊列 <code>OID</code> 的表，该列存储类型为 <code>REF(MANAGER)</code> 的值。每次将 <code>MANAGER</code> 的实例插入表中时，数据库都会生成一个 <code>REF(MANAGER)</code> 实例并将其存储在 <code>OID</code> 列中。隐式地，还会额外创建一列来存储已插入表中的 <code>MANAGER</code> 的每个属性。例如，以下代码片段展示了企业家如何创建三个 <code>MANAGER</code> 结构化类型的实例来表示三位经理：</p>
+
+<div class="codeblock"><pre>  INSERT INTO MANAGERS (
+    MGR_ID, LAST_NAME,
+    FIRST_NAME, PHONE) VALUES
+  (
+    000001,
+    'MONTOYA',
+    'ALFREDO',
+    '8317225600'
+  );
+
+  INSERT INTO MANAGERS (
+    MGR_ID, LAST_NAME,
+    FIRST_NAME, PHONE) VALUES
+  (
+    000002,
+    'HASKINS',
+    'MARGARET',
+    '4084355600'
+  );
+
+  INSERT INTO MANAGERS (
+    MGR_ID, LAST_NAME,
+    FIRST_NAME, PHONE) VALUES
+  (
+    000003,
+    'CHEN',
+    'HELEN',
+    '4153785600'
+   );
+</pre></div>
+
+<p>表 <code>MANAGERS</code> 现在将包含三行，每行对应迄今为止插入的一位经理。列 <code>OID</code> 将包含三个唯一的对象标识符，类型为 <code>REF(MANAGER)</code>，每个 <code>MANAGER</code> 实例一个。这些对象标识符由数据库自动生成并将永久存储在表 <code>MANAGERS</code> 中。隐式地，一个额外的列存储了 <code>MANAGER</code> 的每个属性。例如，在表 <code>MANAGERS</code> 中，有一行包含引用 Alfredo Montoya 的 <code>REF(MANAGER)</code>，另一行包含引用 Margaret Haskins 的 <code>REF(MANAGER)</code>，第三行包含引用 Helen Chen 的 <code>REF(MANAGER)</code>。</p>
+<p>要访问一个 <code>REF(MANAGER)</code> 实例，您需要从其表中选择它。例如，所有者使用以下代码片段获取了 ID 号为 000001 的 Alfredo Montoya 的引用：</p>
+<div class="codeblock"><pre>  String selectMgr =
+    "SELECT OID FROM MANAGERS " +
+    "WHERE MGR_ID = 000001";
+  ResultSet rs = stmt.executeQuery(selectMgr);
+  rs.next();
+  Ref manager = rs.getRef("OID");
+</pre></div>
+<p>现在变量 <code><em>manager</em></code> 可以用作引用阿尔弗雷多·蒙托亚的列值。</p>
+<!-- ************************************** -->
+<h2><a id="code_ref" name="code_ref">创建 SQL REF 对象的示例代码</a></h2>
+<p>以下代码示例创建了表 <code>MANAGERS</code>，这是一个结构化类型 <code>MANAGER</code> 实例的表，可以被引用，并向该表中插入了三个 <code>MANAGER</code> 实例。此表中的列 <code>OID</code> 将存储 <code>REF(MANAGER)</code> 类型的实例。代码执行后，<code>MANAGERS</code> 表将为插入的每个 <code>MANAGER</code> 对象包含一行，且 <code>OID</code> 列中的值将是标识该行中存储的 <code>MANAGER</code> 实例的 <code>REF(MANAGER)</code> 类型。</p>
+<div class="codeblock"><pre>package com.oracle.tutorial.jdbc;
+
+import java.sql.*;
+
+public class CreateRef {
+
+    public static void main(String args[]) {
+
+        JDBCTutorialUtilities myJDBCTutorialUtilities;
+        Connection myConnection = null;
+
+        if (args[0] == null) {
+            System.err.println("Properties file not specified " +
+                               "at command line");
+            return;
+        } else {
+            try {
+                myJDBCTutorialUtilities = new JDBCTutorialUtilities(args[0]);
+            } catch (Exception e) {
+                System.err.println("Problem reading properties " +
+                                   "file " + args[0]);
+                e.printStackTrace();
+                return;
+            }
+        }
+
+        Connection con = null;
+        Statement stmt = null;
+
+        try {
+            String createManagers =
+                "CREATE TABLE " +
+                "MANAGERS OF MANAGER " +
+                "(OID REF(MANAGER) " +
+                "VALUES ARE SYSTEM " +
+                "GENERATED)";
+
+            String insertManager1 =
+                "INSERT INTO MANAGERS " +
+                "(MGR_ID, LAST_NAME, " +
+                "FIRST_NAME, PHONE) " +
+                "VALUES " +
+                "(000001, 'MONTOYA', " +
+                "'ALFREDO', " +
+                "'8317225600')";
+
+            String insertManager2 =
+                "INSERT INTO MANAGERS " +
+                "(MGR_ID, LAST_NAME, " +
+                "FIRST_NAME, PHONE) " +
+                "VALUES " +
+                "(000002, 'HASKINS', " +
+                "'MARGARET', " +
+                "'4084355600')";
+
+            String insertManager3 =
+                "INSERT INTO MANAGERS " +
+                "(MGR_ID, LAST_NAME, " +
+                "FIRST_NAME, PHONE) " +
+                "VALUES " +
+                "(000003, 'CHEN', 'HELEN', " +
+                "'4153785600')";
+  
+            con = myJDBCTutorialUtilities.getConnection();
+            con.setAutoCommit(false);
+
+            stmt = con.createStatement();
+            stmt.executeUpdate(createManagers);
+
+            stmt.addBatch(insertManager1);
+            stmt.addBatch(insertManager2);
+            stmt.addBatch(insertManager3);
+            int [] updateCounts = stmt.executeBatch();
+
+            con.commit();
+
+            System.out.println("Update count for:  ");
+            for (int i = 0; i &lt; updateCounts.length; i++) {
+                System.out.print("    command " + (i + 1) + " = ");
+                System.out.println(updateCounts[i]);
+            }
+        } catch(BatchUpdateException b) {
+            System.err.println("-----BatchUpdateException-----");
+            System.err.println("Message:  " + b.getMessage());
+            System.err.println("SQLState:  " + b.getSQLState());
+            System.err.println("Vendor:  " + b.getErrorCode());
+            System.err.print("Update counts for " + "successful commands:  ");
+            int [] rowsUpdated = b.getUpdateCounts();
+            for (int i = 0; i &lt; rowsUpdated.length; i++) {
+                System.err.print(rowsUpdated[i] + "   ");
+            }
+            System.err.println("");
+        } catch(SQLException ex) {
+            System.err.println("------SQLException------");
+            System.err.println("Error message:  " + ex.getMessage());
+            System.err.println("SQLState:  " + ex.getSQLState());
+            System.err.println("Vendor:  " + ex.getErrorCode());
+        } finally {
+            if (stmt != null) { stmt.close(); }
+              JDBCTutorialUtilities.closeConnection(con);
+        }
+    }
+}
+</pre></div>
+<!-- ************************************** -->
+<h2><a id="udt_column_values" name="udt_column_values">使用用户定义的类型作为列值</a></h2>
+<p>我们的企业家现在拥有了创建表 <code>STORES</code> 所需的 UDT。结构化类型 <code>ADDRESS</code> 是列 <code>LOCATION</code> 的类型，而类型 <code>REF(MANAGER)</code> 是列 <code>MGR</code> 的类型。</p>
+<p>UDT <code>COF_TYPES</code> 基于 SQL 数据类型 <code>ARRAY</code>，是列 <code>COF_TYPES</code> 的类型。以下代码行创建了类型 <code>COF_ARRAY</code>，作为一个包含 10 个元素的 <code>ARRAY</code> 值。<code>COF_ARRAY</code> 的基类型为 <code>VARCHAR(40)</code>。</p>
+<div class="codeblock"><pre>  CREATE TYPE COF_ARRAY AS ARRAY(10) OF VARCHAR(40);
+</pre></div>
+<p>定义了新的数据类型后，以下 SQL 语句创建了表 <code>STORES</code>：</p>
+
+<div class="codeblock"><pre>  CREATE TABLE STORES
+  (
+    STORE_NO INTEGER,
+    LOCATION ADDRESS,
+    COF_TYPES COF_ARRAY,
+    MGR REF(MANAGER)
+  );
+</pre></div>
+
+<!-- ************************************** -->
+<h2><a id="insert_udt" name="insert_udt">将用户定义的类型插入表中</a></h2>
+<p>以下代码片段向 <code>STORES</code> 表中插入一行数据，按顺序提供 <code>STORE_NO</code>、<code>LOCATION</code>、<code>COF_TYPES</code> 和 <code>MGR</code> 列的值：</p>
+
+<div class="codeblock"><pre>  INSERT INTO STORES VALUES
+  (
+    100001,
+    ADDRESS(888, 'Main_Street',
+      'Rancho_Alegre',
+      'CA', '94049'),
+    COF_ARRAY('Colombian', 'French_Roast',
+      'Espresso', 'Colombian_Decaf',
+      'French_Roast_Decaf'),
+    SELECT OID FROM MANAGERS
+      WHERE MGR_ID = 000001
+  );
+</pre></div>
+
+<p>下面将逐一说明每一列以及插入到其中的值。</p>
+
+<div class="codeblock"><pre>  STORE_NO: 100001
+</pre></div>
+
+<p>该列的数据类型为 <code>INTEGER</code>，数字 <code>100001</code> 也是 <code>INTEGER</code> 类型，与之前在表 <code>COFFEES</code> 和 <code>SUPPLIERS</code> 中输入的条目类似。</p>
+<div class="codeblock"><pre>  LOCATION: ADDRESS(888, 'Main_Street',
+    'Rancho_Alegre', 'CA', '94049')
+</pre></div>
+<p>该列的类型是结构化类型 <code>ADDRESS</code>，此值是 <code>ADDRESS</code> 实例的构造函数。当我们将 <code>ADDRESS</code> 的定义发送到数据库时，其中一项操作就是为新类型创建一个构造函数。括号中的逗号分隔值是 <code>ADDRESS</code> 类型属性的初始化值，它们必须按照 <code>ADDRESS</code> 类型定义中列出属性的相同顺序出现。<code>888</code> 是属性 <code>NUM</code> 的值，其类型为 <code>INTEGER</code>。<code>"Main_Street"</code> 是 <code>STREET</code> 的值，<code>"Rancho_Alegre"</code> 是 <code>CITY</code> 的值，这两个属性的类型均为 <code>VARCHAR(40)</code>。<code>STATE</code> 属性的值是 <code>"CA"</code>，其类型为 <code>CHAR(2)</code>，而 <code>ZIP</code> 属性的值是 <code>"94049"</code>，其类型为 <code>CHAR(5)</code>。</p>
+
+<div class="codeblock"><pre>  COF_TYPES: COF_ARRAY(
+    'Colombian',
+    'French_Roast',
+    'Espresso',
+    'Colombian_Decaf',
+    'French_Roast_Decaf'),
+</pre></div>
+
+<p>列 <code>COF_TYPES</code> 的类型为 <code>COF_ARRAY</code>，其基础类型为 <code>VARCHAR(40)</code>，括号中的逗号分隔值即为数组元素的 <code>String</code> 对象。该所有者定义类型 <code>COF_ARRAY</code> 的最大元素数量为 10。由于创业者仅提供了 5 个 <code>String</code> 对象，因此该数组包含 5 个元素。</p>
+
+<div class="codeblock"><pre>  MGR: SELECT OID FROM MANAGERS
+    WHERE MGR_ID = 000001
+</pre></div>
+
+<p>列 <code>MGR</code> 的类型为 <code>REF(MANAGER)</code>，这意味着该列中的值必须是结构化类型 <code>MANAGER</code> 的引用。所有 <code>MANAGER</code> 的实例都存储在表 <code>MANAGERS</code> 中。所有 <code>REF(MANAGER)</code> 的实例也存储在此表的列 <code>OID</code> 中。本表行描述的商店的经理是 Alfredo Montoya，他的信息存储在 <code>MGR_ID</code> 属性值为 <code>100001</code> 的 <code>MANAGER</code> 实例中。要获取与 Alfredo Montoya 的 <code>MANAGER</code> 对象关联的 <code>REF(MANAGER)</code> 实例，请选择 <code>MANAGERS</code> 表中 <code>MGR_ID</code> 为 <code>100001</code> 的行的 <code>OID</code> 列。该值将被存储在 <code>STORES</code> 表的 <code>MGR</code> 列中（即 <code>REF(MANAGER)</code> 值），这是 DBMS 生成的用于唯一标识此 <code>MANAGER</code> 结构化类型实例的值。</p>
+<p>使用以下代码片段将前面的 SQL 语句发送到数据库：</p>
+
+<div class="codeblock"><pre>  String insertMgr =
+    "INSERT INTO STORES VALUES " +
+    "(100001, " +
+    "ADDRESS(888, 'Main_Street', " +
+      "'Rancho_Alegre', 'CA', " +
+      "'94049'), " +
+    "COF_ARRAY('Colombian', " +
+      "'French_Roast', 'Espresso', " +
+      "'Colombian_Decaf', " +
+      "'French_Roast_Decaf'}, " +
+    "SELECT OID FROM MANAGERS " +
+    "WHERE MGR_ID = 000001)";
+
+  stmt.executeUpdate(insertMgr);
+</pre></div>
+
+<p>然而，由于您将发送多个 <code>INSERT INTO</code> 语句，因此将它们作为一个批处理更新一起发送会更高效，如下代码示例所示：</p>
+<div class="codeblock"><pre>package com.oracle.tutorial.jdbc;
+
+import java.sql.*;
+
+public class InsertStores {
+    public static void main(String args[]) {
+
+        JDBCTutorialUtilities myJDBCTutorialUtilities;
+        Connection myConnection = null;
+
+        if (args[0] == null) {
+            System.err.println(
+                "Properties file " +
+                "not specified " +
+                "at command line");
+            return;
+        } else {
+            try {
+                myJDBCTutorialUtilities = new
+                    JDBCTutorialUtilities(args[0]);
+            } catch (Exception e) {
+                System.err.println(
+                    "Problem reading " +
+                    "properties file " +
+                    args[0]);
+                e.printStackTrace();
+                return;
+            }
+        }
+
+        Connection con = null;
+        Statement stmt = null;
+
+        try {
+            con = myJDBCTutorialUtilities.getConnection();
+            con.setAutoCommit(false);
+
+            stmt = con.createStatement();
+
+            String insertStore1 =
+                "INSERT INTO STORES VALUES (" +
+                "100001, " +
+                "ADDRESS(888, 'Main_Street', " +
+                    "'Rancho_Alegre', 'CA', " +
+                    "'94049'), " +
+                "COF_ARRAY('Colombian', " +
+                    "'French_Roast', " +
+                    "'Espresso', " +
+                    "'Colombian_Decaf', " +
+                    "'French_Roast_Decaf'), " +
+                "(SELECT OID FROM MANAGERS " +
+                "WHERE MGR_ID = 000001))";
+
+            stmt.addBatch(insertStore1);
+
+            String insertStore2 =
+                "INSERT INTO STORES VALUES (" +
+                "100002, " +
+                "ADDRESS(1560, 'Alder', " +
+                    "'Ochos_Pinos', " +
+                    "'CA', '94049'), " +
+                "COF_ARRAY('Colombian', " +
+                    "'French_Roast', " +
+                    "'Espresso', " +
+                    "'Colombian_Decaf', " +
+                    "'French_Roast_Decaf', " +
+                    "'Kona', 'Kona_Decaf'), " +
+                "(SELECT OID FROM MANAGERS " +
+                "WHERE MGR_ID = 000001))";
+
+            stmt.addBatch(insertStore2);
+
+            String insertStore3 =
+                "INSERT INTO STORES VALUES (" +
+                "100003, " +
+                "ADDRESS(4344, " +
+                    "'First_Street', " +
+                    "'Verona', " +
+                    "'CA', '94545'), " +
+                "COF_ARRAY('Colombian', " +
+                    "'French_Roast', " +
+                    "'Espresso', " +
+                    "'Colombian_Decaf', " +
+                    "'French_Roast_Decaf', " +
+                    "'Kona', 'Kona_Decaf'), " +
+                "(SELECT OID FROM MANAGERS " +
+                "WHERE MGR_ID = 000002))";
+
+            stmt.addBatch(insertStore3);
+
+            String insertStore4 =
+                "INSERT INTO STORES VALUES (" +
+                "100004, " +
+                "ADDRESS(321, 'Sandy_Way', " +
+                    "'La_Playa', " +
+                    "'CA', '94544'), " +
+                "COF_ARRAY('Colombian', " +
+                    "'French_Roast', " +
+                    "'Espresso', " +
+                    "'Colombian_Decaf', " +
+                    "'French_Roast_Decaf', " +
+                    "'Kona', 'Kona_Decaf'), " +
+                "(SELECT OID FROM MANAGERS " +
+                "WHERE MGR_ID = 000002))";
+
+            stmt.addBatch(insertStore4);
+
+            String insertStore5 =
+                "INSERT INTO STORES VALUES (" +
+                "100005, " +
+                "ADDRESS(1000, 'Clover_Road', " +
+                    "'Happyville', " +
+                    "'CA', '90566'), " +
+                "COF_ARRAY('Colombian', " +
+                    "'French_Roast', " +
+                    "'Espresso', " + 
+                    "'Colombian_Decaf', " +
+                    "'French_Roast_Decaf'), " +
+                "(SELECT OID FROM MANAGERS " +
+                "WHERE MGR_ID = 000003))";
+
+            stmt.addBatch(insertStore5);
+
+            int [] updateCounts = stmt.executeBatch();
+
+            ResultSet rs = stmt.executeQuery(
+                "SELECT * FROM STORES");
+            System.out.println("Table STORES after insertion:");
+            System.out.println("STORE_NO   " + "LOCATION   " +
+                "COF_TYPE   " + "MGR");
+
+            while (rs.next()) {
+                int storeNo = rs.getInt("STORE_NO");
+                Struct location = (Struct)rs.getObject("LOCATION");
+                Object[] locAttrs = location.getAttributes();
+                Array coffeeTypes = rs.getArray("COF_TYPE");
+                String[] cofTypes = (String[])coffeeTypes.getArray();
+
+                Ref managerRef = rs.getRef("MGR");
+                PreparedStatement pstmt = con.prepareStatement(
+                    "SELECT MANAGER " +
+                    "FROM MANAGERS " +
+                    "WHERE OID = ?");
+  
+                pstmt.setRef(1, managerRef);
+                ResultSet rs2 = pstmt.executeQuery();
+                rs2.next();
+                Struct manager = (Struct)rs2.getObject("MANAGER");
+                Object[] manAttrs = manager.getAttributes();
+      
+                System.out.print(storeNo + "   ");
+                System.out.print(
+                    locAttrs[0] + " " +
+                    locAttrs[1] + " " +
+                    locAttrs[2] + ", " +
+                    locAttrs[3] + " " +
+                    locAttrs[4] + " ");
+
+                for (int i = 0; i &lt; cofTypes.length; i++)
+                    System.out.print( cofTypes[i] + " ");
+          
+                System.out.println(
+                    manAttrs[1] + ", " +
+                    manAttrs[2]);
+        
+                rs2.close();
+                pstmt.close();
+            }
+
+            rs.close();
+
+        } catch(BatchUpdateException b) {
+            System.err.println("-----BatchUpdateException-----");
+            System.err.println("SQLState:  " + b.getSQLState());
+            System.err.println("Message:  " + b.getMessage());
+            System.err.println("Vendor:  " + b.getErrorCode());
+            System.err.print("Update counts:  ");
+            int [] updateCounts = b.getUpdateCounts();
+
+            for (int i = 0; i &lt; updateCounts.length; i++) {
+                System.err.print(updateCounts[i] + "   ");
+            }
+            System.err.println("");
+
+        } catch(SQLException ex) {
+            System.err.println("SQLException: " + ex.getMessage());
+            System.err.println("SQLState:  " + ex.getSQLState());
+            System.err.println("Message:  " + ex.getMessage());
+            System.err.println("Vendor:  " + ex.getErrorCode());
+        } finally {
+            if (stmt != null) { stmt.close(); }
+                JDBCTutorialUtilities.closeConnection(con);
+            }
+        }
+    }
+}
+</pre></div>
+
+
+        </div>
+        <div class="NavBit">
+            <a href="distinct.html" target="_top">« Previous</a>
+            •
+            <a href="../TOC.html" target="_top">Trail</a>
+            •
+            <a href="sqlcustommapping.html" target="_top">Next »</a>
+        </div>
+    </div>
+    
+<hr class="clearfloat"/>
+
+<div id="Footer">
+
+<p class="footertext"><a href="https://www.oracle.com/corporate/">关于 Oracle</a> | 
+<a href="https://www.oracle.com/corporate/contact/">联系我们</a> | 
+<a href="https://www.oracle.com/legal/">法律声明</a> | 
+<a href="https://www.oracle.com/legal/terms.html">使用条款</a> | 
+<a href="https://www.oracle.com/legal/privacy/">您的隐私权利</a></p>
+
+<p class="footertext"><a href="http://www.oracle.com/pls/topic/lookup?ctx=cpyr&amp;id=en-US">
+版权所有 © 1995, 2022  Oracle 及其附属公司。保留所有权利。</a></p>
+       
+</div>    
+    <div class="PrintHeaders"><b>上一页：</b> 使用 DISTINCT 数据类型
+        <br/><b>下一页：</b> 使用自定义类型映射</div>
+
+ 
+</body></html>

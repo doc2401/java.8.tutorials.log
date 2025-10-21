@@ -1,0 +1,893 @@
+<!--?xml version="1.0" encoding="utf-8"?--><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en-US" xmlns="http://www.w3.org/1999/xhtml"><head>
+        <title>如何使用 SpringLayout（Java™ 教程 &gt; 使用 Swing 创建 GUI &gt; 在容器中布局组件）</title>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+     <meta content="This Swing Java Tutorial describes developing graphical user interfaces (GUIs) for applications and applets using Swing components" name="description"/>
+     <meta content="java programming, learn java, java sample code, java swing, java ui, java user interface, swing components, swing events, swing layout, jfc, look and feel" name="keywords"/>
+        
+<style type="text/css">
+    body {
+        margin-left:10px;
+        margin-right:10px;
+        line-height: 1.5;
+        FONT-FAMILY: Arial, Helvetica, sans-serif; 
+        font-size: 0.8em;
+    }
+    
+    a:link{text-decoration:none; color:#09569d;}
+    a:visited{text-decoration:none; color: #3a87cf;}
+    a:hover{text-decoration:underline; }
+        
+    code{
+        font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .header-container {
+        background-color: #fff;
+        border-bottom: 1px solid #C1CFDA;
+        -webkit-box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+        box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+    }
+    
+    .bookwrapper {
+        width: auto;
+        margin: auto;
+    }
+    
+    .clearfix {
+    }
+    
+    .clearfloat {
+        clear: both;
+        overflow: auto;
+        height: 0px;
+        font-size: 1px;
+        line-height: 0px;
+    }
+    
+    #brandProdName {
+        width: auto;
+        height: auto;
+    }
+    
+    #logocover {
+        display: block;
+        background: transparent url(../../images/oracle-java-logo.png) 0px 0px no-repeat;
+        height: 50px;
+        width: 229px;
+        float: left;
+    }
+    
+    #productName {
+        font-size: 16px;
+        position: relative;
+        top: 19px;
+        padding-left: 3px;
+        color: #457798;
+        white-space: nowrap;
+        width: 340px;
+    }
+
+
+    .FigureCaption   { 
+        font-family: sans-serif; 
+        text-align: center;
+    }
+    
+    #TopBar_bl {        
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_br {
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_tl {
+        margin-left: -110px;
+        margin-right: -100px;       
+		align: left;
+        height: 60px;
+    }
+    #TopBar_tr {
+        width: 100%;
+        height: 60px;
+    }
+    
+    #TopBar {
+        min-width:700px;
+        padding:25px 100px 10px;
+        margin-bottom:25px;
+        clear:both;
+        
+        border-bottom:1px solid #d2dde5;
+        border-radius: 3px;
+    
+        background:#efefef; /* Old browsers */
+        /* IE9 SVG, needs conditional override of 'filter' to 'none' */
+        background: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiA/Pgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgdmlld0JveD0iMCAwIDEgMSIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJncmFkLXVjZ2ctZ2VuZXJhdGVkIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjAlIiB5MT0iMCUiIHgyPSIwJSIgeTI9IjEwMCUiPgogICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIgc3RvcC1vcGFjaXR5PSIxIi8+CiAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNlMmVmZjkiIHN0b3Atb3BhY2l0eT0iMSIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0idXJsKCNncmFkLXVjZ2ctZ2VuZXJhdGVkKSIgLz4KPC9zdmc+);
+        background: -moz-linear-gradient(top,  #ffffff 0%, #e2eff9 100%); /* FF3.6+ */
+        background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#ffffff), color-stop(100%,#e2eff9)); /* Chrome,Safari4+ */
+        background: -webkit-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Chrome10+,Safari5.1+ */
+        background: -o-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Opera 11.10+ */
+        background: -ms-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* IE10+ */
+        background: linear-gradient(to bottom,  #ffffff 0%,#e2eff9 100%); /* W3C */
+        filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ffffff', endColorstr='#e2eff9',GradientType=0 ); /* IE6-8 */
+        
+    }
+    
+    #TopBar_left {
+        line-height: 14px;
+        position: absolute;
+        padding-top: 30px;
+        padding-right: 30px;
+        padding-left: 30px;
+        text-align: left;
+        font: 13px/20px Arial, Helvetica, sans-serif;
+        font-weight: bold;
+        font-size: 20px;
+        color: #333;
+    }
+    
+    #TopBar_right {
+        line-height: 12px;
+        float: right;
+        padding-top: 10px;
+        padding-right: 30px;
+        text-align: left;
+    }
+    
+
+    @media print {
+        #BreadCrumbs, #Download {
+            display: none;
+        }
+    }
+    
+     
+    @media print {
+        #TopBar_right {
+            display: none;
+        }
+    }
+    #TopBar_right a {
+        font-size: 10px;
+        margin: 3px;
+        padding: 0;
+    }
+ 
+    #BreadCrumbs {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+        float: right;
+    }
+    
+    #BreadCrumbs a {
+        color:#09569d;
+    }
+    
+    #BreadCrumbs a:visited, #BreadCrumbs a:link {
+        text-decoration: none;
+    }
+    
+    #BreadCrumbs a:hover, #BreadCrumbs a:active {
+        text-decoration: underline;
+    }
+    
+    #PageTitle {
+        margin: 0 5px 0.5em 0;
+        color: #F90000;
+    }
+    
+    #PageContent{
+        margin: 0 5px 0 20px;
+    }
+    
+    .LeftBar_shown {
+        width: 13em;
+        float: left;
+    }
+    
+    @media print {
+        .LeftBar_shown {
+            display: none;
+        }
+    }
+    
+    .LeftBar_hidden {
+        display: none;
+    }
+    
+    #Footer {
+        padding-top: 10px;
+        padding-left: 10px;
+        margin-right: 10px;       
+    }
+    
+    .footertext {
+        font-size: 10px;
+        font-family: sans-serif; 
+        margin-top: 1px;
+    }
+
+    .NavBit  {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+    }
+    
+    @media print {
+        .NavBit {
+            display: none;
+        }
+    }
+    
+    #TagNotes {
+        text-align: right;        
+    }
+    
+    @media print {
+        #TagNotes a:visited, #TagNotes a:link {
+            color: #35556B;
+            text-decoration: none;
+        }
+    }
+    
+    #Contents a, .NavBit a, #TagNotes a {
+        color:#09569d;
+    }
+    
+    #TagNotes a:visited, #TagNotes a:link,
+    #Contents a:visited, #Contents a:link,
+    .NavBit a:visited, .NavBit a:link {
+        text-decoration: none;
+    }
+    
+    #TagNotes a:hover, #TagNotes a:active,   
+    #Contents a:hover, #Contents a:active,   
+    .NavBit a:hover, .NavBit a:active {  
+        text-decoration: underline;
+    }
+    
+    #Contents {
+        float: left;
+        font-family: sans-serif; 
+    }
+    @media print {
+        #Contents {
+            display: none;
+        }
+    }
+    @media screen {
+        div.PrintHeaders {
+            display: none;
+        }
+    }
+    .linkLESSON, .nolinkLESSON {
+        margin-left: 0.5em;
+        text-indent: -0.5em;
+    }
+    .linkAHEAD, .nolinkAHEAD, .linkQUESTIONS, .nolinkQUESTIONS   {
+        margin-left: 1.5em; 
+        text-indent: -0.5em
+    }
+    .linkBHEAD, .nolinkBHEAD   {
+        margin-left: 2.5em;
+        text-indent: -0.5em
+    }
+    .linkCHEAD, .nolinkCHEAD   {
+        margin-left: 3.5em;
+        text-indent: -0.5em
+    }
+    .nolinkLESSON, .nolinkAHEAD, .nolinkBHEAD, .nolinkCHEAD,
+    .nolinkQUESTIONS {
+        font-weight: bold;
+        color: #333;
+		
+		
+    }
+    .MainFlow_indented {
+        margin-right: 10px;
+        margin-left: 15em;
+        margin-bottom: 2em;
+
+    }
+    .MainFlow_wide {
+	
+        margin-right: 10px;
+        margin-left: 10px;
+        margin-bottom: 2em;
+
+    }
+    @media print {
+        .MainFlow_indented, .MainFlow_wide {
+            padding-top: 0;
+            margin-top: 10px;
+            margin-right: 10px;
+            margin-left: 0;
+        }
+    }
+    h1, h2, h3, h4, h5 {
+        color: #333;
+        
+    }
+
+    h1 {
+        font-weight: bold;
+        font-size: 20px;
+    }
+
+    h2 {
+        font-weight: bold;
+        font-size: 17px;
+    }
+
+    h3 {
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    h4 {
+        font-size: 15px;
+    }
+
+    h5 {
+        font-size: 12px;
+    }
+
+
+    #ToggleLeft {
+        display: none;
+    }
+    
+    .note {
+        margin: 0 30px 0px 30px;
+    }
+    
+    .codeblock {
+        margin: 0 30px 0px 30px;
+		font-size:12px;
+		font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .tocli {
+        list-style-type:none;
+    }
+
+    .betadraft {
+        color: red;
+    }
+
+</style>
+<script type="text/javascript">
+/* <![CDATA[ */
+    function leftBar() {
+        var nameq = 'tutorial_showLeftBar='
+        var cookies = document.cookie.split(';');
+        for (var i = 0; i < cookies.length; i++) {
+            var cookieString = cookies[i];
+            while (cookieString.charAt(0) == ' ') {
+                cookieString = cookieString.substring(1, cookieString.length);
+            }
+            if (cookieString.indexOf(nameq) == 0) {
+                cookieValue =  cookieString.substring(nameq.length,
+                        cookieString.length);
+                return cookieValue == 'yes';
+            }
+        }
+        return true;
+    }
+
+    function showLeft(b) {
+        var contents = document.getElementById("LeftBar");
+        var main = document.getElementById("MainFlow");
+        var toggle = document.getElementById("ToggleLeft");
+        if (b) {
+            contents.className = "LeftBar_shown";
+            main.className = "MainFlow_indented";
+            toggle.innerHTML = "Hide TOC";
+            document.cookie = 'tutorial_showLeftBar=yes; path=/';
+        } else {
+            contents.className = "LeftBar_hidden";
+            main.className = "MainFlow_wide";
+            toggle.innerHTML = "Show the TOC";
+            document.cookie = 'tutorial_showLeftBar=no; path=/';
+        }
+    }
+
+    function toggleLeft() {
+        showLeft(document.getElementById("LeftBar").className ==
+                "LeftBar_hidden");
+        document.getElementById("ToggleLeft").blur();
+    }
+
+    function load() {
+        showLeft(leftBar());
+        document.getElementById("ToggleLeft").style.display="inline";
+    }
+
+    function showCode(displayCodePage, codePath) {
+        var codePathEls = codePath.split("/");
+        var currDocPathEls = location.href.split("/");
+        //alert ("codePathEls = " + codePathEls + "\n" + "currDocPathEls = " + currDocPathEls);
+        currDocPathEls.pop(); // remove file name at the end
+        while (codePathEls.length > 0) {
+            if (codePathEls[0] == "..") {
+                codePathEls.shift();
+                currDocPathEls.pop();
+            } else {
+                break;
+            }
+        }
+        var fullCodePath = currDocPathEls.join("/") + "/" + codePathEls.join("/");
+        //alert ("fullCodePath = " + fullCodePath );
+        if (codePath.indexOf(".java") != -1 || codePath.indexOf(".jnlp") != -1) {
+            window.location.href = displayCodePage + "?code=" + encodeURI(fullCodePath);
+        } else {
+            window.location.href = fullCodePath;
+        }
+    }
+/* ]]> */    
+</script>
+
+
+    </head>
+<body onload="load()">
+    <noscript>
+        A browser with JavaScript enabled is required for this page to operate properly.
+    </noscript>
+        <!-- header -->
+    <div class="header-container">
+        <div class="bookwrapper clearfix">       
+            <div id="brandProdName">
+                <div id="logocover"></div>
+                <div id="productName">Documentation</div>
+            </div> 
+            <br class="clearfloat"/>
+        </div>
+    </div>
+    
+    <div id="TopBar">
+        <div id="TopBar_tr">
+            <div id="TopBar_tl">
+                <div id="TopBar_br"> <div id="TopBar_bl"> 
+                    <div id="TopBar_left">Java™ 教程</div>
+                        <div id="TopBar_right"><!--
+                            <a href="URL" target="_blank">外部链接</a><br/>
+                            -->
+<script type="text/javascript">function search() { var sform = document.getElementById("searchForm"); var srchelem = document.getElementById("searchField"); var srchelemreal = document.getElementById("keywordreal"); var srchval = srchelem.value; if (srchval.length == 0) { return false; } srchelemreal.value = srchval; sform.action = "http://docs.oracle.com/apps/search/search.jsp"; sform.method = "get"; sform.target = "_blank"; sform.submit(); }</script><form id="searchForm" onsubmit="return search()"><input name="category" type="hidden" value="java"/><input name="product" type="hidden" value="e25407-01"/><input id="keywordreal" name="q" type="hidden" value=""/><label for="searchField"><input id="searchField" onclick="this.value='';" size="30" type="text"/></label><input type="submit" value="搜索"/></form>
+<a href="javascript:toggleLeft()" id="ToggleLeft">隐藏目录</a></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="LeftBar_shown" id="LeftBar">
+        <div id="Contents">
+            <div class="linkLESSON"><a href="index.html">在容器中布局组件</a></div>
+<div class="linkAHEAD"><a href="visual.html">布局管理器的视觉指南</a></div>
+<div class="linkAHEAD"><a href="using.html">使用布局管理器</a></div>
+<div class="linkAHEAD"><a href="howLayoutWorks.html">布局管理如何工作</a></div>
+<div class="linkAHEAD"><a href="layoutlist.html">如何使用各种布局管理器</a></div>
+<div class="linkAHEAD"><a href="border.html">如何使用 BorderLayout</a></div>
+<div class="linkAHEAD"><a href="box.html">如何使用 BoxLayout</a></div>
+<div class="linkAHEAD"><a href="card.html">如何使用 CardLayout</a></div>
+<div class="linkAHEAD"><a href="flow.html">如何使用 FlowLayout</a></div>
+<div class="linkAHEAD"><a href="gridbag.html">如何使用 GridBagLayout</a></div>
+<div class="linkAHEAD"><a href="grid.html">如何使用 GridLayout</a></div>
+<div class="linkAHEAD"><a href="group.html">如何使用 GroupLayout</a></div>
+<div class="linkBHEAD"><a href="groupExample.html"> GroupLayout 示例</a></div>
+<div class="nolinkAHEAD">How to Use SpringLayout</div>
+<div class="linkAHEAD"><a href="custom.html">创建自定义布局管理器</a></div>
+<div class="linkAHEAD"><a href="none.html">无需布局管理器（绝对定位）</a></div>
+<div class="linkAHEAD"><a href="problems.html">解决常见的布局问题</a></div>
+</div>
+    </div>
+    <div class="MainFlow_indented" id="MainFlow">
+    <div class="PrintHeaders"><b>路径：</b> 使用 Swing 创建 GUI  
+        <br/><b>课程：</b> 在容器中布局组件</div>
+            <div id="BreadCrumbs"><a href="../../index.html" target="_top">首页</a>
+&gt;
+<a href="../index.html" target="_top">使用 Swing 创建 GUI</a>
+&gt;
+<a href="index.html" target="_top">在容器中布局组件</a></div>
+            <div class="NavBit">
+                <a href="groupExample.html" target="_top">« Previous</a> • <a href="../TOC.html" target="_top">Trail</a> • <a href="custom.html" target="_top">Next »</a>
+            </div>
+            <div class="Banner"><p style="background-color: rgb(247, 248, 249); border-width: 1px; padding: 10px; font-style: italic; border-style: solid; border-color: rgb(64, 74, 91);">Java 教程是为 JDK 8 编写的。本页面中描述的示例和实践未利用后续版本引入的改进，可能使用了现已不可用的技术。<br/>有关 Java SE 9 及后续版本中更新的语言特性的摘要，请参阅<a href="https://docs.oracle.com/pls/topic/lookup?ctx=en/java/javase&amp;id=java_language_changes">Java 语言变更</a>。<br/>有关所有 JDK 版本的新功能、改进以及已移除或已弃用选项的信息，请参阅<a href="https://www.oracle.com/technetwork/java/javase/jdk-relnotes-index-2162236.html">JDK 版本说明</a>。</p></div>
+            <div id="PageTitle"><h1>如何使用 SpringLayout</h1></div>
+            <div id="PageContent">
+
+
+<div class="note"><hr/><strong>注意：</strong> 本教程讲解手动编写布局代码，这可能具有挑战性。如果您不打算学习布局管理的所有细节，可以考虑使用 <code>GroupLayout</code> 布局管理器配合构建工具来布局您的 GUI。其中一个这样的构建工具是 
+<a class="TutorialLink" href="../learn/index.html" target="_top">NetBeans IDE</a>。否则，如果您希望手动编码且不想使用 <code>GroupLayout</code>，那么推荐使用 <code>GridBagLayout</code>，它是次灵活且功能强大的布局管理器。</div> 
+
+<p>如果您有兴趣使用 JavaFX 创建您的 GUI，请参阅
+<a class="OutsideLink" href="https://docs.oracle.com/javase/8/javafx/layout-tutorial/index.html" target="_blank">在 JavaFX 中使用布局</a>。</p>
+
+
+<p><a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/SpringLayout.html" target="_blank"><code>SpringLayout</code></a> 类是在 JDK 1.4 版本中添加的，用于支持 GUI 构建器中的布局。<code>SpringLayout</code> 是一种非常灵活的布局管理器，可以模拟其他许多布局管理器的功能。<code>SpringLayout</code> 虽然功能强大，但属于非常底层的实现，因此你应仅在使用 GUI 构建器时使用它，而不建议手动编写弹簧布局管理器。</p>
+<p>本节从一个简单的示例开始，展示创建第一个 Spring 布局所需记住的所有事项——以及当你忘记它们时会发生什么！随后介绍了实用方法，这些方法可让你以几种不同类型的网格布局组件。</p>
+<p>以下是我们将要介绍的一些布局的图片：</p>
+<center><img align="bottom" alt="The SpringBox application uses a SpringLayout to produce something similar to what a BoxLayout would produce." height="72" src="../../figures/uiswing/layout/SpringBox.png" width="477"/></center><center><img align="bottom" alt="The SpringForm application has 5 rows of label-textfield pairs." height="144" src="../../figures/uiswing/layout/SpringForm.png" width="192"/></center><center><img align="bottom" alt="The SpringCompactGrid application presents components in a grid without forcing all components to be the same size.." height="267" src="../../figures/uiswing/layout/SpringCompactGrid.png" width="403"/></center><h2><a id="howitworks" name="howitworks">Spring 布局的工作原理</a></h2>
+<p>Spring 布局通过定义组件边缘之间的方向关系或 <i>约束</i> 来完成其工作。例如，您可以定义一个组件的左边缘与另一个组件的右边缘之间保持固定距离（比如 5 像素）。</p>
+<p>在 <code>SpringLayout</code> 中，每个边的位置仅依赖于另一个边的位置。如果随后添加一个约束以创建边的新绑定，则先前的绑定将被丢弃，该边仍仅依赖于一个边。</p>
+<p>与许多布局管理器不同，<code>SpringLayout</code> 不会自动设置其所管理组件的位置。如果你手动编写使用 <code>SpringLayout</code> 的 GUI，请记得通过约束组件的左右和上下位置来初始化其位置。根据你所使用的约束条件，可能还需要显式设置容器的大小。</p>
+<p>组件定义了<em>边缘</em>属性，这些属性通过<code>Spring</code>实例连接。每个弹簧具有四个属性——其<em>最小</em>、<em>首选</em>和<em>最大</em>值，以及实际（当前）的<em>值</em>。与每个组件相关的弹簧被收集到一个<code>SpringLayout.Constraints</code>对象中。</p>
+<p><code>Spring</code> 类的一个实例包含三个属性，用于描述其行为：最小值、首选值和最大值。这些属性中的每一个都可能根据一系列规则参与定义其第四个属性——值。</p>
+<p><code>Spring</code> 类的一个实例可以被看作是一个机械弹簧，当弹簧被压缩或拉伸偏离其理想值时，它会提供一个校正力。这种力被建模为与理想值距离的线性函数，但使用两个不同的常数——一个用于压缩力，另一个用于拉伸力。这些常数由弹簧的最小值和最大值决定，使得在最小值处产生的力与在最大值处产生的力大小相等方向相反。因此，理想值与最小值之间的差值表示弹簧被压缩的难易程度。最大值与理想值之间的差值则表示 <code>Spring</code> 被拉伸的难易程度。</p>
+<p>基于此，<code>SpringLayout</code> 可以被可视化为一组对象，这些对象通过它们边缘上的一组弹簧连接在一起。</p>
+<h2><a id="SpringDemo" name="SpringDemo">Example: SpringDemo</a></h2>
+<p>本节将引导您完成为使用 <code>SpringLayout</code> 的容器指定约束的典型步骤。第一个示例，  
+<a class="SourceLink" href="../examples/layout/SpringDemo1Project/src/layout/SpringDemo1.java" onclick="showCode('../../displayCode.html', '../examples/layout/SpringDemo1Project/src/layout/SpringDemo1.java'); return false;" target="_blank"><code>SpringDemo1.java</code></a>，是一个非常简单的应用程序，其内容窗格由弹簧布局控制，包含一个标签和一个文本字段。以下是相关代码：</p>
+<div class="codeblock"><pre>public class SpringDemo1 {
+    public static void main(String[] args) {
+        ...
+        Container contentPane = frame.getContentPane();
+        SpringLayout layout = new SpringLayout();
+        contentPane.setLayout(layout);
+        contentPane.add(new JLabel("Label: "));
+        contentPane.add(new JTextField("Text field", 15));
+        ...
+        frame.pack();
+        frame.setVisible(true);
+    }
+}
+</pre></div>
+<p>点击启动按钮，使用<a class="OutsideLink" href="http://www.oracle.com/technetwork/java/javase/javawebstart/index.html" target="_blank">Java™ Web Start</a>运行 SpringDemo1（<a href="http://www.oracle.com/technetwork/java/javase/downloads/index.html">下载 JDK 7 或更高版本</a>）。或者，若要自行编译和运行该示例，请参阅<a href="../examples/layout/index.html#SpringDemo1">示例索引</a>。</p>
+<a href="https://docs.oracle.com/javase/tutorialJWS/samples/uiswing/SpringDemo1Project/SpringDemo1.jnlp"><img align="bottom" alt="Launches the SpringDemo1 example" height="23" src="../../images/jws-launch-button.png" width="88"/></a><br/>
+<p>GUI 初始显示效果如下：</p>
+<center><img align="bottom" alt="SpringDemo1 -- the parent has no initial size!" height="34" src="../../figures/uiswing/layout/SpringDemo1.png" width="123"/></center><p>当它被放大时，看起来是这样的：</p>
+<center><img align="bottom" alt="SpringDemo1 -- all the components are at (0, 0)!" height="58" src="../../figures/uiswing/layout/SpringDemo1-resized.png" width="192"/></center><p>显然，我们遇到了一些问题。不仅窗口的初始大小小得离谱，而且即使调整了窗口大小，所有组件仍然都位于 (0,0) 位置。这是因为我们没有设置任何弹簧来指定组件的位置和容器的宽度。一个小小的安慰是，至少这些组件保持在它们期望的大小——这是由 <code>SpringLayout</code> 为每个组件自动创建的默认弹簧免费提供的。</p>
+<p>我们的下一个示例，  
+<a class="SourceLink" href="../examples/layout/SpringDemo2Project/src/layout/SpringDemo2.java" onclick="showCode('../../displayCode.html', '../examples/layout/SpringDemo2Project/src/layout/SpringDemo2.java'); return false;" target="_blank"><code>SpringDemo2.java</code></a>，通过为每个组件指定位置稍作改进。点击启动按钮，使用 <a class="OutsideLink" href="http://www.oracle.com/technetwork/java/javase/javawebstart/index.html" target="_blank">Java™ Web Start</a> 运行 SpringDemo2（<a href="http://www.oracle.com/technetwork/java/javase/downloads/index.html">下载 JDK 7 或更高版本</a>）。或者，若要自行编译和运行此示例，请参阅 <a href="../examples/layout/index.html#SpringDemo2">示例索引</a>。</p>
+<a href="https://docs.oracle.com/javase/tutorialJWS/samples/uiswing/SpringDemo2Project/SpringDemo2.jnlp"><img align="bottom" alt="Launches the SpringDemo2 example" height="23" src="../../images/jws-launch-button.png" width="88"/></a><br/>
+<p>在此示例中，我们将指定组件应显示在一行中，彼此之间间隔 5 像素。以下代码指定了标签的位置：</p>
+<div class="codeblock"><pre>//Adjust constraints for the label so it's at (5,5).
+layout.putConstraint(SpringLayout.WEST, label,
+                     5,
+                     SpringLayout.WEST, contentPane);
+layout.putConstraint(SpringLayout.NORTH, label,
+                     5,
+                     SpringLayout.NORTH, contentPane);
+</pre></div>
+<p>第一个 <code>putConstraint</code> 调用指定标签的左（西）边缘应距离其容器的左边缘 5 像素。这相当于 <em>x</em> 坐标为 5。第二个 <code>putConstraint</code> 调用建立了标签与其容器顶部（北）边缘之间的类似关系， resulting in a <em>y</em> 坐标为 5。</p>
+<p>以下是设置文本字段位置的代码：</p>
+<div class="codeblock"><pre>//Adjust constraints for the text field so it's at
+//(<em>&lt;label's right edge&gt;</em> + 5, 5).
+layout.putConstraint(SpringLayout.WEST, textField,
+                     5,
+                     SpringLayout.EAST, label);
+layout.putConstraint(SpringLayout.NORTH, textField,
+                     5,
+                     SpringLayout.NORTH, contentPane);
+</pre></div>
+<p>第一个 <code>putConstraint</code> 调用使文本字段的左（西）边缘距离标签的右（东）边缘 5 像素。第二个 <code>putConstraint</code> 调用与第一个代码片段中的第二个调用相同，具有将组件的 <em>y</em> 坐标设置为 5 的相同效果。</p>
+<p>前一个示例仍然存在容器启动时过小的问题。但当我们调整窗口大小时，组件的位置就正确了：</p>
+<center><img align="bottom" alt="SpringDemo2 -- at least now all the components are in the right position!" height="67" src="../../figures/uiswing/layout/SpringDemo2-resized.png" width="235"/></center><p>为了使容器初始时显示为合适的大小，我们需要设置定义容器自身右侧（东侧）和底部（南侧）边界的弹簧。默认情况下，容器的右侧和底部边缘没有设置约束。容器的大小通过设置这些约束来确定。  
+<a class="SourceLink" href="../examples/layout/SpringDemo3Project/src/layout/SpringDemo3.java" onclick="showCode('../../displayCode.html', '../examples/layout/SpringDemo3Project/src/layout/SpringDemo3.java'); return false;" target="_blank"><code>SpringDemo3.java</code></a> 展示了如何实现这一点。点击启动按钮，使用  
+<a class="OutsideLink" href="http://www.oracle.com/technetwork/java/javase/javawebstart/index.html" target="_blank">Java™ Web Start</a> (<a href="http://www.oracle.com/technetwork/java/javase/downloads/index.html">下载 JDK 7 或更高版本</a>) 运行 SpringDemo3。或者，若要自行编译和运行该示例，请参阅 <a href="../examples/layout/index.html#SpringDemo3">示例索引</a>。</p>
+<a href="https://docs.oracle.com/javase/tutorialJWS/samples/uiswing/SpringDemo3Project/SpringDemo3.jnlp"><img align="bottom" alt="Launches the SpringDemo3 example" height="23" src="../../images/jws-launch-button.png" width="88"/></a><br/>
+<p>以下是设置容器弹簧的代码：</p>
+<div class="codeblock"><pre>layout.putConstraint(SpringLayout.EAST, contentPane,
+                     5,
+                     SpringLayout.EAST, textField);
+layout.putConstraint(SpringLayout.SOUTH, contentPane,
+                     5,
+                     SpringLayout.SOUTH, textField);
+</pre></div>
+<p>第一个 <code>putConstraint</code> 调用使容器的右边缘位于文本字段右边缘右侧 5 像素处。第二个调用使其底边缘位于最高组件（为简便起见，我们假设是文本字段）底边缘下方 5 像素处。</p>
+<p>最后，窗口以正确的大小出现：</p>
+<center><img align="bottom" alt="SpringDemo3 -- the parent now HAS a correct initial size!" height="64" src="../../figures/uiswing/layout/SpringDemo3.png" width="229"/></center><p>当我们将窗口放大时，可以看到 Spring 布局发挥作用，将多余的空间在可用组件之间进行分配。</p>
+<center><img align="bottom" alt="SpringDemo3 enlarged" height="117" src="../../figures/uiswing/layout/SpringDemo3-resized.png" width="314"/></center><p>在这种情况下，弹簧布局选择将所有额外空间分配给文本字段。尽管看起来弹簧布局对标签和文本字段的处理方式不同，但实际上弹簧布局并不了解任何 Swing 或 AWT 组件的特殊信息。它依赖于组件的最小、首选和最大尺寸属性的值。下一节将讨论弹簧布局如何使用这些属性，以及它们为何会导致空间分布不均。</p>
+<h2>弹簧和组件大小</h2>
+<p>一个 <code>SpringLayout</code> 对象会自动为它所控制的每个组件的高度和宽度安装 <code>Spring</code>。这些弹簧本质上是组件的 <code>getMinimumSize</code>、<code>getPreferredSize</code> 和 <code>getMaximumSize</code> 方法的封装。所谓“封装”是指，这些弹簧不仅被初始化为从这些方法获取的适当值，而且还会持续跟踪这些值。例如，表示组件宽度的 <code>Spring</code> 对象是一种特殊的弹簧，它只是将其实现委托给组件的相关尺寸方法。这样，当组件的特性发生变化时，弹簧就能与尺寸方法保持同步。</p>
+<p>当组件的 <code>getMaximumSize</code> 和 <code>getPreferredSize</code> 方法返回相同值时，<code>SpringLayout</code> 会将其解释为该组件不应被拉伸。<code>JLabel</code> 和 <code>JButton</code> 就是按这种方式实现的组件示例。因此，SpringDemo3 示例中的标签不会被拉伸。</p>
+<p>某些组件（如 <code>JTextField</code>）的 <code>getMaximumSize</code> 方法返回宽度和高度为 <code>Integer.MAX_VALUE</code>，表示该组件可以增长到任意大小。因此，当 SpringDemo3 窗口被放大时，<code>SpringLayout</code> 会将所有额外的空间分配给唯一能够增长的弹簧——即决定文本字段大小的弹簧。</p>
+<h2><a id="alternatives" name="alternatives">关于 SpringLayout API 的更多信息</a></h2>
+<p>SpringDemo 示例使用了 <code>SpringLayout</code> 方法 <code>putConstraint</code> 来设置与每个组件相关的弹簧。<code>putConstraint</code> 方法是一个便捷方法，允许您修改组件的约束而无需使用完整的弹簧布局 API。以下是 <code>SpringDemo3</code> 中设置标签位置的代码：</p>
+<div class="codeblock"><pre>layout.putConstraint(SpringLayout.WEST, label,
+                     5,
+                     SpringLayout.WEST, contentPane);
+layout.putConstraint(SpringLayout.NORTH, label,
+                     5,
+                     SpringLayout.NORTH, contentPane);
+</pre></div>
+<p>以下是使用 <code>SpringLayout.Constraints</code> 和 <code>Spring</code> 类的等效代码：</p>
+<div class="codeblock"><pre>SpringLayout.Constraints  contentPaneCons = 
+        layout.getConstraints(contentPane);
+contentPaneCons.setX(Spring.sum(Spring.constant(5),
+                          contentPaneCons
+                          .getConstraint(SpringLayout.WEST)));
+contentPaneCons.setY(Spring.sum(Spring.constant(5),
+                          contentPaneCons
+                          .getConstraint(SpringLayout.NORTH)));
+</pre></div>
+<p>要查看整个演示如何转换为使用此 API 的完整示例，请参阅  
+<a class="SourceLink" href="../examples/layout/SpringDemo4Project/src/layout/SpringDemo4.java" onclick="showCode('../../displayCode.html', '../examples/layout/SpringDemo4Project/src/layout/SpringDemo4.java'); return false;" target="_blank"><code>SpringDemo4.java</code></a>。该文件还包含一个更完善（且长得多）的代码版本，用于设置容器的大小。点击启动按钮，使用  
+<a class="OutsideLink" href="http://www.oracle.com/technetwork/java/javase/javawebstart/index.html" target="_blank">Java™ Web Start</a> (<a href="http://www.oracle.com/technetwork/java/javase/downloads/index.html">下载 JDK 7 或更高版本</a>) 运行 SpringDemo4。或者，若要自行编译和运行此示例，请参阅 <a href="../examples/layout/index.html#SpringDemo3">示例索引</a>。</p>
+<a href="https://docs.oracle.com/javase/tutorialJWS/samples/uiswing/SpringDemo4Project/SpringDemo4.jnlp"><img align="bottom" alt="Launches the SpringDemo4 example" height="23" src="../../images/jws-launch-button.png" width="88"/></a><br/>
+<p>如前面的代码片段所示，<code>SpringLayout</code> 和 <code>SpringLayout.Constraints</code> 在描述弹簧时倾向于使用不同的约定。<code>SpringLayout</code> API 使用边来定义其约束。弹簧连接边以建立它们之间的线性关系。边由组件定义，使用以下常量：</p>
+<ul>
+<li><code>SpringLayout.NORTH</code>指定组件边界矩形的上边缘。</li>
+<li><code>SpringLayout.SOUTH</code>指定组件边界矩形的底边。</li>
+<li><code>SpringLayout.EAST</code>指定组件边界矩形的右边缘。</li>
+<li><code>SpringLayout.WEST</code>指定组件边界矩形的左边缘。</li>
+<li><code>SpringLayout.BASELINE</code>指定组件的基线。</li>
+<li><code>SpringLayout.HORIZONTAL_CENTER</code>指定组件边界矩形的水平中心。</li>
+<li><code>SpringLayout.VERTICAL_CENTER</code>指定组件边界矩形的垂直中心。</li>
+</ul>
+<p>边与 <code>Spring</code> 对象不同 <code>SpringLayout.Constraints</code> 类了解边，但仅对以下属性使用 <code>Spring</code> 对象：</p>
+<ul>
+<li><em>x</em></li>
+<li><em>y</em></li>
+<li><em>width</em></li>
+<li><em>height</em></li>
+</ul>
+<p>每个 <code>Constraints</code> 对象维护其弹簧与其所表示的边之间的以下关系：</p>
+<div class="codeblock"><pre> west = x
+north = y
+ east = x + width
+south = y + height
+</pre></div>
+<p>如果你感到困惑，不要担心。下一节将介绍一些实用方法，你可以使用它们来完成一些常见的布局任务，而无需了解任何关于 spring 布局 API 的知识。</p>
+<h2><a id="grid" name="grid">网格的实用方法</a></h2>
+<p>由于 <code>SpringLayout</code> 类是为 GUI 构建工具设计的，手动编写代码来设置布局所需的各个弹簧会很繁琐。本节介绍了一些方法，可用于安装布置一组组件成网格所需的全部弹簧。这些方法模拟了 <code>GridLayout</code>、<code>GridBagLayout</code> 和 <code>BoxLayout</code> 类的某些功能。</p>
+<p>这两个方法，即 <code>makeGrid</code> 和 <code>makeCompactGrid</code>，定义在 
+<a class="SourceLink" href="../examples/layout/SpringGridProject/src/layout/SpringUtilities.java" onclick="showCode('../../displayCode.html', '../examples/layout/SpringGridProject/src/layout/SpringUtilities.java'); return false;" target="_blank"><code>SpringUtilities.java</code></a> 中。这两种方法的工作原理是将组件分组为行和列，并使用 <code>Spring.max</code> 方法创建宽度或高度弹簧，使某一行或某一列足够大以容纳其中的所有组件。在 <code>makeCompactGrid</code> 方法中，同一列或同一行中的所有组件使用相同的宽度或高度弹簧。而在 <code>makeGrid</code> 方法中，宽度和高度弹簧则由容器中的每个组件共享，强制它们都保持相同大小。此外，<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/Spring.html" target="_blank"><code>Spring</code></a> 提供了用于创建不同类型的弹簧的工厂方法，包括依赖于其他弹簧的弹簧。</p>
+<p>让我们看看这些方法的实际应用。我们的第一个示例，实现于源文件<a class="SourceLink" href="../examples/layout/SpringGridProject/src/layout/SpringGrid.java" onclick="showCode('../../displayCode.html', '../examples/layout/SpringGridProject/src/layout/SpringGrid.java'); return false;" target="_blank"><code>SpringGrid.java</code></a>，在文本框中显示一组数字。中间的文本框比其他文本框宽得多。与<code>GridLayout</code>一样，一个大单元格会强制所有单元格大小相等。点击启动按钮，使用<a class="OutsideLink" href="http://www.oracle.com/technetwork/java/javase/javawebstart/index.html" target="_blank">Java™ Web Start</a>（<a href="http://www.oracle.com/technetwork/java/javase/downloads/index.html">下载 JDK 7 或更高版本</a>）运行 SpringGrid。或者，要自行编译和运行此示例，请参阅<a href="../examples/layout/index.html#SpringGrid">示例索引</a>。</p>
+<a href="https://docs.oracle.com/javase/tutorialJWS/samples/uiswing/SpringGridProject/SpringGrid.jnlp"><img align="bottom" alt="Launches the SpringGrid example" height="23" src="../../images/jws-launch-button.png" width="88"/></a><br/>
+<center><img align="bottom" alt="SpringGrid" height="114" src="../../figures/uiswing/layout/SpringGrid.png" width="400"/></center><p>以下是创建并布局 SpringGrid 中文本字段的代码：</p>
+<div class="codeblock"><pre>JPanel panel = new JPanel(new SpringLayout());
+for (int i = 0; i &lt; 9; i++) {
+    JTextField textField = new JTextField(Integer.toString(i));
+    ...<em>//when i==4, put long text in the text field</em>...
+    panel.add(textField);
+}
+...
+SpringUtilities.makeGrid(panel,
+                         3, 3, //rows, cols
+                         5, 5, //initialX, initialY
+                         5, 5);//xPad, yPad
+</pre></div>
+<p>现在我们来看一个示例，在源文件<a class="SourceLink" href="../examples/layout/SpringGridProject/src/layout/SpringCompactGrid.java" onclick="showCode('../../displayCode.html', '../examples/layout/SpringGridProject/src/layout/SpringCompactGrid.java'); return false;" target="_blank"><code>SpringCompactGrid.java</code></a>中，使用了<code>makeCompactGrid</code>方法而非<code>makeGrid</code>方法。此示例显示大量数字以展示弹簧布局最小化所需空间的能力。点击启动按钮，使用<a class="OutsideLink" href="http://www.oracle.com/technetwork/java/javase/javawebstart/index.html" target="_blank">Java™ Web Start</a>（<a href="http://www.oracle.com/technetwork/java/javase/downloads/index.html">下载 JDK 7 或更高版本</a>）运行 SpringCompactGrid。或者，若要自行编译和运行该示例，请参阅<a href="../examples/layout/index.html#SpringCompactGrid">示例索引</a>。</p>
+<a href="https://docs.oracle.com/javase/tutorialJWS/samples/uiswing/SpringCompactGridProject/SpringCompactGrid.jnlp"><img align="bottom" alt="Launches the SpringCompactGrid example" height="23" src="../../images/jws-launch-button.png" width="88"/></a><br/>
+<p>这是 SpringCompactGrid GUI 的外观：</p>
+<center><img align="bottom" alt="SpringCompactGrid" height="267" src="../../figures/uiswing/layout/SpringCompactGrid.png" width="403"/></center><p>以下是创建并布局 SpringCompactGrid 中文本字段的代码：</p>
+<div class="codeblock"><pre>JPanel panel = new JPanel(new SpringLayout());
+
+int rows = 10;
+int cols = 10;
+for (int r = 0; r &lt; rows; r++) {
+    for (int c = 0; c &lt; cols; c++) {
+        int anInt = (int) Math.pow(r, c);
+        JTextField textField =
+                new JTextField(Integer.toString(anInt));
+        panel.add(textField);
+    }
+}
+
+//Lay out the panel.
+SpringUtilities.makeCompactGrid(panel, //parent
+                                rows, cols,
+                                3, 3,  //initX, initY
+                                3, 3); //xPad, yPad
+</pre></div>
+<p><code>makeCompactGrid</code> 方法最实用的用途之一是将标签与组件关联起来，其中标签位于一列，组件位于另一列。文件<a class="SourceLink" href="../examples/layout/SpringFormProject/src/layout/SpringForm.java" onclick="showCode('../../displayCode.html', '../examples/layout/SpringFormProject/src/layout/SpringForm.java'); return false;" target="_blank"><code>SpringForm.java</code></a> 以这种方式使用了 <code>makeCompactGrid</code>，如下图所示。</p>
+<center><img align="bottom" alt="SpringForm" height="144" src="../../figures/uiswing/layout/SpringForm.png" width="192"/></center><p>点击启动按钮，使用<a class="OutsideLink" href="http://www.oracle.com/technetwork/java/javase/javawebstart/index.html" target="_blank">Java™ Web Start</a>（<a href="http://www.oracle.com/technetwork/java/javase/downloads/index.html">下载 JDK 7 或更高版本</a>）运行 SpringForm。或者，若要自行编译和运行此示例，请参阅<a href="../examples/layout/index.html#SpringForm">示例索引</a>。</p>
+<a href="https://docs.oracle.com/javase/tutorialJWS/samples/uiswing/SpringFormProject/SpringForm.jnlp"><img align="bottom" alt="Launches the SpringForm example" height="23" src="../../images/jws-launch-button.png" width="88"/></a><br/>
+<p>以下是创建并布局 SpringForm 中标签-文本字段对的代码：</p>
+<div class="codeblock"><pre>String[] labels = {"Name: ", "Fax: ", "Email: ", "Address: "};
+int numPairs = labels.length;
+
+//Create and populate the panel.
+JPanel p = new JPanel(new SpringLayout());
+for (int i = 0; i &lt; numPairs; i++) {
+    JLabel l = new JLabel(labels[i], JLabel.TRAILING);
+    p.add(l);
+    JTextField textField = new JTextField(10);
+    l.setLabelFor(textField);
+    p.add(textField);
+}
+
+//Lay out the panel.
+SpringUtilities.makeCompactGrid(p,
+                                numPairs, 2, //rows, cols
+                                6, 6,        //initX, initY
+                                6, 6);       //xPad, yPad
+</pre></div>
+<p>由于我们使用的是真实的布局管理器而非绝对定位，布局管理器会动态响应所涉及组件的变化。例如，如果标签的名称被本地化，弹簧布局将自动调整，为第一列分配更多或更少的空间，以满足需要。如下面的图所示，当窗口被调整大小时，具有弹性尺寸的组件——文本字段——会占据所有多余的空间，而标签则保持其所需的大小。</p>
+<center><img align="bottom" alt="SpringForm enlarged" height="184" src="../../figures/uiswing/layout/SpringForm-resized.png" width="292"/></center><p>我们最后一个 <code>makeCompactGrid</code> 方法的例子，在 
+<a class="SourceLink" href="../examples/layout/SpringBoxProject/src/layout/SpringBox.java" onclick="showCode('../../displayCode.html', '../examples/layout/SpringBoxProject/src/layout/SpringBox.java'); return false;" target="_blank"><code>SpringBox.java</code></a> 中，展示了将一些按钮配置为单行布局。点击启动按钮，使用 
+<a class="OutsideLink" href="http://www.oracle.com/technetwork/java/javase/javawebstart/index.html" target="_blank">Java™ Web Start</a> (<a href="http://www.oracle.com/technetwork/java/javase/downloads/index.html">下载 JDK 7 或更高版本</a>) 运行 SpringBox。或者，要自行编译和运行此示例，请参阅 <a href="../examples/layout/index.html#SpringBox">示例索引</a>。</p>
+<a href="https://docs.oracle.com/javase/tutorialJWS/samples/uiswing/SpringBoxProject/SpringBox.jnlp"><img align="bottom" alt="Launches the SpringBox example" height="23" src="../../images/jws-launch-button.png" width="88"/></a><br/>
+<center><img align="bottom" alt="SpringBox" height="72" src="../../figures/uiswing/layout/SpringBox.png" width="477"/></center><p>请注意，当只有一行时，其行为几乎与 <code>BoxLayout</code> 完全相同。不仅组件的排列方式与 <code>BoxLayout</code> 一致，而且使用 <code>SpringLayout</code> 的容器的最小、首选和最大尺寸返回的结果也与 <code>BoxLayout</code> 相同。以下是生成此布局的 <code>makeCompactGrid</code> 调用：</p>
+<div class="codeblock"><pre>//Lay out the buttons in one row and as many columns
+//as necessary, with 6 pixels of padding all around.
+SpringUtilities.makeCompactGrid(contentPane, 1,
+                                contentPane.getComponentCount(),
+                                6, 6, 6, 6);
+</pre></div>
+<p>让我们看看调整此窗口大小时会发生什么。这是一个奇怪的特殊情况，值得留意，因为在你最初设计布局时可能会不小心遇到它。</p>
+<center><img align="bottom" alt="SpringBox resized" height="116" src="../../figures/uiswing/layout/SpringBox-resized.png" width="517"/></center><p>什么都没移动！这是因为没有定义任何组件（按钮）或它们之间的间距为可拉伸。在这种情况下，弹簧布局计算父容器的最大尺寸等于其首选尺寸，这意味着父容器本身也是不可拉伸的。也许如果 AWT 拒绝调整非可拉伸窗口的大小会更不容易引起混淆，但它并没有这样做。由于没有任何组件能够占据所需的空间，布局管理器在这里无法执行任何有意义的操作。与其崩溃，它干脆什么也不做，保持所有组件原样不动。</p>
+<h2><a id="api" name="api">SpringLayout API</a></h2>
+<p>使用 <code>SpringLayout</code> 的 API 分布在三个类中：</p>
+<ul>
+<li><a href="#SpringLayout"><code>SpringLayout</code></a></li>
+<li><a href="#SpringLayout.Constraints"><code>SpringLayout.Constraints</code></a></li>
+<li><a href="#Spring"><code>Spring</code></a></li>
+</ul>
+<table border="1" summary="SpringLayout class">
+<caption><a id="SpringLayout" name="SpringLayout">SpringLayout</a></caption>
+<tbody><tr>
+<th id="h1">构造函数或方法</th>
+<th id="h2">Purpose</th>
+</tr>
+<tr>
+<td headers="h1">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/SpringLayout.html#SpringLayout--" target="_blank">SpringLayout()</a></td>
+<td headers="h2">创建一个<code>SpringLayout</code> instance.</td>
+</tr>
+<tr>
+<td headers="h1">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/SpringLayout.html#getConstraints-java.awt.Component-" target="_blank">`SpringLayout.Constraints getConstraints(Component)`</a></td>
+<td headers="h2">获取与指定组件关联的约束（弹簧集合）。</td>
+</tr>
+<tr>
+<td headers="h1">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/SpringLayout.html#getConstraint-java.lang.String-java.awt.Component-" target="_blank">Spring getConstraint(String, Component)</a></td>
+<td headers="h2">获取组件边缘的弹簧。第一个参数指定边缘，必须是以下之一<code>SpringLayout</code> constants: <code>NORTH</code>, <code>SOUTH</code>, <code>EAST</code>, or <code>WEST</code>.</td>
+</tr>
+<tr>
+<td headers="h1">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/SpringLayout.html#putConstraint-java.lang.String-java.awt.Component-int-java.lang.String-java.awt.Component-" target="_blank">void putConstraint(String, Component, int, String, Component)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/SpringLayout.html#putConstraint-java.lang.String-java.awt.Component-javax.swing.Spring-java.lang.String-java.awt.Component-" target="_blank">void putConstraint(String, Component, Spring, String, Component)</a></td>
+<td headers="h2">用于定义两个组件边之间关系的便捷方法。前两个参数指定第一个组件及其受影响的边，后两个参数指定第二个组件及其受影响的边。第三个参数指定决定两个边之间距离的弹簧。当第三个参数为整数时，将创建一个恒定弹簧，以提供组件边之间的固定距离。</td>
+</tr>
+</tbody></table>
+<table border="1" summary="SpringLayout.Constraints class">
+<caption><a id="SpringLayout.Constraints" name="SpringLayout.Constraints">SpringLayout.Constraints</a></caption>
+<tbody><tr>
+<th id="h101">构造函数或方法</th>
+<th id="h102">Purpose</th>
+</tr>
+<tr>
+<td headers="h101">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/SpringLayout.Constraints.html#SpringLayout.Constraints--" target="_blank">SpringLayout.Constraints()</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/SpringLayout.Constraints.html#SpringLayout.Constraints-javax.swing.Spring-javax.swing.Spring-" target="_blank">SpringLayout.Constraints(Spring, Spring)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/SpringLayout.Constraints.html#SpringLayout.Constraints-javax.swing.Spring-javax.swing.Spring-javax.swing.Spring-javax.swing.Spring-" target="_blank">SpringLayout.Constraints(Spring, Spring, Spring, Spring)</a></td>
+<td headers="h102">创建一个<code>SpringLayout.Constraints</code>实例。如果存在，前两个参数分别指定 X 和 Y 方向的弹簧。如果存在，后两个参数分别指定高度和宽度方向的弹簧。省略某个参数会导致相应的弹簧被<code>null</code>, which <code>SpringLayout</code>通常替换为合适的默认值。</td>
+</tr>
+<tr>
+<td headers="h101">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/SpringLayout.Constraints.html#getConstraint-java.lang.String-" target="_blank">Spring getConstraint(String)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/SpringLayout.Constraints.html#getHeight--" target="_blank">Spring getHeight()</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/SpringLayout.Constraints.html#getWidth--" target="_blank">Spring getWidth()</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/SpringLayout.Constraints.html#getX--" target="_blank">Spring getX()</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/SpringLayout.Constraints.html#getY--" target="_blank">Spring getY()</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/SpringLayout.Constraints.html#setConstraint-java.lang.String-javax.swing.Spring-" target="_blank">void setConstraint(String, Spring)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/SpringLayout.Constraints.html#setHeight-javax.swing.Spring-" target="_blank">void setHeight(Spring)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/SpringLayout.Constraints.html#setWidth-javax.swing.Spring-" target="_blank">void setWidth(Spring)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/SpringLayout.Constraints.html#setX-javax.swing.Spring-" target="_blank">void setX(Spring)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/SpringLayout.Constraints.html#setY-javax.swing.Spring-" target="_blank">void setY(Spring)</a></td>
+<td headers="h102">获取或设置指定的 spring。字符串参数为<code>getConstraint</code> and <code>setConstraint</code>方法指定边名称，必须是以下之一<code>SpringLayout</code> constants <code>NORTH</code>, <code>SOUTH</code>, <code>EAST</code>, or <code>WEST</code>.</td>
+</tr>
+</tbody></table>
+<table border="1" summary="Spring class">
+<caption><a id="Spring" name="Spring">Spring</a></caption>
+<tbody><tr>
+<th id="h201">Method</th>
+<th id="h202">Purpose</th>
+</tr>
+<tr>
+<td headers="h201">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/Spring.html#constant-int-" target="_blank">静态 Spring 常量（int）</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/Spring.html#constant-int-int-int-" target="_blank">静态 Spring 常量(int, int, int)</a></td>
+<td headers="h202">创建一个不跟踪组件大小的弹簧。三参数版本将弹簧的最小值、首选值和最大值按顺序设置为指定的值。单参数版本将弹簧的最小值、首选值和最大值都设置为指定的整数。<p>尽管名称如此，由 <code>constant</code> 返回的弹簧是可变的。为了使布局正常工作，<code>SpringLayout</code> 可能不得不调整一个“常量”弹簧。因此，除非满足以下两个条件，否则应避免重用常量弹簧：(1) 你确实希望这些弹簧始终完全相同；(2) 其他弹簧在布局中提供一定的灵活性。</p>
+</td>
+</tr>
+<tr>
+<td headers="h201">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/Spring.html#sum-javax.swing.Spring-javax.swing.Spring-" target="_blank">static Spring sum(Spring, Spring)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/Spring.html#max-javax.swing.Spring-javax.swing.Spring-" target="_blank">static Spring max(Spring, Spring)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/Spring.html#minus-javax.swing.Spring-" target="_blank">static Spring minus(Spring)</a></td>
+<td headers="h202">创建一个弹簧，它是某种数学运算的结果。该<code>sum</code>方法添加两个弹簧。该<code>max</code>方法返回一个 spring，其值始终大于或等于两个参数的值。该<code>minus</code>方法返回一个与参数方向相反的弹簧运行状态。<code>minus</code>方法可用于为创建参数<code>sum</code>方法，允许你获取两个弹簧之间的差异。</td>
+</tr>
+<tr>
+<td headers="h201">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/Spring.html#getMinimumValue--" target="_blank">int getMinimumValue()</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/Spring.html#getPreferredValue--" target="_blank">int getPreferredValue()</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/Spring.html#getMaximumValue--" target="_blank">int getMaximumValue()</a></td>
+<td headers="h202">获取来自 spring 的对应值。对于<code>SpringLayout</code>创建的 Spring 会自动跟踪一个组件，这些方法会导致对组件相应方法的调用。<code>get<em>Xxx</em>Size</code> method.</td>
+</tr>
+<tr>
+<td headers="h201">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/Spring.html#getValue--" target="_blank">int getValue()</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/Spring.html#setValue-int-" target="_blank">setValue(int)</a></td>
+<td headers="h202">获取或设置弹簧的当前值。</td>
+</tr>
+</tbody></table>
+<h2><a id="eg" name="eg">使用 SpringLayout 的示例</a></h2>
+<p>下表列出了一些使用 spring 布局的示例。</p>
+<table summary="Examples that use SpringLayout">
+<tbody><tr>
+<th align="left" id="h301">Example</th>
+<th align="left" id="h302">在哪里描述</th>
+<th align="left" id="h303">Notes</th>
+</tr>
+<tr>
+<td headers="h301" valign="top"><a href="../examples/layout/index.html#SpringDemo3"><code>SpringDemo3</code></a></td>
+<td headers="h302" valign="top">此页面</td>
+<td headers="h303" valign="top">Uses <code>SpringLayout</code>创建一排间距均匀、自然大小的组件。</td>
+</tr>
+<tr>
+<td headers="h301" valign="top"><a href="../examples/layout/index.html#SpringDemo4"><code>SpringDemo4</code></a></td>
+<td headers="h302" valign="top">此页面</td>
+<td headers="h303" valign="top">重新实现 SpringDemo3 以使用<code>SpringLayout.Constraints</code> and <code>Spring</code> directly.</td>
+</tr>
+<tr>
+<td headers="h301" valign="top"><a href="../examples/layout/index.html#SpringGrid"><code>SpringGrid</code></a></td>
+<td headers="h302" valign="top">此页面</td>
+<td headers="h303" valign="top">Uses <code>SpringLayout</code>并且<code>makeGrid</code>用于创建布局的实用方法，其中所有组件大小相同。</td>
+</tr>
+<tr>
+<td headers="h301" valign="top"><a href="../examples/layout/index.html#SpringCompactGrid"><code>SpringCompactGrid</code></a></td>
+<td headers="h302" valign="top">此页面</td>
+<td headers="h303" valign="top">Uses <code>SpringLayout</code>并且<code>makeCompactGrid</code>用于创建布局的实用方法，使得同一行中的所有组件具有相同的高度，同一列中的所有组件具有相同的宽度。</td>
+</tr>
+<tr>
+<td headers="h301" valign="top"><a href="../examples/layout/index.html#SpringForm"><code>SpringForm</code></a></td>
+<td headers="h302" valign="top">此页面</td>
+<td headers="h303" valign="top">Uses <code>SpringLayout</code> and <code>makeCompactGrid</code>对齐标签文本字段对。</td>
+</tr>
+<tr>
+<td headers="h301" valign="top"><a href="../examples/layout/index.html#SpringBox"><code>SpringBox</code></a></td>
+<td headers="h302" valign="top">此页面</td>
+<td headers="h303" valign="top">Uses <code>SpringLayout</code> and <code>makeCompactGrid</code>演示如何布局单行组件，以及当没有弹簧可以扩展时会发生什么。</td>
+</tr>
+<tr>
+<td headers="h301" valign="top">
+<a class="TutorialLink" href="../components/../examples/components/index.html#SpinnerDemo" target="_top"><code>SpinnerDemo</code></a></td>
+<td headers="h302" valign="top">
+<a class="TutorialLink" href="../components/spinner.html" target="_top">如何使用下拉选择框</a></td>
+<td headers="h303" valign="top">Uses <code>SpringLayout</code> and <code>makeCompactGrid</code>用于布局标签-选择器对的行。</td>
+</tr>
+<tr>
+<td headers="h301" valign="top">
+<a class="TutorialLink" href="../components/../examples/components/index.html#TextInputDemo" target="_top"><code>TextInputDemo</code></a></td>
+<td headers="h302" valign="top">
+<a class="TutorialLink" href="../components/formattedtextfield.html" target="_top">如何使用格式化文本字段</a></td>
+<td headers="h303" valign="top">Uses <code>SpringLayout</code> and <code>makeCompactGrid</code>用于排列带标签的组件行。这些组件包括文本字段、格式化文本字段和微调器。</td>
+</tr>
+</tbody></table>
+
+
+        </div>
+        <div class="NavBit">
+            <a href="groupExample.html" target="_top">« Previous</a>
+            •
+            <a href="../TOC.html" target="_top">Trail</a>
+            •
+            <a href="custom.html" target="_top">Next »</a>
+        </div>
+    </div>
+    
+<hr class="clearfloat"/>
+
+<div id="Footer">
+
+<p class="footertext"><a href="https://www.oracle.com/corporate/">关于 Oracle</a> | 
+<a href="https://www.oracle.com/corporate/contact/">联系我们</a> | 
+<a href="https://www.oracle.com/legal/">法律声明</a> | 
+<a href="https://www.oracle.com/legal/terms.html">使用条款</a> | 
+<a href="https://www.oracle.com/legal/privacy/">您的隐私权益</a></p>
+
+<p class="footertext"><a href="http://www.oracle.com/pls/topic/lookup?ctx=cpyr&amp;id=en-US">
+版权所有 © 1995, 2022  Oracle 和/或其附属公司。保留所有权利。</a></p>
+       
+</div>    
+    <div class="PrintHeaders"><b>上一页：</b> 一个 GroupLayout 示例  
+        <br/><b>下一页：</b> 创建自定义布局管理器</div>
+
+ 
+</body></html>

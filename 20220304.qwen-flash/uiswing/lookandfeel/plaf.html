@@ -1,0 +1,941 @@
+<!--?xml version="1.0" encoding="utf-8"?--><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en-US" xmlns="http://www.w3.org/1999/xhtml"><head>
+        <title>如何设置外观和感觉（Java™ 教程 &gt; 使用 Swing 创建 GUI &gt; 修改外观和感觉）</title>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+     <meta content="This Swing Java Tutorial describes developing graphical user interfaces (GUIs) for applications and applets using Swing components" name="description"/>
+     <meta content="java programming, learn java, java sample code, java swing, java ui, java user interface, swing components, swing events, swing layout, jfc, look and feel" name="keywords"/>
+        
+<style type="text/css">
+    body {
+        margin-left:10px;
+        margin-right:10px;
+        line-height: 1.5;
+        FONT-FAMILY: Arial, Helvetica, sans-serif; 
+        font-size: 0.8em;
+    }
+    
+    a:link{text-decoration:none; color:#09569d;}
+    a:visited{text-decoration:none; color: #3a87cf;}
+    a:hover{text-decoration:underline; }
+        
+    code{
+        font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .header-container {
+        background-color: #fff;
+        border-bottom: 1px solid #C1CFDA;
+        -webkit-box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+        box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+    }
+    
+    .bookwrapper {
+        width: auto;
+        margin: auto;
+    }
+    
+    .clearfix {
+    }
+    
+    .clearfloat {
+        clear: both;
+        overflow: auto;
+        height: 0px;
+        font-size: 1px;
+        line-height: 0px;
+    }
+    
+    #brandProdName {
+        width: auto;
+        height: auto;
+    }
+    
+    #logocover {
+        display: block;
+        background: transparent url(../../images/oracle-java-logo.png) 0px 0px no-repeat;
+        height: 50px;
+        width: 229px;
+        float: left;
+    }
+    
+    #productName {
+        font-size: 16px;
+        position: relative;
+        top: 19px;
+        padding-left: 3px;
+        color: #457798;
+        white-space: nowrap;
+        width: 340px;
+    }
+
+
+    .FigureCaption   { 
+        font-family: sans-serif; 
+        text-align: center;
+    }
+    
+    #TopBar_bl {        
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_br {
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_tl {
+        margin-left: -110px;
+        margin-right: -100px;       
+		align: left;
+        height: 60px;
+    }
+    #TopBar_tr {
+        width: 100%;
+        height: 60px;
+    }
+    
+    #TopBar {
+        min-width:700px;
+        padding:25px 100px 10px;
+        margin-bottom:25px;
+        clear:both;
+        
+        border-bottom:1px solid #d2dde5;
+        border-radius: 3px;
+    
+        background:#efefef; /* Old browsers */
+        /* IE9 SVG, needs conditional override of 'filter' to 'none' */
+        background: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiA/Pgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgdmlld0JveD0iMCAwIDEgMSIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJncmFkLXVjZ2ctZ2VuZXJhdGVkIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjAlIiB5MT0iMCUiIHgyPSIwJSIgeTI9IjEwMCUiPgogICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIgc3RvcC1vcGFjaXR5PSIxIi8+CiAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNlMmVmZjkiIHN0b3Atb3BhY2l0eT0iMSIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0idXJsKCNncmFkLXVjZ2ctZ2VuZXJhdGVkKSIgLz4KPC9zdmc+);
+        background: -moz-linear-gradient(top,  #ffffff 0%, #e2eff9 100%); /* FF3.6+ */
+        background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#ffffff), color-stop(100%,#e2eff9)); /* Chrome,Safari4+ */
+        background: -webkit-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Chrome10+,Safari5.1+ */
+        background: -o-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Opera 11.10+ */
+        background: -ms-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* IE10+ */
+        background: linear-gradient(to bottom,  #ffffff 0%,#e2eff9 100%); /* W3C */
+        filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ffffff', endColorstr='#e2eff9',GradientType=0 ); /* IE6-8 */
+        
+    }
+    
+    #TopBar_left {
+        line-height: 14px;
+        position: absolute;
+        padding-top: 30px;
+        padding-right: 30px;
+        padding-left: 30px;
+        text-align: left;
+        font: 13px/20px Arial, Helvetica, sans-serif;
+        font-weight: bold;
+        font-size: 20px;
+        color: #333;
+    }
+    
+    #TopBar_right {
+        line-height: 12px;
+        float: right;
+        padding-top: 10px;
+        padding-right: 30px;
+        text-align: left;
+    }
+    
+
+    @media print {
+        #BreadCrumbs, #Download {
+            display: none;
+        }
+    }
+    
+     
+    @media print {
+        #TopBar_right {
+            display: none;
+        }
+    }
+    #TopBar_right a {
+        font-size: 10px;
+        margin: 3px;
+        padding: 0;
+    }
+ 
+    #BreadCrumbs {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+        float: right;
+    }
+    
+    #BreadCrumbs a {
+        color:#09569d;
+    }
+    
+    #BreadCrumbs a:visited, #BreadCrumbs a:link {
+        text-decoration: none;
+    }
+    
+    #BreadCrumbs a:hover, #BreadCrumbs a:active {
+        text-decoration: underline;
+    }
+    
+    #PageTitle {
+        margin: 0 5px 0.5em 0;
+        color: #F90000;
+    }
+    
+    #PageContent{
+        margin: 0 5px 0 20px;
+    }
+    
+    .LeftBar_shown {
+        width: 13em;
+        float: left;
+    }
+    
+    @media print {
+        .LeftBar_shown {
+            display: none;
+        }
+    }
+    
+    .LeftBar_hidden {
+        display: none;
+    }
+    
+    #Footer {
+        padding-top: 10px;
+        padding-left: 10px;
+        margin-right: 10px;       
+    }
+    
+    .footertext {
+        font-size: 10px;
+        font-family: sans-serif; 
+        margin-top: 1px;
+    }
+
+    .NavBit  {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+    }
+    
+    @media print {
+        .NavBit {
+            display: none;
+        }
+    }
+    
+    #TagNotes {
+        text-align: right;        
+    }
+    
+    @media print {
+        #TagNotes a:visited, #TagNotes a:link {
+            color: #35556B;
+            text-decoration: none;
+        }
+    }
+    
+    #Contents a, .NavBit a, #TagNotes a {
+        color:#09569d;
+    }
+    
+    #TagNotes a:visited, #TagNotes a:link,
+    #Contents a:visited, #Contents a:link,
+    .NavBit a:visited, .NavBit a:link {
+        text-decoration: none;
+    }
+    
+    #TagNotes a:hover, #TagNotes a:active,   
+    #Contents a:hover, #Contents a:active,   
+    .NavBit a:hover, .NavBit a:active {  
+        text-decoration: underline;
+    }
+    
+    #Contents {
+        float: left;
+        font-family: sans-serif; 
+    }
+    @media print {
+        #Contents {
+            display: none;
+        }
+    }
+    @media screen {
+        div.PrintHeaders {
+            display: none;
+        }
+    }
+    .linkLESSON, .nolinkLESSON {
+        margin-left: 0.5em;
+        text-indent: -0.5em;
+    }
+    .linkAHEAD, .nolinkAHEAD, .linkQUESTIONS, .nolinkQUESTIONS   {
+        margin-left: 1.5em; 
+        text-indent: -0.5em
+    }
+    .linkBHEAD, .nolinkBHEAD   {
+        margin-left: 2.5em;
+        text-indent: -0.5em
+    }
+    .linkCHEAD, .nolinkCHEAD   {
+        margin-left: 3.5em;
+        text-indent: -0.5em
+    }
+    .nolinkLESSON, .nolinkAHEAD, .nolinkBHEAD, .nolinkCHEAD,
+    .nolinkQUESTIONS {
+        font-weight: bold;
+        color: #333;
+		
+		
+    }
+    .MainFlow_indented {
+        margin-right: 10px;
+        margin-left: 15em;
+        margin-bottom: 2em;
+
+    }
+    .MainFlow_wide {
+	
+        margin-right: 10px;
+        margin-left: 10px;
+        margin-bottom: 2em;
+
+    }
+    @media print {
+        .MainFlow_indented, .MainFlow_wide {
+            padding-top: 0;
+            margin-top: 10px;
+            margin-right: 10px;
+            margin-left: 0;
+        }
+    }
+    h1, h2, h3, h4, h5 {
+        color: #333;
+        
+    }
+
+    h1 {
+        font-weight: bold;
+        font-size: 20px;
+    }
+
+    h2 {
+        font-weight: bold;
+        font-size: 17px;
+    }
+
+    h3 {
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    h4 {
+        font-size: 15px;
+    }
+
+    h5 {
+        font-size: 12px;
+    }
+
+
+    #ToggleLeft {
+        display: none;
+    }
+    
+    .note {
+        margin: 0 30px 0px 30px;
+    }
+    
+    .codeblock {
+        margin: 0 30px 0px 30px;
+		font-size:12px;
+		font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .tocli {
+        list-style-type:none;
+    }
+
+    .betadraft {
+        color: red;
+    }
+
+</style>
+<script type="text/javascript">
+/* <![CDATA[ */
+    function leftBar() {
+        var nameq = 'tutorial_showLeftBar='
+        var cookies = document.cookie.split(';');
+        for (var i = 0; i < cookies.length; i++) {
+            var cookieString = cookies[i];
+            while (cookieString.charAt(0) == ' ') {
+                cookieString = cookieString.substring(1, cookieString.length);
+            }
+            if (cookieString.indexOf(nameq) == 0) {
+                cookieValue =  cookieString.substring(nameq.length,
+                        cookieString.length);
+                return cookieValue == 'yes';
+            }
+        }
+        return true;
+    }
+
+    function showLeft(b) {
+        var contents = document.getElementById("LeftBar");
+        var main = document.getElementById("MainFlow");
+        var toggle = document.getElementById("ToggleLeft");
+        if (b) {
+            contents.className = "LeftBar_shown";
+            main.className = "MainFlow_indented";
+            toggle.innerHTML = "Hide TOC";
+            document.cookie = 'tutorial_showLeftBar=yes; path=/';
+        } else {
+            contents.className = "LeftBar_hidden";
+            main.className = "MainFlow_wide";
+            toggle.innerHTML = "Show the TOC";
+            document.cookie = 'tutorial_showLeftBar=no; path=/';
+        }
+    }
+
+    function toggleLeft() {
+        showLeft(document.getElementById("LeftBar").className ==
+                "LeftBar_hidden");
+        document.getElementById("ToggleLeft").blur();
+    }
+
+    function load() {
+        showLeft(leftBar());
+        document.getElementById("ToggleLeft").style.display="inline";
+    }
+
+    function showCode(displayCodePage, codePath) {
+        var codePathEls = codePath.split("/");
+        var currDocPathEls = location.href.split("/");
+        //alert ("codePathEls = " + codePathEls + "\n" + "currDocPathEls = " + currDocPathEls);
+        currDocPathEls.pop(); // remove file name at the end
+        while (codePathEls.length > 0) {
+            if (codePathEls[0] == "..") {
+                codePathEls.shift();
+                currDocPathEls.pop();
+            } else {
+                break;
+            }
+        }
+        var fullCodePath = currDocPathEls.join("/") + "/" + codePathEls.join("/");
+        //alert ("fullCodePath = " + fullCodePath );
+        if (codePath.indexOf(".java") != -1 || codePath.indexOf(".jnlp") != -1) {
+            window.location.href = displayCodePage + "?code=" + encodeURI(fullCodePath);
+        } else {
+            window.location.href = fullCodePath;
+        }
+    }
+/* ]]> */    
+</script>
+
+
+    </head>
+<body onload="load()">
+    <noscript>
+        A browser with JavaScript enabled is required for this page to operate properly.
+    </noscript>
+        <!-- header -->
+    <div class="header-container">
+        <div class="bookwrapper clearfix">       
+            <div id="brandProdName">
+                <div id="logocover"></div>
+                <div id="productName">Documentation</div>
+            </div> 
+            <br class="clearfloat"/>
+        </div>
+    </div>
+    
+    <div id="TopBar">
+        <div id="TopBar_tr">
+            <div id="TopBar_tl">
+                <div id="TopBar_br"> <div id="TopBar_bl"> 
+                    <div id="TopBar_left">Java™ 教程</div>
+                        <div id="TopBar_right"><!--
+                            <a href="URL" target="_blank">外部链接</a><br/>
+                            -->
+<script type="text/javascript">function search() { var sform = document.getElementById("searchForm"); var srchelem = document.getElementById("searchField"); var srchelemreal = document.getElementById("keywordreal"); var srchval = srchelem.value; if (srchval.length == 0) { return false; } srchelemreal.value = srchval; sform.action = "http://docs.oracle.com/apps/search/search.jsp"; sform.method = "get"; sform.target = "_blank"; sform.submit(); }</script><form id="searchForm" onsubmit="return search()"><input name="category" type="hidden" value="java"/><input name="product" type="hidden" value="e25407-01"/><input id="keywordreal" name="q" type="hidden" value=""/><label for="searchField"><input id="searchField" onclick="this.value='';" size="30" type="text"/></label><input type="submit" value="搜索"/></form>
+<a href="javascript:toggleLeft()" id="ToggleLeft">隐藏目录</a></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="LeftBar_shown" id="LeftBar">
+        <div id="Contents">
+            <div class="linkLESSON"><a href="index.html">修改外观和感觉</a></div>
+<div class="nolinkAHEAD">如何设置外观和感觉</div>
+<div class="linkAHEAD"><a href="synth.html">Synth 外观和感觉</a></div>
+<div class="linkBHEAD"><a href="synthExample.html">一个 Synth 示例</a></div>
+<div class="linkAHEAD"><a href="nimbus.html">Nimbus外观</a></div>
+<div class="linkBHEAD"><a href="custom.html">更改 Nimbus 的外观</a></div>
+<div class="linkBHEAD"><a href="size.html">调整组件大小</a></div>
+<div class="linkBHEAD"><a href="color.html">更改颜色主题</a></div>
+</div>
+    </div>
+    <div class="MainFlow_indented" id="MainFlow">
+    <div class="PrintHeaders"><b>路径：</b>使用 Swing 创建 GUI  
+        <br/><b>课程：</b>修改外观和感觉</div>
+            <div id="BreadCrumbs"><a href="../../index.html" target="_top">首页</a>
+&gt;
+<a href="../index.html" target="_top">使用 Swing 创建 GUI</a>
+&gt;
+<a href="index.html" target="_top">修改外观和感觉</a></div>
+            <div class="NavBit">
+                <a href="index.html" target="_top">« Previous</a> • <a href="../TOC.html" target="_top">Trail</a> • <a href="synth.html" target="_top">Next »</a>
+            </div>
+            <div class="Banner"><p style="background-color: rgb(247, 248, 249); border-width: 1px; padding: 10px; font-style: italic; border-style: solid; border-color: rgb(64, 74, 91);">Java 教程是为 JDK 8 编写的。本页面中描述的示例和实践未利用后续版本引入的改进，可能使用了现已不可用的技术。<br/>有关 Java SE 9 及后续版本中更新的语言特性的摘要，请参见<a href="https://docs.oracle.com/pls/topic/lookup?ctx=en/java/javase&amp;id=java_language_changes">Java 语言变更</a>。<br/>有关所有 JDK 版本的新功能、改进以及已移除或已弃用选项的信息，请参见<a href="https://www.oracle.com/technetwork/java/javase/jdk-relnotes-index-2162236.html">JDK 版本说明</a>。</p></div>
+            <div id="PageTitle"><h1>如何设置外观</h1></div>
+            <div id="PageContent">
+
+<!-- Look and Feel -->
+<p>Swing 的架构设计使得你可以更改应用程序 GUI 的“外观和感觉”（L&amp;F）（参见<a class="OutsideLink" href="http://www.oracle.com/technetwork/java/architecture-142923.html" target="_blank">Swing 架构概述</a>）。"外观"指的是 GUI 组件（更正式地说是 <code>JComponents</code>）的视觉表现，而"感觉"指的是组件的行为方式。</p>
+<p>Swing 的架构通过将每个组件分为两个不同的类来实现多种外观：一个 <code>JComponent</code> 子类和一个对应的 <code>ComponentUI</code> 子类。例如，每个 <code>JList</code> 实例都有一个 <code>ListUI</code> 的具体实现（<code>ListUI</code> 继承自 <code>ComponentUI</code>）。在 Swing 的文档中，<code>ComponentUI</code> 子类被称作各种名称——“UI”、“组件 UI”、“UI 代理”以及“外观代理”都用来指代 <code>ComponentUI</code> 子类。</p>
+<p>大多数开发人员无需直接与 UI 代理交互。在绝大多数情况下，UI 代理由 <code>JComponent</code> 子类内部使用，以实现关键功能，并且 <code>JComponent</code> 子类提供了覆盖方法，用于所有对 UI 代理的访问。例如，<code>JComponent</code> 子类中的所有绘制操作都委托给 UI 代理。通过将绘制操作委托给 UI 代理，外观可以根据不同的 L&amp;F 而变化。</p>
+<p>每个 L&amp;F 都有责任为 Swing 定义的每个 <code>ComponentUI</code> 子类提供具体的实现。例如，Java 外观会创建一个 <code>MetalTabbedPaneUI</code> 的实例来为 <code>JTabbedPane</code> 提供外观。UI 代理的实际创建由 Swing 为你处理——在大多数情况下，你无需直接与 UI 代理交互。<!--
+在 Swing 中，JComponent 对象是 Model 对象和 UI 代理对象的交互组合。这两个实体之间的功能划分可能有些模糊，但通常来说：
+<ul>
+<li>
+Swing 组件的 Model 对象包含组件当前状态的信息。
+</li>
+<p>
+<li>
+Swing 组件的 UI 代理对象负责实现依赖于外观（绘制）和感觉（处理用户交互）的组件方面。
+</li>
+</ul> 
+<p>
+Model 对象的基类位于 <code>javax.swing</code> 包中——例如，<code>DefaultButtonModel</code> 或 <code>JToggleButton.ToggleButtonModel</code>。Model 对象与安装的 L&F 无关。
+<p>
+<code>javax.swing.plaf</code> 包中的 <code>ComponentUI</code> 类是 Swing 可插拔外观架构中所有 UI 代理对象的基类。JComponent 类调用此类中的方法以委托操作（绘制、事件处理等），这些操作会根据安装的 L&F 而变化。
+<p>
+因此，外观是一组协调的 UI 代理对象，每个 GUI 中使用的 JComponent 对应一个。--></p>
+<p>本节其余部分讨论以下主题：</p>
+<ul>
+<li><a href="#available">可用的外观设置</a></li>
+<li><a href="#programmatic">程序化设置外观和感觉</a></li>
+<li><a href="#commandLine">指定外观和感觉：命令行</a></li>
+<li><a href="#properties">指定外观和感觉：swing.properties</a></li>
+<li><a href="#steps">UI 管理器如何选择外观和感觉</a></li>
+<li><a href="#dynamic">启动后更改外观和感觉</a></li>
+<li><a href="#example">一个示例</a></li>
+<li><a href="#themes">Themes</a></li>
+<li><a href="#swingset2">SwingSet2 演示程序</a></li>
+</ul>
+<h2><a id="available" name="available">可用的外观设置</a></h2>
+<p>Sun 的 JRE 提供了以下 L&amp;Fs：</p>
+<ol>
+<li>
+<p><code>CrossPlatformLookAndFeel</code>——这是“Java L&amp;F”（也称为“Metal”），在所有平台上外观相同。它是 Java API 的一部分（<code>javax.swing.plaf.metal</code>），如果您在代码中未做任何设置以使用其他 L&amp;F，它将作为默认选项使用。</p>
+</li>
+<li>
+<p><code>SystemLookAndFeel</code>——在此情况下，应用程序使用其运行系统原生的外观。系统外观在运行时确定，应用程序会向系统查询并获取适当的外观名称。</p>
+</li>
+<li>
+<p>Synth——通过 XML 文件创建自定义外观和感觉的基础。</p>
+</li>
+<li>
+<p>多路复用——一种让 UI 方法同时委托给多个不同外观实现的方式。</p>
+</li>
+</ol>
+<p>对于 Linux 和 Solaris，系统外观样式（System L&amp;Fs）为 "GTK+"（如果已安装 GTK+ 2.2 或更高版本），否则为 "Motif"。对于 Windows，系统外观样式为 "Windows"，它会模仿当前运行的 Windows 操作系统（经典 Windows、XP 或 Vista）的外观样式。GTK+、Motif 和 Windows 外观样式由 Sun 提供，并随 Java SDK 和 JRE 一起发布，但它们不属于 Java API 的一部分。</p>
+<p>Apple 提供了自己的 JVM，其中包含其专有的外观样式。</p>
+<p>总之，当你使用 <code>SystemLookAndFeel</code> 时，你将看到以下效果：</p>
+<table border="2" cellpadding="2" cellspacing="2" summary="what the user sees when using the system look and feel">
+<tbody><tr>
+<th id="h1" style="font-weight: bold">Platform</th>
+<th id="h2" style="font-weight: bold">外观和感觉</th>
+</tr>
+<tr>
+<td headers="h1">Solaris，带有 GTK+ 2.2 或更高版本的 Linux</td>
+<td headers="h2">GTK+</td>
+</tr>
+<tr>
+<td headers="h1">其他 Solaris、Linux</td>
+<td headers="h2">Motif</td>
+</tr>
+<tr>
+<td headers="h1">IBM UNIX</td>
+<td headers="h2">IBM*</td>
+</tr>
+<tr>
+<td headers="h1">HP UX</td>
+<td headers="h2">HP*</td>
+</tr>
+<tr>
+<td headers="h1">经典 Windows</td>
+<td headers="h2">Windows</td>
+</tr>
+<tr>
+<td headers="h1">Windows XP</td>
+<td headers="h2">Windows XP</td>
+</tr>
+<tr>
+<td headers="h1">Windows Vista</td>
+<td headers="h2">Windows Vista</td>
+</tr>
+<tr>
+<td headers="h1">Macintosh</td>
+<td headers="h2">Macintosh*</td>
+</tr>
+</tbody></table>
+<p>* 由系统供应商提供。</p>
+<p>您在 API 中看不到 System L&amp;F。它所需的 GTK+、Motif 和 Windows 包随 Java SDK 一起提供，分别为：</p>
+<div class="codeblock"><pre>com.sun.java.swing.plaf.gtk.GTKLookAndFeel
+com.sun.java.swing.plaf.motif.MotifLookAndFeel
+com.sun.java.swing.plaf.windows.WindowsLookAndFeel
+</pre></div>
+<p>请注意，路径中包含 <code>java</code>，而不是 <code>javax</code>。</p>
+<div class="note"><hr/><strong>注意：</strong> GTK+ L&amp;F 仅可在安装了 GTK+ 2.2 或更高版本的 UNIX 或 Linux 系统上运行，而 Windows L&amp;F 仅可在 Windows 系统上运行。与 Java (Metal) L&amp;F 一样，Motif L&amp;F 可在任何平台上运行。
+<hr/></div>
+<p>Sun 的所有 L&amp;F 之间具有大量共性。这些共性在 API 中的 <code>Basic</code> 外观中定义（<code>javax.swing.plaf.basic</code>）。Motif 和 Windows L&amp;F 都是通过扩展 <code>javax.swing.plaf.basic</code> 中的 UI 代理类构建的（自定义 L&amp;F 也可以通过相同方式构建）。"Basic" L&amp;F 不会被直接使用，必须经过扩展。</p>
+<p>在 API 中，您将看到四个 L&amp;F 包：</p>
+<ul>
+<li>
+<p><code>javax.swing.plaf.basic</code>—在创建自定义外观时需扩展的基本 UI 代理</p>
+</li>
+<li>
+<p><code>javax.swing.plaf.metal</code>——Java 外观，也称为跨平台外观（“Metal”是 Sun 项目对该外观的名称）。该外观当前默认的“主题”（如下所述）是“Ocean”，因此它通常被称为 Ocean 外观。</p>
+</li>
+<li>
+<p><code>javax.swing.plaf.multi</code>——一种多路复用外观，允许UI方法同时委托给多个外观实现。可以用来增强特定外观的行为，例如在Windows外观的基础上添加音频提示的外观。这是一种创建无障碍访问外观的方法。</p>
+</li>
+<li>
+<p><code>javax.swing.plaf.synth</code>—一种使用 XML 文件进行轻松配置的外观（本课下一节将讨论）</p>
+</li>
+</ul>
+<p><!-- Synth 通过使用 XML 文件来创建 UI 委托。您无需编写代码，只需创建一个遵循 Synth DVD 规范的 XML 文件，Synth 就会根据您为每个控件定义的 XML 元素生成相应的 JComponent UI 委托类。
+<p> -->
+您并不局限于 Java 平台自带的 L&amp;Fs。您可以使用程序类路径中任何可用的 L&amp;F。外部 L&amp;Fs 通常以一个或多个 JAR 文件的形式提供，您可以在运行时将这些 JAR 文件添加到程序的类路径中。例如：</p>
+<div class="codeblock"><pre>java -classpath .;C:\java\lafdir\customlaf.jar YourSwingApplication
+</pre></div>
+<p>一旦外部的 L&amp;F 在程序的类路径中，您的程序就可以像使用 Java 平台自带的 L&amp;F 一样使用它。</p>
+<h2><a id="programmatic" name="programmatic">程序化设置外观和感觉</a></h2>
+<div class="note"><hr/><strong>注意：</strong> 如果你打算设置外观，应该在应用程序中作为第一步进行。否则，即使你请求了其他外观，仍有可能初始化 Java 外观。这可能在静态字段引用 Swing 类时意外发生，从而导致外观被加载。如果尚未指定任何外观，则会加载 JRE 的默认外观。对于 Sun 的 JRE，默认外观是 Java 外观，对于 Apple 的 JRE，默认外观是 Apple 外观，依此类推。
+<hr/></div>
+<p>Swing 组件所使用的 L&amp;F 是通过 <code>javax.swing</code> 包中的 <code>UIManager</code> 类指定的。每当创建一个 Swing 组件时，该组件就会向 UI 管理器查询实现该组件 L&amp;F 的 UI 代理。例如，每个 <code>JLabel</code> 构造函数都会向 UI 管理器查询适用于标签的 UI 代理对象。然后，它使用该 UI 代理对象来实现所有的绘制和事件处理。</p>
+<p>要以编程方式指定外观，使用 <code>UIManager.setLookAndFeel()</code> 方法，并将 <code>LookAndFeel</code> 的适当子类的完整限定名作为其参数。例如，以下代码片段中的粗体代码使程序使用跨平台 Java 外观：</p>
+<div class="codeblock"><pre>public static void main(String[] args) {
+    try {
+            // Set cross-platform Java L&amp;F (also called "Metal")
+        <b>UIManager.setLookAndFeel(
+            UIManager.getCrossPlatformLookAndFeelClassName());</b>
+    } 
+    catch (UnsupportedLookAndFeelException e) {
+       // handle exception
+    }
+    catch (ClassNotFoundException e) {
+       // handle exception
+    }
+    catch (InstantiationException e) {
+       // handle exception
+    }
+    catch (IllegalAccessException e) {
+       // handle exception
+    }
+        
+    new SwingApplication(); //Create and show the GUI.
+}
+</pre></div>
+<p>或者，这段代码使程序使用系统外观：</p>
+<div class="codeblock"><pre>public static void main(String[] args) {
+    try {
+            // Set System L&amp;F
+        <b>UIManager.setLookAndFeel(
+            UIManager.getSystemLookAndFeelClassName());</b>
+    } 
+    catch (UnsupportedLookAndFeelException e) {
+       // handle exception
+    }
+    catch (ClassNotFoundException e) {
+       // handle exception
+    }
+    catch (InstantiationException e) {
+       // handle exception
+    }
+    catch (IllegalAccessException e) {
+       // handle exception
+    }
+
+    new SwingApplication(); //Create and show the GUI.
+}
+</pre></div>
+<p>您还可以使用外观的实际类名作为 <code>UIManager.setLookAndFeel()</code> 的参数。例如</p>
+<div class="codeblock"><pre>// Set cross-platform Java L&amp;F (also called "Metal")
+UIManager.setLookAndFeel("javax.swing.plaf.metal.MetalLookAndFeel");
+</pre></div>
+<p>or</p>
+<div class="codeblock"><pre>// Set Motif L&amp;F on any platform
+UIManager.setLookAndFeel("com.sun.java.swing.plaf.motif.MotifLookAndFeel");
+</pre></div>
+<p>您不限于使用前面提到的参数。您可以指定程序类路径中任何 L&amp;F 的名称。</p>
+<h2><a id="commandLine" name="commandLine">指定外观和感觉：命令行</a></h2>
+<p>您可以在命令行中通过使用 <code>-D</code> 标志来设置 <code>swing.defaultlaf</code> 属性，从而指定 L&amp;F。例如：</p>
+<div class="codeblock"><pre>java -Dswing.defaultlaf=com.sun.java.swing.plaf.gtk.GTKLookAndFeel MyApp
+
+java -Dswing.defaultlaf=com.sun.java.swing.plaf.windows.WindowsLookAndFeel MyApp
+</pre></div>
+<h2><a id="properties" name="properties">指定外观和感觉：swing.properties 文件</a></h2>
+<p>指定当前 L&amp;F 的另一种方法是使用 <code>swing.properties</code> 文件来设置 <code>swing.defaultlaf</code> 属性。该文件可能需要您自行创建，位于 Sun Java 发行版的 <code>lib</code> 目录中（其他 Java 供应商可能使用不同的位置）。例如，如果您使用的是 <code><em>javaHomeDirectory</em>\bin</code> 中的 Java 解释器，则 <code>swing.properties</code> 文件（如果存在）位于 <code><em>javaHomeDirectory</em>\lib</code>。以下是 <a href="swing.properties"><code>swing.properties</code></a> 文件内容的一个示例： <!--
+<div class="codeblock"><pre>
+# Swing properties
+
+swing.defaultlaf=com.sun.java.swing.plaf.windows.WindowsLookAndFeel
+
+</pre></div>
+--></p>
+<div class="codeblock"><pre># Swing properties
+swing.defaultlaf=com.sun.java.swing.plaf.windows.WindowsLookAndFeel
+</pre></div>
+<h2><a id="steps" name="steps">UI 管理器如何选择外观和感觉</a></h2>
+<p>当 UI 管理器需要设置外观时，将执行以下外观确定步骤：</p>
+<ol>
+<li>如果程序在需要外观之前设置了 L&amp;F，则 UI 管理器会尝试创建指定外观类的实例。如果成功，所有组件都将使用该 L&amp;F。</li>
+<li>如果程序未成功指定外观，则 UI 管理器使用由<code>swing.defaultlaf</code>属性。如果该属性在两者中都已指定，则<code>swing.properties</code> file <em>and</em>在命令行上，命令行定义具有优先权。</li>
+<li>如果以上任何步骤均未产生有效的 L&amp;F，Sun 的 JRE 将使用 Java L&amp;F。其他厂商（如 Apple）则会使用其默认的 L&amp;F。</li>
+</ol>
+<h2><a id="dynamic" name="dynamic">启动后更改外观和感觉</a></h2>
+<p>即使程序的 GUI 已经可见，您也可以使用 <code>setLookAndFeel</code> 改变 L&amp;F。为了使现有组件反映新的 L&amp;F，对每个顶级容器调用一次 <code>SwingUtilities</code> 的 <code>updateComponentTreeUI</code> 方法。然后，您可能希望调整每个顶级容器的大小以反映其包含组件的新尺寸。例如：</p>
+<div class="codeblock"><pre>UIManager.setLookAndFeel(lnfName);
+SwingUtilities.updateComponentTreeUI(frame);
+frame.pack();
+</pre></div>
+<h2><a id="example" name="example">一个示例</a></h2>
+<p>在下面的示例中，<code>LookAndFeelDemo.java</code>，你可以尝试不同的外观样式。该程序创建了一个包含按钮和标签的简单 GUI。每次点击按钮时，标签的数值都会递增。</p>
+<p>您可以通过更改第 18 行的 <code>LOOKANDFEEL</code> 常量来改变 L&amp;F。前面几行的注释会告诉您可接受的值：</p>
+<div class="codeblock"><pre>    // Specify the look and feel to use by defining the LOOKANDFEEL constant
+    // Valid values are: null (use the default), "Metal", "System", "Motif",
+    // and "GTK"
+    final static String LOOKANDFEEL = "Motif";
+</pre></div>
+<p>此处常量设置为 "Motif"，这是一种可在任何平台上运行的 L&amp;F（默认的 "Metal" 也是如此）。"GTK+" 在 Windows 上无法运行，而 "Windows" 仅能在 Windows 上运行。如果选择一个无法运行的 L&amp;F，您将得到 Java 或 Metal 的 L&amp;F。</p>
+<p>在实际设置外观的代码部分，您将看到上述讨论过的几种不同的设置方式：</p>
+<div class="codeblock"><pre>if (LOOKANDFEEL.equals("Metal")) {
+   lookAndFeel = UIManager.getCrossPlatformLookAndFeelClassName();
+   //  an alternative way to set the Metal L&amp;F is to replace the 
+   // previous line with:
+   // lookAndFeel = "javax.swing.plaf.metal.MetalLookAndFeel";
+</pre></div>
+<p>你可以通过注释/取消注释两种备选方案来验证两个参数都有效。</p>
+<p>以下是 
+<a class="SourceLink" href="../examples/lookandfeel/LookAndFeelDemoProject/src/lookandfeel/LookAndFeelDemo.java" onclick="showCode('../../displayCode.html', '../examples/lookandfeel/LookAndFeelDemoProject/src/lookandfeel/LookAndFeelDemo.java'); return false;" target="_blank"><code>LookAndFeelDemo</code></a> 源文件的列表：</p>
+<div class="codeblock"><pre>
+package lookandfeel;
+
+import javax.swing.*;          
+import java.awt.*;
+import java.awt.event.*;
+import javax.swing.plaf.metal.*;
+
+public class LookAndFeelDemo implements ActionListener {
+    private static String labelPrefix = "Number of button clicks: ";
+    private int numClicks = 0;
+    final JLabel label = new JLabel(labelPrefix + "0    ");
+
+    // Specify the look and feel to use by defining the LOOKANDFEEL constant
+    // Valid values are: null (use the default), "Metal", "System", "Motif",
+    // and "GTK"
+    final static String LOOKANDFEEL = "Metal";
+    
+    // If you choose the Metal L&amp;F, you can also choose a theme.
+    // Specify the theme to use by defining the THEME constant
+    // Valid values are: "DefaultMetal", "Ocean",  and "Test"
+    final static String THEME = "Test";
+    
+
+    public Component createComponents() {
+        JButton button = new JButton("I'm a Swing button!");
+        button.setMnemonic(KeyEvent.VK_I);
+        button.addActionListener(this);
+        label.setLabelFor(button);
+
+        JPanel pane = new JPanel(new GridLayout(0, 1));
+        pane.add(button);
+        pane.add(label);
+        pane.setBorder(BorderFactory.createEmptyBorder(
+                                        30, //top
+                                        30, //left
+                                        10, //bottom
+                                        30) //right
+                                        );
+
+        return pane;
+    }
+
+    public void actionPerformed(ActionEvent e) {
+        numClicks++;
+        label.setText(labelPrefix + numClicks);
+    }
+
+    private static void initLookAndFeel() {
+        String lookAndFeel = null;
+       
+        if (LOOKANDFEEL != null) {
+            if (LOOKANDFEEL.equals("Metal")) {
+                lookAndFeel = UIManager.getCrossPlatformLookAndFeelClassName();
+              //  an alternative way to set the Metal L&amp;F is to replace the 
+              // previous line with:
+              // lookAndFeel = "javax.swing.plaf.metal.MetalLookAndFeel";
+                
+            }
+            
+            else if (LOOKANDFEEL.equals("System")) {
+                lookAndFeel = UIManager.getSystemLookAndFeelClassName();
+            } 
+            
+            else if (LOOKANDFEEL.equals("Motif")) {
+                lookAndFeel = "com.sun.java.swing.plaf.motif.MotifLookAndFeel";
+            } 
+            
+            else if (LOOKANDFEEL.equals("GTK")) { 
+                lookAndFeel = "com.sun.java.swing.plaf.gtk.GTKLookAndFeel";
+            } 
+            
+            else {
+                System.err.println("Unexpected value of LOOKANDFEEL specified: "
+                                   + LOOKANDFEEL);
+                lookAndFeel = UIManager.getCrossPlatformLookAndFeelClassName();
+            }
+
+            try {
+            	
+            	
+                UIManager.setLookAndFeel(lookAndFeel);
+                
+                // If L&amp;F = "Metal", set the theme
+                
+                if (LOOKANDFEEL.equals("Metal")) {
+                  if (THEME.equals("DefaultMetal"))
+                     MetalLookAndFeel.setCurrentTheme(new DefaultMetalTheme());
+                  else if (THEME.equals("Ocean"))
+                     MetalLookAndFeel.setCurrentTheme(new OceanTheme());
+                  else
+                     MetalLookAndFeel.setCurrentTheme(new TestTheme());
+                     
+                  UIManager.setLookAndFeel(new MetalLookAndFeel()); 
+                }	
+                	
+                	
+                  
+                
+            } 
+            
+            catch (ClassNotFoundException e) {
+                System.err.println("Couldn't find class for specified look and feel:"
+                                   + lookAndFeel);
+                System.err.println("Did you include the L&amp;F library in the class path?");
+                System.err.println("Using the default look and feel.");
+            } 
+            
+            catch (UnsupportedLookAndFeelException e) {
+                System.err.println("Can't use the specified look and feel ("
+                                   + lookAndFeel
+                                   + ") on this platform.");
+                System.err.println("Using the default look and feel.");
+            } 
+            
+            catch (Exception e) {
+                System.err.println("Couldn't get specified look and feel ("
+                                   + lookAndFeel
+                                   + "), for some reason.");
+                System.err.println("Using the default look and feel.");
+                e.printStackTrace();
+            }
+        }
+    }
+
+    private static void createAndShowGUI() {
+        //Set the look and feel.
+        initLookAndFeel();
+
+        //Make sure we have nice window decorations.
+        JFrame.setDefaultLookAndFeelDecorated(true);
+
+        //Create and set up the window.
+        JFrame frame = new JFrame("SwingApplication");
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+
+        LookAndFeelDemo app = new LookAndFeelDemo();
+        Component contents = app.createComponents();
+        frame.getContentPane().add(contents, BorderLayout.CENTER);
+
+        //Display the window.
+        frame.pack();
+        frame.setVisible(true);
+    }
+
+    public static void main(String[] args) {
+        //Schedule a job for the event dispatch thread:
+        //creating and showing this application's GUI.
+        javax.swing.SwingUtilities.invokeLater(new Runnable() {
+            public void run() {
+                createAndShowGUI();
+            }
+        });
+    }
+}
+</pre></div>
+<h2><a id="themes" name="themes">Themes</a></h2>
+<p>主题的引入是为了方便地更改跨平台 Java（Metal）外观的配色和字体。在上面列出的示例程序 <code>LookAndfeelDemo.java</code> 中，您可以通过将第 23 行的 <code>THEME</code> 常量设置为以下三个值之一来更改 Metal L&amp;F 的主题：</p>
+<ul>
+<li><code>DefaultMetal</code></li>
+<li><code>Ocean</code></li>
+<li><code>Test</code></li>
+</ul>
+<p><code>Ocean</code> 的外观比纯 Metal 风格稍显柔和，自 Java SE 5 起成为 Metal (Java) L&amp;F 的默认主题。尽管名称如此，<code>DefaultMetal</code> 并非 Metal 的默认主题（在 Java SE 5 之前才是，这解释了其名称的由来）。<code>Test</code> 主题定义于 
+<a class="SourceLink" href="../examples/lookandfeel/LookAndFeelDemoProject/src/lookandfeel/TestTheme.java" onclick="showCode('../../displayCode.html', '../examples/lookandfeel/LookAndFeelDemoProject/src/lookandfeel/TestTheme.java'); return false;" target="_blank"><code><code>TestTheme.java</code></code></a>，您必须使用 <code>LookAndfeelDemo.java</code> 编译它。如当前所写，<code>TestTheme.java</code> 设置了三种主要颜色（结果有些奇怪）。您可以修改 <code>TestTheme.java</code> 来测试任何您喜欢的颜色。</p>
+<p>设置主题的代码段位于 <code>LookAndfeelDemo.java</code> 文件第 92 行开始。请注意，您必须使用 Metal L&amp;F 才能设置主题。</p>
+<div class="codeblock"><pre> if (LOOKANDFEEL.equals("Metal")) {
+    if (THEME.equals("DefaultMetal"))
+       MetalLookAndFeel.setCurrentTheme(new DefaultMetalTheme());
+    else if (THEME.equals("Ocean"))
+       MetalLookAndFeel.setCurrentTheme(new OceanTheme());
+    else
+       MetalLookAndFeel.setCurrentTheme(new TestTheme());
+                     
+    UIManager.setLookAndFeel(new MetalLookAndFeel()); 
+ }      
+</pre></div>
+<h2><a id="swingset2" name="swingset2">SwingSet2 演示程序</a></h2>
+<p>当你下载
+<a class="OutsideLink" href="http://www.oracle.com/technetwork/java/javase/downloads/index.html" target="_blank">JDK 和 JavaFX 演示与示例</a> 包并打开它时，会发现一个 <code>demo\jfc</code> 文件夹，其中包含一个名为 <code>SwingSet2</code> 的演示程序。该程序具有图形丰富的 GUI 并允许通过菜单更改外观和感觉。此外，如果你使用的是 Java（Metal）外观和感觉，还可以选择多种不同的主题。各种主题的文件（例如 <code>RubyTheme.java</code>）位于 <code>SwingSet2\src</code> 文件夹中。</p>
+<p>这是“海洋”主题，是跨平台 Java（Metal）外观的默认主题：</p>
+<center><img align="bottom" alt="" height="607" src="../../figures/uiswing/lookandfeel/OceanLAF.gif" width="665"/></center><p>这是“钢”主题，它是跨平台 Java（Metal）外观的原始主题：</p>
+<center><img align="bottom" alt="" height="607" src="../../figures/uiswing/lookandfeel/MetalLAF.gif" width="665"/></center><p>要在安装了 JDK 的系统上运行 <code>SwingSet2</code> 演示程序，请使用以下命令：</p>
+<div class="codeblock"><pre>java -jar SwingSet2.jar
+</pre></div>
+<p>这将为您带来 Ocean 的默认主题。</p>
+<p>要获取金属外观，运行以下命令：</p>
+<div class="codeblock"><pre>java -Dswing.metalTheme=steel -jar SwingSet2.jar
+</pre></div>
+
+
+        </div>
+        <div class="NavBit">
+            <a href="index.html" target="_top">« Previous</a>
+            •
+            <a href="../TOC.html" target="_top">Trail</a>
+            •
+            <a href="synth.html" target="_top">Next »</a>
+        </div>
+    </div>
+    
+<hr class="clearfloat"/>
+
+<div id="Footer">
+
+<p class="footertext"><a href="https://www.oracle.com/corporate/">关于 Oracle</a> | 
+<a href="https://www.oracle.com/corporate/contact/">联系我们</a> | 
+<a href="https://www.oracle.com/legal/">法律声明</a> | 
+<a href="https://www.oracle.com/legal/terms.html">使用条款</a> | 
+<a href="https://www.oracle.com/legal/privacy/">您的隐私权</a></p>
+
+<p class="footertext"><a href="http://www.oracle.com/pls/topic/lookup?ctx=cpyr&amp;id=en-US">
+版权所有 © 1995, 2022  Oracle 和/或其附属公司。保留所有权利。</a></p>
+       
+</div>    
+    <div class="PrintHeaders"><b>上一页：</b> 修改外观和感觉
+        <br/><b>下一页：</b> Synth 外观和感觉</div>
+
+ 
+</body></html>

@@ -1,0 +1,2193 @@
+<!--?xml version="1.0" encoding="utf-8"?--><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en-US" xmlns="http://www.w3.org/1999/xhtml"><head>
+        <title>JNLP 文件的结构（Java™ 教程 &gt; 部署 &gt; 深入部署）</title>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+     <meta content="This deployment Java tutorial describes development and deployment of applets, Java Web Start applications, rich Internet applications, and JAR related tools" name="description"/>
+     <meta content="java programming, learn java, java sample code, java applet, java web start, rich internet application, RIA, jar, plugin, plug-in, JWS, JNLP" name="keywords"/>
+        
+<style type="text/css">
+    body {
+        margin-left:10px;
+        margin-right:10px;
+        line-height: 1.5;
+        FONT-FAMILY: Arial, Helvetica, sans-serif; 
+        font-size: 0.8em;
+    }
+    
+    a:link{text-decoration:none; color:#09569d;}
+    a:visited{text-decoration:none; color: #3a87cf;}
+    a:hover{text-decoration:underline; }
+        
+    code{
+        font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .header-container {
+        background-color: #fff;
+        border-bottom: 1px solid #C1CFDA;
+        -webkit-box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+        box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+    }
+    
+    .bookwrapper {
+        width: auto;
+        margin: auto;
+    }
+    
+    .clearfix {
+    }
+    
+    .clearfloat {
+        clear: both;
+        overflow: auto;
+        height: 0px;
+        font-size: 1px;
+        line-height: 0px;
+    }
+    
+    #brandProdName {
+        width: auto;
+        height: auto;
+    }
+    
+    #logocover {
+        display: block;
+        background: transparent url(../../images/oracle-java-logo.png) 0px 0px no-repeat;
+        height: 50px;
+        width: 229px;
+        float: left;
+    }
+    
+    #productName {
+        font-size: 16px;
+        position: relative;
+        top: 19px;
+        padding-left: 3px;
+        color: #457798;
+        white-space: nowrap;
+        width: 340px;
+    }
+
+
+    .FigureCaption   { 
+        font-family: sans-serif; 
+        text-align: center;
+    }
+    
+    #TopBar_bl {        
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_br {
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_tl {
+        margin-left: -110px;
+        margin-right: -100px;       
+		align: left;
+        height: 60px;
+    }
+    #TopBar_tr {
+        width: 100%;
+        height: 60px;
+    }
+    
+    #TopBar {
+        min-width:700px;
+        padding:25px 100px 10px;
+        margin-bottom:25px;
+        clear:both;
+        
+        border-bottom:1px solid #d2dde5;
+        border-radius: 3px;
+    
+        background:#efefef; /* Old browsers */
+        /* IE9 SVG, needs conditional override of 'filter' to 'none' */
+        background: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiA/Pgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgdmlld0JveD0iMCAwIDEgMSIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJncmFkLXVjZ2ctZ2VuZXJhdGVkIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjAlIiB5MT0iMCUiIHgyPSIwJSIgeTI9IjEwMCUiPgogICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIgc3RvcC1vcGFjaXR5PSIxIi8+CiAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNlMmVmZjkiIHN0b3Atb3BhY2l0eT0iMSIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0idXJsKCNncmFkLXVjZ2ctZ2VuZXJhdGVkKSIgLz4KPC9zdmc+);
+        background: -moz-linear-gradient(top,  #ffffff 0%, #e2eff9 100%); /* FF3.6+ */
+        background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#ffffff), color-stop(100%,#e2eff9)); /* Chrome,Safari4+ */
+        background: -webkit-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Chrome10+,Safari5.1+ */
+        background: -o-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Opera 11.10+ */
+        background: -ms-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* IE10+ */
+        background: linear-gradient(to bottom,  #ffffff 0%,#e2eff9 100%); /* W3C */
+        filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ffffff', endColorstr='#e2eff9',GradientType=0 ); /* IE6-8 */
+        
+    }
+    
+    #TopBar_left {
+        line-height: 14px;
+        position: absolute;
+        padding-top: 30px;
+        padding-right: 30px;
+        padding-left: 30px;
+        text-align: left;
+        font: 13px/20px Arial, Helvetica, sans-serif;
+        font-weight: bold;
+        font-size: 20px;
+        color: #333;
+    }
+    
+    #TopBar_right {
+        line-height: 12px;
+        float: right;
+        padding-top: 10px;
+        padding-right: 30px;
+        text-align: left;
+    }
+    
+
+    @media print {
+        #BreadCrumbs, #Download {
+            display: none;
+        }
+    }
+    
+     
+    @media print {
+        #TopBar_right {
+            display: none;
+        }
+    }
+    #TopBar_right a {
+        font-size: 10px;
+        margin: 3px;
+        padding: 0;
+    }
+ 
+    #BreadCrumbs {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+        float: right;
+    }
+    
+    #BreadCrumbs a {
+        color:#09569d;
+    }
+    
+    #BreadCrumbs a:visited, #BreadCrumbs a:link {
+        text-decoration: none;
+    }
+    
+    #BreadCrumbs a:hover, #BreadCrumbs a:active {
+        text-decoration: underline;
+    }
+    
+    #PageTitle {
+        margin: 0 5px 0.5em 0;
+        color: #F90000;
+    }
+    
+    #PageContent{
+        margin: 0 5px 0 20px;
+    }
+    
+    .LeftBar_shown {
+        width: 13em;
+        float: left;
+    }
+    
+    @media print {
+        .LeftBar_shown {
+            display: none;
+        }
+    }
+    
+    .LeftBar_hidden {
+        display: none;
+    }
+    
+    #Footer {
+        padding-top: 10px;
+        padding-left: 10px;
+        margin-right: 10px;       
+    }
+    
+    .footertext {
+        font-size: 10px;
+        font-family: sans-serif; 
+        margin-top: 1px;
+    }
+
+    .NavBit  {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+    }
+    
+    @media print {
+        .NavBit {
+            display: none;
+        }
+    }
+    
+    #TagNotes {
+        text-align: right;        
+    }
+    
+    @media print {
+        #TagNotes a:visited, #TagNotes a:link {
+            color: #35556B;
+            text-decoration: none;
+        }
+    }
+    
+    #Contents a, .NavBit a, #TagNotes a {
+        color:#09569d;
+    }
+    
+    #TagNotes a:visited, #TagNotes a:link,
+    #Contents a:visited, #Contents a:link,
+    .NavBit a:visited, .NavBit a:link {
+        text-decoration: none;
+    }
+    
+    #TagNotes a:hover, #TagNotes a:active,   
+    #Contents a:hover, #Contents a:active,   
+    .NavBit a:hover, .NavBit a:active {  
+        text-decoration: underline;
+    }
+    
+    #Contents {
+        float: left;
+        font-family: sans-serif; 
+    }
+    @media print {
+        #Contents {
+            display: none;
+        }
+    }
+    @media screen {
+        div.PrintHeaders {
+            display: none;
+        }
+    }
+    .linkLESSON, .nolinkLESSON {
+        margin-left: 0.5em;
+        text-indent: -0.5em;
+    }
+    .linkAHEAD, .nolinkAHEAD, .linkQUESTIONS, .nolinkQUESTIONS   {
+        margin-left: 1.5em; 
+        text-indent: -0.5em
+    }
+    .linkBHEAD, .nolinkBHEAD   {
+        margin-left: 2.5em;
+        text-indent: -0.5em
+    }
+    .linkCHEAD, .nolinkCHEAD   {
+        margin-left: 3.5em;
+        text-indent: -0.5em
+    }
+    .nolinkLESSON, .nolinkAHEAD, .nolinkBHEAD, .nolinkCHEAD,
+    .nolinkQUESTIONS {
+        font-weight: bold;
+        color: #333;
+		
+		
+    }
+    .MainFlow_indented {
+        margin-right: 10px;
+        margin-left: 15em;
+        margin-bottom: 2em;
+
+    }
+    .MainFlow_wide {
+	
+        margin-right: 10px;
+        margin-left: 10px;
+        margin-bottom: 2em;
+
+    }
+    @media print {
+        .MainFlow_indented, .MainFlow_wide {
+            padding-top: 0;
+            margin-top: 10px;
+            margin-right: 10px;
+            margin-left: 0;
+        }
+    }
+    h1, h2, h3, h4, h5 {
+        color: #333;
+        
+    }
+
+    h1 {
+        font-weight: bold;
+        font-size: 20px;
+    }
+
+    h2 {
+        font-weight: bold;
+        font-size: 17px;
+    }
+
+    h3 {
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    h4 {
+        font-size: 15px;
+    }
+
+    h5 {
+        font-size: 12px;
+    }
+
+
+    #ToggleLeft {
+        display: none;
+    }
+    
+    .note {
+        margin: 0 30px 0px 30px;
+    }
+    
+    .codeblock {
+        margin: 0 30px 0px 30px;
+		font-size:12px;
+		font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .tocli {
+        list-style-type:none;
+    }
+
+    .betadraft {
+        color: red;
+    }
+
+</style>
+<script type="text/javascript">
+/* <![CDATA[ */
+    function leftBar() {
+        var nameq = 'tutorial_showLeftBar='
+        var cookies = document.cookie.split(';');
+        for (var i = 0; i < cookies.length; i++) {
+            var cookieString = cookies[i];
+            while (cookieString.charAt(0) == ' ') {
+                cookieString = cookieString.substring(1, cookieString.length);
+            }
+            if (cookieString.indexOf(nameq) == 0) {
+                cookieValue =  cookieString.substring(nameq.length,
+                        cookieString.length);
+                return cookieValue == 'yes';
+            }
+        }
+        return true;
+    }
+
+    function showLeft(b) {
+        var contents = document.getElementById("LeftBar");
+        var main = document.getElementById("MainFlow");
+        var toggle = document.getElementById("ToggleLeft");
+        if (b) {
+            contents.className = "LeftBar_shown";
+            main.className = "MainFlow_indented";
+            toggle.innerHTML = "Hide TOC";
+            document.cookie = 'tutorial_showLeftBar=yes; path=/';
+        } else {
+            contents.className = "LeftBar_hidden";
+            main.className = "MainFlow_wide";
+            toggle.innerHTML = "Show the TOC";
+            document.cookie = 'tutorial_showLeftBar=no; path=/';
+        }
+    }
+
+    function toggleLeft() {
+        showLeft(document.getElementById("LeftBar").className ==
+                "LeftBar_hidden");
+        document.getElementById("ToggleLeft").blur();
+    }
+
+    function load() {
+        showLeft(leftBar());
+        document.getElementById("ToggleLeft").style.display="inline";
+    }
+
+    function showCode(displayCodePage, codePath) {
+        var codePathEls = codePath.split("/");
+        var currDocPathEls = location.href.split("/");
+        //alert ("codePathEls = " + codePathEls + "\n" + "currDocPathEls = " + currDocPathEls);
+        currDocPathEls.pop(); // remove file name at the end
+        while (codePathEls.length > 0) {
+            if (codePathEls[0] == "..") {
+                codePathEls.shift();
+                currDocPathEls.pop();
+            } else {
+                break;
+            }
+        }
+        var fullCodePath = currDocPathEls.join("/") + "/" + codePathEls.join("/");
+        //alert ("fullCodePath = " + fullCodePath );
+        if (codePath.indexOf(".java") != -1 || codePath.indexOf(".jnlp") != -1) {
+            window.location.href = displayCodePage + "?code=" + encodeURI(fullCodePath);
+        } else {
+            window.location.href = fullCodePath;
+        }
+    }
+/* ]]> */    
+</script>
+
+
+    </head>
+<body onload="load()">
+    <noscript>
+        A browser with JavaScript enabled is required for this page to operate properly.
+    </noscript>
+        <!-- header -->
+    <div class="header-container">
+        <div class="bookwrapper clearfix">       
+            <div id="brandProdName">
+                <div id="logocover"></div>
+                <div id="productName">Documentation</div>
+            </div> 
+            <br class="clearfloat"/>
+        </div>
+    </div>
+    
+    <div id="TopBar">
+        <div id="TopBar_tr">
+            <div id="TopBar_tl">
+                <div id="TopBar_br"> <div id="TopBar_bl"> 
+                    <div id="TopBar_left">Java™ 教程</div>
+                        <div id="TopBar_right"><!--
+                            <a href="URL" target="_blank">外部链接</a><br/>
+                            -->
+<script type="text/javascript">function search() { var sform = document.getElementById("searchForm"); var srchelem = document.getElementById("searchField"); var srchelemreal = document.getElementById("keywordreal"); var srchval = srchelem.value; if (srchval.length == 0) { return false; } srchelemreal.value = srchval; sform.action = "http://docs.oracle.com/apps/search/search.jsp"; sform.method = "get"; sform.target = "_blank"; sform.submit(); }</script><form id="searchForm" onsubmit="return search()"><input name="category" type="hidden" value="java"/><input name="product" type="hidden" value="e25407-01"/><input id="keywordreal" name="q" type="hidden" value=""/><label for="searchField"><input id="searchField" onclick="this.value='';" size="30" type="text"/></label><input type="submit" value="搜索"/></form>
+<a href="javascript:toggleLeft()" id="ToggleLeft">隐藏目录</a></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="LeftBar_shown" id="LeftBar">
+        <div id="Contents">
+            <div class="linkLESSON"><a href="index.html">部署深入详解</a></div>
+<div class="linkAHEAD"><a href="userAcceptance.html">RIA 的用户接受度</a></div>
+<div class="linkAHEAD"><a href="depltoolkit_index.html">部署工具包</a></div>
+<div class="linkBHEAD"><a href="runAppletFunction.html">部署小程序</a></div>
+<div class="linkCHEAD"><a href="embeddingJNLPFileInWebPage.html">在 Applet 标签中嵌入 JNLP 文件</a></div>
+<div class="linkBHEAD"><a href="createWebStartLaunchButtonFunction.html">部署 Java Web Start 应用程序</a></div>
+<div class="linkCHEAD"><a href="changeLaunchButtonOfJWS.html">更改启动按钮</a></div>
+<div class="linkCHEAD"><a href="deployingWithoutCodebase.html">无需代码库部署</a></div>
+<div class="linkBHEAD"><a href="jreVersionCheck.html">检查客户端 JRE 软件版本</a></div>
+<div class="linkAHEAD"><a href="jnlp.html">Java 网络启动协议</a></div>
+<div class="nolinkBHEAD">JNLP 文件的结构</div>
+<div class="linkAHEAD"><a href="bestPractices.html">部署最佳实践</a></div>
+<div class="linkBHEAD"><a href="reducingDownloadTime.html">减少下载时间</a></div>
+<div class="linkBHEAD"><a href="avoidingUnnecessaryUpdateChecks.html">避免不必要的更新检查</a></div>
+<div class="linkBHEAD"><a href="ensuringJRE.html">确保 JRE 软件的存在</a></div>
+<div class="linkQUESTIONS"><a href="QandE/questions.html">问题与练习</a></div>
+</div>
+    </div>
+    <div class="MainFlow_indented" id="MainFlow">
+    <div class="PrintHeaders"><b>路径：</b> 部署
+        <br/><b>课程：</b> 深入部署
+        <br/><b>小节：</b> Java 网络启动协议</div>
+            <div id="BreadCrumbs"><a href="../../index.html" target="_top">首页</a>
+                &gt;
+                <a href="../index.html" target="_top">部署</a>
+                &gt;
+                <a href="index.html" target="_top">深入部署</a></div>
+            <div class="NavBit">
+                <a href="jnlp.html" target="_top">« Previous</a> • <a href="../TOC.html" target="_top">Trail</a> • <a href="bestPractices.html" target="_top">Next »</a>
+            </div>
+            <div class="Banner"><p style="background-color: rgb(247, 248, 249); border-width: 1px; padding: 10px; font-style: italic; border-style: solid; border-color: rgb(64, 74, 91);">Java 教程是为 JDK 8 编写的。本页面中描述的示例和实践并未利用后续版本引入的改进，可能使用了现已不可用的技术。<br/>有关 Java SE 9 及后续版本中更新的语言特性的概要，请参见<a href="https://docs.oracle.com/pls/topic/lookup?ctx=en/java/javase&amp;id=java_language_changes">Java 语言变更</a>。<br/>有关所有 JDK 版本的新功能、改进以及已移除或已弃用选项的信息，请参见<a href="https://www.oracle.com/technetwork/java/javase/jdk-relnotes-index-2162236.html">JDK 版本说明</a>。</p></div>
+            <div id="PageTitle"><h1>JNLP 文件的结构</h1></div>
+            <div id="PageContent">
+
+<p>本文档描述了富互联网应用程序（RIAs）的 Java 网络启动协议（JNLP）文件的语法。</p>
+<p>以下代码片段显示了一个 Java Web Start 应用程序的 JNLP 文件示例：</p>
+<div class="codeblock"><pre>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;jnlp spec="1.0+" codebase="" href=""&gt;
+    &lt;information&gt;
+        &lt;title&gt;Dynamic Tree Demo&lt;/title&gt;
+        &lt;vendor&gt;Dynamic Team&lt;/vendor&gt;
+        &lt;icon href="sometree-icon.jpg"/&gt;
+        &lt;offline-allowed/&gt;
+    &lt;/information&gt;
+    &lt;resources&gt;
+        &lt;!-- Application Resources --&gt;
+        &lt;j2se version="1.6+" href=
+           "http://java.sun.com/products/autodl/j2se"/&gt;
+        &lt;jar href="DynamicTreeDemo.jar"
+            main="true" /&gt;
+
+    &lt;/resources&gt;
+    &lt;application-desc
+         name="Dynamic Tree Demo Application"
+         main-class="webstartComponentArch.DynamicTreeApplication"
+         width="300"
+         height="300"&gt;
+     &lt;/application-desc&gt;
+     &lt;update check="background"/&gt;
+&lt;/jnlp&gt;
+</pre></div>
+<p>下表描述了 JNLP 文件中常用的元素和属性。点击父级链接可查看元素的父级。</p>
+<div class="note"><hr/><strong>注意：</strong> 此表格未包含 JNLP 文件的所有可能内容。有关更多信息，请参阅
+<a class="APILink" href="http://www.oracle.com/technetwork/java/javase/jnlp-spec-log-139509.html" target="_blank">Java 网络启动协议和 API 规范变更日志</a>。
+<hr/></div>
+<table border="1" cellpadding="4" cellspacing="3" summary="Commonly Used Elements and Attributes in a JNLP file" width="1111">
+<caption><strong>JNLP 文件中常用的元素和属性</strong></caption>
+<colgroup><col width="126"/>
+<col width="140"/>
+<col width="646"/>
+<col width="73"/>
+<col width="66"/>
+</colgroup><tbody>
+<tr>
+<th id="h1" width="386">
+<p>Element</p>
+</th>
+<th id="h2" width="95">
+<p>Attributes</p>
+</th>
+<th id="h3" width="435">
+<p>Description</p>
+</th>
+<th id="h4" width="63">
+<p>Since</p>
+</th>
+<th id="h5" width="62">
+<p>Required</p>
+</th>
+</tr>
+<tr>
+<td headers="h1">
+<p><a id="jnlp" name="jnlp"></a>jnlp</p>
+</td>
+<td headers="h2" width="95">
+<p><br/></p>
+</td>
+<td headers="h3" width="435">
+<p>JNLP 文件的最顶层 xml 元素。</p>
+</td>
+<td headers="h4" width="63">
+<p>1.0<br/></p>
+</td>
+<td headers="h5" width="62">
+<p>Yes</p>
+</td>
+</tr>
+<tr>
+<td headers="h1">
+<p><br/></p>
+</td>
+<td headers="h2" width="95">
+<p>spec</p>
+</td>
+<td headers="h3" width="435">
+<p>属性的值可以是 1.0、1.5 或 6.0，也可以使用通配符如 1.0+。它表示此 JNLP 文件可工作的 JNLP 规范的最低版本。</p>
+</td>
+<td headers="h4" width="63">
+<p>1.0</p>
+</td>
+<td headers="h5" width="62">
+<p><br/></p>
+</td>
+</tr>
+<tr>
+<td headers="h1">
+<p><br/></p>
+</td>
+<td headers="h2" width="95">
+<p>codebase</p>
+</td>
+<td headers="h3" width="435">
+<p>JNLP 文件中 <code>href</code> 属性里指定的所有相对 URL 的基本位置。</p>
+</td>
+<td headers="h4" width="63">
+<p>1.0</p>
+</td>
+<td headers="h5" width="62">
+<p><br/></p>
+</td>
+</tr>
+<tr>
+<td headers="h1">
+<p><br/></p>
+</td>
+<td headers="h2" width="95">
+<p>href</p>
+</td>
+<td headers="h3" width="435">
+<p>JNLP 文件本身的 URL。</p>
+</td>
+<td headers="h4" width="63">
+<p>1.0</p>
+</td>
+<td headers="h5" width="62">
+<p><br/></p>
+</td>
+</tr>
+<tr>
+<td headers="h1">
+<p><br/></p>
+</td>
+<td headers="h2" width="95">
+<p>version</p>
+</td>
+<td headers="h3" width="435">
+<p>正在启动的 RIA 版本以及 JNLP 文件本身的版本。</p>
+</td>
+<td headers="h4" width="63">
+<p>1.0</p>
+</td>
+<td headers="h5" width="62">
+<p><br/></p>
+</td>
+</tr>
+<tr>
+<td headers="h1">
+<p>     <a id="information" name="information"></a>information <sup><a href="#jnlp">parent</a></sup></p>
+</td>
+<td headers="h2" width="95">
+<p><br/></p>
+</td>
+<td headers="h3" width="435">
+<p>包含描述 RIA 及其源的其他元素。</p>
+</td>
+<td headers="h4" width="63">
+<p>1.0</p>
+</td>
+<td headers="h5" width="62">
+<p>Yes</p>
+</td>
+</tr>
+<tr>
+<td headers="h1">
+<p><br/></p>
+</td>
+<td headers="h2" width="95">
+<p>os</p>
+</td>
+<td headers="h3" width="435">
+<p>此信息元素应考虑的操作系统。</p>
+</td>
+<td headers="h4" width="63">
+<p>1.5.0<br/>
+<br/></p>
+</td>
+<td headers="h5" width="62">
+<p><br/></p>
+</td>
+</tr>
+<tr>
+<td headers="h1">
+<p><br/></p>
+</td>
+<td headers="h2" width="95">
+<p>arch</p>
+</td>
+<td headers="h3" width="435">
+<p>应考虑此信息元素的架构。</p>
+</td>
+<td headers="h4" width="63">
+<p>1.5.0</p>
+</td>
+<td headers="h5" width="62">
+<p><br/></p>
+</td>
+</tr>
+<tr>
+<td headers="h1">
+<p><br/></p>
+</td>
+<td headers="h2" width="95">
+<p>platform</p>
+</td>
+<td headers="h3" width="435">
+<p>此信息元素应考虑的平台。</p>
+</td>
+<td headers="h4" width="63">
+<p>1.5.0</p>
+</td>
+<td headers="h5" width="62">
+<p><br/></p>
+</td>
+</tr>
+<tr>
+<td headers="h1">
+<p><br/></p>
+</td>
+<td headers="h2" width="95">
+<p>locale</p>
+</td>
+<td headers="h3" width="435">
+<p>此信息元素应被视为适用的语言环境。</p>
+</td>
+<td headers="h4" width="63">
+<p>1.5.0</p>
+</td>
+<td headers="h5" width="62">
+<p><br/></p>
+</td>
+</tr>
+<tr>
+<td headers="h1">
+<p>         title <sup><a href="#information">parent</a></sup></p>
+</td>
+<td headers="h2" width="95">
+<p><br/></p>
+</td>
+<td headers="h3" width="435">
+<p>RIA 的标题。</p>
+</td>
+<td headers="h4" width="63">
+<p>1.0</p>
+</td>
+<td headers="h5" width="62">
+<p>Yes</p>
+</td>
+</tr>
+<tr>
+<td headers="h1">
+<p>         vendor <sup><a href="#information">parent</a></sup></p>
+</td>
+<td headers="h2" width="95">
+<p><br/></p>
+</td>
+<td headers="h3" width="435">
+<p>RIA 的提供者。</p>
+</td>
+<td headers="h4" width="63">
+<p>1.0</p>
+</td>
+<td headers="h5" width="62">
+<p>Yes</p>
+</td>
+</tr>
+<tr>
+<td headers="h1">
+<p>         homepage <sup><a href="#information">parent</a></sup></p>
+</td>
+<td headers="h2" width="95">
+<p><br/></p>
+</td>
+<td headers="h3" width="435">
+<p>RIA 的主页。</p>
+</td>
+<td headers="h4" width="63">
+<p>1.0</p>
+</td>
+<td headers="h5" width="62">
+<p><br/></p>
+</td>
+</tr>
+<tr>
+<td headers="h1">
+<p><br/></p>
+</td>
+<td headers="h2" width="95">
+<p>href</p>
+</td>
+<td headers="h3" width="435">
+<p>指向有关此 RIA 的更多信息的 URL。</p>
+</td>
+<td headers="h4" width="63">
+<p>1.0</p>
+</td>
+<td headers="h5" width="62">
+<p>Yes</p>
+</td>
+</tr>
+<tr>
+<td headers="h1">
+<p>         description <sup><a href="#information">parent</a></sup></p>
+</td>
+<td headers="h2" width="95">
+<p><br/></p>
+</td>
+<td headers="h3" width="435">
+<p>一个简短的描述 RIA 的语句。</p>
+</td>
+<td headers="h4" width="63">
+<p>1.0</p>
+</td>
+<td headers="h5" width="62">
+<p><br/></p>
+</td>
+</tr>
+<tr>
+<td headers="h1">
+<p><br/></p>
+</td>
+<td headers="h2" width="95">
+<p>kind</p>
+</td>
+<td headers="h3" width="435">
+<p>用于指示描述类型的标识符。合法值为 one-line、short 和 tooltip。</p>
+</td>
+<td headers="h4" width="63">
+<p>1.0</p>
+</td>
+<td headers="h5" width="62">
+<p><br/></p>
+</td>
+</tr>
+<tr>
+<td headers="h1">
+<p>         icon <sup><a href="#information">parent</a></sup></p>
+</td>
+<td headers="h2" width="95">
+<p><br/></p>
+</td>
+<td headers="h3" width="435">
+<p>一个可用于向用户标识 RIA 的图标。</p>
+</td>
+<td headers="h4" width="63">
+<p>1.0</p>
+</td>
+<td headers="h5" width="62">
+<p><br/></p>
+</td>
+</tr>
+<tr>
+<td headers="h1">
+<p><br/></p>
+</td>
+<td headers="h2" width="95">
+<p>href</p>
+</td>
+<td headers="h3" width="435">
+<p>指向图标文件的 URL。可以采用以下格式之一：gif、jpg、png、ico。</p>
+</td>
+<td headers="h4" width="63">
+<p>1.0</p>
+</td>
+<td headers="h5" width="62">
+<p>Yes</p>
+</td>
+</tr>
+<tr>
+<td headers="h1">
+<p><br/></p>
+</td>
+<td headers="h2" width="95">
+<p>kind</p>
+</td>
+<td headers="h3" width="435">
+<p>指示图标的建议用法，可以是：default、selected、disabled、rollover、splash 或 shortcut。</p>
+</td>
+<td headers="h4" width="63">
+<p>1.0</p>
+</td>
+<td headers="h5" width="62">
+<p><br/></p>
+</td>
+</tr>
+<tr>
+<td headers="h1">
+<p><br/></p>
+</td>
+<td headers="h2" width="95">
+<p>width</p>
+</td>
+<td headers="h3" width="435">
+<p>可用于指示图像的分辨率。</p>
+</td>
+<td headers="h4" width="63">
+<p>1.0</p>
+</td>
+<td headers="h5" width="62">
+<p><br/></p>
+</td>
+</tr>
+<tr>
+<td headers="h1">
+<p><br/></p>
+</td>
+<td headers="h2" width="95">
+<p>height</p>
+</td>
+<td headers="h3" width="435">
+<p>可用于指示图像的分辨率。</p>
+</td>
+<td headers="h4" width="63">
+<p>1.0</p>
+</td>
+<td headers="h5" width="62">
+<p><br/></p>
+</td>
+</tr>
+<tr>
+<td headers="h1">
+<p><br/></p>
+</td>
+<td headers="h2" width="95">
+<p>depth</p>
+</td>
+<td headers="h3" width="435">
+<p>可用于指示图像的分辨率。</p>
+</td>
+<td headers="h4" width="63">
+<p>1.0</p>
+</td>
+<td headers="h5" width="62">
+<p><br/></p>
+</td>
+</tr>
+<tr>
+<td headers="h1">
+<p>         offline-allowed <sup><a href="#information">parent</a></sup></p>
+</td>
+<td headers="h2" width="95">
+<p><br/></p>
+</td>
+<td headers="h3" width="435">
+<p>表示此 RIA 可在客户端系统与网络断开时运行。</p>
+</td>
+<td headers="h4" width="63">
+<p>1.0</p>
+</td>
+<td headers="h5" width="62">
+<p><br/></p>
+</td>
+</tr>
+<tr>
+<td headers="h1">
+<p>         shortcut <sup><a href="#information">parent</a></sup></p>
+</td>
+<td headers="h2" width="95">
+<p><br/></p>
+</td>
+<td headers="h3" width="435">
+<p>可用于指示RIA对桌面集成的偏好。</p>
+</td>
+<td headers="h4" width="63">
+<p>1.5.0</p>
+</td>
+<td headers="h5" width="62">
+<p><br/></p>
+</td>
+</tr>
+<tr>
+<td headers="h1">
+<p><br/></p>
+</td>
+<td headers="h2" width="95">
+<p>online</p>
+</td>
+<td headers="h3" width="435">
+<p>可用于描述 RIA 偏好创建快捷方式以在线或离线运行。</p>
+</td>
+<td headers="h4" width="63">
+<p>1.5.0</p>
+</td>
+<td headers="h5" width="62">
+<p><br/></p>
+</td>
+</tr>
+<tr>
+<td headers="h1">
+<p>         desktop <sup><a href="#information">parent</a></sup></p>
+</td>
+<td headers="h2" width="95">
+<p><br/></p>
+</td>
+<td headers="h3" width="435">
+<p>可用于指示 RIA 优先将快捷方式放在用户桌面。</p>
+</td>
+<td headers="h4" width="63">
+<p>1.5.0</p>
+</td>
+<td headers="h5" width="62">
+<p><br/></p>
+</td>
+</tr>
+<tr>
+<td headers="h1">
+<p>         menu <sup><a href="#information">parent</a></sup></p>
+</td>
+<td headers="h2" width="95">
+<p><br/></p>
+</td>
+<td headers="h3" width="435">
+<p>可用于指示 RIA 倾向于将菜单项放入用户的开始菜单中。</p>
+</td>
+<td headers="h4" width="63">
+<p>1.5.0</p>
+</td>
+<td headers="h5" width="62">
+<p><br/></p>
+</td>
+</tr>
+<tr>
+<td headers="h1">
+<p><br/></p>
+</td>
+<td headers="h2" width="95">
+<p>sub-menu</p>
+</td>
+<td headers="h3" width="435">
+<p>可用于指示 RIA 倾向于将菜单项放置的位置。</p>
+</td>
+<td headers="h4" width="63">
+<p>1.5.0</p>
+</td>
+<td headers="h5" width="62">
+<p><br/></p>
+</td>
+</tr>
+<tr>
+<td headers="h1">
+<p>         association <sup><a href="#information">parent</a></sup></p>
+</td>
+<td headers="h2" width="95">
+<p><br/></p>
+</td>
+<td headers="h3" width="435">
+<p>可用于提示 JNLP 客户端，该 RIA 希望被注册为操作系统中特定扩展名和特定 MIME 类型的主要处理程序。如果包含此元素，则必须同时包含 `offline-allowed` 元素，或者设置 `jnlp` 元素的 `href` 属性。</p>
+</td>
+<td headers="h4" width="63">
+<p>1.5.0</p>
+</td>
+<td headers="h5" width="62">
+<p><br/></p>
+</td>
+</tr>
+<tr>
+<td headers="h1">
+<p><br/></p>
+</td>
+<td headers="h2" width="95">
+<p>extensions</p>
+</td>
+<td headers="h3" width="435">
+<p>RIA 请求注册为其处理的文件扩展名列表（以空格分隔）。</p>
+</td>
+<td headers="h4" width="63">
+<p>1.5.0</p>
+</td>
+<td headers="h5" width="62">
+<p><br/></p>
+</td>
+</tr>
+<tr>
+<td headers="h1">
+<p><br/></p>
+</td>
+<td headers="h2" width="95">
+<p>mime-type</p>
+</td>
+<td headers="h3" width="435">
+<p>RIA 请求注册处理的 MIME 类型。</p>
+</td>
+<td headers="h4" width="63">
+<p>1.5.0</p>
+</td>
+<td headers="h5" width="62">
+<p><br/></p>
+</td>
+</tr>
+<tr>
+<td headers="h1">
+<p>         related-content <sup><a href="#information">parent</a></sup></p>
+</td>
+<td headers="h2" width="95">
+<p><br/></p>
+</td>
+<td headers="h3" width="435">
+<p>可以与RIA集成的另一项相关内容。</p>
+</td>
+<td headers="h4" width="63">
+<p>1.5.0</p>
+</td>
+<td headers="h5" width="62">
+<p><br/></p>
+</td>
+</tr>
+<tr>
+<td headers="h1">
+<p><br/></p>
+</td>
+<td headers="h2" width="95">
+<p>href</p>
+</td>
+<td headers="h3" width="435">
+<p>指向相关内容的 URL。</p>
+</td>
+<td headers="h4" width="63">
+<p>1.5.0</p>
+</td>
+<td headers="h5" width="62">
+<p>Yes</p>
+</td>
+</tr>
+<tr>
+<td headers="h1">
+<p>    update <sup><a href="#jnlp">parent</a></sup></p>
+</td>
+<td headers="h2" width="95">
+<p><br/></p>
+</td>
+<td headers="h3" width="435">
+<p>RIA 更新由 JNLP 客户端处理的方式的首选项。</p>
+</td>
+<td headers="h4" width="63">
+<p>1.6.0</p>
+</td>
+<td headers="h5" width="62">
+<p><br/></p>
+</td>
+</tr>
+<tr>
+<td headers="h1">
+<p><br/></p>
+</td>
+<td headers="h2" width="95">
+<p>check</p>
+</td>
+<td headers="h3" width="435">
+<p>JNLP 客户端应何时检查更新的偏好。值可以是 always、timeout 或 background。</p>
+</td>
+<td headers="h4" width="63">
+<p>1.6.0</p>
+</td>
+<td headers="h5" width="62">
+<p><br/></p>
+</td>
+</tr>
+<tr>
+<td headers="h1">
+<p><br/></p>
+</td>
+<td headers="h2" width="95">
+<p>policy</p>
+</td>
+<td headers="h3" width="435">
+<p>当 RIA 启动前有新版本可用时，JNLP 客户端应如何处理 RIA 更新的偏好设置。值可以是 always、prompt-update 或 prompt-run。</p>
+</td>
+<td headers="h4" width="63">
+<p>1.6.0</p>
+</td>
+<td headers="h5" width="62">
+<p><br/></p>
+</td>
+</tr>
+<tr>
+<td headers="h1">
+<p><br/></p>
+</td>
+<td headers="h2" width="95">
+<p><br/></p>
+</td>
+<td headers="h3" width="435">
+<p><br/></p>
+</td>
+<td headers="h4" width="63">
+<p>1.0</p>
+</td>
+<td headers="h5" width="62">
+<p><br/></p>
+</td>
+</tr>
+<tr>
+<td headers="h1">
+<p>    <a id="security" name="security"></a>security <sup><a href="#jnlp">parent</a></sup></p>
+</td>
+<td headers="h2" width="95">
+<p><br/></p>
+</td>
+<td headers="h3" width="435">
+<p>可用于请求增强权限。如果未包含此元素，应用程序将在安全沙箱中运行。</p>
+</td>
+<td headers="h4" width="63">
+<p>1.0</p>
+</td>
+<td headers="h5" width="62">
+<p><br/></p>
+</td>
+</tr>
+<tr>
+<td headers="h1">
+<p>         all-permissions <sup><a href="#security">parent</a></sup></p>
+</td>
+<td headers="h2" width="95">
+<p><br/></p>
+</td>
+<td headers="h3" width="435">
+<p>请求以所有权限运行 RIA。</p>
+</td>
+<td headers="h4" width="63">
+<p>1.0</p>
+</td>
+<td headers="h5" width="62">
+<p><br/></p>
+</td>
+</tr>
+<tr>
+<td headers="h1">
+<p>         j2ee-application-client-permissions <sup><a href="#security">parent</a></sup></p>
+</td>
+<td headers="h2" width="95">
+<p><br/></p>
+</td>
+<td headers="h3" width="435">
+<p>请求以满足 J2EE 应用客户端环境安全规范的权限集运行 RIA。</p>
+</td>
+<td headers="h4" width="63">
+<p>1.0</p>
+</td>
+<td headers="h5" width="62">
+<p><br/></p>
+</td>
+</tr>
+<tr>
+<td headers="h1">
+<p>    <a id="resources" name="resources"></a>resources <sup><a href="#jnlp">parent</a></sup></p>
+</td>
+<td headers="h2" width="95">
+<p><br/></p>
+</td>
+<td headers="h3" width="435">
+<p>描述 RIA 所需的所有资源。</p>
+</td>
+<td headers="h4" width="63">
+<p>1.0</p>
+</td>
+<td headers="h5" width="62">
+<p>Yes</p>
+</td>
+</tr>
+<tr>
+<td headers="h1">
+<p><br/></p>
+</td>
+<td headers="h2" width="95">
+<p>os</p>
+</td>
+<td headers="h3" width="435">
+<p>应考虑资源元素的操作系统。</p>
+</td>
+<td headers="h4" width="63">
+<p>1.0</p>
+</td>
+<td headers="h5" width="62">
+<p><br/></p>
+</td>
+</tr>
+<tr>
+<td headers="h1">
+<p><br/></p>
+</td>
+<td headers="h2" width="95">
+<p>arch</p>
+</td>
+<td headers="h3" width="435">
+<p>应考虑 resources 元素的架构。</p>
+</td>
+<td headers="h4" width="63">
+<p>1.0</p>
+</td>
+<td headers="h5" width="62">
+<p><br/></p>
+</td>
+</tr>
+<tr>
+<td headers="h1">
+<p><br/></p>
+</td>
+<td headers="h2" width="95">
+<p>locale</p>
+</td>
+<td headers="h3" width="435">
+<p>应考虑资源元素的区域设置。</p>
+</td>
+<td headers="h4" width="63">
+<p><br/></p>
+</td>
+<td headers="h5" width="62">
+<p><br/></p>
+</td>
+</tr>
+<tr>
+<td headers="h1">
+<p>java 或 j2se <sup><a href="#resources">父级</a></sup></p>
+</td>
+<td headers="h2" width="95">
+<p><br/></p>
+</td>
+<td headers="h3" width="435">
+<p>运行 RIA 所需的 Java 软件版本。</p>
+</td>
+<td headers="h4" width="63">
+<p>1.6.0 (java)<br/></p>
+</td>
+<td headers="h5" width="62">
+<p><br/></p>
+</td>
+</tr>
+<tr>
+<td headers="h1">
+<p><br/></p>
+</td>
+<td headers="h2" width="95">
+<p>version</p>
+</td>
+<td headers="h3" width="435">
+<p>要使用的版本范围的有序列表。</p>
+</td>
+<td headers="h4" width="63">
+<p>1.0</p>
+</td>
+<td headers="h5" width="62">
+<p>Yes</p>
+</td>
+</tr>
+<tr>
+<td headers="h1">
+<p><br/></p>
+</td>
+<td headers="h2" width="95">
+<p>href</p>
+</td>
+<td headers="h3" width="435">
+<p>表示此版本 Java 软件供应商的 URL，以及可以从中下载的位置。</p>
+</td>
+<td headers="h4" width="63">
+<p>1.0</p>
+</td>
+<td headers="h5" width="62">
+<p><br/></p>
+</td>
+</tr>
+<tr>
+<td headers="h1">
+<p><br/></p>
+</td>
+<td headers="h2" width="95">
+<p>java-vm-args</p>
+</td>
+<td headers="h3" width="435">
+<p>RIA 希望 JNLP 客户端在启动 JRE 软件时使用的另一组标准和非标准虚拟机参数。</p>
+</td>
+<td headers="h4" width="63">
+<p>1.0</p>
+</td>
+<td headers="h5" width="62">
+<p><br/></p>
+</td>
+</tr>
+<tr>
+<td headers="h1">
+<p><br/></p>
+</td>
+<td headers="h2" width="95">
+<p>initial-heap-size</p>
+</td>
+<td headers="h3" width="435">
+<p>Java 堆的初始大小。</p>
+</td>
+<td headers="h4" width="63">
+<p>1.0</p>
+</td>
+<td headers="h5" width="62">
+<p><br/></p>
+</td>
+</tr>
+<tr>
+<td headers="h1">
+<p><br/></p>
+</td>
+<td headers="h2" width="95">
+<p>max-heap-size</p>
+</td>
+<td headers="h3" width="435">
+<p>Java 堆的最大大小。</p>
+</td>
+<td headers="h4" width="63">
+<p>1.0</p>
+</td>
+<td headers="h5" width="62">
+<p><br/></p>
+</td>
+</tr>
+<tr>
+<td headers="h1">
+<p>         jar <sup><a href="#resources">parent</a></sup></p>
+</td>
+<td headers="h2" width="95">
+<p><br/></p>
+</td>
+<td headers="h3" width="435">
+<p>RIA 的类路径中的一部分 JAR 文件。</p>
+</td>
+<td headers="h4" width="63">
+<p>1.0</p>
+</td>
+<td headers="h5" width="62">
+<p>Yes</p>
+</td>
+</tr>
+<tr>
+<td headers="h1">
+<p><br/></p>
+</td>
+<td headers="h2" width="95">
+<p>href</p>
+</td>
+<td headers="h3" width="435">
+<p>JAR 文件的 URL。</p>
+</td>
+<td headers="h4" width="63">
+<p>1.0</p>
+</td>
+<td headers="h5" width="62">
+<p>Yes</p>
+</td>
+</tr>
+<tr>
+<td headers="h1">
+<p><br/></p>
+</td>
+<td headers="h2" width="95">
+<p>version</p>
+</td>
+<td headers="h3" width="435">
+<p>请求的 JAR 文件版本。需要使用基于版本的下载协议</p>
+</td>
+<td headers="h4" width="63">
+<p>1.0</p>
+</td>
+<td headers="h5" width="62">
+<p><br/></p>
+</td>
+</tr>
+<tr>
+<td headers="h1">
+<p><br/></p>
+</td>
+<td headers="h2" width="95">
+<p>main</p>
+</td>
+<td headers="h3" width="435">
+<p>指示此 JAR 文件是否包含 RIA 的 <code>main</code> 方法所在的类。</p>
+</td>
+<td headers="h4" width="63">
+<p>1.0</p>
+</td>
+<td headers="h5" width="62">
+<p><br/></p>
+</td>
+</tr>
+<tr>
+<td headers="h1">
+<p><br/></p>
+</td>
+<td headers="h2" width="95">
+<p>download</p>
+</td>
+<td headers="h3" width="435">
+<p>表示此 JAR 文件可以延迟下载，或在需要时下载。</p>
+</td>
+<td headers="h4" width="63">
+<p>1.0</p>
+</td>
+<td headers="h5" width="62">
+<p><br/></p>
+</td>
+</tr>
+<tr>
+<td headers="h1">
+<p><br/></p>
+</td>
+<td headers="h2" width="95">
+<p>size</p>
+</td>
+<td headers="h3" width="435">
+<p>JAR 文件的可下载大小（以字节为单位）。</p>
+</td>
+<td headers="h4" width="63">
+<p>1.0</p>
+</td>
+<td headers="h5" width="62">
+<p><br/></p>
+</td>
+</tr>
+<tr>
+<td headers="h1">
+<p><br/></p>
+</td>
+<td headers="h2" width="95">
+<p>part</p>
+</td>
+<td headers="h3" width="435">
+<p>可用于将资源分组，以便同时下载。</p>
+</td>
+<td headers="h4" width="63">
+<p>1.0</p>
+</td>
+<td headers="h5" width="62">
+<p><br/></p>
+</td>
+</tr>
+<tr>
+<td headers="h1">
+<p>         nativelib <sup><a href="#resources">parent</a></sup></p>
+</td>
+<td headers="h2" width="95">
+<p><br/></p>
+</td>
+<td headers="h3" width="435">
+<p>包含本机库的 JAR 文件，其根目录下存放这些库。</p>
+</td>
+<td headers="h4" width="63">
+<p>1.0</p>
+</td>
+<td headers="h5" width="62">
+<p><br/></p>
+</td>
+</tr>
+<tr>
+<td headers="h1">
+<p><br/></p>
+</td>
+<td headers="h2" width="95">
+<p>href</p>
+</td>
+<td headers="h3" width="435">
+<p>JAR 文件的 URL。</p>
+</td>
+<td headers="h4" width="63">
+<p>1.0</p>
+</td>
+<td headers="h5" width="62">
+<p>Yes</p>
+</td>
+</tr>
+<tr>
+<td headers="h1">
+<p><br/></p>
+</td>
+<td headers="h2" width="95">
+<p>version</p>
+</td>
+<td headers="h3" width="435">
+<p>请求的 JAR 文件版本。需要使用基于版本的下载协议</p>
+</td>
+<td headers="h4" width="63">
+<p>1.0</p>
+</td>
+<td headers="h5" width="62">
+<p><br/></p>
+</td>
+</tr>
+<tr>
+<td headers="h1">
+<p><br/></p>
+</td>
+<td headers="h2" width="95">
+<p>download</p>
+</td>
+<td headers="h3" width="435">
+<p>可用于指示此 JAR 文件可以延迟下载。</p>
+</td>
+<td headers="h4" width="63">
+<p>1.0</p>
+</td>
+<td headers="h5" width="62">
+<p><br/></p>
+</td>
+</tr>
+<tr>
+<td headers="h1">
+<p><br/></p>
+</td>
+<td headers="h2" width="95">
+<p>size</p>
+</td>
+<td headers="h3" width="435">
+<p>JAR 文件的可下载大小（以字节为单位）。</p>
+</td>
+<td headers="h4" width="63">
+<p>1.0</p>
+</td>
+<td headers="h5" width="62">
+<p><br/></p>
+</td>
+</tr>
+<tr>
+<td headers="h1">
+<p><br/></p>
+</td>
+<td headers="h2" width="95">
+<p>part</p>
+</td>
+<td headers="h3" width="435">
+<p>可用于将资源分组以便同时下载。</p>
+</td>
+<td headers="h4" width="63">
+<p>1.0</p>
+</td>
+<td headers="h5" width="62">
+<p><br/></p>
+</td>
+</tr>
+<tr>
+<td headers="h1">
+<p>         <a id="extension" name="extension"></a>extension <sup><a href="#resources">parent</a></sup></p>
+</td>
+<td headers="h2" width="95">
+<p><br/></p>
+</td>
+<td headers="h3" width="435">
+<p>指向一个附加的 component-desc 或 installer-desc，将与该 RIA 一起使用。</p>
+</td>
+<td headers="h4" width="63">
+<p>1.0</p>
+</td>
+<td headers="h5" width="62">
+<p><br/></p>
+</td>
+</tr>
+<tr>
+<td headers="h1">
+<p><br/></p>
+</td>
+<td headers="h2" width="95">
+<p>href</p>
+</td>
+<td headers="h3" width="435">
+<p>附加扩展 JNLP 文件的 URL。</p>
+</td>
+<td headers="h4" width="63">
+<p>1.0</p>
+</td>
+<td headers="h5" width="62">
+<p>Yes</p>
+</td>
+</tr>
+<tr>
+<td headers="h1">
+<p><br/></p>
+</td>
+<td headers="h2" width="95">
+<p>version</p>
+</td>
+<td headers="h3" width="435">
+<p>附加扩展 JNLP 文件的版本。</p>
+</td>
+<td headers="h4" width="63">
+<p>1.0</p>
+</td>
+<td headers="h5" width="62">
+<p><br/></p>
+</td>
+</tr>
+<tr>
+<td headers="h1">
+<p><br/></p>
+</td>
+<td headers="h2" width="95">
+<p>name</p>
+</td>
+<td headers="h3" width="435">
+<p>附加扩展 JNLP 文件的名称</p>
+</td>
+<td headers="h4" width="63">
+<p>1.0</p>
+</td>
+<td headers="h5" width="62">
+<p><br/></p>
+</td>
+</tr>
+<tr>
+<td headers="h1">
+<p>             ext-download <sup><a href="#extension">parent</a></sup></p>
+</td>
+<td headers="h2" width="95">
+<p><br/></p>
+</td>
+<td headers="h3" width="435">
+<p>可用于扩展元素中，表示组件扩展所包含的部分。</p>
+</td>
+<td headers="h4" width="63">
+<p>1.0</p>
+</td>
+<td headers="h5" width="62">
+<p><br/></p>
+</td>
+</tr>
+<tr>
+<td headers="h1">
+<p><br/></p>
+</td>
+<td headers="h2" width="95">
+<p>ext-part</p>
+</td>
+<td headers="h3" width="435">
+<p>可以在扩展中预期找到的部件名称。</p>
+</td>
+<td headers="h4" width="63">
+<p>1.0</p>
+</td>
+<td headers="h5" width="62">
+<p>Yes</p>
+</td>
+</tr>
+<tr>
+<td headers="h1">
+<p><br/></p>
+</td>
+<td headers="h2" width="95">
+<p>download</p>
+</td>
+<td headers="h3" width="435">
+<p>可用于指示此扩展可以急切地或延迟地下载。</p>
+</td>
+<td headers="h4" width="63">
+<p>1.0</p>
+</td>
+<td headers="h5" width="62">
+<p><br/></p>
+</td>
+</tr>
+<tr>
+<td headers="h1">
+<p><br/></p>
+</td>
+<td headers="h2" width="95">
+<p>part</p>
+</td>
+<td headers="h3" width="435">
+<p>表示在此 JNLP 文件中包含扩展的部件名称。</p>
+</td>
+<td headers="h4" width="63">
+<p>1.0</p>
+</td>
+<td headers="h5" width="62">
+<p><br/></p>
+</td>
+</tr>
+<tr>
+<td headers="h1">
+<p>         package <sup><a href="#resources">parent</a></sup></p>
+</td>
+<td headers="h2" width="95">
+<p><br/></p>
+</td>
+<td headers="h3" width="435">
+<p>可用于指示 JNLP 客户端哪些包由哪些 JAR 文件实现。</p>
+</td>
+<td headers="h4" width="63">
+<p>1.0</p>
+</td>
+<td headers="h5" width="62">
+<p><br/></p>
+</td>
+</tr>
+<tr>
+<td headers="h1">
+<p><br/></p>
+</td>
+<td headers="h2" width="95">
+<p>name</p>
+</td>
+<td headers="h3" width="435">
+<p>给定部分的 JAR 文件中包含的包名称。</p>
+</td>
+<td headers="h4" width="63">
+<p>1.0</p>
+</td>
+<td headers="h5" width="62">
+<p>Yes</p>
+</td>
+</tr>
+<tr>
+<td headers="h1">
+<p><br/></p>
+</td>
+<td headers="h2" width="95">
+<p>part</p>
+</td>
+<td headers="h3" width="435">
+<p>包含指定包名的 JAR 文件的部分名称。</p>
+</td>
+<td headers="h4" width="63">
+<p>1.0</p>
+</td>
+<td headers="h5" width="62">
+<p>Yes</p>
+</td>
+</tr>
+<tr>
+<td headers="h1">
+<p><br/></p>
+</td>
+<td headers="h2" width="95">
+<p>recursive</p>
+</td>
+<td headers="h3" width="435">
+<p>可用于表示以给定名称开头的所有包名都可以在给定部分中找到。</p>
+</td>
+<td headers="h4" width="63">
+<p>1.0</p>
+</td>
+<td headers="h5" width="62">
+<p><br/></p>
+</td>
+</tr>
+<tr>
+<td headers="h1">
+<p>         property <sup><a href="#resources">parent</a></sup></p>
+</td>
+<td headers="h2" width="95">
+<p><br/></p>
+</td>
+<td headers="h3" width="435">
+<p>定义一个系统属性，该属性可通过 <code>System.getProperty</code> 和 <code>System.getProperties</code> 方法获取。</p>
+</td>
+<td headers="h4" width="63">
+<p>1.0</p>
+</td>
+<td headers="h5" width="62">
+<p><br/></p>
+</td>
+</tr>
+<tr>
+<td headers="h1">
+<p><br/></p>
+</td>
+<td headers="h2" width="95">
+<p>name</p>
+</td>
+<td headers="h3" width="435">
+<p>系统属性的名称。</p>
+</td>
+<td headers="h4" width="63">
+<p>1.0</p>
+</td>
+<td headers="h5" width="62">
+<p>Yes</p>
+</td>
+</tr>
+<tr>
+<td headers="h1">
+<p><br/></p>
+</td>
+<td headers="h2" width="95">
+<p>value</p>
+</td>
+<td headers="h3" width="435">
+<p>系统属性的值。</p>
+</td>
+<td headers="h4" width="63">
+<p>1.0</p>
+</td>
+<td headers="h5" width="62">
+<p>Yes</p>
+</td>
+</tr>
+<tr>
+<td headers="h1">
+<p><br/></p>
+</td>
+<td headers="h2" width="95">
+<p><br/></p>
+</td>
+<td headers="h3" width="435">
+<p>注意：JNLP 文件必须包含以下之一：application-desc、applet-desc、component-desc 或 installer-desc。</p>
+</td>
+<td headers="h4" width="63">
+<p>1.0</p>
+</td>
+<td headers="h5" width="62">
+<p>Yes</p>
+</td>
+</tr>
+<tr>
+<td headers="h1">
+<p>    <a id="applicationdesc" name="applicationdesc"></a>application-desc <sup><a href="#jnlp">parent</a></sup></p>
+</td>
+<td headers="h2" width="95">
+<p><br/></p>
+</td>
+<td headers="h3" width="435">
+<p>表示这是应用程序的 JNLP 文件。</p>
+</td>
+<td headers="h4" width="63">
+<p>1.0</p>
+</td>
+<td headers="h5" width="62">
+<p><br/></p>
+</td>
+</tr>
+<tr>
+<td headers="h1">
+<p><br/></p>
+</td>
+<td headers="h2" width="95">
+<p>main-class</p>
+</td>
+<td headers="h3" width="435">
+<p>包含应用程序的 <code>public static void main(String[])</code> 方法的类的名称。</p>
+</td>
+<td headers="h4" width="63">
+<p>1.0</p>
+</td>
+<td headers="h5" width="62">
+<p>Yes</p>
+</td>
+</tr>
+<tr>
+<td headers="h1">
+<p>         argument <sup><a href="#applicationdesc">parent</a></sup></p>
+</td>
+<td headers="h2" width="95">
+<p><br/></p>
+</td>
+<td headers="h3" width="435">
+<p>每个参数按顺序包含一个要传递给 <code>main</code> 方法的附加参数。</p>
+</td>
+<td headers="h4" width="63">
+<p>1.0</p>
+</td>
+<td headers="h5" width="62">
+<p><br/></p>
+</td>
+</tr>
+<tr>
+<td headers="h1">
+<p>    <a id="appletdesc" name="appletdesc"></a>applet-desc <sup><a href="#jnlp">parent</a></sup></p>
+</td>
+<td headers="h2" width="95">
+<p><br/></p>
+</td>
+<td headers="h3" width="435">
+<p>表示这是用于小程序的 JNLP 文件。</p>
+</td>
+<td headers="h4" width="63">
+<p>1.0</p>
+</td>
+<td headers="h5" width="62">
+<p><br/></p>
+</td>
+</tr>
+<tr>
+<td headers="h1">
+<p><br/></p>
+</td>
+<td headers="h2" width="95">
+<p>main-class</p>
+</td>
+<td headers="h3" width="435">
+<p>主小程序类的名称。</p>
+</td>
+<td headers="h4" width="63">
+<p>1.0</p>
+</td>
+<td headers="h5" width="62">
+<p>Yes</p>
+</td>
+</tr>
+<tr>
+<td headers="h1">
+<p><br/></p>
+</td>
+<td headers="h2" width="95">
+<p>documentbase</p>
+</td>
+<td headers="h3" width="435">
+<p>小程序的文档基址，以 URL 表示。</p>
+</td>
+<td headers="h4" width="63">
+<p>1.0</p>
+</td>
+<td headers="h5" width="62">
+<p><br/></p>
+</td>
+</tr>
+<tr>
+<td headers="h1">
+<p><br/></p>
+</td>
+<td headers="h2" width="95">
+<p>name</p>
+</td>
+<td headers="h3" width="435">
+<p>小程序的名称。</p>
+</td>
+<td headers="h4" width="63">
+<p>1.0</p>
+</td>
+<td headers="h5" width="62">
+<p>Yes</p>
+</td>
+</tr>
+<tr>
+<td headers="h1">
+<p><br/></p>
+</td>
+<td headers="h2" width="95">
+<p>width</p>
+</td>
+<td headers="h3" width="435">
+<p>应用程序的宽度（以像素为单位）。</p>
+</td>
+<td headers="h4" width="63">
+<p>1.0</p>
+</td>
+<td headers="h5" width="62">
+<p>Yes</p>
+</td>
+</tr>
+<tr>
+<td headers="h1">
+<p><br/></p>
+</td>
+<td headers="h2" width="95">
+<p>height</p>
+</td>
+<td headers="h3" width="435">
+<p>应用程序的像素高度。</p>
+</td>
+<td headers="h4" width="63">
+<p>1.0</p>
+</td>
+<td headers="h5" width="62">
+<p>Yes</p>
+</td>
+</tr>
+<tr>
+<td headers="h1">
+<p>         param <sup><a href="#appletdesc">parent</a></sup></p>
+</td>
+<td headers="h2" width="95">
+<p><br/></p>
+</td>
+<td headers="h3" width="435">
+<p>一组可传递给小应用程序的参数。</p>
+</td>
+<td headers="h4" width="63">
+<p>1.0</p>
+</td>
+<td headers="h5" width="62">
+<p><br/></p>
+</td>
+</tr>
+<tr>
+<td headers="h1">
+<p><br/></p>
+</td>
+<td headers="h2" width="95">
+<p>name</p>
+</td>
+<td headers="h3" width="435">
+<p>此参数的名称。</p>
+</td>
+<td headers="h4" width="63">
+<p>1.0</p>
+</td>
+<td headers="h5" width="62">
+<p>Yes</p>
+</td>
+</tr>
+<tr>
+<td headers="h1">
+<p><br/></p>
+</td>
+<td headers="h2" width="95">
+<p>value</p>
+</td>
+<td headers="h3" width="435">
+<p>此参数的值。</p>
+</td>
+<td headers="h4" width="63">
+<p>1.0</p>
+</td>
+<td headers="h5" width="62">
+<p>Yes</p>
+</td>
+</tr>
+<tr>
+<td headers="h1">
+<p>    component-desc <sup><a href="#jnlp">parent</a></sup></p>
+</td>
+<td headers="h2" width="95">
+<p><br/></p>
+</td>
+<td headers="h3" width="435">
+<p>表示这是组件扩展的 JNLP 文件。</p>
+</td>
+<td headers="h4" width="63">
+<p>1.0</p>
+</td>
+<td headers="h5" width="62">
+<p><br/></p>
+</td>
+</tr>
+<tr>
+<td headers="h1">
+<p>    installer-desc <sup><a href="#jnlp">parent</a></sup></p>
+</td>
+<td headers="h2" width="95">
+<p><br/></p>
+</td>
+<td headers="h3" width="435">
+<p>表示这是已安装扩展的 JNLP 文件。</p>
+</td>
+<td headers="h4" width="63">
+<p>1.0</p>
+</td>
+<td headers="h5" width="62">
+<p><br/></p>
+</td>
+</tr>
+<tr>
+<td headers="h1">
+<p><br/></p>
+</td>
+<td headers="h2" width="95">
+<p>main-class</p>
+</td>
+<td headers="h3" width="435">
+<p>包含安装程序的 <code>public static void main(String[])</code> 方法的类的名称。</p>
+</td>
+<td headers="h4" width="63">
+<p>1.0</p>
+</td>
+<td headers="h5" width="62">
+<p>Yes</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h2>编码 JNLP 文件</h2>
+<p>Java Web Start 软件支持使用 Java 平台所支持的任何字符编码来编码 JNLP 文件。有关 Java 平台中字符编码的更多信息，请参阅<a class="APILink" href="https://docs.oracle.com/javase/8/docs/technotes/guides/intl/encoding.doc.html" target="_blank">支持的编码指南</a>。要编码 JNLP 文件，请在该文件的 XML 声明中指定一种编码。例如，以下这行代码表示 JNLP 文件采用 UTF-16 编码。</p>
+<div class="codeblock"><pre>&lt;?xml version="1.0" encoding="utf-16"?&gt;
+</pre></div>
+<div class="note"><hr/><strong>注意：</strong> XML 声明本身必须使用 UTF-8 编码。</div>
+
+
+        </div>
+        <div class="NavBit">
+            <a href="jnlp.html" target="_top">« Previous</a>
+            •
+            <a href="../TOC.html" target="_top">Trail</a>
+            •
+            <a href="bestPractices.html" target="_top">Next »</a>
+        </div>
+    </div>
+    
+<hr class="clearfloat"/>
+
+<div id="Footer">
+
+<p class="footertext"><a href="https://www.oracle.com/corporate/">关于 Oracle</a> | 
+<a href="https://www.oracle.com/corporate/contact/">联系我们</a> |
+<a href="https://www.oracle.com/legal/">法律声明</a> | 
+<a href="https://www.oracle.com/legal/terms.html">使用条款</a> |
+<a href="https://www.oracle.com/legal/privacy/">您的隐私权</a></p>
+
+<p class="footertext"><a href="http://www.oracle.com/pls/topic/lookup?ctx=cpyr&amp;id=en-US">
+版权所有 © 1995, 2022  Oracle 及其附属公司。保留所有权利。</a></p>
+       
+</div>    
+    <div class="PrintHeaders"><b>上一页：</b> Java 网络启动协议
+        <br/><b>下一页：</b> 部署最佳实践</div>
+
+ 
+</body></html>

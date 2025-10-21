@@ -1,0 +1,720 @@
+<!--?xml version="1.0" encoding="utf-8"?--><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en-US" xmlns="http://www.w3.org/1999/xhtml"><head>
+        <title>使用顶层容器（Java™ 教程 &gt; 使用 Swing 创建 GUI &gt; 使用 Swing 组件）</title>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+     <meta content="This Swing Java Tutorial describes developing graphical user interfaces (GUIs) for applications and applets using Swing components" name="description"/>
+     <meta content="java programming, learn java, java sample code, java swing, java ui, java user interface, swing components, swing events, swing layout, jfc, look and feel" name="keywords"/>
+        
+<style type="text/css">
+    body {
+        margin-left:10px;
+        margin-right:10px;
+        line-height: 1.5;
+        FONT-FAMILY: Arial, Helvetica, sans-serif; 
+        font-size: 0.8em;
+    }
+    
+    a:link{text-decoration:none; color:#09569d;}
+    a:visited{text-decoration:none; color: #3a87cf;}
+    a:hover{text-decoration:underline; }
+        
+    code{
+        font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .header-container {
+        background-color: #fff;
+        border-bottom: 1px solid #C1CFDA;
+        -webkit-box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+        box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+    }
+    
+    .bookwrapper {
+        width: auto;
+        margin: auto;
+    }
+    
+    .clearfix {
+    }
+    
+    .clearfloat {
+        clear: both;
+        overflow: auto;
+        height: 0px;
+        font-size: 1px;
+        line-height: 0px;
+    }
+    
+    #brandProdName {
+        width: auto;
+        height: auto;
+    }
+    
+    #logocover {
+        display: block;
+        background: transparent url(../../images/oracle-java-logo.png) 0px 0px no-repeat;
+        height: 50px;
+        width: 229px;
+        float: left;
+    }
+    
+    #productName {
+        font-size: 16px;
+        position: relative;
+        top: 19px;
+        padding-left: 3px;
+        color: #457798;
+        white-space: nowrap;
+        width: 340px;
+    }
+
+
+    .FigureCaption   { 
+        font-family: sans-serif; 
+        text-align: center;
+    }
+    
+    #TopBar_bl {        
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_br {
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_tl {
+        margin-left: -110px;
+        margin-right: -100px;       
+		align: left;
+        height: 60px;
+    }
+    #TopBar_tr {
+        width: 100%;
+        height: 60px;
+    }
+    
+    #TopBar {
+        min-width:700px;
+        padding:25px 100px 10px;
+        margin-bottom:25px;
+        clear:both;
+        
+        border-bottom:1px solid #d2dde5;
+        border-radius: 3px;
+    
+        background:#efefef; /* Old browsers */
+        /* IE9 SVG, needs conditional override of 'filter' to 'none' */
+        background: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiA/Pgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgdmlld0JveD0iMCAwIDEgMSIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJncmFkLXVjZ2ctZ2VuZXJhdGVkIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjAlIiB5MT0iMCUiIHgyPSIwJSIgeTI9IjEwMCUiPgogICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIgc3RvcC1vcGFjaXR5PSIxIi8+CiAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNlMmVmZjkiIHN0b3Atb3BhY2l0eT0iMSIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0idXJsKCNncmFkLXVjZ2ctZ2VuZXJhdGVkKSIgLz4KPC9zdmc+);
+        background: -moz-linear-gradient(top,  #ffffff 0%, #e2eff9 100%); /* FF3.6+ */
+        background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#ffffff), color-stop(100%,#e2eff9)); /* Chrome,Safari4+ */
+        background: -webkit-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Chrome10+,Safari5.1+ */
+        background: -o-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Opera 11.10+ */
+        background: -ms-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* IE10+ */
+        background: linear-gradient(to bottom,  #ffffff 0%,#e2eff9 100%); /* W3C */
+        filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ffffff', endColorstr='#e2eff9',GradientType=0 ); /* IE6-8 */
+        
+    }
+    
+    #TopBar_left {
+        line-height: 14px;
+        position: absolute;
+        padding-top: 30px;
+        padding-right: 30px;
+        padding-left: 30px;
+        text-align: left;
+        font: 13px/20px Arial, Helvetica, sans-serif;
+        font-weight: bold;
+        font-size: 20px;
+        color: #333;
+    }
+    
+    #TopBar_right {
+        line-height: 12px;
+        float: right;
+        padding-top: 10px;
+        padding-right: 30px;
+        text-align: left;
+    }
+    
+
+    @media print {
+        #BreadCrumbs, #Download {
+            display: none;
+        }
+    }
+    
+     
+    @media print {
+        #TopBar_right {
+            display: none;
+        }
+    }
+    #TopBar_right a {
+        font-size: 10px;
+        margin: 3px;
+        padding: 0;
+    }
+ 
+    #BreadCrumbs {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+        float: right;
+    }
+    
+    #BreadCrumbs a {
+        color:#09569d;
+    }
+    
+    #BreadCrumbs a:visited, #BreadCrumbs a:link {
+        text-decoration: none;
+    }
+    
+    #BreadCrumbs a:hover, #BreadCrumbs a:active {
+        text-decoration: underline;
+    }
+    
+    #PageTitle {
+        margin: 0 5px 0.5em 0;
+        color: #F90000;
+    }
+    
+    #PageContent{
+        margin: 0 5px 0 20px;
+    }
+    
+    .LeftBar_shown {
+        width: 13em;
+        float: left;
+    }
+    
+    @media print {
+        .LeftBar_shown {
+            display: none;
+        }
+    }
+    
+    .LeftBar_hidden {
+        display: none;
+    }
+    
+    #Footer {
+        padding-top: 10px;
+        padding-left: 10px;
+        margin-right: 10px;       
+    }
+    
+    .footertext {
+        font-size: 10px;
+        font-family: sans-serif; 
+        margin-top: 1px;
+    }
+
+    .NavBit  {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+    }
+    
+    @media print {
+        .NavBit {
+            display: none;
+        }
+    }
+    
+    #TagNotes {
+        text-align: right;        
+    }
+    
+    @media print {
+        #TagNotes a:visited, #TagNotes a:link {
+            color: #35556B;
+            text-decoration: none;
+        }
+    }
+    
+    #Contents a, .NavBit a, #TagNotes a {
+        color:#09569d;
+    }
+    
+    #TagNotes a:visited, #TagNotes a:link,
+    #Contents a:visited, #Contents a:link,
+    .NavBit a:visited, .NavBit a:link {
+        text-decoration: none;
+    }
+    
+    #TagNotes a:hover, #TagNotes a:active,   
+    #Contents a:hover, #Contents a:active,   
+    .NavBit a:hover, .NavBit a:active {  
+        text-decoration: underline;
+    }
+    
+    #Contents {
+        float: left;
+        font-family: sans-serif; 
+    }
+    @media print {
+        #Contents {
+            display: none;
+        }
+    }
+    @media screen {
+        div.PrintHeaders {
+            display: none;
+        }
+    }
+    .linkLESSON, .nolinkLESSON {
+        margin-left: 0.5em;
+        text-indent: -0.5em;
+    }
+    .linkAHEAD, .nolinkAHEAD, .linkQUESTIONS, .nolinkQUESTIONS   {
+        margin-left: 1.5em; 
+        text-indent: -0.5em
+    }
+    .linkBHEAD, .nolinkBHEAD   {
+        margin-left: 2.5em;
+        text-indent: -0.5em
+    }
+    .linkCHEAD, .nolinkCHEAD   {
+        margin-left: 3.5em;
+        text-indent: -0.5em
+    }
+    .nolinkLESSON, .nolinkAHEAD, .nolinkBHEAD, .nolinkCHEAD,
+    .nolinkQUESTIONS {
+        font-weight: bold;
+        color: #333;
+		
+		
+    }
+    .MainFlow_indented {
+        margin-right: 10px;
+        margin-left: 15em;
+        margin-bottom: 2em;
+
+    }
+    .MainFlow_wide {
+	
+        margin-right: 10px;
+        margin-left: 10px;
+        margin-bottom: 2em;
+
+    }
+    @media print {
+        .MainFlow_indented, .MainFlow_wide {
+            padding-top: 0;
+            margin-top: 10px;
+            margin-right: 10px;
+            margin-left: 0;
+        }
+    }
+    h1, h2, h3, h4, h5 {
+        color: #333;
+        
+    }
+
+    h1 {
+        font-weight: bold;
+        font-size: 20px;
+    }
+
+    h2 {
+        font-weight: bold;
+        font-size: 17px;
+    }
+
+    h3 {
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    h4 {
+        font-size: 15px;
+    }
+
+    h5 {
+        font-size: 12px;
+    }
+
+
+    #ToggleLeft {
+        display: none;
+    }
+    
+    .note {
+        margin: 0 30px 0px 30px;
+    }
+    
+    .codeblock {
+        margin: 0 30px 0px 30px;
+		font-size:12px;
+		font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .tocli {
+        list-style-type:none;
+    }
+
+    .betadraft {
+        color: red;
+    }
+
+</style>
+<script type="text/javascript">
+/* <![CDATA[ */
+    function leftBar() {
+        var nameq = 'tutorial_showLeftBar='
+        var cookies = document.cookie.split(';');
+        for (var i = 0; i < cookies.length; i++) {
+            var cookieString = cookies[i];
+            while (cookieString.charAt(0) == ' ') {
+                cookieString = cookieString.substring(1, cookieString.length);
+            }
+            if (cookieString.indexOf(nameq) == 0) {
+                cookieValue =  cookieString.substring(nameq.length,
+                        cookieString.length);
+                return cookieValue == 'yes';
+            }
+        }
+        return true;
+    }
+
+    function showLeft(b) {
+        var contents = document.getElementById("LeftBar");
+        var main = document.getElementById("MainFlow");
+        var toggle = document.getElementById("ToggleLeft");
+        if (b) {
+            contents.className = "LeftBar_shown";
+            main.className = "MainFlow_indented";
+            toggle.innerHTML = "Hide TOC";
+            document.cookie = 'tutorial_showLeftBar=yes; path=/';
+        } else {
+            contents.className = "LeftBar_hidden";
+            main.className = "MainFlow_wide";
+            toggle.innerHTML = "Show the TOC";
+            document.cookie = 'tutorial_showLeftBar=no; path=/';
+        }
+    }
+
+    function toggleLeft() {
+        showLeft(document.getElementById("LeftBar").className ==
+                "LeftBar_hidden");
+        document.getElementById("ToggleLeft").blur();
+    }
+
+    function load() {
+        showLeft(leftBar());
+        document.getElementById("ToggleLeft").style.display="inline";
+    }
+
+    function showCode(displayCodePage, codePath) {
+        var codePathEls = codePath.split("/");
+        var currDocPathEls = location.href.split("/");
+        //alert ("codePathEls = " + codePathEls + "\n" + "currDocPathEls = " + currDocPathEls);
+        currDocPathEls.pop(); // remove file name at the end
+        while (codePathEls.length > 0) {
+            if (codePathEls[0] == "..") {
+                codePathEls.shift();
+                currDocPathEls.pop();
+            } else {
+                break;
+            }
+        }
+        var fullCodePath = currDocPathEls.join("/") + "/" + codePathEls.join("/");
+        //alert ("fullCodePath = " + fullCodePath );
+        if (codePath.indexOf(".java") != -1 || codePath.indexOf(".jnlp") != -1) {
+            window.location.href = displayCodePage + "?code=" + encodeURI(fullCodePath);
+        } else {
+            window.location.href = fullCodePath;
+        }
+    }
+/* ]]> */    
+</script>
+
+
+    </head>
+<body onload="load()">
+    <noscript>
+        A browser with JavaScript enabled is required for this page to operate properly.
+    </noscript>
+        <!-- header -->
+    <div class="header-container">
+        <div class="bookwrapper clearfix">       
+            <div id="brandProdName">
+                <div id="logocover"></div>
+                <div id="productName">Documentation</div>
+            </div> 
+            <br class="clearfloat"/>
+        </div>
+    </div>
+    
+    <div id="TopBar">
+        <div id="TopBar_tr">
+            <div id="TopBar_tl">
+                <div id="TopBar_br"> <div id="TopBar_bl"> 
+                    <div id="TopBar_left">Java™ 教程</div>
+                        <div id="TopBar_right"><!--
+                            <a href="URL" target="_blank">外部链接</a><br/>
+                            -->
+<script type="text/javascript">function search() { var sform = document.getElementById("searchForm"); var srchelem = document.getElementById("searchField"); var srchelemreal = document.getElementById("keywordreal"); var srchval = srchelem.value; if (srchval.length == 0) { return false; } srchelemreal.value = srchval; sform.action = "http://docs.oracle.com/apps/search/search.jsp"; sform.method = "get"; sform.target = "_blank"; sform.submit(); }</script><form id="searchForm" onsubmit="return search()"><input name="category" type="hidden" value="java"/><input name="product" type="hidden" value="e25407-01"/><input id="keywordreal" name="q" type="hidden" value=""/><label for="searchField"><input id="searchField" onclick="this.value='';" size="30" type="text"/></label><input type="submit" value="搜索"/></form>
+<a href="javascript:toggleLeft()" id="ToggleLeft">隐藏目录</a></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="LeftBar_shown" id="LeftBar">
+        <div id="Contents">
+            <div class="linkLESSON"><a href="index.html">使用 Swing 组件</a></div>
+<div class="nolinkAHEAD">使用顶层容器</div>
+<div class="linkAHEAD"><a href="jcomponent.html">JComponent 类</a></div>
+<div class="linkAHEAD"><a href="text.html">使用文本组件</a></div>
+<div class="linkBHEAD"><a href="generaltext.html">文本组件功能</a></div>
+<div class="linkBHEAD"><a href="textapi.html">文本组件 API</a></div>
+<div class="linkAHEAD"><a href="componentlist.html">如何使用各种组件</a></div>
+<div class="linkBHEAD"><a href="applet.html">如何创建小程序</a></div>
+<div class="linkBHEAD"><a href="button.html">如何使用按钮、复选框和单选按钮</a></div>
+<div class="linkBHEAD"><a href="buttongroup.html">如何使用 ButtonGroup 组件</a></div>
+<div class="linkBHEAD"><a href="colorchooser.html">如何使用颜色选择器</a></div>
+<div class="linkBHEAD"><a href="combobox.html">如何使用组合框</a></div>
+<div class="linkBHEAD"><a href="dialog.html">如何创建对话框</a></div>
+<div class="linkBHEAD"><a href="editorpane.html">如何使用编辑窗格和文本窗格</a></div>
+<div class="linkBHEAD"><a href="filechooser.html">如何使用文件选择器</a></div>
+<div class="linkBHEAD"><a href="formattedtextfield.html">如何使用格式化文本字段</a></div>
+<div class="linkBHEAD"><a href="frame.html">如何创建框架（主窗口）</a></div>
+<div class="linkBHEAD"><a href="internalframe.html">如何使用内部框架</a></div>
+<div class="linkBHEAD"><a href="label.html">标签的使用方法</a></div>
+<div class="linkBHEAD"><a href="layeredpane.html">如何使用分层面板</a></div>
+<div class="linkBHEAD"><a href="list.html">如何使用列表</a></div>
+<div class="linkBHEAD"><a href="menu.html">如何使用菜单</a></div>
+<div class="linkBHEAD"><a href="panel.html">如何使用面板</a></div>
+<div class="linkBHEAD"><a href="passwordfield.html">如何使用密码字段</a></div>
+<div class="linkBHEAD"><a href="progress.html">如何使用进度条</a></div>
+<div class="linkBHEAD"><a href="rootpane.html">如何使用根面板</a></div>
+<div class="linkBHEAD"><a href="scrollpane.html">如何使用滚动窗格</a></div>
+<div class="linkBHEAD"><a href="separator.html">如何使用分隔符</a></div>
+<div class="linkBHEAD"><a href="slider.html">如何使用滑块</a></div>
+<div class="linkBHEAD"><a href="spinner.html">如何使用下拉框</a></div>
+<div class="linkBHEAD"><a href="splitpane.html">如何使用分隔面板</a></div>
+<div class="linkBHEAD"><a href="tabbedpane.html">如何使用选项卡面板</a></div>
+<div class="linkBHEAD"><a href="table.html">如何使用表格</a></div>
+<div class="linkBHEAD"><a href="textarea.html">如何使用文本区域</a></div>
+<div class="linkBHEAD"><a href="textfield.html">如何使用文本字段</a></div>
+<div class="linkBHEAD"><a href="toolbar.html">如何使用工具栏</a></div>
+<div class="linkBHEAD"><a href="tooltip.html">如何使用工具提示</a></div>
+<div class="linkBHEAD"><a href="tree.html">如何使用树结构</a></div>
+<div class="linkAHEAD"><a href="html.html">如何在 Swing 组件中使用 HTML</a></div>
+<div class="linkAHEAD"><a href="model.html">如何使用模型</a></div>
+<div class="linkAHEAD"><a href="icon.html">如何使用图标</a></div>
+<div class="linkAHEAD"><a href="border.html">如何使用边框</a></div>
+<div class="linkAHEAD"><a href="problems.html">解决常见组件问题</a></div>
+</div>
+    </div>
+    <div class="MainFlow_indented" id="MainFlow">
+    <div class="PrintHeaders"><b>路径：</b> 使用 Swing 创建 GUI  
+        <br/><b>课程：</b> 使用 Swing 组件</div>
+            <div id="BreadCrumbs"><a href="../../index.html" target="_top">首页</a>
+                &gt;
+                <a href="../index.html" target="_top">使用 Swing 创建 GUI</a>
+                &gt;
+                <a href="index.html" target="_top">使用 Swing 组件</a></div>
+            <div class="NavBit">
+                <a href="index.html" target="_top">« Previous</a> • <a href="../TOC.html" target="_top">Trail</a> • <a href="jcomponent.html" target="_top">Next »</a>
+            </div>
+            <div class="Banner"><p style="background-color: rgb(247, 248, 249); border-width: 1px; padding: 10px; font-style: italic; border-style: solid; border-color: rgb(64, 74, 91);">Java 教程是为 JDK 8 编写的。本页面中描述的示例和实践未利用后续版本引入的改进，可能使用了现已不可用的技术。<br/>有关 Java SE 9 及后续版本中更新的语言特性的摘要，请参见<a href="https://docs.oracle.com/pls/topic/lookup?ctx=en/java/javase&amp;id=java_language_changes">Java 语言变更</a>。<br/>有关所有 JDK 版本的新功能、改进以及已移除或已弃用选项的信息，请参见<a href="https://www.oracle.com/technetwork/java/javase/jdk-relnotes-index-2162236.html">JDK 版本说明</a>。</p></div>
+            <div id="PageTitle"><h1>使用顶级容器</h1></div>
+            <div id="PageContent">
+
+<p>正如我们之前提到的，Swing 提供了三个通常很有用的顶层容器类：<a href="frame.html"><code>JFrame</code></a>、<a href="dialog.html"><code>JDialog</code></a> 和 <a href="applet.html"><code>JApplet</code></a>。使用这些类时，请记住以下几点：</p>
+<ul>
+<li>要显示在屏幕上，每个GUI组件都必须属于一个<em>包含层次结构</em>. 包含层次结构是一个以顶级容器为根节点的组件树。稍后我们会向你展示一个。</li>
+<li>每个 GUI 组件只能被包含一次。如果一个组件已经位于某个容器中，而你尝试将其添加到另一个容器中，该组件将从第一个容器中移除，然后添加到第二个容器中。</li>
+<li>每个顶层容器都有一个内容窗格，通常来说，该内容窗格包含（直接或间接地）该顶层容器 GUI 中的可见组件。</li>
+<li>您可以选择向顶层容器添加菜单栏。按照惯例，菜单栏位于顶层容器内但位于内容窗格之外。某些外观样式（例如 Mac OS 外观样式）允许您将菜单栏放置在更符合该外观样式的其他位置，例如屏幕顶部。</li>
+</ul>
+<p><a id="windownote" name="windownote"></a></p>
+<div class="note"><hr/><strong>注意：</strong> 尽管 <a href="internalframe.html"><code>JInternalFrame</code></a> 模拟了 <code>JFrame</code>，但内部窗格实际上并不是顶级容器。
+<hr/></div>
+<p>下图是一个应用程序创建的窗口。该窗口包含一个绿色的菜单栏（没有菜单），以及窗口内容窗格中的一个大的空白黄色标签。</p>
+<table summary="">
+<tbody><tr>
+<td>
+<center><img align="bottom" alt="A simple application with a frame that contains a menu bar and a content pane." height="234" src="../../figures/uiswing/components/TopLevelDemoMetal.png" width="208"/></center></td>
+<td>
+<center><img align="bottom" alt="A diagram of the frame's major parts" height="164" src="../../figures/uiswing/components/ConceptualPane.gif" width="264"/></center></td>
+</tr>
+</tbody></table>
+<p>您可以在 
+<a class="SourceLink" href="../examples/components/TopLevelDemoProject/src/components/TopLevelDemo.java" onclick="showCode('../../displayCode.html', '../examples/components/TopLevelDemoProject/src/components/TopLevelDemo.java'); return false;" target="_blank"><code>TopLevelDemo.java</code></a> 找到此示例的完整源代码。尽管该示例在独立应用程序中使用了 <code>JFrame</code>，但同样的概念也适用于 <code>JApplet</code> 和 <code>JDialog</code>。</p>
+<p>这是本例GUI的包含层次结构：</p>
+<center><img align="bottom" alt="Containment hierarchy for the TopLeveDemo example's GUI." height="143" src="../../figures/uiswing/components/3jframe.gif" width="189"/></center><p>正如省略号所暗示的，我们在这个图中省略了一些细节。稍后我们会揭示这些缺失的细节。本节讨论的主题如下：</p>
+<ul>
+<li><a href="#general">顶级容器和包含层次结构</a></li>
+<li><a href="#contentpane">向内容窗格添加组件</a></li>
+<li><a href="#menubar">添加菜单栏</a></li>
+<li><a href="#rootpane">根面板（又称缺失的细节）</a></li>
+</ul>
+<p><a id="general" name="general"></a></p>
+<h2><a id="general__1" name="general__1">顶级容器和包含层次结构</a></h2>
+<p>每个使用 Swing 组件的程序至少有一个顶层容器。这个顶层容器是包含层次结构的根——该层次结构包含出现在顶层容器内的所有 Swing 组件。</p>
+<p>通常情况下，具有基于 Swing 的 GUI 的独立应用程序至少包含一个以 <code>JFrame</code> 为根的容器层次结构。例如，如果一个应用程序有一个主窗口和两个对话框，那么该应用程序就有三个容器层次结构，因此有三个顶层容器。其中一个容器层次结构以 <code>JFrame</code> 为根，另外两个各以 <code>JDialog</code> 对象为根。</p>
+<p>一个基于 Swing 的小程序至少包含一个容器层次结构，其中恰好有一个以 <code>JApplet</code> 对象为根。例如，一个弹出对话框的小程序具有两个容器层次结构。浏览器窗口中的组件位于以 <code>JApplet</code> 对象为根的容器层次结构中。对话框则具有以 <code>JDialog</code> 对象为根的容器层次结构。</p>
+<h2><a id="contentpane" name="contentpane">向内容窗格添加组件</a></h2>
+<p>前面示例使用的代码用于获取框架的内容面板并将黄色标签添加到其中：</p>
+<div class="codeblock"><pre>frame.getContentPane().add(yellowLabel, BorderLayout.CENTER);
+</pre></div>
+<p>如代码所示，您通过调用 <code>getContentPane</code> 方法来获取顶层容器的内容窗格。默认的内容窗格是一个简单的中间容器，它继承自 <code>JComponent</code>，并使用 <code>BorderLayout</code> 作为其布局管理器。</p>
+<p>自定义内容窗格非常简单——例如设置布局管理器或添加边框。然而，这里有一个小小的陷阱。<code>getContentPane</code> 方法返回的是 <code>Container</code> 对象，而不是 <code>JComponent</code> 对象。这意味着如果你想利用内容窗格的 <code>JComponent</code> 功能，就需要对返回值进行类型转换，或者创建自己的组件作为内容窗格。我们的示例通常采用第二种方法，因为这样更简洁。另一种我们有时采用的方法是直接将一个自定义组件添加到内容窗格中，并完全覆盖内容窗格。</p>
+<p><!-- 已按 shannon 3/15/07 删除
+如果你创建自己的内容面板，
+请确保它是不透明的。
+一个不透明的<code>JPanel</code>对象
+是不错的内容面板选择。 -->
+请注意，<code>JPanel</code>的默认布局管理器是<code>FlowLayout</code>；你可能需要更改它。</p>
+<p>要使一个组件成为内容面板，请使用顶层容器的 <code>setContentPane</code> 方法。例如：</p>
+<div class="codeblock"><pre>//Create a panel and add components to it.
+JPanel contentPane = new JPanel(new BorderLayout());
+contentPane.setBorder(<em>someBorder</em>);
+contentPane.add(<em>someComponent</em>, BorderLayout.CENTER);
+contentPane.add(<em>anotherComponent</em>, BorderLayout.PAGE_END);
+
+<!-- two lines deleted per shannon 
+//Make it the content pane.
+contentPane.setOpaque(true); -->
+<em>topLevelContainer</em>.setContentPane(contentPane);
+</pre></div>
+<div class="note"><hr/><strong>Note:</strong> <p>为了方便起见，<code>add</code> 方法及其变体 <code>remove</code> 和 <code>setLayout</code> 已被重写，以便在必要时转发到 <code>contentPane</code>。这意味着您可以编写</p>
+<div class="codeblock"><pre>frame.add(child);
+</pre></div>
+<p>并且子组件将被添加到 <code>contentPane</code> 中。<br/>
+<br/>
+请注意，只有这三个方法会这样做。这意味着 <code>getLayout()</code> 不会返回通过 <code>setLayout()</code> 设置的布局。</p>
+<hr/></div>
+<h2><a id="menubar" name="menubar">添加菜单栏</a></h2>
+<p>理论上，所有顶层容器都可以容纳菜单栏。但在实际应用中，菜单栏通常只出现在框架和小程序中。要向顶层容器添加菜单栏，请创建一个 <code>JMenuBar</code> 对象，用菜单填充它，然后调用 <code>setJMenuBar</code>。<code>TopLevelDemo</code> 使用以下代码将其框架添加菜单栏：</p>
+<div class="codeblock"><pre>frame.setJMenuBar(greenMenuBar);
+</pre></div>
+<p>有关实现菜单和菜单栏的更多信息，请参阅<a href="menu.html">如何使用菜单</a>。</p>
+<h2><a id="rootpane" name="rootpane">根面板</a></h2>
+<p>每个顶层容器都依赖一个称为 <em>根面板</em> 的私有中间容器。根面板管理内容面板和菜单栏，以及几个其他容器。通常情况下，您无需了解根面板即可使用 Swing 组件。然而，如果您需要拦截鼠标点击或在多个组件上进行绘制，则应熟悉根面板。</p>
+<p>以下是根面板为框架（以及每个其他顶级容器）提供的组件列表：</p>
+<center><img align="bottom" alt="A root pane manages four other panes: a layered pane, a menu bar, a content pane, and a glass pane." height="166" src="../../figures/uiswing/../ui/ui-rootPane.gif" width="367"/></center><p>我们已经向您介绍了内容窗格和可选的菜单栏。根窗格添加的另外两个组件是分层窗格和玻璃窗格。分层窗格包含菜单栏和内容窗格，并支持其他组件的 Z 顺序排列。玻璃窗格通常用于拦截顶层容器上方发生的输入事件，也可用于覆盖多个组件进行绘制。</p>
+<p>有关详细信息，请参阅<a href="rootpane.html">如何使用根面板</a>。</p>
+<p><!-- removed temporarily to insert Shannon's copy
+
+
+
+
+
+
+
+     Don't use non-opaque containers such as
+     <code>JScrollPane</code>, <code>JSplitPane</code>, 
+     and <code>JTabbedPane</code>
+     as content panes.
+     A non-opaque content pane results in messy repaints.
+     Although you can make any Swing component opaque 
+     by invoking <code>setOpaque(true)</code> on it,
+     some components don't look right 
+     when they're completely opaque.
+     For example, tabbed panes generally
+     let part of the 
+     underlying container show through,
+     so that the tabs look non-rectangular.
+     An opaque tabbed pane just tends to look bad.
+     <p>
+     In most look and feels, <code>JPanel</code>s are opaque
+     by default.
+     However, <code>JPanel</code>s in the GTK+ look and feel
+     are not initially opaque.
+     To be safe, we invoke <code>setOpaque</code> 
+     on all <code>JPanel</code>s used as content panes.
+     <hr /></div>
+
+<a name="menubar">
+<h2>Adding a Menu Bar</h2>
+</a>
+
+
+All top-level containers can, in theory, have a menu bar.
+In practice, however, menu bars usually appear only in frames
+and perhaps in applets.
+To add a menu bar to a top-level container,
+you create a <code>JMenuBar</code> object,
+populate it with menus,
+and then call <code>setJMenuBar</code>.
+The <code>TopLevelDemo</code> adds a menu bar
+to its frame with this code:
+<div class="codeblock"><pre>
+frame.setJMenuBar(greenMenuBar);
+</pre></div>
+For more information about implementing menus
+and menu bars, see 
+<a href="menu.html">How to Use Menus</a>.
+
+
+<a name="rootpane">
+<h2>The Root Pane</h2>
+</a>
+
+Each top-level container relies on a reclusive intermediate container
+called the <em>root pane</em>.
+The root pane manages the content pane and the menu bar,
+along with a couple of other containers.
+You generally don't need to know about root panes
+to use Swing components.
+However, if you ever need to intercept mouse clicks
+or paint over multiple components,
+you should get acquainted with root panes.
+
+<p>
+
+Here's a glimpse at the components that a root pane provides
+to a frame (and to every other top-level container):
+
+<center><img src="../../figures/uiswing/../ui/ui-rootPane.gif" width="367" height="166" align="bottom" alt="A root pane manages four other panes: a layered pane, a menu bar, a content pane, and a glass pane." /></center>We've already told you about the content pane and the optional menu bar.
+The two other components that a root pane adds 
+are a layered pane and a glass pane.
+The layered pane directly contains the menu bar and content pane,
+and enables Z-ordering of other components you might add.
+The glass pane is often used to intercept input events
+occuring over the top-level container,
+and can also be used to paint over multiple components.
+
+<p>
+
+For more information about the intricacies of root panes, see 
+<a href="rootpane.html">How to Use Root Panes</a>.
+
+<p>
+--></p>
+
+
+        </div>
+        <div class="NavBit">
+            <a href="index.html" target="_top">« Previous</a>
+            •
+            <a href="../TOC.html" target="_top">Trail</a>
+            •
+            <a href="jcomponent.html" target="_top">Next »</a>
+        </div>
+    </div>
+    
+<hr class="clearfloat"/>
+
+<div id="Footer">
+
+<p class="footertext"><a href="https://www.oracle.com/corporate/">关于 Oracle</a> | 
+<a href="https://www.oracle.com/corporate/contact/">联系我们</a> | 
+<a href="https://www.oracle.com/legal/">法律声明</a> | 
+<a href="https://www.oracle.com/legal/terms.html">使用条款</a> | 
+<a href="https://www.oracle.com/legal/privacy/">您的隐私权利</a></p>
+
+<p class="footertext"><a href="http://www.oracle.com/pls/topic/lookup?ctx=cpyr&amp;id=en-US">
+版权所有 © 1995, 2022  Oracle 及其附属公司。保留所有权利。</a></p>
+       
+</div>    
+    <div class="PrintHeaders"><b>上一页：</b>使用 Swing 组件
+        <br/><b>下一页：</b>JComponent 类</div>
+
+ 
+</body></html>

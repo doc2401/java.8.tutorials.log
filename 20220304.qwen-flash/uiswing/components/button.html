@@ -1,0 +1,1205 @@
+<!--?xml version="1.0" encoding="utf-8"?--><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en-US" xmlns="http://www.w3.org/1999/xhtml"><head>
+        <title>如何使用按钮、复选框和单选按钮（Java™ 教程 &gt; 使用 Swing 创建 GUI &gt; 使用 Swing 组件）</title>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+     <meta content="This Swing Java Tutorial describes developing graphical user interfaces (GUIs) for applications and applets using Swing components" name="description"/>
+     <meta content="java programming, learn java, java sample code, java swing, java ui, java user interface, swing components, swing events, swing layout, jfc, look and feel" name="keywords"/>
+        
+<style type="text/css">
+    body {
+        margin-left:10px;
+        margin-right:10px;
+        line-height: 1.5;
+        FONT-FAMILY: Arial, Helvetica, sans-serif; 
+        font-size: 0.8em;
+    }
+    
+    a:link{text-decoration:none; color:#09569d;}
+    a:visited{text-decoration:none; color: #3a87cf;}
+    a:hover{text-decoration:underline; }
+        
+    code{
+        font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .header-container {
+        background-color: #fff;
+        border-bottom: 1px solid #C1CFDA;
+        -webkit-box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+        box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+    }
+    
+    .bookwrapper {
+        width: auto;
+        margin: auto;
+    }
+    
+    .clearfix {
+    }
+    
+    .clearfloat {
+        clear: both;
+        overflow: auto;
+        height: 0px;
+        font-size: 1px;
+        line-height: 0px;
+    }
+    
+    #brandProdName {
+        width: auto;
+        height: auto;
+    }
+    
+    #logocover {
+        display: block;
+        background: transparent url(../../images/oracle-java-logo.png) 0px 0px no-repeat;
+        height: 50px;
+        width: 229px;
+        float: left;
+    }
+    
+    #productName {
+        font-size: 16px;
+        position: relative;
+        top: 19px;
+        padding-left: 3px;
+        color: #457798;
+        white-space: nowrap;
+        width: 340px;
+    }
+
+
+    .FigureCaption   { 
+        font-family: sans-serif; 
+        text-align: center;
+    }
+    
+    #TopBar_bl {        
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_br {
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_tl {
+        margin-left: -110px;
+        margin-right: -100px;       
+		align: left;
+        height: 60px;
+    }
+    #TopBar_tr {
+        width: 100%;
+        height: 60px;
+    }
+    
+    #TopBar {
+        min-width:700px;
+        padding:25px 100px 10px;
+        margin-bottom:25px;
+        clear:both;
+        
+        border-bottom:1px solid #d2dde5;
+        border-radius: 3px;
+    
+        background:#efefef; /* Old browsers */
+        /* IE9 SVG, needs conditional override of 'filter' to 'none' */
+        background: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiA/Pgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgdmlld0JveD0iMCAwIDEgMSIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJncmFkLXVjZ2ctZ2VuZXJhdGVkIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjAlIiB5MT0iMCUiIHgyPSIwJSIgeTI9IjEwMCUiPgogICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIgc3RvcC1vcGFjaXR5PSIxIi8+CiAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNlMmVmZjkiIHN0b3Atb3BhY2l0eT0iMSIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0idXJsKCNncmFkLXVjZ2ctZ2VuZXJhdGVkKSIgLz4KPC9zdmc+);
+        background: -moz-linear-gradient(top,  #ffffff 0%, #e2eff9 100%); /* FF3.6+ */
+        background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#ffffff), color-stop(100%,#e2eff9)); /* Chrome,Safari4+ */
+        background: -webkit-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Chrome10+,Safari5.1+ */
+        background: -o-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Opera 11.10+ */
+        background: -ms-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* IE10+ */
+        background: linear-gradient(to bottom,  #ffffff 0%,#e2eff9 100%); /* W3C */
+        filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ffffff', endColorstr='#e2eff9',GradientType=0 ); /* IE6-8 */
+        
+    }
+    
+    #TopBar_left {
+        line-height: 14px;
+        position: absolute;
+        padding-top: 30px;
+        padding-right: 30px;
+        padding-left: 30px;
+        text-align: left;
+        font: 13px/20px Arial, Helvetica, sans-serif;
+        font-weight: bold;
+        font-size: 20px;
+        color: #333;
+    }
+    
+    #TopBar_right {
+        line-height: 12px;
+        float: right;
+        padding-top: 10px;
+        padding-right: 30px;
+        text-align: left;
+    }
+    
+
+    @media print {
+        #BreadCrumbs, #Download {
+            display: none;
+        }
+    }
+    
+     
+    @media print {
+        #TopBar_right {
+            display: none;
+        }
+    }
+    #TopBar_right a {
+        font-size: 10px;
+        margin: 3px;
+        padding: 0;
+    }
+ 
+    #BreadCrumbs {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+        float: right;
+    }
+    
+    #BreadCrumbs a {
+        color:#09569d;
+    }
+    
+    #BreadCrumbs a:visited, #BreadCrumbs a:link {
+        text-decoration: none;
+    }
+    
+    #BreadCrumbs a:hover, #BreadCrumbs a:active {
+        text-decoration: underline;
+    }
+    
+    #PageTitle {
+        margin: 0 5px 0.5em 0;
+        color: #F90000;
+    }
+    
+    #PageContent{
+        margin: 0 5px 0 20px;
+    }
+    
+    .LeftBar_shown {
+        width: 13em;
+        float: left;
+    }
+    
+    @media print {
+        .LeftBar_shown {
+            display: none;
+        }
+    }
+    
+    .LeftBar_hidden {
+        display: none;
+    }
+    
+    #Footer {
+        padding-top: 10px;
+        padding-left: 10px;
+        margin-right: 10px;       
+    }
+    
+    .footertext {
+        font-size: 10px;
+        font-family: sans-serif; 
+        margin-top: 1px;
+    }
+
+    .NavBit  {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+    }
+    
+    @media print {
+        .NavBit {
+            display: none;
+        }
+    }
+    
+    #TagNotes {
+        text-align: right;        
+    }
+    
+    @media print {
+        #TagNotes a:visited, #TagNotes a:link {
+            color: #35556B;
+            text-decoration: none;
+        }
+    }
+    
+    #Contents a, .NavBit a, #TagNotes a {
+        color:#09569d;
+    }
+    
+    #TagNotes a:visited, #TagNotes a:link,
+    #Contents a:visited, #Contents a:link,
+    .NavBit a:visited, .NavBit a:link {
+        text-decoration: none;
+    }
+    
+    #TagNotes a:hover, #TagNotes a:active,   
+    #Contents a:hover, #Contents a:active,   
+    .NavBit a:hover, .NavBit a:active {  
+        text-decoration: underline;
+    }
+    
+    #Contents {
+        float: left;
+        font-family: sans-serif; 
+    }
+    @media print {
+        #Contents {
+            display: none;
+        }
+    }
+    @media screen {
+        div.PrintHeaders {
+            display: none;
+        }
+    }
+    .linkLESSON, .nolinkLESSON {
+        margin-left: 0.5em;
+        text-indent: -0.5em;
+    }
+    .linkAHEAD, .nolinkAHEAD, .linkQUESTIONS, .nolinkQUESTIONS   {
+        margin-left: 1.5em; 
+        text-indent: -0.5em
+    }
+    .linkBHEAD, .nolinkBHEAD   {
+        margin-left: 2.5em;
+        text-indent: -0.5em
+    }
+    .linkCHEAD, .nolinkCHEAD   {
+        margin-left: 3.5em;
+        text-indent: -0.5em
+    }
+    .nolinkLESSON, .nolinkAHEAD, .nolinkBHEAD, .nolinkCHEAD,
+    .nolinkQUESTIONS {
+        font-weight: bold;
+        color: #333;
+		
+		
+    }
+    .MainFlow_indented {
+        margin-right: 10px;
+        margin-left: 15em;
+        margin-bottom: 2em;
+
+    }
+    .MainFlow_wide {
+	
+        margin-right: 10px;
+        margin-left: 10px;
+        margin-bottom: 2em;
+
+    }
+    @media print {
+        .MainFlow_indented, .MainFlow_wide {
+            padding-top: 0;
+            margin-top: 10px;
+            margin-right: 10px;
+            margin-left: 0;
+        }
+    }
+    h1, h2, h3, h4, h5 {
+        color: #333;
+        
+    }
+
+    h1 {
+        font-weight: bold;
+        font-size: 20px;
+    }
+
+    h2 {
+        font-weight: bold;
+        font-size: 17px;
+    }
+
+    h3 {
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    h4 {
+        font-size: 15px;
+    }
+
+    h5 {
+        font-size: 12px;
+    }
+
+
+    #ToggleLeft {
+        display: none;
+    }
+    
+    .note {
+        margin: 0 30px 0px 30px;
+    }
+    
+    .codeblock {
+        margin: 0 30px 0px 30px;
+		font-size:12px;
+		font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .tocli {
+        list-style-type:none;
+    }
+
+    .betadraft {
+        color: red;
+    }
+
+</style>
+<script type="text/javascript">
+/* <![CDATA[ */
+    function leftBar() {
+        var nameq = 'tutorial_showLeftBar='
+        var cookies = document.cookie.split(';');
+        for (var i = 0; i < cookies.length; i++) {
+            var cookieString = cookies[i];
+            while (cookieString.charAt(0) == ' ') {
+                cookieString = cookieString.substring(1, cookieString.length);
+            }
+            if (cookieString.indexOf(nameq) == 0) {
+                cookieValue =  cookieString.substring(nameq.length,
+                        cookieString.length);
+                return cookieValue == 'yes';
+            }
+        }
+        return true;
+    }
+
+    function showLeft(b) {
+        var contents = document.getElementById("LeftBar");
+        var main = document.getElementById("MainFlow");
+        var toggle = document.getElementById("ToggleLeft");
+        if (b) {
+            contents.className = "LeftBar_shown";
+            main.className = "MainFlow_indented";
+            toggle.innerHTML = "Hide TOC";
+            document.cookie = 'tutorial_showLeftBar=yes; path=/';
+        } else {
+            contents.className = "LeftBar_hidden";
+            main.className = "MainFlow_wide";
+            toggle.innerHTML = "Show the TOC";
+            document.cookie = 'tutorial_showLeftBar=no; path=/';
+        }
+    }
+
+    function toggleLeft() {
+        showLeft(document.getElementById("LeftBar").className ==
+                "LeftBar_hidden");
+        document.getElementById("ToggleLeft").blur();
+    }
+
+    function load() {
+        showLeft(leftBar());
+        document.getElementById("ToggleLeft").style.display="inline";
+    }
+
+    function showCode(displayCodePage, codePath) {
+        var codePathEls = codePath.split("/");
+        var currDocPathEls = location.href.split("/");
+        //alert ("codePathEls = " + codePathEls + "\n" + "currDocPathEls = " + currDocPathEls);
+        currDocPathEls.pop(); // remove file name at the end
+        while (codePathEls.length > 0) {
+            if (codePathEls[0] == "..") {
+                codePathEls.shift();
+                currDocPathEls.pop();
+            } else {
+                break;
+            }
+        }
+        var fullCodePath = currDocPathEls.join("/") + "/" + codePathEls.join("/");
+        //alert ("fullCodePath = " + fullCodePath );
+        if (codePath.indexOf(".java") != -1 || codePath.indexOf(".jnlp") != -1) {
+            window.location.href = displayCodePage + "?code=" + encodeURI(fullCodePath);
+        } else {
+            window.location.href = fullCodePath;
+        }
+    }
+/* ]]> */    
+</script>
+
+
+    </head>
+<body onload="load()">
+    <noscript>
+        A browser with JavaScript enabled is required for this page to operate properly.
+    </noscript>
+        <!-- header -->
+    <div class="header-container">
+        <div class="bookwrapper clearfix">       
+            <div id="brandProdName">
+                <div id="logocover"></div>
+                <div id="productName">Documentation</div>
+            </div> 
+            <br class="clearfloat"/>
+        </div>
+    </div>
+    
+    <div id="TopBar">
+        <div id="TopBar_tr">
+            <div id="TopBar_tl">
+                <div id="TopBar_br"> <div id="TopBar_bl"> 
+                    <div id="TopBar_left">Java™ 教程</div>
+                        <div id="TopBar_right"><!--
+                            <a href="URL" target="_blank">外部链接</a><br/>
+                            -->
+<script type="text/javascript">function search() { var sform = document.getElementById("searchForm"); var srchelem = document.getElementById("searchField"); var srchelemreal = document.getElementById("keywordreal"); var srchval = srchelem.value; if (srchval.length == 0) { return false; } srchelemreal.value = srchval; sform.action = "http://docs.oracle.com/apps/search/search.jsp"; sform.method = "get"; sform.target = "_blank"; sform.submit(); }</script><form id="searchForm" onsubmit="return search()"><input name="category" type="hidden" value="java"/><input name="product" type="hidden" value="e25407-01"/><input id="keywordreal" name="q" type="hidden" value=""/><label for="searchField"><input id="searchField" onclick="this.value='';" size="30" type="text"/></label><input type="submit" value="搜索"/></form>
+<a href="javascript:toggleLeft()" id="ToggleLeft">隐藏目录</a></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="LeftBar_shown" id="LeftBar">
+        <div id="Contents">
+            <div class="linkLESSON"><a href="index.html">使用 Swing 组件</a></div>
+<div class="linkAHEAD"><a href="toplevel.html">使用顶层容器</a></div>
+<div class="linkAHEAD"><a href="jcomponent.html">JComponent 类</a></div>
+<div class="linkAHEAD"><a href="text.html">使用文本组件</a></div>
+<div class="linkBHEAD"><a href="generaltext.html">文本组件功能</a></div>
+<div class="linkBHEAD"><a href="textapi.html">文本组件 API</a></div>
+<div class="linkAHEAD"><a href="componentlist.html">如何使用各种组件</a></div>
+<div class="linkBHEAD"><a href="applet.html">如何创建小应用程序</a></div>
+<div class="nolinkBHEAD">如何使用按钮、复选框和单选按钮</div>
+<div class="linkBHEAD"><a href="buttongroup.html">如何使用 ButtonGroup 组件</a></div>
+<div class="linkBHEAD"><a href="colorchooser.html">如何使用颜色选择器</a></div>
+<div class="linkBHEAD"><a href="combobox.html">如何使用组合框</a></div>
+<div class="linkBHEAD"><a href="dialog.html">如何创建对话框</a></div>
+<div class="linkBHEAD"><a href="editorpane.html">如何使用编辑窗格和文本窗格</a></div>
+<div class="linkBHEAD"><a href="filechooser.html">如何使用文件选择器</a></div>
+<div class="linkBHEAD"><a href="formattedtextfield.html">如何使用格式化文本字段</a></div>
+<div class="linkBHEAD"><a href="frame.html">如何创建框架（主窗口）</a></div>
+<div class="linkBHEAD"><a href="internalframe.html">如何使用内部框架</a></div>
+<div class="linkBHEAD"><a href="label.html">标签的使用方法</a></div>
+<div class="linkBHEAD"><a href="layeredpane.html">如何使用分层面板</a></div>
+<div class="linkBHEAD"><a href="list.html">如何使用列表</a></div>
+<div class="linkBHEAD"><a href="menu.html">如何使用菜单</a></div>
+<div class="linkBHEAD"><a href="panel.html">如何使用面板</a></div>
+<div class="linkBHEAD"><a href="passwordfield.html">如何使用密码字段</a></div>
+<div class="linkBHEAD"><a href="progress.html">如何使用进度条</a></div>
+<div class="linkBHEAD"><a href="rootpane.html">如何使用根面板</a></div>
+<div class="linkBHEAD"><a href="scrollpane.html">如何使用滚动窗格</a></div>
+<div class="linkBHEAD"><a href="separator.html">如何使用分隔符</a></div>
+<div class="linkBHEAD"><a href="slider.html">如何使用滑块</a></div>
+<div class="linkBHEAD"><a href="spinner.html">如何使用下拉框</a></div>
+<div class="linkBHEAD"><a href="splitpane.html">如何使用分隔面板</a></div>
+<div class="linkBHEAD"><a href="tabbedpane.html">如何使用选项卡面板</a></div>
+<div class="linkBHEAD"><a href="table.html">如何使用表格</a></div>
+<div class="linkBHEAD"><a href="textarea.html">如何使用文本区域</a></div>
+<div class="linkBHEAD"><a href="textfield.html">如何使用文本字段</a></div>
+<div class="linkBHEAD"><a href="toolbar.html">如何使用工具栏</a></div>
+<div class="linkBHEAD"><a href="tooltip.html">如何使用工具提示</a></div>
+<div class="linkBHEAD"><a href="tree.html">如何使用树结构</a></div>
+<div class="linkAHEAD"><a href="html.html">如何在 Swing 组件中使用 HTML</a></div>
+<div class="linkAHEAD"><a href="model.html">如何使用模型</a></div>
+<div class="linkAHEAD"><a href="icon.html">如何使用图标</a></div>
+<div class="linkAHEAD"><a href="border.html">如何使用边框</a></div>
+<div class="linkAHEAD"><a href="problems.html">解决常见组件问题</a></div>
+</div>
+    </div>
+    <div class="MainFlow_indented" id="MainFlow">
+    <div class="PrintHeaders"><b>路径：</b> 使用 Swing 创建 GUI  
+        <br/><b>课程：</b> 使用 Swing 组件  
+        <br/><b>小节：</b> 如何使用各种组件</div>
+            <div id="BreadCrumbs"><a href="../../index.html" target="_top">首页</a>
+&gt;
+<a href="../index.html" target="_top">使用 Swing 创建 GUI</a>
+&gt;
+<a href="index.html" target="_top">使用 Swing 组件</a></div>
+            <div class="NavBit">
+                <a href="applet.html" target="_top">« Previous</a> • <a href="../TOC.html" target="_top">Trail</a> • <a href="buttongroup.html" target="_top">Next »</a>
+            </div>
+            <div class="Banner"><p style="background-color: rgb(247, 248, 249); border-width: 1px; padding: 10px; font-style: italic; border-style: solid; border-color: rgb(64, 74, 91);">Java 教程是为 JDK 8 编写的。本页面中描述的示例和实践未利用后续版本引入的改进，可能使用了已不再可用的技术。<br/>有关 Java SE 9 及后续版本中更新的语言特性的概要，请参见<a href="https://docs.oracle.com/pls/topic/lookup?ctx=en/java/javase&amp;id=java_language_changes">Java 语言变更</a>。<br/>有关所有 JDK 版本的新功能、增强功能以及已移除或已弃用选项的信息，请参见<a href="https://www.oracle.com/technetwork/java/javase/jdk-relnotes-index-2162236.html">JDK 版本说明</a>。</p></div>
+            <div id="PageTitle"><h1>如何使用按钮、复选框和单选按钮</h1></div>
+            <div id="PageContent">
+
+<p>要创建一个按钮，可以实例化从<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/AbstractButton.html" target="_blank"><code>AbstractButton</code></a>类派生的众多类中的任意一个。下表列出了你可能想要使用的 Swing 定义的 <code>AbstractButton</code> 子类：</p>
+<table border="0" cellspacing="5" summary="Swing-defined AbstractButton subclasses">
+<tbody><tr>
+<th align="left" id="h1">Class</th>
+<th align="left" id="h2">Summary</th>
+<th align="left" id="h3">在哪里描述</th>
+</tr>
+<tr valign="top">
+<td headers="h1">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JButton.html" target="_blank"><code>JButton</code></a></td>
+<td headers="h2">一个普通按钮。</td>
+<td headers="h3"><a href="#abstractbutton">如何使用通用按钮 API</a> and <a href="#jbutton">如何使用 JButton 功能</a></td>
+</tr>
+<tr valign="top">
+<td headers="h1">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JCheckBox.html" target="_blank"><code>JCheckBox</code></a></td>
+<td headers="h2">一个复选框按钮。</td>
+<td headers="h3"><a href="#checkbox">如何使用复选框</a></td>
+</tr>
+<tr valign="top">
+<td headers="h1">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JRadioButton.html" target="_blank"><code>JRadioButton</code></a></td>
+<td headers="h2">一组单选按钮中的一个。</td>
+<td headers="h3"><a href="#radiobutton">单选按钮的使用方法</a></td>
+</tr>
+<tr valign="top">
+<td headers="h1">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JMenuItem.html" target="_blank"><code>JMenuItem</code></a></td>
+<td headers="h2">菜单中的一个项目。</td>
+<td headers="h3"><a href="menu.html">如何使用菜单</a></td>
+</tr>
+<tr valign="top">
+<td headers="h1">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JCheckBoxMenuItem.html" target="_blank"><code>JCheckBoxMenuItem</code></a></td>
+<td headers="h2">带有复选框的菜单项。</td>
+<td headers="h3"><a href="menu.html">如何使用菜单</a> and <a href="#checkbox">如何使用复选框</a></td>
+</tr>
+<tr valign="top">
+<td headers="h1">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JRadioButtonMenuItem.html" target="_blank"><code>JRadioButtonMenuItem</code></a></td>
+<td headers="h2">具有单选按钮的菜单项。</td>
+<td headers="h3"><a href="menu.html">如何使用菜单</a> and <a href="#radiobutton">单选按钮的使用方法</a></td>
+</tr>
+<tr valign="top">
+<td headers="h1">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JToggleButton.html" target="_blank"><code>JToggleButton</code></a></td>
+<td headers="h2">实现由继承而来的切换功能<code>JCheckBox</code> and <code>JRadioButton</code>. 可以实例化或继承以创建双状态按钮。</td>
+<td headers="h3">用于某些<a href="#tbeg">examples</a></td>
+</tr>
+</tbody></table>
+<div class="note"><hr/><strong>注意：</strong> 如果要将一组按钮组合成一行或一列，请查看<a href="toolbar.html">工具栏</a>。
+<hr/></div>
+<!-- 
+<center><img src="../../figures/uiswing/components/buttonhierarchy.gif" width="489" height="96" align="bottom" alt="Class Hierarchy of various buttons." /></center>-->
+<p>首先，本节将解释 <code>AbstractButton</code> 定义的基本按钮 API —— 也因此所有 Swing 按钮都具有共同特性。接着，它描述了 <code>JButton</code> 向 <code>AbstractButton</code> 添加的少量 API。然后，本节将向您展示如何使用专门的 API 来实现复选框和单选按钮。</p>
+<h2><a id="abstractbutton" name="abstractbutton">如何使用通用按钮 API</a></h2>
+<p>这是一个显示三个按钮的应用程序的图片：</p>
+<center><img align="bottom" alt="A snapshot of ButtonDemo" height="96" src="../../figures/uiswing/components/ButtonDemoMetal.png" width="489"/></center><div class="note"><hr/><strong>试试这个：</strong> <ol><!-- *******  boilerplate stuff ******* -->
+<li>点击启动按钮，使用<a class="OutsideLink" href="http://www.oracle.com/technetwork/java/javase/javawebstart/index.html" target="_blank">Java™ Web Start</a> (<a href="http://www.oracle.com/technetwork/java/javase/downloads/index.html">下载 JDK 7 或更高版本</a>）。或者，要自行编译和运行该示例，请参阅<a href="../examples/components/index.html#ButtonDemo">示例索引</a>.<a href="https://docs.oracle.com/javase/tutorialJWS/samples/uiswing/ButtonDemoProject/ButtonDemo.jnlp"><img align="bottom" alt="Launches the ButtonDemo example" height="23" src="../../images/jws-launch-button.png" width="88"/></a><br/>
+<p><!--  ******* end boilerplate stuff  *******  -->
+ <!-- 
+
+<li> <a href="https://docs.oracle.com/javase/tutorialJWS/samples/uiswing/ButtonDemoProject/ButtonDemo.jnlp">Run ButtonDemo</a> (
+<a class="OutsideLink" target="_blank" href="http://www.oracle.com/technetwork/java/javase/downloads/index.html">download JDK 7 or later</a>).    Or, to compile and run the example yourself,
+     consult the 
+     <a href="../examples/components/index.html#ButtonDemo">example index</a>.
+        
+--></p>
+</li>
+<li>点击左侧按钮。<br/>它禁用中间按钮（以及自身，因为其已不再有用），并启用右键按钮。</li>
+<li>点击右键。<br/>它启用中间按钮和左按钮，并禁用自身。</li>
+</ol>
+<hr/></div>
+<p>正如 <code>ButtonDemo</code> 示例所示，Swing 按钮可以同时显示文本和图像。在 <code>ButtonDemo</code> 中，每个按钮的文本相对于其图像的位置各不相同。每个按钮文本中的下划线字母表示该按钮的 <em>助记符</em> —— 即键盘替代操作。在大多数外观样式中，用户可以通过按下 Alt 键和助记符来点击按钮。例如，在 ButtonDemo 中，按下 Alt-M 就会点击“中间”按钮。</p>
+<p>当按钮被禁用时，外观和感觉会自动为按钮生成禁用状态的外观。不过，您也可以提供一张图片来替代正常状态的图片。例如，您可以为左按钮和右按钮所使用的图片提供灰度版本。</p>
+<p>您实现事件处理的方式取决于所使用的按钮类型以及使用方式。通常情况下，您会实现一个<a class="TutorialLink" href="../events/actionlistener.html" target="_top">动作监听器</a>，每当用户点击按钮时都会被通知。对于<a href="#checkbox">复选框</a>，您通常会使用一个<a class="TutorialLink" href="../events/itemlistener.html" target="_top">项目监听器</a>，当复选框被选中或取消选中时会被通知。</p>
+<p>下面是来自 
+<a class="SourceLink" href="../examples/components/ButtonDemoProject/src/components/ButtonDemo.java" onclick="showCode('../../displayCode.html', '../examples/components/ButtonDemoProject/src/components/ButtonDemo.java'); return false;" target="_blank"><code>ButtonDemo.java</code></a> 的代码，该代码创建了上一个示例中的按钮并响应按钮点击。加粗的代码是在按钮没有图像时仍会保留的部分。</p>
+<div class="codeblock"><pre><em>//In initialization code:</em>
+    ImageIcon leftButtonIcon = createImageIcon("images/right.gif");
+    ImageIcon middleButtonIcon = createImageIcon("images/middle.gif");
+    ImageIcon rightButtonIcon = createImageIcon("images/left.gif");
+
+    <b>b1 = new JButton("Disable middle button"</b>, leftButtonIcon<b>);</b>
+    b1.setVerticalTextPosition(AbstractButton.CENTER);
+    b1.setHorizontalTextPosition(AbstractButton.LEADING); //aka LEFT, for left-to-right locales
+    <b>b1.setMnemonic(KeyEvent.VK_D);</b>
+    <b>b1.setActionCommand("disable");</b>
+
+    <b>b2 = new JButton("Middle button"</b>, middleButtonIcon<b>);</b>
+    b2.setVerticalTextPosition(AbstractButton.BOTTOM);
+    b2.setHorizontalTextPosition(AbstractButton.CENTER);
+    <b>b2.setMnemonic(KeyEvent.VK_M);</b>
+
+    <b>b3 = new JButton("Enable middle button"</b>, rightButtonIcon<b>);</b>
+    //Use the default text position of CENTER, TRAILING (RIGHT).
+    <b>b3.setMnemonic(KeyEvent.VK_E);
+    b3.setActionCommand("enable");
+    b3.setEnabled(false);</b>
+
+    //Listen for actions on buttons 1 and 3.
+    <b>b1.addActionListener(this);
+    b3.addActionListener(this);
+
+    b1.setToolTipText("Click this button to disable "
+                      + "the middle button.");
+    b2.setToolTipText("This middle button does nothing "
+                      + "when you click it.");
+    b3.setToolTipText("Click this button to enable the "
+                      + "middle button.");</b>
+    ...
+}
+
+<b>public void actionPerformed(ActionEvent e) {
+    if ("disable".equals(e.getActionCommand())) {
+        b2.setEnabled(false);
+        b1.setEnabled(false);
+        b3.setEnabled(true);
+    } else {
+        b2.setEnabled(true);
+        b1.setEnabled(true);
+        b3.setEnabled(false);
+    }
+} </b>
+
+protected static ImageIcon createImageIcon(String path) {
+    java.net.URL imgURL = ButtonDemo.class.getResource(path);
+    <em>...//error handling omitted for clarity...</em>
+    return new ImageIcon(imgURL);
+}
+</pre></div>
+<h2><a id="jbutton" name="jbutton">如何使用 JButton 功能</a></h2>
+<p>普通按钮 — <code>JButton</code> 对象 — 比 <code>AbstractButton</code> 类提供的功能稍多一些：你可以将一个 <code>JButton</code> 设为默认按钮。</p>
+<p>在顶层容器中，最多只能有一个默认按钮。默认按钮通常具有高亮外观，当顶层容器获得键盘焦点且用户按下 Return 或 Enter 键时，该按钮会自动触发点击。下图展示了一个对话框，由 <a href="../examples/components/index.html#ListDialog">ListDialog</a> 示例实现，其中 <b>设置</b> 按钮为默认按钮：</p>
+<center><img align="bottom" alt="In the Java Look &amp; Feel, the default button has a heavy border" height="191" src="../../figures/uiswing/components/NameChooserMetal.png" width="278"/></center><p>您通过在顶层容器的根面板上调用 <code>setDefaultButton</code> 方法来设置默认按钮。以下是为 <code>ListDialog</code> 示例设置默认按钮的代码：</p>
+<div class="codeblock"><pre><em>//In the constructor for a JDialog subclass:</em>
+getRootPane().setDefaultButton(setButton);
+</pre></div>
+<p>默认按钮功能的具体实现取决于外观和感觉。例如，在 Windows 外观和感觉中，默认按钮会变为具有焦点的按钮，因此按下 Enter 键会点击焦点所在的按钮。当没有按钮具有焦点时，您最初指定为默认按钮的按钮将再次成为默认按钮。</p>
+<h2><a id="checkbox" name="checkbox">如何使用复选框</a></h2>
+<p><a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JCheckBox.html" target="_blank"><code>JCheckBox</code></a> 类提供复选框按钮的支持。您还可以将复选框放入 <a href="menu.html">菜单</a> 中，使用 <a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JCheckBoxMenuItem.html" target="_blank"><code>JCheckBoxMenuItem</code></a> 类。由于 <code>JCheckBox</code> 和 <code>JCheckBoxMenuItem</code> 继承自 <code>AbstractButton</code>，Swing 复选框具有本节前面讨论过的所有常规按钮特性。例如，您可以指定用于复选框的图像。</p>
+<p>复选框类似于<a href="#radiobutton">单选按钮</a>，但它们的选中模型不同，这是约定俗成的。在一个组中，可以选中任意数量的复选框——一个都不选、部分选中或全部选中。而单选按钮组则只能有一个按钮被选中。</p>
+<p>这是一个使用四个复选框来定制卡通的应用程序的图片：</p>
+<center><img align="bottom" alt="NOT a tutorial reader!" height="170" src="../../figures/uiswing/components/CheckBoxDemoMetal.png" width="203"/></center><div class="note"><hr/><strong>试试这个：</strong> <!-- *******  boilerplate stuff ******* -->
+<ol>
+<li>点击启动按钮，使用<a class="OutsideLink" href="http://www.oracle.com/technetwork/java/javase/javawebstart/index.html" target="_blank">Java™ Web Start</a> (<a href="http://www.oracle.com/technetwork/java/javase/downloads/index.html">下载 JDK 7 或更高版本</a>）。或者，要自行编译和运行该示例，请参阅<a href="../examples/components/index.html#CheckBoxDemo">示例索引</a>.<a href="https://docs.oracle.com/javase/tutorialJWS/samples/uiswing/CheckBoxDemoProject/CheckBoxDemo.jnlp"><img align="bottom" alt="Launches the ButtonDemo example" height="23" src="../../images/jws-launch-button.png" width="88"/></a><br/>
+<p><!--  ******* end boilerplate stuff  *******  -->
+ <!-- 
+
+<li> <a href="https://docs.oracle.com/javase/tutorialJWS/samples/uiswing/CheckBoxDemoProject/CheckBoxDemo.jnlp">Run CheckBoxDemo</a> (
+<a class="OutsideLink" target="_blank" href="http://www.oracle.com/technetwork/java/javase/downloads/index.html">download JDK 7 or later</a>).
+     Or, to compile and run the example yourself,
+     consult the 
+     <a href="../examples/components/index.html#CheckBoxDemo">example index</a>.
+--></p>
+</li>
+<li>点击<b>Chin</b>按钮或按 Alt-c。<br/>
+The <b>Chin</b>复选框变为未选中状态，而下巴从图片中消失。其他复选框保持选中状态。该应用程序有一个项目监听器，监听所有复选框。每次项目监听器接收到事件时，应用程序都会加载一张反映复选框当前状态的新图片。</li>
+</ol>
+<hr/></div>
+<p>复选框每次点击会生成一个项目事件和一个动作事件。通常，您只需监听项目事件，因为它们可以让您确定点击是选中还是取消选中了复选框。以下是来自  
+<a class="SourceLink" href="../examples/components/CheckBoxDemoProject/src/components/CheckBoxDemo.java" onclick="showCode('../../displayCode.html', '../examples/components/CheckBoxDemoProject/src/components/CheckBoxDemo.java'); return false;" target="_blank"><code>CheckBoxDemo.java</code></a>  
+的代码，它创建了上例中的复选框并响应点击事件。</p>
+<div class="codeblock"><pre><em>//In initialization code:</em>
+    chinButton = new JCheckBox("Chin");
+    chinButton.setMnemonic(KeyEvent.VK_C); 
+    chinButton.setSelected(true);
+
+    glassesButton = new JCheckBox("Glasses");
+    glassesButton.setMnemonic(KeyEvent.VK_G); 
+    glassesButton.setSelected(true);
+
+    hairButton = new JCheckBox("Hair");
+    hairButton.setMnemonic(KeyEvent.VK_H); 
+    hairButton.setSelected(true);
+
+    teethButton = new JCheckBox("Teeth");
+    teethButton.setMnemonic(KeyEvent.VK_T); 
+    teethButton.setSelected(true);
+
+    //Register a listener for the check boxes.
+    chinButton.addItemListener(this);
+    glassesButton.addItemListener(this);
+    hairButton.addItemListener(this);
+    teethButton.addItemListener(this);
+...
+public void itemStateChanged(ItemEvent e) {
+    ...
+    Object source = e.getItemSelectable();
+
+    if (source == chinButton) {
+        <em>//...make a note of it...</em>
+    } else if (source == glassesButton) {
+        <em>//...make a note of it...</em>
+    } else if (source == hairButton) {
+        <em>//...make a note of it...</em>
+    } else if (source == teethButton) {
+        <em>//...make a note of it...</em>
+    }
+
+    if (e.getStateChange() == ItemEvent.DESELECTED)
+        <em>//...make a note of it...</em>
+    ...
+    updatePicture();
+}
+</pre></div>
+<h2><a id="radiobutton" name="radiobutton">单选按钮的使用方法</a></h2>
+<p>单选按钮是一组按钮，按照惯例，一次只能选择其中一个。Swing 版本通过 
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JRadioButton.html" target="_blank"><code>JRadioButton</code></a> 和 
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/ButtonGroup.html" target="_blank"><code>ButtonGroup</code></a> 类支持单选按钮。若要将单选按钮放入 <a href="menu.html">菜单</a> 中，请使用 
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JRadioButtonMenuItem.html" target="_blank"><code>JRadioButtonMenuItem</code></a> 类。表示多项选择中的一项的其他方式包括 <a href="combobox.html">组合框</a> 和 <a href="list.html">列表</a>。单选按钮看起来与 <a href="#checkbox">复选框</a> 类似，但按照惯例，复选框不限制同时选择的项目数量。</p>
+<p>由于 <code>JRadioButton</code> 继承自 <code>AbstractButton</code>，Swing 单选按钮具有本节前面讨论过的所有常规按钮特性。例如，您可以指定单选按钮中显示的图像。</p>
+<p>这是一个使用五个单选按钮的应用程序的图片，可让您选择显示哪种宠物：</p>
+<center><img align="bottom" alt="A snapshot of RadioButtonDemo" height="196" src="../../figures/uiswing/components/RadioButtonDemoMetal.png" width="286"/></center><div class="note"><hr/><strong>试试这个：</strong> <ol><!-- *******  boilerplate stuff ******* -->
+<li>点击启动按钮，使用<a class="OutsideLink" href="http://www.oracle.com/technetwork/java/javase/javawebstart/index.html" target="_blank">Java™ Web Start</a> (<a href="http://www.oracle.com/technetwork/java/javase/downloads/index.html">下载 JDK 7 或更高版本</a>）。或者，要自行编译和运行该示例，请参阅<a href="../examples/components/index.html#RadioButtonDemo">示例索引</a>.<a href="https://docs.oracle.com/javase/tutorialJWS/samples/uiswing/RadioButtonDemoProject/RadioButtonDemo.jnlp"><img align="bottom" alt="Launches the ButtonDemo example" height="23" src="../../images/jws-launch-button.png" width="88"/></a><br/>
+<p><!--  ******* end boilerplate stuff  *******  -->
+ <!-- 
+
+<li> <a href="https://docs.oracle.com/javase/tutorialJWS/samples/uiswing/RadioButtonDemoProject/RadioButtonDemo.jnlp">Run RadioButtonDemo</a> (
+<a class="OutsideLink" target="_blank" href="http://www.oracle.com/technetwork/java/javase/downloads/index.html">download JDK 7 or later</a>).
+     Or, to compile and run the example yourself,
+     consult the 
+     <a href="../examples/components/index.html#RadioButtonDemo">example index</a>.
+        
+--></p>
+</li>
+<li>点击<b>Dog</b>按钮或按 Alt-d。<br/>
+The <b>Dog</b>按钮变为选中状态，这会使<b>Bird</b>按钮变为未选中状态。图片从一只鸟切换为一只狗。该应用程序有一个动作监听器，监听所有单选按钮。每次动作监听器接收到事件时，应用程序都会显示刚刚被点击的单选按钮对应的图片。</li>
+</ol>
+<hr/></div>
+<p>每次用户点击单选按钮（即使该按钮已处于选中状态），该按钮都会触发一个  
+<a class="TutorialLink" href="../events/actionlistener.html" target="_top">动作事件</a>。还会发生一个或两个  
+<a class="TutorialLink" href="../events/itemlistener.html" target="_top">项目事件</a>——一个来自刚刚被选中的按钮，另一个来自失去选中状态的按钮（如果有的话）。通常，您会使用动作监听器来处理单选按钮的点击事件。</p>
+<p>下面是来自  
+<a class="SourceLink" href="../examples/components/RadioButtonDemoProject/src/components/RadioButtonDemo.java" onclick="showCode('../../displayCode.html', '../examples/components/RadioButtonDemoProject/src/components/RadioButtonDemo.java'); return false;" target="_blank"><code>RadioButtonDemo.java</code></a>  的代码，该代码创建了上一个示例中的单选按钮并响应点击事件。</p>
+<div class="codeblock"><pre><em>//In initialization code:</em>
+    //Create the radio buttons.
+    JRadioButton birdButton = new JRadioButton(birdString);
+    birdButton.setMnemonic(KeyEvent.VK_B);
+    birdButton.setActionCommand(birdString);
+    birdButton.setSelected(true);
+
+    JRadioButton catButton = new JRadioButton(catString);
+    catButton.setMnemonic(KeyEvent.VK_C);
+    catButton.setActionCommand(catString);
+
+    JRadioButton dogButton = new JRadioButton(dogString);
+    dogButton.setMnemonic(KeyEvent.VK_D);
+    dogButton.setActionCommand(dogString);
+
+    JRadioButton rabbitButton = new JRadioButton(rabbitString);
+    rabbitButton.setMnemonic(KeyEvent.VK_R);
+    rabbitButton.setActionCommand(rabbitString);
+
+    JRadioButton pigButton = new JRadioButton(pigString);
+    pigButton.setMnemonic(KeyEvent.VK_P);
+    pigButton.setActionCommand(pigString);
+
+    //Group the radio buttons.
+    ButtonGroup group = new ButtonGroup();
+    group.add(birdButton);
+    group.add(catButton);
+    group.add(dogButton);
+    group.add(rabbitButton);
+    group.add(pigButton);
+
+    //Register a listener for the radio buttons.
+    birdButton.addActionListener(this);
+    catButton.addActionListener(this);
+    dogButton.addActionListener(this);
+    rabbitButton.addActionListener(this);
+    pigButton.addActionListener(this);
+...
+public void actionPerformed(ActionEvent e) {
+    picture.setIcon(new ImageIcon("images/" 
+                                  + e.getActionCommand() 
+                                  + ".gif"));
+}
+</pre></div>
+<p>对于每个单选按钮组，您需要创建一个 <code>ButtonGroup</code> 实例并将每个单选按钮添加到其中。<code>ButtonGroup</code> 会自动处理在用户选择组中另一个按钮时取消选择之前选中的按钮。</p>
+<p>通常应将一组单选按钮初始化为其中一个被选中。然而，API 并不强制执行此规则——一组单选按钮可以没有任何初始选中项。一旦用户做出选择，此后将始终恰好有一个按钮被选中。</p>
+<h2><a id="api" name="api">按钮 API</a></h2>
+<p>下表列出了常用的按钮相关 API。您可能调用的其他方法，例如 <code>setFont</code> 和 <code>setForeground</code>，请参见 <a href="jcomponent.html#api">JComponent 类</a> 中的 API 表。</p>
+<p>使用按钮的 API 分为以下几类：</p>
+<ul>
+<li><a href="#contents">设置或获取按钮的内容</a></li>
+<li><a href="#looks">调整按钮的外观</a></li>
+<li><a href="#acts">实现按钮的功能</a></li>
+<li><a href="#checkboxapi">复选框构造函数</a></li>
+<li><a href="#radiobuttonapi">单选按钮构造函数</a></li>
+<li><a href="#togglebuttonapi">切换按钮构造函数</a></li>
+<li><a href="#buttongroup">常用的按钮组构造函数/方法</a></li>
+</ul>
+<table border="1" summary="Setting or Getting the Button's Contents">
+<caption><a id="contents" name="contents">设置或获取按钮的内容</a></caption>
+<tbody><tr>
+<th id="h101">方法或构造函数</th>
+<th id="h102">Purpose</th>
+</tr>
+<tr>
+<td headers="h101">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JButton.html#JButton-javax.swing.Action-" target="_blank">JButton(Action)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JButton.html#JButton-java.lang.String-javax.swing.Icon-" target="_blank">JButton(String, Icon)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JButton.html#JButton-java.lang.String-" target="_blank">JButton(String)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JButton.html#JButton-javax.swing.Icon-" target="_blank">JButton(Icon)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JButton.html#JButton--" target="_blank">JButton()</a></td>
+<td headers="h102">创建一个<code>JButton</code>实例，将其初始化为具有指定的文本/图像/操作。</td>
+</tr>
+<tr>
+<td headers="h101">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/AbstractButton.html#setAction-javax.swing.Action-" target="_blank">void setAction(动作)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/AbstractButton.html#getAction--" target="_blank">`getAction` 方法返回当前操作。</a><br/></td>
+<td headers="h102">根据值设置或获取按钮的属性<code>Action</code> instance.</td>
+</tr>
+<tr>
+<td headers="h101">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/AbstractButton.html#setText-java.lang.String-" target="_blank">void setText(String)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/AbstractButton.html#getText--" target="_blank">String getText()</a><br/></td>
+<td headers="h102">设置或获取按钮上显示的文本。您可以使用 HTML 格式，如所述<a href="html.html">在 Swing 组件中使用 HTML</a>.</td>
+</tr>
+<tr>
+<td headers="h101">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/AbstractButton.html#setIcon-javax.swing.Icon-" target="_blank">void setIcon(Icon)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/AbstractButton.html#getIcon--" target="_blank">`Icon getIcon()`</a><br/></td>
+<td headers="h102">设置或获取按钮未被选中或按下时显示的图像。</td>
+</tr>
+<tr>
+<td headers="h101">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/AbstractButton.html#setDisabledIcon-javax.swing.Icon-" target="_blank">void setDisabledIcon(Icon)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/AbstractButton.html#getDisabledIcon--" target="_blank">`Icon getDisabledIcon()`</a><br/></td>
+<td headers="h102">设置或获取按钮禁用时显示的图像。如果未指定禁用图像，则外观和感觉会通过操作默认图像来创建一个。</td>
+</tr>
+<tr>
+<td headers="h101">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/AbstractButton.html#setPressedIcon-javax.swing.Icon-" target="_blank">void setPressedIcon(Icon)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/AbstractButton.html#getPressedIcon--" target="_blank">`Icon` getPressedIcon()</a><br/></td>
+<td headers="h102">设置或获取按钮被按下时显示的图像。</td>
+</tr>
+<tr>
+<td headers="h101">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/AbstractButton.html#setSelectedIcon-javax.swing.Icon-" target="_blank">void setSelectedIcon(Icon)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/AbstractButton.html#getSelectedIcon--" target="_blank">`Icon getSelectedIcon()`</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/AbstractButton.html#setDisabledSelectedIcon-javax.swing.Icon-" target="_blank">void setDisabledSelectedIcon(Icon)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/AbstractButton.html#getDisabledSelectedIcon--" target="_blank">`Icon getDisabledSelectedIcon()`</a><br/></td>
+<td headers="h102">设置或获取按钮被选中时显示的图像。如果未指定禁用状态下的选中图像，则外观和感觉会通过操作选中图像来创建一个。</td>
+</tr>
+<tr>
+<td headers="h101">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/AbstractButton.html#setRolloverEnabled-boolean-" target="_blank">setRolloverEnabled(boolean)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/AbstractButton.html#isRolloverEnabled--" target="_blank">boolean isRolloverEnabled()</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/AbstractButton.html#setRolloverIcon-javax.swing.Icon-" target="_blank">void setRolloverIcon(Icon)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/AbstractButton.html#getRolloverIcon--" target="_blank">`Icon getRolloverIcon()`</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/AbstractButton.html#setRolloverSelectedIcon-javax.swing.Icon-" target="_blank">void setRolloverSelectedIcon(Icon)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/AbstractButton.html#getRolloverSelectedIcon--" target="_blank">`Icon getRolloverSelectedIcon()`</a><br/></td>
+<td headers="h102">Use <code>setRolloverIcon(someIcon)</code>使按钮在光标悬停时显示指定图标。该<code>setRolloverSelectedIcon</code>方法允许您指定按钮被选中时的悬停图标——这对于双状态按钮（如切换按钮）非常有用。设置悬停图标会自动调用<code>setRollover(true)</code>，以启用滚动。</td>
+</tr>
+</tbody></table>
+<table border="1" summary="Fine Tuning the Button's Appearance">
+<caption><a id="looks" name="looks">调整按钮的外观</a></caption>
+<tbody><tr>
+<th id="h201">方法或构造函数</th>
+<th id="h202">Purpose</th>
+</tr>
+<tr>
+<td headers="h201">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/AbstractButton.html#setHorizontalAlignment-int-" target="_blank">void setHorizontalAlignment(int)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/AbstractButton.html#setVerticalAlignment-int-" target="_blank">void setVerticalAlignment(int)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/AbstractButton.html#getHorizontalAlignment--" target="_blank">int getHorizontalAlignment()</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/AbstractButton.html#getVerticalAlignment--" target="_blank">int getVerticalAlignment()</a></td>
+<td headers="h202">设置或获取按钮内容的放置位置。<code>AbstractButton</code>类允许以下任一值作为水平对齐：<code>RIGHT</code>, <code>LEFT</code>, <code>CENTER</code>（默认），<code>LEADING</code>, and <code>TRAILING</code>. 对于垂直对齐：<code>TOP</code>, <code>CENTER</code>（默认），以及<code>BOTTOM</code>.</td>
+</tr>
+<tr>
+<td headers="h201">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/AbstractButton.html#setHorizontalTextPosition-int-" target="_blank">void setHorizontalTextPosition(int)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/AbstractButton.html#setVerticalTextPosition-int-" target="_blank">void setVerticalTextPosition(int)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/AbstractButton.html#getHorizontalTextPosition--" target="_blank">int getHorizontalTextPosition()</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/AbstractButton.html#getVerticalTextPosition--" target="_blank">int getVerticalTextPosition()</a></td>
+<td headers="h202">设置或获取按钮文本相对于按钮图像的位置。<code>AbstractButton</code>类允许以下任意值作为水平位置：<code>LEFT</code>, <code>CENTER</code>, <code>RIGHT</code>, <code>LEADING</code>, and <code>TRAILING</code>（默认）。对于垂直位置：<code>TOP</code>, <code>CENTER</code>（默认），以及<code>BOTTOM</code>.</td>
+</tr>
+<tr>
+<td headers="h201">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/AbstractButton.html#setMargin-java.awt.Insets-" target="_blank">void setMargin(Insets)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/AbstractButton.html#getMargin--" target="_blank">`Insets getMargin()`</a></td>
+<td headers="h202">设置或获取按钮边框与其内容之间的像素数。</td>
+</tr>
+<tr>
+<td headers="h201">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/AbstractButton.html#setFocusPainted-boolean-" target="_blank">void setFocusPainted(boolean)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/AbstractButton.html#isFocusPainted--" target="_blank">boolean isFocusPainted()</a></td>
+<td headers="h202">设置或获取按钮在获得焦点时是否应显示为不同样式。</td>
+</tr>
+<tr>
+<td headers="h201">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/AbstractButton.html#setBorderPainted-boolean-" target="_blank">void setBorderPainted(boolean)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/AbstractButton.html#isBorderPainted--" target="_blank">boolean isBorderPainted()</a></td>
+<td headers="h202">设置或获取是否应绘制按钮的边框。</td>
+</tr>
+<tr>
+<td headers="h201">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/AbstractButton.html#setIconTextGap-int-" target="_blank">void setIconTextGap(int)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/AbstractButton.html#getIconTextGap--" target="_blank">int getIconTextGap()</a><br/></td>
+<td headers="h202">设置或获取此按钮中文本与图标之间的间距。</td>
+</tr>
+</tbody></table>
+<table border="1" summary="Implementing the Button's Functionality">
+<caption><a id="acts" name="acts">实现按钮的功能</a></caption>
+<tbody><tr>
+<th id="h301">方法或构造函数</th>
+<th id="h302">Purpose</th>
+</tr>
+<tr>
+<td headers="h301">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/AbstractButton.html#setMnemonic-int-" target="_blank">void setMnemonic(int)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/AbstractButton.html#getMnemonic--" target="_blank">`char getMnemonic()`</a><br/></td>
+<td headers="h302">设置或获取点击按钮的键盘替代方式。一种形式的<code>setMnemonic</code>方法接受一个字符参数；然而，Swing 团队建议您使用<code>int</code>参数，而是指定一个<code>KeyEvent.VK_<em>X</em></code> constant.</td>
+</tr>
+<tr>
+<td headers="h301">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/AbstractButton.html#setDisplayedMnemonicIndex-int-" target="_blank">void setDisplayedMnemonicIndex(int)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/AbstractButton.html#getDisplayedMnemonicIndex--" target="_blank">int getDisplayedMnemonicIndex()</a><br/></td>
+<td headers="h302">设置或获取一个提示，指示文本中的哪个字符应被修饰以表示助记符。请注意，并非所有外观和感觉都支持此功能。</td>
+</tr>
+<tr>
+<td headers="h301">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/AbstractButton.html#setActionCommand-java.lang.String-" target="_blank">void setActionCommand(String)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/AbstractButton.html#getActionCommand--" target="_blank">`String getActionCommand()`</a><br/></td>
+<td headers="h302">设置或获取按钮执行的操作名称。</td>
+</tr>
+<tr>
+<td headers="h301">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/AbstractButton.html#addActionListener-java.awt.event.ActionListener-" target="_blank">void addActionListener(ActionListener)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/AbstractButton.html#removeActionListener--" target="_blank">ActionListener removeActionListener()</a><br/></td>
+<td headers="h302">添加或移除一个监听器，用于监听按钮触发的动作事件。</td>
+</tr>
+<tr>
+<td headers="h301">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/AbstractButton.html#addItemListener-java.awt.event.ItemListener-" target="_blank">void addItemListener(ItemListener)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/AbstractButton.html#removeItemListener--" target="_blank">ItemListener removeItemListener()</a><br/></td>
+<td headers="h302">添加或移除一个监听器对象，用于监听按钮触发的项目事件。</td>
+</tr>
+<tr>
+<td headers="h301">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/AbstractButton.html#setSelected-boolean-" target="_blank">void setSelected(boolean)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/AbstractButton.html#isSelected--" target="_blank">boolean isSelected()</a><br/></td>
+<td headers="h302">设置或获取按钮是否被选中。仅对具有开/关状态的按钮有意义，例如复选框。</td>
+</tr>
+<tr>
+<td headers="h301">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/AbstractButton.html#doClick--" target="_blank">void doClick()</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/AbstractButton.html#doClick-int-" target="_blank">void doClick(int)</a><br/></td>
+<td headers="h302">通过程序执行一次“点击”。可选参数指定按钮看起来被按下的时间（以毫秒为单位）。</td>
+</tr>
+<tr>
+<td headers="h301">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/AbstractButton.html#setMultiClickThreshhold-long-" target="_blank">void setMultiClickThreshhold(long)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/AbstractButton.html#getMultiClickThreshhold--" target="_blank">long getMultiClickThreshhold()</a></td>
+<td headers="h302">设置或获取按钮生成相应操作事件所需的鼠标按下事件之间的时间（以毫秒为单位）。</td>
+</tr>
+</tbody></table>
+<table border="1" summary="Check Box Constructors">
+<caption><a id="checkboxapi" name="checkboxapi">复选框构造函数</a></caption>
+<tbody><tr>
+<th id="h401">Constructor</th>
+<th id="h402">Purpose</th>
+</tr>
+<tr>
+<td headers="h401">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JCheckBox.html#JCheckBox-javax.swing.Action-" target="_blank">JCheckBox(Action)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JCheckBox.html#JCheckBox-java.lang.String-" target="_blank">JCheckBox(String)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JCheckBox.html#JCheckBox-java.lang.String-boolean-" target="_blank">JCheckBox(String, boolean)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JCheckBox.html#JCheckBox-javax.swing.Icon-" target="_blank">JCheckBox(Icon)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JCheckBox.html#JCheckBox-javax.swing.Icon-boolean-" target="_blank">JCheckBox(Icon, boolean)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JCheckBox.html#JCheckBox-java.lang.String-javax.swing.Icon-" target="_blank">JCheckBox(String, Icon)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JCheckBox.html#JCheckBox-java.lang.String-javax.swing.Icon-boolean-" target="_blank">JCheckBox(String, Icon, boolean)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JCheckBox.html#JCheckBox--" target="_blank">JCheckBox()</a></td>
+<td headers="h402">创建一个<code>JCheckBox</code>实例。字符串参数指定复选框应显示的文本（如果有）。类似地，<code>Icon</code>参数指定了应使用的图像，以替代外观和感觉的默认复选框图像。将布尔参数指定为<code>true</code>将复选框初始化为选中状态。如果缺少布尔参数，则<code>false</code>，然后复选框最初未被选中。</td>
+</tr>
+<tr>
+<td headers="h401">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JCheckBoxMenuItem.html#JCheckBoxMenuItem-javax.swing.Action-" target="_blank">JCheckBoxMenuItem(Action)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JCheckBoxMenuItem.html#JCheckBoxMenuItem-java.lang.String-" target="_blank">JCheckBoxMenuItem(String)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JCheckBoxMenuItem.html#JCheckBoxMenuItem-java.lang.String-boolean-" target="_blank">JCheckBoxMenuItem(String, boolean)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JCheckBoxMenuItem.html#JCheckBoxMenuItem-javax.swing.Icon-" target="_blank">JCheckBoxMenuItem(Icon)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JCheckBoxMenuItem.html#JCheckBoxMenuItem-java.lang.String-javax.swing.Icon-" target="_blank">JCheckBoxMenuItem(String, Icon)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JCheckBoxMenuItem.html#JCheckBoxMenuItem-java.lang.String-javax.swing.Icon-boolean-" target="_blank">JCheckBoxMenuItem(String, Icon, boolean)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JCheckBoxMenuItem.html#JCheckBoxMenuItem--" target="_blank">JCheckBoxMenuItem()</a></td>
+<td headers="h402">创建一个<code>JCheckBoxMenuItem</code>实例。参数的解释方式与方法的参数相同<code>JCheckBox</code>构造函数，不过指定的图标会显示在正常的复选框图标之外。</td>
+</tr>
+</tbody></table>
+<table border="1" summary="Radio Button Constructors">
+<caption><a id="radiobuttonapi" name="radiobuttonapi">单选按钮构造函数</a></caption>
+<tbody><tr>
+<th id="h501">Constructor</th>
+<th id="h502">Purpose</th>
+</tr>
+<tr>
+<td headers="h501">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JRadioButton.html#JRadioButton-javax.swing.Action-" target="_blank">JRadioButton(Action)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JRadioButton.html#JRadioButton-java.lang.String-" target="_blank">JRadioButton(String)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JRadioButton.html#JRadioButton-java.lang.String-boolean-" target="_blank">JRadioButton(String, boolean)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JRadioButton.html#JRadioButton-javax.swing.Icon-" target="_blank">JRadioButton(Icon)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JRadioButton.html#JRadioButton-javax.swing.Icon-boolean-" target="_blank">JRadioButton(Icon, boolean)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JRadioButton.html#JRadioButton-java.lang.String-javax.swing.Icon-" target="_blank">JRadioButton(String, Icon)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JRadioButton.html#JRadioButton-java.lang.String-javax.swing.Icon-boolean-" target="_blank">JRadioButton(String, Icon, boolean)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JRadioButton.html#JRadioButton--" target="_blank">JRadioButton()</a></td>
+<td headers="h502">创建一个<code>JRadioButton</code>实例。字符串参数指定单选按钮应显示的文本（如果有）。类似地，<code>Icon</code>参数指定了应使用的图像，以替代外观和感觉的默认单选按钮图像。将布尔参数指定为<code>true</code>将单选按钮初始化为选中状态，前提是获得批准<code>ButtonGroup</code>object。如果布尔型参数缺失或<code>false</code>，然后单选按钮最初未被选中。</td>
+</tr>
+<tr>
+<td headers="h501">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JRadioButtonMenuItem.html#JRadioButtonMenuItem-javax.swing.Action-" target="_blank">JRadioButtonMenuItem(Action)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JRadioButtonMenuItem.html#JRadioButtonMenuItem-java.lang.String-" target="_blank">JRadioButtonMenuItem(String)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JRadioButtonMenuItem.html#JRadioButtonMenuItem-javax.swing.Icon-" target="_blank">JRadioButtonMenuItem(Icon)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JRadioButtonMenuItem.html#JRadioButtonMenuItem-java.lang.String-javax.swing.Icon-" target="_blank">JRadioButtonMenuItem(String, Icon)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JRadioButtonMenuItem.html#JRadioButtonMenuItem--" target="_blank">JRadioButtonMenuItem()</a></td>
+<td headers="h502">创建一个<code>JRadioButtonMenuItem</code>实例。参数的解释方式与方法的参数相同<code>JRadioButton</code>构造函数，不过指定的图标会显示在正常的单选按钮图标之外。</td>
+</tr>
+</tbody></table>
+<table border="1" summary="Toggle Button Constructors">
+<caption><a id="togglebuttonapi" name="togglebuttonapi">切换按钮构造函数</a></caption>
+<tbody><tr>
+<th id="h601">Constructor</th>
+<th id="h602">Purpose</th>
+</tr>
+<tr>
+<td headers="h601">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JToggleButton.html#JToggleButton-javax.swing.Action-" target="_blank">JToggleButton(Action)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JToggleButton.html#JToggleButton-java.lang.String-" target="_blank">JToggleButton(String)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JToggleButton.html#JToggleButton-java.lang.String-boolean-" target="_blank">JToggleButton(String, boolean)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JToggleButton.html#JToggleButton-javax.swing.Icon-" target="_blank">JToggleButton(Icon)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JToggleButton.html#JToggleButton-javax.swing.Icon-boolean-" target="_blank">JToggleButton(Icon, boolean)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JToggleButton.html#JToggleButton-java.lang.String-javax.swing.Icon-" target="_blank">JToggleButton(String, Icon)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JToggleButton.html#JToggleButton-java.lang.String-javax.swing.Icon-boolean-" target="_blank">JToggleButton(String, Icon, boolean)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JToggleButton.html#JToggleButton--" target="_blank">JToggleButton()</a></td>
+<td headers="h602">创建一个<code>JToggleButton</code>实例，类似于一个<code>JButton</code>，但具有两种状态。通常情况下，您使用<code>JRadioButton</code> or <code>JCheckBox</code>而不是直接实例化<code>JToggleButton</code>, but <code>JToggleButton</code>在你不想使用典型的单选按钮或复选框外观时，这可能很有用。字符串参数指定切换按钮应显示的文本（如果有的话）。类似地，<code>Icon</code>参数指定应使用的图像。将布尔参数指定为<code>true</code>将切换按钮初始化为选中状态。如果缺少布尔参数或<code>false</code>，然后切换按钮最初未被选中。</td>
+</tr>
+</tbody></table>
+<table border="1" summary="Commonly Used Button Group Constructors/Methods">
+<caption><a id="buttongroup" name="buttongroup">常用的按钮组构造函数/方法</a></caption>
+<tbody><tr>
+<th id="h701">构造函数或方法</th>
+<th id="h702">Purpose</th>
+</tr>
+<tr>
+<td headers="h701">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/ButtonGroup.html#ButtonGroup--" target="_blank">ButtonGroup()</a></td>
+<td headers="h702">创建一个<code>ButtonGroup</code> instance.</td>
+</tr>
+<tr>
+<td headers="h701">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/ButtonGroup.html#add-javax.swing.AbstractButton-" target="_blank">void add(AbstractButton)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/ButtonGroup.html#remove-javax.swing.AbstractButton-" target="_blank">void remove(AbstractButton)</a></td>
+<td headers="h702">向组中添加按钮，或从组中移除按钮。</td>
+</tr>
+<tr>
+<td headers="h701">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/DefaultButtonModel.html#getGroup--" target="_blank">public ButtonGroup getGroup()</a><br/>
+<em>(in <code>DefaultButtonModel</code>)</em></td>
+<td headers="h702">获取<code>ButtonGroup</code>，如果有的话，用于控制按钮。例如：<br/>
+<code>ButtonGroup group = ((DefaultButtonModel)button.getModel()).getGroup();</code></td>
+</tr>
+<tr>
+<td headers="h701">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/ButtonGroup.html#ButtonGroup--" target="_blank">public ButtonGroup clearSelection()</a></td>
+<td headers="h702">清除 ButtonGroup 中选定按钮的状态。ButtonGroup 中没有任何按钮被选中。</td>
+</tr>
+</tbody></table>
+<h2><a id="eg" name="eg">使用各种按钮的示例</a></h2>
+<p>以下示例使用按钮。另请参阅<a href="toolbar.html#eg">使用工具栏的示例</a>，其中列出了将<code>JButton</code>对象添加到<code>JToolBar</code>的程序。</p>
+<table summary="Examples that use buttons">
+<tbody><tr>
+<th align="left" id="h801">Example</th>
+<th align="left" id="h802">在哪里描述</th>
+<th align="left" id="h803">Notes</th>
+</tr>
+<tr>
+<td headers="h801"><a href="../examples/components/index.html#ButtonDemo"><code>ButtonDemo</code></a></td>
+<td headers="h802"><a href="#abstractbutton">如何使用通用按钮 API</a></td>
+<td headers="h803">使用助记符和图标。指定按钮文本相对于按钮图标的的位置。使用操作命令。</td>
+</tr>
+<tr>
+<td headers="h801"><a href="../examples/components/index.html#ButtonHtmlDemo"><code>ButtonHtmlDemo</code></a></td>
+<td headers="h802"><a href="html.html">在 Swing 组件中使用 HTML</a></td>
+<td headers="h803">一个使用 HTML 格式化按钮的 ButtonDemo 版本。</td>
+</tr>
+<tr>
+<td headers="h801"><a href="../examples/components/index.html#ListDialog"><code>ListDialog</code></a></td>
+<td headers="h802"><a href="#jbutton">如何使用 JButton 功能</a></td>
+<td headers="h803">实现一个带有两个按钮的对话框，其中一个按钮为默认按钮。</td>
+</tr>
+<tr>
+<td headers="h801"><a href="../examples/components/index.html#DialogDemo"><code>DialogDemo</code></a></td>
+<td headers="h802"><a href="dialog.html">如何创建对话框</a></td>
+<td headers="h803">具有“显示它”按钮，其行为与单选按钮的状态相关联。使用可扩展的、但匿名的内部类来实现动作监听器。</td>
+</tr>
+<tr>
+<td headers="h801"><a href="../examples/components/index.html#ProgressBarDemo"><code>ProgressBarDemo</code></a></td>
+<td headers="h802"><a href="progress.html">如何监控进度</a></td>
+<td headers="h803">使用命名内部类实现按钮的动作监听器。</td>
+</tr>
+<tr>
+<td headers="h801"><a href="../examples/components/index.html#CheckBoxDemo"><code>CheckBoxDemo</code></a></td>
+<td headers="h802"><a href="#checkbox">如何使用复选框</a></td>
+<td headers="h803">使用复选框按钮来确定应显示的16张图像中的哪几张。</td>
+</tr>
+<tr>
+<td headers="h801"><a href="../examples/misc/index.html#ActionDemo"><code>ActionDemo</code></a></td>
+<td headers="h802">
+<a class="TutorialLink" href="../misc/action.html" target="_top">如何使用操作</a></td>
+<td headers="h803">使用复选框菜单项来设置程序的状态。</td>
+</tr>
+<tr>
+<td headers="h801"><a href="../examples/components/index.html#RadioButtonDemo"><code>RadioButtonDemo</code></a></td>
+<td headers="h802"><a href="#radiobutton">单选按钮的使用方法</a></td>
+<td headers="h803">使用单选按钮来确定应显示五个图像中的哪一个。</td>
+</tr>
+<tr>
+<td headers="h801"><a href="../examples/components/index.html#DialogDemo"><code>DialogDemo</code></a></td>
+<td headers="h802"><a href="dialog.html">如何创建对话框</a></td>
+<td headers="h803">包含多个单选按钮组，它使用这些单选按钮组来确定要弹出哪个对话框。</td>
+</tr>
+<tr>
+<td headers="h801"><a href="../examples/components/index.html#MenuDemo"><code>MenuDemo</code></a></td>
+<td headers="h802"><a href="menu.html">如何使用菜单</a></td>
+<td headers="h803">包含单选按钮菜单项和复选框菜单项。</td>
+</tr>
+<tr>
+<td headers="h801"><a id="tbeg" name="tbeg"></a><a href="../examples/components/index.html#ColorChooserDemo2"><code>ColorChooserDemo2</code></a></td>
+<td headers="h802"><a href="colorchooser.html">如何使用颜色选择器</a></td>
+<td headers="h803">盒子里的蜡笔<code>CrayonPanel</code>作为切换按钮实现。</td>
+</tr>
+<tr>
+<td headers="h801"><a href="../examples/components/index.html#ScrollDemo"><code>ScrollDemo</code></a></td>
+<td headers="h802"><a href="scrollpane.html">如何使用滚动窗格</a></td>
+<td headers="h803">The <strong>cm</strong>按钮是一个切换按钮。</td>
+</tr>
+</tbody></table>
+
+<p>您可从以下文档了解更多关于 JavaFX 按钮组件的信息：</p>
+<ul>
+<li>
+<a class="OutsideLink" href="https://docs.oracle.com/javase/8/javafx/user-interface-tutorial/button.htm" target="_blank">使用 JavaFX UI 控件：按钮</a></li>
+<li>
+<a class="OutsideLink" href="https://docs.oracle.com/javase/8/javafx/user-interface-tutorial/radio-button.htm" target="_blank">使用 JavaFX UI 控件：单选按钮</a></li>
+<li>
+<a class="OutsideLink" href="https://docs.oracle.com/javase/8/javafx/user-interface-tutorial/toggle-button.htm" target="_blank">使用 JavaFX UI 控件：切换按钮</a></li>
+<li>
+<a class="OutsideLink" href="https://docs.oracle.com/javase/8/javafx/user-interface-tutorial/checkbox.htm" target="_blank">使用 JavaFX UI 控件：复选框</a></li>
+</ul>
+
+        </div>
+        <div class="NavBit">
+            <a href="applet.html" target="_top">« Previous</a>
+            •
+            <a href="../TOC.html" target="_top">Trail</a>
+            •
+            <a href="buttongroup.html" target="_top">Next »</a>
+        </div>
+    </div>
+    
+<hr class="clearfloat"/>
+
+<div id="Footer">
+
+<p class="footertext"><a href="https://www.oracle.com/corporate/">关于 Oracle</a> | 
+<a href="https://www.oracle.com/corporate/contact/">联系我们</a> | 
+<a href="https://www.oracle.com/legal/">法律声明</a> | 
+<a href="https://www.oracle.com/legal/terms.html">使用条款</a> | 
+<a href="https://www.oracle.com/legal/privacy/">您的隐私权</a></p>
+
+<p class="footertext"><a href="http://www.oracle.com/pls/topic/lookup?ctx=cpyr&amp;id=en-US">
+版权所有 © 1995, 2022  Oracle 和/或其附属公司。保留所有权利。</a></p>
+       
+</div>    
+    <div class="PrintHeaders"><b>上一页：</b>如何制作小应用程序
+        <br/><b>下一页：</b>如何使用 ButtonGroup 组件</div>
+
+ 
+</body></html>

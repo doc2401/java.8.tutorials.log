@@ -1,0 +1,818 @@
+<!--?xml version="1.0" encoding="utf-8"?--><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en-US" xmlns="http://www.w3.org/1999/xhtml"><head>
+        <title>语言标签过滤与查找（Java™ 教程 &gt; 国际化 &gt; 设置区域设置）</title>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+     <meta content="This internationalization Java tutorial describes setting locale, isolating locale-specific data, formatting data, internationalized domain name and resource identifier" name="description"/>
+     <meta content="java programming, learn java, java sample code, i18n, internationalization, locale, text formatting, resource bundle" name="keywords"/>
+        
+<style type="text/css">
+    body {
+        margin-left:10px;
+        margin-right:10px;
+        line-height: 1.5;
+        FONT-FAMILY: Arial, Helvetica, sans-serif; 
+        font-size: 0.8em;
+    }
+    
+    a:link{text-decoration:none; color:#09569d;}
+    a:visited{text-decoration:none; color: #3a87cf;}
+    a:hover{text-decoration:underline; }
+        
+    code{
+        font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .header-container {
+        background-color: #fff;
+        border-bottom: 1px solid #C1CFDA;
+        -webkit-box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+        box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+    }
+    
+    .bookwrapper {
+        width: auto;
+        margin: auto;
+    }
+    
+    .clearfix {
+    }
+    
+    .clearfloat {
+        clear: both;
+        overflow: auto;
+        height: 0px;
+        font-size: 1px;
+        line-height: 0px;
+    }
+    
+    #brandProdName {
+        width: auto;
+        height: auto;
+    }
+    
+    #logocover {
+        display: block;
+        background: transparent url(../../images/oracle-java-logo.png) 0px 0px no-repeat;
+        height: 50px;
+        width: 229px;
+        float: left;
+    }
+    
+    #productName {
+        font-size: 16px;
+        position: relative;
+        top: 19px;
+        padding-left: 3px;
+        color: #457798;
+        white-space: nowrap;
+        width: 340px;
+    }
+
+
+    .FigureCaption   { 
+        font-family: sans-serif; 
+        text-align: center;
+    }
+    
+    #TopBar_bl {        
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_br {
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_tl {
+        margin-left: -110px;
+        margin-right: -100px;       
+		align: left;
+        height: 60px;
+    }
+    #TopBar_tr {
+        width: 100%;
+        height: 60px;
+    }
+    
+    #TopBar {
+        min-width:700px;
+        padding:25px 100px 10px;
+        margin-bottom:25px;
+        clear:both;
+        
+        border-bottom:1px solid #d2dde5;
+        border-radius: 3px;
+    
+        background:#efefef; /* Old browsers */
+        /* IE9 SVG, needs conditional override of 'filter' to 'none' */
+        background: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiA/Pgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgdmlld0JveD0iMCAwIDEgMSIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJncmFkLXVjZ2ctZ2VuZXJhdGVkIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjAlIiB5MT0iMCUiIHgyPSIwJSIgeTI9IjEwMCUiPgogICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIgc3RvcC1vcGFjaXR5PSIxIi8+CiAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNlMmVmZjkiIHN0b3Atb3BhY2l0eT0iMSIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0idXJsKCNncmFkLXVjZ2ctZ2VuZXJhdGVkKSIgLz4KPC9zdmc+);
+        background: -moz-linear-gradient(top,  #ffffff 0%, #e2eff9 100%); /* FF3.6+ */
+        background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#ffffff), color-stop(100%,#e2eff9)); /* Chrome,Safari4+ */
+        background: -webkit-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Chrome10+,Safari5.1+ */
+        background: -o-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Opera 11.10+ */
+        background: -ms-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* IE10+ */
+        background: linear-gradient(to bottom,  #ffffff 0%,#e2eff9 100%); /* W3C */
+        filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ffffff', endColorstr='#e2eff9',GradientType=0 ); /* IE6-8 */
+        
+    }
+    
+    #TopBar_left {
+        line-height: 14px;
+        position: absolute;
+        padding-top: 30px;
+        padding-right: 30px;
+        padding-left: 30px;
+        text-align: left;
+        font: 13px/20px Arial, Helvetica, sans-serif;
+        font-weight: bold;
+        font-size: 20px;
+        color: #333;
+    }
+    
+    #TopBar_right {
+        line-height: 12px;
+        float: right;
+        padding-top: 10px;
+        padding-right: 30px;
+        text-align: left;
+    }
+    
+
+    @media print {
+        #BreadCrumbs, #Download {
+            display: none;
+        }
+    }
+    
+     
+    @media print {
+        #TopBar_right {
+            display: none;
+        }
+    }
+    #TopBar_right a {
+        font-size: 10px;
+        margin: 3px;
+        padding: 0;
+    }
+ 
+    #BreadCrumbs {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+        float: right;
+    }
+    
+    #BreadCrumbs a {
+        color:#09569d;
+    }
+    
+    #BreadCrumbs a:visited, #BreadCrumbs a:link {
+        text-decoration: none;
+    }
+    
+    #BreadCrumbs a:hover, #BreadCrumbs a:active {
+        text-decoration: underline;
+    }
+    
+    #PageTitle {
+        margin: 0 5px 0.5em 0;
+        color: #F90000;
+    }
+    
+    #PageContent{
+        margin: 0 5px 0 20px;
+    }
+    
+    .LeftBar_shown {
+        width: 13em;
+        float: left;
+    }
+    
+    @media print {
+        .LeftBar_shown {
+            display: none;
+        }
+    }
+    
+    .LeftBar_hidden {
+        display: none;
+    }
+    
+    #Footer {
+        padding-top: 10px;
+        padding-left: 10px;
+        margin-right: 10px;       
+    }
+    
+    .footertext {
+        font-size: 10px;
+        font-family: sans-serif; 
+        margin-top: 1px;
+    }
+
+    .NavBit  {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+    }
+    
+    @media print {
+        .NavBit {
+            display: none;
+        }
+    }
+    
+    #TagNotes {
+        text-align: right;        
+    }
+    
+    @media print {
+        #TagNotes a:visited, #TagNotes a:link {
+            color: #35556B;
+            text-decoration: none;
+        }
+    }
+    
+    #Contents a, .NavBit a, #TagNotes a {
+        color:#09569d;
+    }
+    
+    #TagNotes a:visited, #TagNotes a:link,
+    #Contents a:visited, #Contents a:link,
+    .NavBit a:visited, .NavBit a:link {
+        text-decoration: none;
+    }
+    
+    #TagNotes a:hover, #TagNotes a:active,   
+    #Contents a:hover, #Contents a:active,   
+    .NavBit a:hover, .NavBit a:active {  
+        text-decoration: underline;
+    }
+    
+    #Contents {
+        float: left;
+        font-family: sans-serif; 
+    }
+    @media print {
+        #Contents {
+            display: none;
+        }
+    }
+    @media screen {
+        div.PrintHeaders {
+            display: none;
+        }
+    }
+    .linkLESSON, .nolinkLESSON {
+        margin-left: 0.5em;
+        text-indent: -0.5em;
+    }
+    .linkAHEAD, .nolinkAHEAD, .linkQUESTIONS, .nolinkQUESTIONS   {
+        margin-left: 1.5em; 
+        text-indent: -0.5em
+    }
+    .linkBHEAD, .nolinkBHEAD   {
+        margin-left: 2.5em;
+        text-indent: -0.5em
+    }
+    .linkCHEAD, .nolinkCHEAD   {
+        margin-left: 3.5em;
+        text-indent: -0.5em
+    }
+    .nolinkLESSON, .nolinkAHEAD, .nolinkBHEAD, .nolinkCHEAD,
+    .nolinkQUESTIONS {
+        font-weight: bold;
+        color: #333;
+		
+		
+    }
+    .MainFlow_indented {
+        margin-right: 10px;
+        margin-left: 15em;
+        margin-bottom: 2em;
+
+    }
+    .MainFlow_wide {
+	
+        margin-right: 10px;
+        margin-left: 10px;
+        margin-bottom: 2em;
+
+    }
+    @media print {
+        .MainFlow_indented, .MainFlow_wide {
+            padding-top: 0;
+            margin-top: 10px;
+            margin-right: 10px;
+            margin-left: 0;
+        }
+    }
+    h1, h2, h3, h4, h5 {
+        color: #333;
+        
+    }
+
+    h1 {
+        font-weight: bold;
+        font-size: 20px;
+    }
+
+    h2 {
+        font-weight: bold;
+        font-size: 17px;
+    }
+
+    h3 {
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    h4 {
+        font-size: 15px;
+    }
+
+    h5 {
+        font-size: 12px;
+    }
+
+
+    #ToggleLeft {
+        display: none;
+    }
+    
+    .note {
+        margin: 0 30px 0px 30px;
+    }
+    
+    .codeblock {
+        margin: 0 30px 0px 30px;
+		font-size:12px;
+		font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .tocli {
+        list-style-type:none;
+    }
+
+    .betadraft {
+        color: red;
+    }
+
+</style>
+<script type="text/javascript">
+/* <![CDATA[ */
+    function leftBar() {
+        var nameq = 'tutorial_showLeftBar='
+        var cookies = document.cookie.split(';');
+        for (var i = 0; i < cookies.length; i++) {
+            var cookieString = cookies[i];
+            while (cookieString.charAt(0) == ' ') {
+                cookieString = cookieString.substring(1, cookieString.length);
+            }
+            if (cookieString.indexOf(nameq) == 0) {
+                cookieValue =  cookieString.substring(nameq.length,
+                        cookieString.length);
+                return cookieValue == 'yes';
+            }
+        }
+        return true;
+    }
+
+    function showLeft(b) {
+        var contents = document.getElementById("LeftBar");
+        var main = document.getElementById("MainFlow");
+        var toggle = document.getElementById("ToggleLeft");
+        if (b) {
+            contents.className = "LeftBar_shown";
+            main.className = "MainFlow_indented";
+            toggle.innerHTML = "Hide TOC";
+            document.cookie = 'tutorial_showLeftBar=yes; path=/';
+        } else {
+            contents.className = "LeftBar_hidden";
+            main.className = "MainFlow_wide";
+            toggle.innerHTML = "Show the TOC";
+            document.cookie = 'tutorial_showLeftBar=no; path=/';
+        }
+    }
+
+    function toggleLeft() {
+        showLeft(document.getElementById("LeftBar").className ==
+                "LeftBar_hidden");
+        document.getElementById("ToggleLeft").blur();
+    }
+
+    function load() {
+        showLeft(leftBar());
+        document.getElementById("ToggleLeft").style.display="inline";
+    }
+
+    function showCode(displayCodePage, codePath) {
+        var codePathEls = codePath.split("/");
+        var currDocPathEls = location.href.split("/");
+        //alert ("codePathEls = " + codePathEls + "\n" + "currDocPathEls = " + currDocPathEls);
+        currDocPathEls.pop(); // remove file name at the end
+        while (codePathEls.length > 0) {
+            if (codePathEls[0] == "..") {
+                codePathEls.shift();
+                currDocPathEls.pop();
+            } else {
+                break;
+            }
+        }
+        var fullCodePath = currDocPathEls.join("/") + "/" + codePathEls.join("/");
+        //alert ("fullCodePath = " + fullCodePath );
+        if (codePath.indexOf(".java") != -1 || codePath.indexOf(".jnlp") != -1) {
+            window.location.href = displayCodePage + "?code=" + encodeURI(fullCodePath);
+        } else {
+            window.location.href = fullCodePath;
+        }
+    }
+/* ]]> */    
+</script>
+
+
+    </head>
+<body onload="load()">
+    <noscript>
+        A browser with JavaScript enabled is required for this page to operate properly.
+    </noscript>
+        <!-- header -->
+    <div class="header-container">
+        <div class="bookwrapper clearfix">       
+            <div id="brandProdName">
+                <div id="logocover"></div>
+                <div id="productName">Documentation</div>
+            </div> 
+            <br class="clearfloat"/>
+        </div>
+    </div>
+    
+    <div id="TopBar">
+        <div id="TopBar_tr">
+            <div id="TopBar_tl">
+                <div id="TopBar_br"> <div id="TopBar_bl"> 
+                    <div id="TopBar_left">Java™ 教程</div>
+                        <div id="TopBar_right"><!--
+                            <a href="URL" target="_blank">外部链接</a><br/>
+                            -->
+<script type="text/javascript">function search() { var sform = document.getElementById("searchForm"); var srchelem = document.getElementById("searchField"); var srchelemreal = document.getElementById("keywordreal"); var srchval = srchelem.value; if (srchval.length == 0) { return false; } srchelemreal.value = srchval; sform.action = "http://docs.oracle.com/apps/search/search.jsp"; sform.method = "get"; sform.target = "_blank"; sform.submit(); }</script><form id="searchForm" onsubmit="return search()"><input name="category" type="hidden" value="java"/><input name="product" type="hidden" value="e25407-01"/><input id="keywordreal" name="q" type="hidden" value=""/><label for="searchField"><input id="searchField" onclick="this.value='';" size="30" type="text"/></label><input type="submit" value="搜索"/></form>
+<a href="javascript:toggleLeft()" id="ToggleLeft">隐藏目录</a></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="LeftBar_shown" id="LeftBar">
+        <div id="Contents">
+            <div class="linkLESSON"><a href="index.html">设置区域设置</a></div>
+<div class="linkAHEAD"><a href="create.html">创建一个 Locale</a></div>
+<div class="linkAHEAD"><a href="extensions.html">BCP 47 扩展</a></div>
+<div class="linkAHEAD"><a href="identify.html">识别可用区域设置</a></div>
+<div class="nolinkAHEAD">语言标签过滤和查找</div>
+<div class="linkAHEAD"><a href="scope.html">区域设置的作用域</a></div>
+<div class="linkAHEAD"><a href="services.html">本地化敏感服务 SPI</a></div>
+</div>
+    </div>
+    <div class="MainFlow_indented" id="MainFlow">
+    <div class="PrintHeaders"><b>路径：</b> 国际化  
+        <br/><b>课程：</b> 设置区域设置</div>
+            <div id="BreadCrumbs"><a href="../../index.html" target="_top">首页</a>
+                &gt;
+                <a href="../index.html" target="_top">国际化</a>
+                &gt;
+                <a href="index.html" target="_top">设置区域设置</a></div>
+            <div class="NavBit">
+                <a href="identify.html" target="_top">« Previous</a> • <a href="../TOC.html" target="_top">Trail</a> • <a href="scope.html" target="_top">Next »</a>
+            </div>
+            <div class="Banner"><p style="background-color: rgb(247, 248, 249); border-width: 1px; padding: 10px; font-style: italic; border-style: solid; border-color: rgb(64, 74, 91);">Java 教程是为 JDK 8 编写的。本页面中描述的示例和实践未利用后续版本引入的改进，可能使用了现已不可用的技术。<br/>有关 Java SE 9 及后续版本中更新的语言特性的概要，请参见<a href="https://docs.oracle.com/pls/topic/lookup?ctx=en/java/javase&amp;id=java_language_changes">Java 语言变更</a>。<br/>有关所有 JDK 版本的新功能、增强功能以及已移除或已弃用选项的信息，请参见<a href="https://www.oracle.com/technetwork/java/javase/jdk-relnotes-index-2162236.html">JDK 发行说明</a>。</p></div>
+            <div id="PageTitle"><h1>语言标签过滤与查找</h1></div>
+            <div id="PageContent">
+
+
+<!-- Language tag filtering and lookup -->
+
+<p>Java 编程语言包含对语言标签、语言标签过滤和语言标签查找的国际化支持。这些功能由  
+
+<a class="OutsideLink" href="http://tools.ietf.org/html/bcp47" target="_blank">IETF BCP 47</a>  
+指定，其中包含  
+
+<a class="OutsideLink" href="http://tools.ietf.org/html/rfc5646" target="_blank">RFC 5646 "标识语言的标签"</a>  
+以及  
+
+<a class="OutsideLink" href="http://tools.ietf.org/html/rfc4647" target="_blank">RFC 4647 "语言标签匹配"</a>。  
+本教程将介绍 JDK 中如何提供此支持。</p>
+
+
+<h2><a id="what-tags" name="what-tags">什么是语言标签？</a></h2>
+
+<p>语言标签是经过特殊格式化的字符串，用于提供有关特定语言的信息。语言标签可能很简单（例如 "en" 表示英语），也可能很复杂（例如 "zh-cmn-Hans-CN" 表示中文、普通话、简体字，用于中国），或者介于两者之间（例如 "sr-Latn" 表示使用拉丁字母书写的塞尔维亚语）。语言标签由用连字符分隔的“子标签”组成；此术语在整个 API 文档中被使用。</p>
+<p><a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/util/Locale.html" target="_blank"><code>java.util.Locale</code></a> 类提供了对语言标签的支持。一个 <code>Locale</code> 包含多个不同的字段：语言（例如 "en" 表示英语，"ja" 表示日语）、脚本（例如 "Latn" 表示拉丁文，"Cyrl" 表示西里尔文）、国家（例如 "US" 表示美国，"FR" 表示法国）、变体（表示某种语言环境的变体）以及扩展（提供单个字符键到 <code>String</code> 值的映射，用于表示除语言标识以外的扩展信息）。  
+要从语言标签 <code>String</code> 创建一个 <code>Locale</code> 对象，请调用 
+
+
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/util/Locale.html#forLanguageTag-java.lang.String-" target="_blank"><code>Locale.forLanguageTag(String)</code></a>，并将语言标签作为唯一参数传入。这样会创建并返回一个新的 <code>Locale</code>  
+对象，供您的应用程序使用。</p>
+<p>示例 1：</p>
+<div class="codeblock"><pre>package languagetagdemo;
+
+import java.util.Locale;
+
+public class LanguageTagDemo {
+     public static void main(String[] args) {
+         Locale l = Locale.forLanguageTag("en-US");
+     }
+}
+</pre></div>
+
+<p>请注意，Locale API 仅要求你的语言标签在语法上格式正确。它不会执行任何额外的验证（例如检查该标签是否已在 IANA 语言子标签注册表中注册）。</p>
+
+<h2><a id="what-ranges" name="what-ranges">什么是语言范围？</a></h2>
+
+<p>语言范围（由类<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/util/Locale.LanguageRange.html" target="_blank"><code>java.util.Locale.LanguageRange</code></a>表示）标识具有特定属性的语言标签集合。语言范围分为基本和扩展两类，与语言标签类似，它们由连字符分隔的子标签组成。基本语言范围的示例包括 "en"（英语）、"ja-JP"（日语，日本）以及 "*"（一种特殊语言范围，匹配任何语言标签）。扩展语言范围的示例包括 "*-CH"（任何语言，瑞士）、"es-*"（西班牙语，任意地区）以及 "zh-HANT-*"（繁体中文，任意地区）。</p>
+<p>此外，语言范围可以存储在语言优先级列表中，这使用户能够以加权列表的形式优先选择自己的语言偏好。语言优先级列表通过将 <code>LanguageRange</code> 对象放入 
+
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/util/List.html" target="_blank"><code>java.util.List</code></a> 中来表示，然后可将该列表传递给接受 <code>LanguageRange</code> 对象列表的 <code>Locale</code> 方法。</p>
+
+<h2><a id="creating-range" name="creating-range">创建语言范围</a></h2>
+
+<p>类 
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/util/Locale.LanguageRange.html" target="_blank"><code>Locale.LanguageRange</code></a> 提供了两种不同的构造函数来创建语言范围：</p>
+<ul>
+   <li><code>public Locale.LanguageRange(String range)</code></li>
+
+   <li><code>public Locale.LanguageRange(String range, double weight)</code></li>
+</ul>
+<p>它们之间的唯一区别在于，第二个版本允许指定一个权重；如果将该范围放入语言优先级列表中，则会考虑此权重。</p>
+<p><code>Locale.LanguageRange</code> 还指定了某些常量，可用于这些构造函数：</p>
+<ul>
+    <li><code>public static final double MAX_WEIGHT</code></li>
+
+    <li><code>public static final double MIN_WEIGHT</code></li>
+</ul>
+<p><code>MAX_WEIGHT</code> 常量的值为 1.0，表示这是一个适合用户的匹配。<code>MIN_WEIGHT</code> 常量的值为 0.0，表示不适合。</p>
+
+<p>示例 2：</p>
+<div class="codeblock"><pre>package languagetagdemo;
+
+import java.util.Locale;
+
+public class LanguageTagDemo {
+
+     public static void main(String[] args) {
+         // Create Locale
+         Locale l = Locale.forLanguageTag("en-US");
+
+         // Define Some LanguageRange Objects
+         Locale.LanguageRange range1 = new Locale.LanguageRange("en-US",Locale.LanguageRange.MAX_WEIGHT);
+         Locale.LanguageRange range2 = new Locale.LanguageRange("en-GB*",0.5);
+         Locale.LanguageRange range3 = new Locale.LanguageRange("fr-FR",Locale.LanguageRange.MIN_WEIGHT);
+     }
+}
+</pre></div>
+
+
+<p>示例 2 创建了三个语言范围：英语（美国）、英语（英国）和法语（法国）。这些范围被赋予权重以表示用户的偏好顺序，从最偏好到最不偏好。</p>
+
+
+<h2><a id="creating-lpl" name="creating-lpl">创建语言优先级列表</a></h2>
+
+<p>您可以使用<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/util/Locale.LanguageRange.html#parse-java.lang.String-" target="_blank"><code>LanguageRange.parse(String)</code></a>方法，通过语言范围列表创建语言优先级列表。该方法接受一个由逗号分隔的语言范围列表，对给定范围中的每个语言范围执行语法检查，然后返回新创建的语言优先级列表。</p>
+
+<p>有关 "ranges" 参数所需格式的详细信息，请参阅此方法的 API 规范。</p>
+
+
+<p>示例 3：</p>
+<div class="codeblock"><pre>package languagetagdemo;
+
+import java.util.Locale;
+
+import java.util.List;
+
+public class LanguageTagDemo {
+
+    public static void main(String[] args) {
+
+        // Create Locale
+
+        Locale l = Locale.forLanguageTag("en-US");
+
+        // Create a Language Priority List
+
+        String ranges = "en-US;q=1.0,en-GB;q=0.5,fr-FR;q=0.0";
+
+        List&lt;Locale.LanguageRange&gt; languageRanges = Locale.LanguageRange.parse(ranges)
+
+    }
+}
+</pre></div>
+
+<p>示例 3 创建了与示例 2 相同的三个语言范围，但将其存储在 <code>String</code> 对象中，然后将该对象传递给 <code>parse(String)</code> 方法。返回的 <code>List</code> 类型为 <code>LanguageRange</code>，即语言优先级列表。</p>
+
+<h2><a id="filtering" name="filtering">筛选语言标签</a></h2>
+
+<p>语言标签过滤是将一组语言标签与用户的语言优先级列表进行匹配的过程。过滤的结果将是一个包含所有匹配结果的完整列表。`Locale` 类定义了两个返回 `Locale` 对象列表的过滤方法。它们的签名如下：</p>
+<ul>
+    <li>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/util/Locale.html#filter-java.util.List-java.util.Collection-" target="_blank"><code>public static List&lt;Locale&gt; filter (List&lt;Locale.LanguageRange&gt; priorityList, Collection&lt;Locale&gt; locales)</code></a>    </li>
+    <li>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/util/Locale.html#filter-java.util.List-java.util.Collection-java.util.Locale.FilteringMode-" target="_blank"><code>public static List&lt;Locale&gt; filter (List&lt;Locale.LanguageRange&gt; priorityList, Collection&lt;Locale&gt; locales, Locale.FilteringMode mode)</code></a></li>
+</ul>
+<p>在两个方法中，第一个参数指定用户的语言优先级列表，如前一节所述。</p>
+<p>第二个参数指定了一个 <code>Collection</code>，其中包含要匹配的 <code>Locale</code> 对象。  
+匹配过程将根据 RFC 4647 中规定的规则进行。</p>
+<p>第三个参数（如果提供）指定要使用的“筛选模式”。<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/util/Locale.FilteringMode.html" target="_blank"><code>Locale.FilteringMode</code></a> 枚举提供了多种可选值，例如 <code>AUTOSELECT_FILTERING</code>（用于基本语言范围筛选）或 <code>EXTENDED_FILTERING</code>（用于扩展语言范围筛选）。</p>
+
+<p>示例 4 提供了语言标签过滤的演示。</p>
+
+<p>示例 4：</p>
+<div class="codeblock"><pre>package languagetagdemo;
+
+import java.util.Locale;
+import java.util.Collection;
+import java.util.List;
+import java.util.ArrayList;
+
+public class LanguageTagDemo {
+
+    public static void main(String[] args) {
+
+        // Create a collection of Locale objects to filter
+        Collection&lt;Locale&gt; locales = new ArrayList&lt;&gt;();
+        locales.add(Locale.forLanguageTag("en-GB"));
+        locales.add(Locale.forLanguageTag("ja"));
+        locales.add(Locale.forLanguageTag("zh-cmn-Hans-CN"));
+        locales.add(Locale.forLanguageTag("en-US"));
+
+        // Express the user's preferences with a Language Priority List
+        String ranges = "en-US;q=1.0,en-GB;q=0.5,fr-FR;q=0.0";
+        List&lt;Locale.LanguageRange&gt; languageRanges = Locale.LanguageRange.parse(ranges);
+
+        // Now filter the Locale objects, returning any matches
+        List&lt;Locale&gt; results = Locale.filter(languageRanges,locales);
+
+        // Print out the matches
+        for(Locale l : results){
+        System.out.println(l.toString());
+        }
+    }
+}
+</pre></div>
+
+<p>该程序的输出是：</p>
+
+<p>
+en_US<br/>
+en_GB
+</p>
+<p>此返回列表按照用户语言优先级列表中指定的权重进行排序。</p>
+<p><code>Locale</code> 类还定义了 <code>filterTags</code> 方法，用于将语言标签作为 <code>String</code> 对象进行过滤。</p>
+<p>方法签名如下：</p>
+<ul>
+   <li>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/util/Locale.html#filterTags-java.util.List-java.util.Collection-" target="_blank"><code>public static List&lt;String&gt; filterTags (List&lt;Locale.LanguageRange&gt; priorityList, Collection&lt;String&gt; tags)</code></a></li>
+
+   <li>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/util/Locale.html#filterTags-java.util.List-java.util.Collection-java.util.Locale.FilteringMode-" target="_blank"><code>public static List&lt;String&gt; filterTags (List&lt;Locale.LanguageRange&gt; priorityList, Collection&lt;String&gt; tags, Locale.FilteringMode mode)</code></a>
+</li>
+</ul>
+<p>示例 5 提供了与示例 4 相同的搜索，但使用了 <code>String</code> 对象而非 <code>Locale</code> 对象。</p>
+
+<p>示例 5：</p>
+<div class="codeblock"><pre>package languagetagdemo;
+
+import java.util.Locale;
+import java.util.Collection;
+import java.util.List;
+import java.util.ArrayList;
+
+public class LanguageTagDemo {
+
+    public static void main(String[] args) {
+
+        // Create a collection of String objects to match against
+        Collection&lt;String&gt; tags = new ArrayList&lt;&gt;();
+        tags.add("en-GB");
+        tags.add("ja");
+        tags.add("zh-cmn-Hans-CN");
+        tags.add("en-US");
+
+        // Express user's preferences with a Language Priority List
+        String ranges = "en-US;q=1.0,en-GB;q=0.5,fr-FR;q=0.0";
+        List&lt;Locale.LanguageRange&gt; languageRanges = Locale.LanguageRange.parse(ranges);
+
+        // Now search the locales for the best match
+        List&lt;String&gt; results = Locale.filterTags(languageRanges,tags);
+
+        // Print out the matches
+        for(String s : results){
+            System.out.println(s);
+        }
+    }
+} 
+
+
+</pre></div>
+
+
+<p>和之前一样，搜索将匹配并返回 "en-US" 和 "en-GB"（按此顺序）。</p>
+
+<h2><a id="lookup" name="lookup">执行语言标签查找</a></h2>
+<p>与语言标签过滤不同，语言标签查找是将语言范围匹配到一组语言标签并返回最符合该范围的语言标签的过程。RFC4647 指出：“查找会从可用标签列表中选出最符合用户偏好的单一结果，因此在需要单一项目（且只能返回单一项目）的情况下非常有用。例如，如果某个进程需要将一条人类可读的错误消息插入协议头，它可能会根据用户的语言优先级列表来选择文本。由于该进程只能返回一个项目，因此必须选择一个项目，并且即使内容的语言标签均不匹配用户提供的语言优先级列表，也必须返回某个项目。”</p>
+
+
+<p>示例 6：</p>
+<div class="codeblock"><pre>package languagetagdemo;
+
+import java.util.Locale;
+import java.util.Collection;
+import java.util.List;
+import java.util.ArrayList;
+
+public class LanguageTagDemo {
+
+    public static void main(String[] args) {
+
+        // Create a collection of Locale objects to search
+        Collection&lt;Locale&gt; locales = new ArrayList&lt;&gt;();
+        locales.add(Locale.forLanguageTag("en-GB"));
+        locales.add(Locale.forLanguageTag("ja"));
+        locales.add(Locale.forLanguageTag("zh-cmn-Hans-CN"));
+        locales.add(Locale.forLanguageTag("en-US"));
+
+        // Express the user's preferences with a Language Priority List
+        String ranges = "en-US;q=1.0,en-GB;q=0.5,fr-FR;q=0.0";
+        List&lt;Locale.LanguageRange&gt; languageRanges = Locale.LanguageRange.parse(ranges);
+
+        // Find the BEST match, and return just one result
+        Locale result = Locale.lookup(languageRanges,locales);
+        System.out.println(result.toString());
+    }
+}
+
+</pre></div>
+
+<p>与过滤示例不同，示例 6 中的查找演示返回的是最佳匹配对象（本例中为 <code>en-US</code>）。为了完整起见，示例 7 展示了如何使用 <code>String</code> 对象执行相同的查找。</p>
+
+<p>示例 7：</p>
+<div class="codeblock"><pre>package languagetagdemo;
+
+import java.util.Locale;
+import java.util.Collection;
+import java.util.List;
+import java.util.ArrayList;
+
+public class LanguageTagDemo {
+
+    public static void main(String[] args) {
+        // Create a collection of String objects to match against
+        Collection&lt;String&gt; tags = new ArrayList&lt;&gt;();
+        tags.add("en-GB");
+        tags.add("ja");
+        tags.add("zh-cmn-Hans-CN");
+        tags.add("en-US");
+
+        // Express user's preferences with a Language Priority List
+        String ranges = "en-US;q=1.0,en-GB;q=0.5,fr-FR;q=0.0";
+        List&lt;Locale.LanguageRange&gt; languageRanges = Locale.LanguageRange.parse(ranges);
+
+        // Find the BEST match, and return just one result
+        String result = Locale.lookupTag(languageRanges, tags);
+        System.out.println(result);
+    }
+} 
+</pre></div>
+
+<p>此示例返回与用户语言优先级列表最匹配的单个对象。</p>
+
+
+
+
+        </div>
+        <div class="NavBit">
+            <a href="identify.html" target="_top">« Previous</a>
+            •
+            <a href="../TOC.html" target="_top">Trail</a>
+            •
+            <a href="scope.html" target="_top">Next »</a>
+        </div>
+    </div>
+    
+<hr class="clearfloat"/>
+
+<div id="Footer">
+
+<p class="footertext"><a href="https://www.oracle.com/corporate/">关于 Oracle</a> | 
+<a href="https://www.oracle.com/corporate/contact/">联系我们</a> | 
+<a href="https://www.oracle.com/legal/">法律声明</a> | 
+<a href="https://www.oracle.com/legal/terms.html">使用条款</a> | 
+<a href="https://www.oracle.com/legal/privacy/">您的隐私权益</a></p>
+
+<p class="footertext"><a href="http://www.oracle.com/pls/topic/lookup?ctx=cpyr&amp;id=en-US">
+版权所有 © 1995, 2022  Oracle 和/或其附属公司。保留所有权利。</a></p>
+       
+</div>    
+    <div class="PrintHeaders"><b>上一页：</b> 识别可用区域设置
+        <br/><b>下一页：</b> 区域设置的作用范围</div>
+
+ 
+</body></html>

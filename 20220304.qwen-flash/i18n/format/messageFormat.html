@@ -1,0 +1,600 @@
+<!--?xml version="1.0" encoding="utf-8"?--><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en-US" xmlns="http://www.w3.org/1999/xhtml"><head>
+        <title>处理复合消息（Java™ 教程 &gt; 国际化 &gt; 格式化）</title>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+     <meta content="This internationalization Java tutorial describes setting locale, isolating locale-specific data, formatting data, internationalized domain name and resource identifier" name="description"/>
+     <meta content="java programming, learn java, java sample code, i18n, internationalization, locale, text formatting, resource bundle" name="keywords"/>
+        
+<style type="text/css">
+    body {
+        margin-left:10px;
+        margin-right:10px;
+        line-height: 1.5;
+        FONT-FAMILY: Arial, Helvetica, sans-serif; 
+        font-size: 0.8em;
+    }
+    
+    a:link{text-decoration:none; color:#09569d;}
+    a:visited{text-decoration:none; color: #3a87cf;}
+    a:hover{text-decoration:underline; }
+        
+    code{
+        font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .header-container {
+        background-color: #fff;
+        border-bottom: 1px solid #C1CFDA;
+        -webkit-box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+        box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+    }
+    
+    .bookwrapper {
+        width: auto;
+        margin: auto;
+    }
+    
+    .clearfix {
+    }
+    
+    .clearfloat {
+        clear: both;
+        overflow: auto;
+        height: 0px;
+        font-size: 1px;
+        line-height: 0px;
+    }
+    
+    #brandProdName {
+        width: auto;
+        height: auto;
+    }
+    
+    #logocover {
+        display: block;
+        background: transparent url(../../images/oracle-java-logo.png) 0px 0px no-repeat;
+        height: 50px;
+        width: 229px;
+        float: left;
+    }
+    
+    #productName {
+        font-size: 16px;
+        position: relative;
+        top: 19px;
+        padding-left: 3px;
+        color: #457798;
+        white-space: nowrap;
+        width: 340px;
+    }
+
+
+    .FigureCaption   { 
+        font-family: sans-serif; 
+        text-align: center;
+    }
+    
+    #TopBar_bl {        
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_br {
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_tl {
+        margin-left: -110px;
+        margin-right: -100px;       
+		align: left;
+        height: 60px;
+    }
+    #TopBar_tr {
+        width: 100%;
+        height: 60px;
+    }
+    
+    #TopBar {
+        min-width:700px;
+        padding:25px 100px 10px;
+        margin-bottom:25px;
+        clear:both;
+        
+        border-bottom:1px solid #d2dde5;
+        border-radius: 3px;
+    
+        background:#efefef; /* Old browsers */
+        /* IE9 SVG, needs conditional override of 'filter' to 'none' */
+        background: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiA/Pgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgdmlld0JveD0iMCAwIDEgMSIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJncmFkLXVjZ2ctZ2VuZXJhdGVkIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjAlIiB5MT0iMCUiIHgyPSIwJSIgeTI9IjEwMCUiPgogICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIgc3RvcC1vcGFjaXR5PSIxIi8+CiAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNlMmVmZjkiIHN0b3Atb3BhY2l0eT0iMSIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0idXJsKCNncmFkLXVjZ2ctZ2VuZXJhdGVkKSIgLz4KPC9zdmc+);
+        background: -moz-linear-gradient(top,  #ffffff 0%, #e2eff9 100%); /* FF3.6+ */
+        background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#ffffff), color-stop(100%,#e2eff9)); /* Chrome,Safari4+ */
+        background: -webkit-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Chrome10+,Safari5.1+ */
+        background: -o-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Opera 11.10+ */
+        background: -ms-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* IE10+ */
+        background: linear-gradient(to bottom,  #ffffff 0%,#e2eff9 100%); /* W3C */
+        filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ffffff', endColorstr='#e2eff9',GradientType=0 ); /* IE6-8 */
+        
+    }
+    
+    #TopBar_left {
+        line-height: 14px;
+        position: absolute;
+        padding-top: 30px;
+        padding-right: 30px;
+        padding-left: 30px;
+        text-align: left;
+        font: 13px/20px Arial, Helvetica, sans-serif;
+        font-weight: bold;
+        font-size: 20px;
+        color: #333;
+    }
+    
+    #TopBar_right {
+        line-height: 12px;
+        float: right;
+        padding-top: 10px;
+        padding-right: 30px;
+        text-align: left;
+    }
+    
+
+    @media print {
+        #BreadCrumbs, #Download {
+            display: none;
+        }
+    }
+    
+     
+    @media print {
+        #TopBar_right {
+            display: none;
+        }
+    }
+    #TopBar_right a {
+        font-size: 10px;
+        margin: 3px;
+        padding: 0;
+    }
+ 
+    #BreadCrumbs {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+        float: right;
+    }
+    
+    #BreadCrumbs a {
+        color:#09569d;
+    }
+    
+    #BreadCrumbs a:visited, #BreadCrumbs a:link {
+        text-decoration: none;
+    }
+    
+    #BreadCrumbs a:hover, #BreadCrumbs a:active {
+        text-decoration: underline;
+    }
+    
+    #PageTitle {
+        margin: 0 5px 0.5em 0;
+        color: #F90000;
+    }
+    
+    #PageContent{
+        margin: 0 5px 0 20px;
+    }
+    
+    .LeftBar_shown {
+        width: 13em;
+        float: left;
+    }
+    
+    @media print {
+        .LeftBar_shown {
+            display: none;
+        }
+    }
+    
+    .LeftBar_hidden {
+        display: none;
+    }
+    
+    #Footer {
+        padding-top: 10px;
+        padding-left: 10px;
+        margin-right: 10px;       
+    }
+    
+    .footertext {
+        font-size: 10px;
+        font-family: sans-serif; 
+        margin-top: 1px;
+    }
+
+    .NavBit  {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+    }
+    
+    @media print {
+        .NavBit {
+            display: none;
+        }
+    }
+    
+    #TagNotes {
+        text-align: right;        
+    }
+    
+    @media print {
+        #TagNotes a:visited, #TagNotes a:link {
+            color: #35556B;
+            text-decoration: none;
+        }
+    }
+    
+    #Contents a, .NavBit a, #TagNotes a {
+        color:#09569d;
+    }
+    
+    #TagNotes a:visited, #TagNotes a:link,
+    #Contents a:visited, #Contents a:link,
+    .NavBit a:visited, .NavBit a:link {
+        text-decoration: none;
+    }
+    
+    #TagNotes a:hover, #TagNotes a:active,   
+    #Contents a:hover, #Contents a:active,   
+    .NavBit a:hover, .NavBit a:active {  
+        text-decoration: underline;
+    }
+    
+    #Contents {
+        float: left;
+        font-family: sans-serif; 
+    }
+    @media print {
+        #Contents {
+            display: none;
+        }
+    }
+    @media screen {
+        div.PrintHeaders {
+            display: none;
+        }
+    }
+    .linkLESSON, .nolinkLESSON {
+        margin-left: 0.5em;
+        text-indent: -0.5em;
+    }
+    .linkAHEAD, .nolinkAHEAD, .linkQUESTIONS, .nolinkQUESTIONS   {
+        margin-left: 1.5em; 
+        text-indent: -0.5em
+    }
+    .linkBHEAD, .nolinkBHEAD   {
+        margin-left: 2.5em;
+        text-indent: -0.5em
+    }
+    .linkCHEAD, .nolinkCHEAD   {
+        margin-left: 3.5em;
+        text-indent: -0.5em
+    }
+    .nolinkLESSON, .nolinkAHEAD, .nolinkBHEAD, .nolinkCHEAD,
+    .nolinkQUESTIONS {
+        font-weight: bold;
+        color: #333;
+		
+		
+    }
+    .MainFlow_indented {
+        margin-right: 10px;
+        margin-left: 15em;
+        margin-bottom: 2em;
+
+    }
+    .MainFlow_wide {
+	
+        margin-right: 10px;
+        margin-left: 10px;
+        margin-bottom: 2em;
+
+    }
+    @media print {
+        .MainFlow_indented, .MainFlow_wide {
+            padding-top: 0;
+            margin-top: 10px;
+            margin-right: 10px;
+            margin-left: 0;
+        }
+    }
+    h1, h2, h3, h4, h5 {
+        color: #333;
+        
+    }
+
+    h1 {
+        font-weight: bold;
+        font-size: 20px;
+    }
+
+    h2 {
+        font-weight: bold;
+        font-size: 17px;
+    }
+
+    h3 {
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    h4 {
+        font-size: 15px;
+    }
+
+    h5 {
+        font-size: 12px;
+    }
+
+
+    #ToggleLeft {
+        display: none;
+    }
+    
+    .note {
+        margin: 0 30px 0px 30px;
+    }
+    
+    .codeblock {
+        margin: 0 30px 0px 30px;
+		font-size:12px;
+		font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .tocli {
+        list-style-type:none;
+    }
+
+    .betadraft {
+        color: red;
+    }
+
+</style>
+<script type="text/javascript">
+/* <![CDATA[ */
+    function leftBar() {
+        var nameq = 'tutorial_showLeftBar='
+        var cookies = document.cookie.split(';');
+        for (var i = 0; i < cookies.length; i++) {
+            var cookieString = cookies[i];
+            while (cookieString.charAt(0) == ' ') {
+                cookieString = cookieString.substring(1, cookieString.length);
+            }
+            if (cookieString.indexOf(nameq) == 0) {
+                cookieValue =  cookieString.substring(nameq.length,
+                        cookieString.length);
+                return cookieValue == 'yes';
+            }
+        }
+        return true;
+    }
+
+    function showLeft(b) {
+        var contents = document.getElementById("LeftBar");
+        var main = document.getElementById("MainFlow");
+        var toggle = document.getElementById("ToggleLeft");
+        if (b) {
+            contents.className = "LeftBar_shown";
+            main.className = "MainFlow_indented";
+            toggle.innerHTML = "Hide TOC";
+            document.cookie = 'tutorial_showLeftBar=yes; path=/';
+        } else {
+            contents.className = "LeftBar_hidden";
+            main.className = "MainFlow_wide";
+            toggle.innerHTML = "Show the TOC";
+            document.cookie = 'tutorial_showLeftBar=no; path=/';
+        }
+    }
+
+    function toggleLeft() {
+        showLeft(document.getElementById("LeftBar").className ==
+                "LeftBar_hidden");
+        document.getElementById("ToggleLeft").blur();
+    }
+
+    function load() {
+        showLeft(leftBar());
+        document.getElementById("ToggleLeft").style.display="inline";
+    }
+
+    function showCode(displayCodePage, codePath) {
+        var codePathEls = codePath.split("/");
+        var currDocPathEls = location.href.split("/");
+        //alert ("codePathEls = " + codePathEls + "\n" + "currDocPathEls = " + currDocPathEls);
+        currDocPathEls.pop(); // remove file name at the end
+        while (codePathEls.length > 0) {
+            if (codePathEls[0] == "..") {
+                codePathEls.shift();
+                currDocPathEls.pop();
+            } else {
+                break;
+            }
+        }
+        var fullCodePath = currDocPathEls.join("/") + "/" + codePathEls.join("/");
+        //alert ("fullCodePath = " + fullCodePath );
+        if (codePath.indexOf(".java") != -1 || codePath.indexOf(".jnlp") != -1) {
+            window.location.href = displayCodePage + "?code=" + encodeURI(fullCodePath);
+        } else {
+            window.location.href = fullCodePath;
+        }
+    }
+/* ]]> */    
+</script>
+
+
+    </head>
+<body onload="load()">
+    <noscript>
+        A browser with JavaScript enabled is required for this page to operate properly.
+    </noscript>
+        <!-- header -->
+    <div class="header-container">
+        <div class="bookwrapper clearfix">       
+            <div id="brandProdName">
+                <div id="logocover"></div>
+                <div id="productName">Documentation</div>
+            </div> 
+            <br class="clearfloat"/>
+        </div>
+    </div>
+    
+    <div id="TopBar">
+        <div id="TopBar_tr">
+            <div id="TopBar_tl">
+                <div id="TopBar_br"> <div id="TopBar_bl"> 
+                    <div id="TopBar_left">Java™ 教程</div>
+                        <div id="TopBar_right"><!--
+                            <a href="URL" target="_blank">外部链接</a><br/>
+                            -->
+<script type="text/javascript">function search() { var sform = document.getElementById("searchForm"); var srchelem = document.getElementById("searchField"); var srchelemreal = document.getElementById("keywordreal"); var srchval = srchelem.value; if (srchval.length == 0) { return false; } srchelemreal.value = srchval; sform.action = "http://docs.oracle.com/apps/search/search.jsp"; sform.method = "get"; sform.target = "_blank"; sform.submit(); }</script><form id="searchForm" onsubmit="return search()"><input name="category" type="hidden" value="java"/><input name="product" type="hidden" value="e25407-01"/><input id="keywordreal" name="q" type="hidden" value=""/><label for="searchField"><input id="searchField" onclick="this.value='';" size="30" type="text"/></label><input type="submit" value="搜索"/></form>
+<a href="javascript:toggleLeft()" id="ToggleLeft">隐藏目录</a></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="LeftBar_shown" id="LeftBar">
+        <div id="Contents">
+            <div class="linkLESSON"><a href="index.html">Formatting</a></div>
+<div class="linkAHEAD"><a href="numberintro.html">数字和货币</a></div>
+<div class="linkBHEAD"><a href="numberFormat.html">使用预定义格式</a></div>
+<div class="linkBHEAD"><a href="decimalFormat.html">自定义格式</a></div>
+<div class="linkAHEAD"><a href="dateintro.html">日期和时间</a></div>
+<div class="linkBHEAD"><a href="dateFormat.html">使用预定义格式</a></div>
+<div class="linkBHEAD"><a href="simpleDateFormat.html">自定义格式</a></div>
+<div class="linkBHEAD"><a href="dateFormatSymbols.html">更改日期格式符号</a></div>
+<div class="linkAHEAD"><a href="messageintro.html">Messages</a></div>
+<div class="nolinkBHEAD">处理复合消息</div>
+<div class="linkBHEAD"><a href="choiceFormat.html">处理复数形式</a></div>
+</div>
+    </div>
+    <div class="MainFlow_indented" id="MainFlow">
+    <div class="PrintHeaders">
+        <b>Trail:</b> Internationalization
+        <br/><b>Lesson:</b> Formatting
+        <br/><b>Section:</b> Messages
+    </div>
+            <div id="BreadCrumbs"><a href="../../index.html" target="_top">首页</a>
+                &gt;
+                <a href="../index.html" target="_top">国际化</a>
+                &gt;
+                <a href="index.html" target="_top">格式化</a></div>
+            <div class="NavBit">
+                <a href="messageintro.html" target="_top">« Previous</a> • <a href="../TOC.html" target="_top">Trail</a> • <a href="choiceFormat.html" target="_top">Next »</a>
+            </div>
+            <div class="Banner"><p style="background-color: rgb(247, 248, 249); border-width: 1px; padding: 10px; font-style: italic; border-style: solid; border-color: rgb(64, 74, 91);">Java 教程是为 JDK 8 编写的。本页面中描述的示例和实践未利用后续版本引入的改进，可能使用了现已不可用的技术。<br/>有关 Java SE 9 及后续版本中更新的语言特性的摘要，请参阅<a href="https://docs.oracle.com/pls/topic/lookup?ctx=en/java/javase&amp;id=java_language_changes">Java 语言变更</a>。<br/>有关所有 JDK 版本的新功能、改进以及已移除或已弃用选项的信息，请参阅<a href="https://www.oracle.com/technetwork/java/javase/jdk-relnotes-index-2162236.html">JDK 版本说明</a>。</p></div>
+            <div id="PageTitle"><h1>处理复合消息</h1></div>
+            <div id="PageContent">
+
+<p>复合消息可能包含多种类型的变量：日期、时间、字符串、数字、货币和百分比。要以与区域设置无关的方式格式化复合消息，您需要构造一个模式，将其应用于 <code>MessageFormat</code> 对象，并将此模式存储在 <code>ResourceBundle</code> 中。</p>
+<p>通过逐步分析一个示例程序，本节演示了如何对复合消息进行国际化处理。该示例程序使用了  
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/text/MessageFormat.html" target="_blank"><code>MessageFormat</code></a> 类。此程序的完整源代码位于名为  
+<a class="SourceLink" href="examples/MessageFormatDemo.java" onclick="showCode('../../displayCode.html', 'examples/MessageFormatDemo.java'); return false;" target="_blank"><code>MessageFormatDemo.java</code></a> 的文件中。德国语言环境的属性文件位于名为  
+<a class="SourceLink" href="examples/MessageBundle_de_DE.properties" onclick="showCode('../../displayCode.html', 'examples/MessageBundle_de_DE.properties'); return false;" target="_blank"><code>MessageBundle_de_DE.properties</code></a> 的文件中。</p>
+<h2>1. 识别消息中的变量</h2>
+<p>假设您想要对以下消息进行国际化处理：</p>
+<center><img align="bottom" alt="The following line of text: At 1:15 on April 13, 1998, we detected 7 spaceships on the planet Mars.  The variable data (1:15, April 13,1998, 7, and Mars) have been underlined." height="66" src="../../figures/i18n/i18n-2.gif" width="574"/></center><p>请注意，我们已将变量 data 下划线标出，并确定了将代表此数据的对象类型。</p>
+<h2>2. 将消息模式隔离到 ResourceBundle 中</h2>
+<p>将消息存储在名为 <code>MessageBundle</code> 的 <code>ResourceBundle</code> 中，如下所示：</p>
+<div class="codeblock"><pre>ResourceBundle messages =
+   ResourceBundle.getBundle("MessageBundle", currentLocale);
+</pre></div>
+<p>此 <code>ResourceBundle</code> 由每个 <code>Locale</code> 对应的属性文件支持。由于 <code>ResourceBundle</code> 的名称为 <code>MessageBundle</code>，因此美国英语对应的属性文件名为 <code>MessageBundle_en_US.properties</code>。该文件的内容如下：</p>
+<div class="codeblock"><pre>template = At {2,time,short} on {2,date,long}, \
+    we detected {1,number,integer} spaceships on \
+    the planet {0}.
+planet = Mars
+</pre></div>
+<p>属性文件的第一行包含消息模式。如果你将此模式与步骤 1 中显示的消息文本进行比较，就会发现用大括号括起来的参数取代了消息文本中的每个变量。每个参数以一个称为参数编号的数字开头，该编号对应于保存参数值的 <code>Object</code> 数组中元素的索引。请注意，在模式中，参数编号并不按特定顺序排列。你可以将参数放在模式中的任何位置。唯一的要求是参数编号必须在参数值数组中有对应的元素。</p>
+<p>下一步将讨论参数值数组，但在那之前，让我们先看看模式中的每个参数。下表提供了一些关于这些参数的详细信息：</p>
+<table border="1" summary="Arguments for template in MessageBundle_en_US.properties">
+<caption>参数为<code>template</code> in <code>MessageBundle_en_US.properties</code></caption>
+<tbody><tr>
+<th id="h1">Argument</th>
+<th id="h2">Description</th>
+</tr>
+<tr>
+<td headers="h1"><code>{2,time,short}</code></td>
+<td headers="h2">时间部分为一个<code>Date</code> object. The <code>short</code>style 指定<code>DateFormat.SHORT</code>格式化样式。</td>
+</tr>
+<tr>
+<td headers="h1"><code>{2,date,long}</code></td>
+<td headers="h2">日期部分是<code>Date</code>对象。相同<code>Date</code>对象同时用于日期和时间变量。在<code>Object</code>参数数组中，存放元素的索引<code>Date</code>对象是 2。（这将在下一步中描述。）</td>
+</tr>
+<tr>
+<td headers="h1"><code>{1,number,integer}</code></td>
+<td headers="h2">A <code>Number</code>对象，进一步用以下内容限定<code>integer</code>数字样式。</td>
+</tr>
+<tr>
+<td headers="h1"><code>{0}</code></td>
+<td headers="h2">The <code>String</code>在<code>ResourceBundle</code>对应于<code>planet</code> key.</td>
+</tr>
+</tbody></table>
+<p>有关参数语法的完整说明，请参阅<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/text/MessageFormat.html" target="_blank"><code>MessageFormat</code></a>类的API文档。</p>
+<h2>3. 设置消息参数</h2>
+<p>以下代码行将值分配给模式中的每个参数。`messageArguments` 数组中元素的索引与模式中的参数编号相对应。例如，索引 1 处的 `Integer` 元素对应于模式中的 `{1,number,integer}` 参数。由于必须进行翻译，索引 0 处的 `String` 对象将通过 `getString` 方法从 `ResourceBundle` 中获取。以下是定义消息参数数组的代码：</p>
+<div class="codeblock"><pre>Object[] messageArguments = {
+    messages.getString("planet"),
+    new Integer(7),
+    new Date()
+};
+</pre></div>
+<h2>4. 创建格式化器</h2>
+<p>接下来，创建一个 <code>MessageFormat</code> 对象。您设置 <code>Locale</code> 是因为消息中包含 <code>Date</code> 和 <code>Number</code> 对象，这些对象应以与区域设置相关的格式进行格式化。</p>
+<div class="codeblock"><pre>MessageFormat formatter = new MessageFormat("");
+formatter.setLocale(currentLocale);
+</pre></div>
+<h2>5. 使用模式和参数格式化消息</h2>
+<p>此步骤展示了模式、消息参数和格式化器如何协同工作。首先，使用 <code>getString</code> 方法从 <code>ResourceBundle</code> 获取模式 <code>String</code>。模式的键是 <code>template</code>。将模式 <code>String</code> 通过 <code>applyPattern</code> 方法传递给格式化器。然后，通过调用 <code>format</code> 方法，使用消息参数数组来格式化消息。<code>format</code> 方法返回的 <code>String</code> 已经可以显示。所有这些操作仅需两行代码即可完成：</p>
+<div class="codeblock"><pre>formatter.applyPattern(messages.getString("template"));
+String output = formatter.format(messageArguments);
+</pre></div>
+<h2>6. 运行演示程序</h2>
+<p>演示程序会打印英文和德文区域设置的翻译消息并正确格式化日期和时间变量。请注意，英文和德文的动词（"detected" 和 "entdeckt"）相对于变量的位置不同：</p>
+<div class="codeblock"><pre>currentLocale = en_US
+At 10:16 AM on July 31, 2009, we detected 7
+spaceships on the planet Mars.
+currentLocale = de_DE
+Um 10:16 am 31. Juli 2009 haben wir 7 Raumschiffe
+auf dem Planeten Mars entdeckt.
+</pre></div>
+
+
+        </div>
+        <div class="NavBit">
+            <a href="messageintro.html" target="_top">« Previous</a>
+            •
+            <a href="../TOC.html" target="_top">Trail</a>
+            •
+            <a href="choiceFormat.html" target="_top">Next »</a>
+        </div>
+    </div>
+    
+<hr class="clearfloat"/>
+
+<div id="Footer">
+
+<p class="footertext"><a href="https://www.oracle.com/corporate/">关于 Oracle</a> | 
+<a href="https://www.oracle.com/corporate/contact/">联系我们</a> | 
+<a href="https://www.oracle.com/legal/">法律声明</a> | 
+<a href="https://www.oracle.com/legal/terms.html">使用条款</a> | 
+<a href="https://www.oracle.com/legal/privacy/">您的隐私权</a></p>
+
+<p class="footertext"><a href="http://www.oracle.com/pls/topic/lookup?ctx=cpyr&amp;id=en-US">
+版权所有 © 1995, 2022  Oracle 及其附属公司。保留所有权利。</a></p>
+       
+</div>    
+    <div class="PrintHeaders"><b>上一页：</b> 消息
+        <br/><b>下一页：</b> 处理复数形式</div>
+
+ 
+</body></html>

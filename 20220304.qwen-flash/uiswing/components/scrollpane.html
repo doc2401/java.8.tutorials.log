@@ -1,0 +1,1011 @@
+<!--?xml version="1.0" encoding="utf-8"?--><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en-US" xmlns="http://www.w3.org/1999/xhtml"><head>
+        <title>如何使用滚动窗格（Java™ 教程 &gt; 使用 Swing 创建 GUI &gt; 使用 Swing 组件）</title>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+     <meta content="This Swing Java Tutorial describes developing graphical user interfaces (GUIs) for applications and applets using Swing components" name="description"/>
+     <meta content="java programming, learn java, java sample code, java swing, java ui, java user interface, swing components, swing events, swing layout, jfc, look and feel" name="keywords"/>
+        
+<style type="text/css">
+    body {
+        margin-left:10px;
+        margin-right:10px;
+        line-height: 1.5;
+        FONT-FAMILY: Arial, Helvetica, sans-serif; 
+        font-size: 0.8em;
+    }
+    
+    a:link{text-decoration:none; color:#09569d;}
+    a:visited{text-decoration:none; color: #3a87cf;}
+    a:hover{text-decoration:underline; }
+        
+    code{
+        font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .header-container {
+        background-color: #fff;
+        border-bottom: 1px solid #C1CFDA;
+        -webkit-box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+        box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+    }
+    
+    .bookwrapper {
+        width: auto;
+        margin: auto;
+    }
+    
+    .clearfix {
+    }
+    
+    .clearfloat {
+        clear: both;
+        overflow: auto;
+        height: 0px;
+        font-size: 1px;
+        line-height: 0px;
+    }
+    
+    #brandProdName {
+        width: auto;
+        height: auto;
+    }
+    
+    #logocover {
+        display: block;
+        background: transparent url(../../images/oracle-java-logo.png) 0px 0px no-repeat;
+        height: 50px;
+        width: 229px;
+        float: left;
+    }
+    
+    #productName {
+        font-size: 16px;
+        position: relative;
+        top: 19px;
+        padding-left: 3px;
+        color: #457798;
+        white-space: nowrap;
+        width: 340px;
+    }
+
+
+    .FigureCaption   { 
+        font-family: sans-serif; 
+        text-align: center;
+    }
+    
+    #TopBar_bl {        
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_br {
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_tl {
+        margin-left: -110px;
+        margin-right: -100px;       
+		align: left;
+        height: 60px;
+    }
+    #TopBar_tr {
+        width: 100%;
+        height: 60px;
+    }
+    
+    #TopBar {
+        min-width:700px;
+        padding:25px 100px 10px;
+        margin-bottom:25px;
+        clear:both;
+        
+        border-bottom:1px solid #d2dde5;
+        border-radius: 3px;
+    
+        background:#efefef; /* Old browsers */
+        /* IE9 SVG, needs conditional override of 'filter' to 'none' */
+        background: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiA/Pgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgdmlld0JveD0iMCAwIDEgMSIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJncmFkLXVjZ2ctZ2VuZXJhdGVkIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjAlIiB5MT0iMCUiIHgyPSIwJSIgeTI9IjEwMCUiPgogICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIgc3RvcC1vcGFjaXR5PSIxIi8+CiAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNlMmVmZjkiIHN0b3Atb3BhY2l0eT0iMSIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0idXJsKCNncmFkLXVjZ2ctZ2VuZXJhdGVkKSIgLz4KPC9zdmc+);
+        background: -moz-linear-gradient(top,  #ffffff 0%, #e2eff9 100%); /* FF3.6+ */
+        background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#ffffff), color-stop(100%,#e2eff9)); /* Chrome,Safari4+ */
+        background: -webkit-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Chrome10+,Safari5.1+ */
+        background: -o-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Opera 11.10+ */
+        background: -ms-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* IE10+ */
+        background: linear-gradient(to bottom,  #ffffff 0%,#e2eff9 100%); /* W3C */
+        filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ffffff', endColorstr='#e2eff9',GradientType=0 ); /* IE6-8 */
+        
+    }
+    
+    #TopBar_left {
+        line-height: 14px;
+        position: absolute;
+        padding-top: 30px;
+        padding-right: 30px;
+        padding-left: 30px;
+        text-align: left;
+        font: 13px/20px Arial, Helvetica, sans-serif;
+        font-weight: bold;
+        font-size: 20px;
+        color: #333;
+    }
+    
+    #TopBar_right {
+        line-height: 12px;
+        float: right;
+        padding-top: 10px;
+        padding-right: 30px;
+        text-align: left;
+    }
+    
+
+    @media print {
+        #BreadCrumbs, #Download {
+            display: none;
+        }
+    }
+    
+     
+    @media print {
+        #TopBar_right {
+            display: none;
+        }
+    }
+    #TopBar_right a {
+        font-size: 10px;
+        margin: 3px;
+        padding: 0;
+    }
+ 
+    #BreadCrumbs {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+        float: right;
+    }
+    
+    #BreadCrumbs a {
+        color:#09569d;
+    }
+    
+    #BreadCrumbs a:visited, #BreadCrumbs a:link {
+        text-decoration: none;
+    }
+    
+    #BreadCrumbs a:hover, #BreadCrumbs a:active {
+        text-decoration: underline;
+    }
+    
+    #PageTitle {
+        margin: 0 5px 0.5em 0;
+        color: #F90000;
+    }
+    
+    #PageContent{
+        margin: 0 5px 0 20px;
+    }
+    
+    .LeftBar_shown {
+        width: 13em;
+        float: left;
+    }
+    
+    @media print {
+        .LeftBar_shown {
+            display: none;
+        }
+    }
+    
+    .LeftBar_hidden {
+        display: none;
+    }
+    
+    #Footer {
+        padding-top: 10px;
+        padding-left: 10px;
+        margin-right: 10px;       
+    }
+    
+    .footertext {
+        font-size: 10px;
+        font-family: sans-serif; 
+        margin-top: 1px;
+    }
+
+    .NavBit  {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+    }
+    
+    @media print {
+        .NavBit {
+            display: none;
+        }
+    }
+    
+    #TagNotes {
+        text-align: right;        
+    }
+    
+    @media print {
+        #TagNotes a:visited, #TagNotes a:link {
+            color: #35556B;
+            text-decoration: none;
+        }
+    }
+    
+    #Contents a, .NavBit a, #TagNotes a {
+        color:#09569d;
+    }
+    
+    #TagNotes a:visited, #TagNotes a:link,
+    #Contents a:visited, #Contents a:link,
+    .NavBit a:visited, .NavBit a:link {
+        text-decoration: none;
+    }
+    
+    #TagNotes a:hover, #TagNotes a:active,   
+    #Contents a:hover, #Contents a:active,   
+    .NavBit a:hover, .NavBit a:active {  
+        text-decoration: underline;
+    }
+    
+    #Contents {
+        float: left;
+        font-family: sans-serif; 
+    }
+    @media print {
+        #Contents {
+            display: none;
+        }
+    }
+    @media screen {
+        div.PrintHeaders {
+            display: none;
+        }
+    }
+    .linkLESSON, .nolinkLESSON {
+        margin-left: 0.5em;
+        text-indent: -0.5em;
+    }
+    .linkAHEAD, .nolinkAHEAD, .linkQUESTIONS, .nolinkQUESTIONS   {
+        margin-left: 1.5em; 
+        text-indent: -0.5em
+    }
+    .linkBHEAD, .nolinkBHEAD   {
+        margin-left: 2.5em;
+        text-indent: -0.5em
+    }
+    .linkCHEAD, .nolinkCHEAD   {
+        margin-left: 3.5em;
+        text-indent: -0.5em
+    }
+    .nolinkLESSON, .nolinkAHEAD, .nolinkBHEAD, .nolinkCHEAD,
+    .nolinkQUESTIONS {
+        font-weight: bold;
+        color: #333;
+		
+		
+    }
+    .MainFlow_indented {
+        margin-right: 10px;
+        margin-left: 15em;
+        margin-bottom: 2em;
+
+    }
+    .MainFlow_wide {
+	
+        margin-right: 10px;
+        margin-left: 10px;
+        margin-bottom: 2em;
+
+    }
+    @media print {
+        .MainFlow_indented, .MainFlow_wide {
+            padding-top: 0;
+            margin-top: 10px;
+            margin-right: 10px;
+            margin-left: 0;
+        }
+    }
+    h1, h2, h3, h4, h5 {
+        color: #333;
+        
+    }
+
+    h1 {
+        font-weight: bold;
+        font-size: 20px;
+    }
+
+    h2 {
+        font-weight: bold;
+        font-size: 17px;
+    }
+
+    h3 {
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    h4 {
+        font-size: 15px;
+    }
+
+    h5 {
+        font-size: 12px;
+    }
+
+
+    #ToggleLeft {
+        display: none;
+    }
+    
+    .note {
+        margin: 0 30px 0px 30px;
+    }
+    
+    .codeblock {
+        margin: 0 30px 0px 30px;
+		font-size:12px;
+		font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .tocli {
+        list-style-type:none;
+    }
+
+    .betadraft {
+        color: red;
+    }
+
+</style>
+<script type="text/javascript">
+/* <![CDATA[ */
+    function leftBar() {
+        var nameq = 'tutorial_showLeftBar='
+        var cookies = document.cookie.split(';');
+        for (var i = 0; i < cookies.length; i++) {
+            var cookieString = cookies[i];
+            while (cookieString.charAt(0) == ' ') {
+                cookieString = cookieString.substring(1, cookieString.length);
+            }
+            if (cookieString.indexOf(nameq) == 0) {
+                cookieValue =  cookieString.substring(nameq.length,
+                        cookieString.length);
+                return cookieValue == 'yes';
+            }
+        }
+        return true;
+    }
+
+    function showLeft(b) {
+        var contents = document.getElementById("LeftBar");
+        var main = document.getElementById("MainFlow");
+        var toggle = document.getElementById("ToggleLeft");
+        if (b) {
+            contents.className = "LeftBar_shown";
+            main.className = "MainFlow_indented";
+            toggle.innerHTML = "Hide TOC";
+            document.cookie = 'tutorial_showLeftBar=yes; path=/';
+        } else {
+            contents.className = "LeftBar_hidden";
+            main.className = "MainFlow_wide";
+            toggle.innerHTML = "Show the TOC";
+            document.cookie = 'tutorial_showLeftBar=no; path=/';
+        }
+    }
+
+    function toggleLeft() {
+        showLeft(document.getElementById("LeftBar").className ==
+                "LeftBar_hidden");
+        document.getElementById("ToggleLeft").blur();
+    }
+
+    function load() {
+        showLeft(leftBar());
+        document.getElementById("ToggleLeft").style.display="inline";
+    }
+
+    function showCode(displayCodePage, codePath) {
+        var codePathEls = codePath.split("/");
+        var currDocPathEls = location.href.split("/");
+        //alert ("codePathEls = " + codePathEls + "\n" + "currDocPathEls = " + currDocPathEls);
+        currDocPathEls.pop(); // remove file name at the end
+        while (codePathEls.length > 0) {
+            if (codePathEls[0] == "..") {
+                codePathEls.shift();
+                currDocPathEls.pop();
+            } else {
+                break;
+            }
+        }
+        var fullCodePath = currDocPathEls.join("/") + "/" + codePathEls.join("/");
+        //alert ("fullCodePath = " + fullCodePath );
+        if (codePath.indexOf(".java") != -1 || codePath.indexOf(".jnlp") != -1) {
+            window.location.href = displayCodePage + "?code=" + encodeURI(fullCodePath);
+        } else {
+            window.location.href = fullCodePath;
+        }
+    }
+/* ]]> */    
+</script>
+
+
+    </head>
+<body onload="load()">
+    <noscript>
+        A browser with JavaScript enabled is required for this page to operate properly.
+    </noscript>
+        <!-- header -->
+    <div class="header-container">
+        <div class="bookwrapper clearfix">       
+            <div id="brandProdName">
+                <div id="logocover"></div>
+                <div id="productName">Documentation</div>
+            </div> 
+            <br class="clearfloat"/>
+        </div>
+    </div>
+    
+    <div id="TopBar">
+        <div id="TopBar_tr">
+            <div id="TopBar_tl">
+                <div id="TopBar_br"> <div id="TopBar_bl"> 
+                    <div id="TopBar_left">Java™ 教程</div>
+                        <div id="TopBar_right"><!--
+                            <a href="URL" target="_blank">外部链接</a><br/>
+                            -->
+<script type="text/javascript">function search() { var sform = document.getElementById("searchForm"); var srchelem = document.getElementById("searchField"); var srchelemreal = document.getElementById("keywordreal"); var srchval = srchelem.value; if (srchval.length == 0) { return false; } srchelemreal.value = srchval; sform.action = "http://docs.oracle.com/apps/search/search.jsp"; sform.method = "get"; sform.target = "_blank"; sform.submit(); }</script><form id="searchForm" onsubmit="return search()"><input name="category" type="hidden" value="java"/><input name="product" type="hidden" value="e25407-01"/><input id="keywordreal" name="q" type="hidden" value=""/><label for="searchField"><input id="searchField" onclick="this.value='';" size="30" type="text"/></label><input type="submit" value="搜索"/></form>
+<a href="javascript:toggleLeft()" id="ToggleLeft">隐藏目录</a></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="LeftBar_shown" id="LeftBar">
+        <div id="Contents">
+            <div class="linkLESSON"><a href="index.html">使用 Swing 组件</a></div>
+<div class="linkAHEAD"><a href="toplevel.html">使用顶层容器</a></div>
+<div class="linkAHEAD"><a href="jcomponent.html">JComponent 类</a></div>
+<div class="linkAHEAD"><a href="text.html">使用文本组件</a></div>
+<div class="linkBHEAD"><a href="generaltext.html">文本组件功能</a></div>
+<div class="linkBHEAD"><a href="textapi.html">文本组件 API</a></div>
+<div class="linkAHEAD"><a href="componentlist.html">如何使用各种组件</a></div>
+<div class="linkBHEAD"><a href="applet.html">如何创建小应用程序</a></div>
+<div class="linkBHEAD"><a href="button.html">如何使用按钮、复选框和单选按钮</a></div>
+<div class="linkBHEAD"><a href="buttongroup.html">如何使用 ButtonGroup 组件</a></div>
+<div class="linkBHEAD"><a href="colorchooser.html">如何使用颜色选择器</a></div>
+<div class="linkBHEAD"><a href="combobox.html">如何使用组合框</a></div>
+<div class="linkBHEAD"><a href="dialog.html">如何创建对话框</a></div>
+<div class="linkBHEAD"><a href="editorpane.html">如何使用编辑窗格和文本窗格</a></div>
+<div class="linkBHEAD"><a href="filechooser.html">如何使用文件选择器</a></div>
+<div class="linkBHEAD"><a href="formattedtextfield.html">如何使用格式化文本字段</a></div>
+<div class="linkBHEAD"><a href="frame.html">如何创建框架（主窗口）</a></div>
+<div class="linkBHEAD"><a href="internalframe.html">如何使用内部框架</a></div>
+<div class="linkBHEAD"><a href="label.html">标签的使用方法</a></div>
+<div class="linkBHEAD"><a href="layeredpane.html">如何使用分层面板</a></div>
+<div class="linkBHEAD"><a href="list.html">如何使用列表</a></div>
+<div class="linkBHEAD"><a href="menu.html">如何使用菜单</a></div>
+<div class="linkBHEAD"><a href="panel.html">如何使用面板</a></div>
+<div class="linkBHEAD"><a href="passwordfield.html">如何使用密码字段</a></div>
+<div class="linkBHEAD"><a href="progress.html">如何使用进度条</a></div>
+<div class="linkBHEAD"><a href="rootpane.html">如何使用根面板</a></div>
+<div class="nolinkBHEAD">如何使用滚动窗格</div>
+<div class="linkBHEAD"><a href="separator.html">如何使用分隔符</a></div>
+<div class="linkBHEAD"><a href="slider.html">如何使用滑块</a></div>
+<div class="linkBHEAD"><a href="spinner.html">如何使用下拉框</a></div>
+<div class="linkBHEAD"><a href="splitpane.html">如何使用分隔面板</a></div>
+<div class="linkBHEAD"><a href="tabbedpane.html">如何使用选项卡面板</a></div>
+<div class="linkBHEAD"><a href="table.html">如何使用表格</a></div>
+<div class="linkBHEAD"><a href="textarea.html">如何使用文本区域</a></div>
+<div class="linkBHEAD"><a href="textfield.html">如何使用文本字段</a></div>
+<div class="linkBHEAD"><a href="toolbar.html">如何使用工具栏</a></div>
+<div class="linkBHEAD"><a href="tooltip.html">如何使用工具提示</a></div>
+<div class="linkBHEAD"><a href="tree.html">如何使用树结构</a></div>
+<div class="linkAHEAD"><a href="html.html">如何在 Swing 组件中使用 HTML</a></div>
+<div class="linkAHEAD"><a href="model.html">如何使用模型</a></div>
+<div class="linkAHEAD"><a href="icon.html">如何使用图标</a></div>
+<div class="linkAHEAD"><a href="border.html">如何使用边框</a></div>
+<div class="linkAHEAD"><a href="problems.html">解决常见组件问题</a></div>
+</div>
+    </div>
+    <div class="MainFlow_indented" id="MainFlow">
+    <div class="PrintHeaders"><b>路径：</b> 使用 Swing 创建 GUI  
+        <br/><b>课程：</b> 使用 Swing 组件  
+        <br/><b>小节：</b> 如何使用各种组件</div>
+            <div id="BreadCrumbs"><a href="../../index.html" target="_top">首页</a>
+                &gt;
+                <a href="../index.html" target="_top">使用 Swing 创建 GUI</a>
+                &gt;
+                <a href="index.html" target="_top">使用 Swing 组件</a></div>
+            <div class="NavBit">
+                <a href="rootpane.html" target="_top">« Previous</a> • <a href="../TOC.html" target="_top">Trail</a> • <a href="separator.html" target="_top">Next »</a>
+            </div>
+            <div class="Banner"><p style="background-color: rgb(247, 248, 249); border-width: 1px; padding: 10px; font-style: italic; border-style: solid; border-color: rgb(64, 74, 91);">Java 教程是为 JDK 8 编写的。本页面中描述的示例和实践未利用后续版本引入的改进，可能使用了现已不可用的技术。<br/>有关 Java SE 9 及后续版本中更新的语言特性的概要，请参见<a href="https://docs.oracle.com/pls/topic/lookup?ctx=en/java/javase&amp;id=java_language_changes">Java 语言变更</a>。<br/>有关所有 JDK 版本的新功能、增强功能以及已移除或已弃用选项的信息，请参见<a href="https://www.oracle.com/technetwork/java/javase/jdk-relnotes-index-2162236.html">JDK 版本说明</a>。</p></div>
+            <div id="PageTitle"><h1>如何使用滚动窗格</h1></div>
+            <div id="PageContent">
+
+<p><a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JScrollPane.html" target="_blank"><code>JScrollPane</code></a> 为组件提供可滚动的视图。当屏幕空间有限时，可以使用滚动窗格来显示较大或大小可能动态变化的组件。其他用于节省屏幕空间的容器还包括 <a href="splitpane.html">分隔窗格</a> 和 <a href="tabbedpane.html">标签窗格</a>。</p>
+<p>创建滚动窗格的代码可以非常简洁。例如，下面是一个演示程序的图片，该程序将文本区域放入滚动窗格中，因为随着文本不断追加，文本区域的大小会动态增长：</p><center><img align="bottom" alt="A snapshot of ToolBarDemo" height="164" src="../../figures/uiswing/components/ToolBarDemo.png" width="458"/></center><p></p>
+<p>以下是创建文本区域、将其设为滚动面板的客户端，并将滚动面板添加到容器中的代码：</p>
+<div class="codeblock"><pre><em>//In a container that uses a BorderLayout:</em>
+textArea = new JTextArea(5, 30);
+...
+<b>JScrollPane scrollPane = new JScrollPane(textArea);</b>
+...
+setPreferredSize(new Dimension(450, 110));
+...
+add(scrollPane, BorderLayout.CENTER);
+</pre></div>
+<p>粗体代码行创建了 <code>JScrollPane</code>，并将文本区域指定为滚动窗格的客户端。该程序并未调用 <code>JScrollPane</code> 对象上的任何方法，因为滚动窗格会自动处理所有事项：在需要时创建滚动条，在用户移动滚动滑块时重绘客户端等。</p>
+<p>你可能已经注意到，前面的代码设置了滚动窗格容器的首选大小。在 Java 外观中，这个首选大小恰好比文本区域显示我们创建时请求的 5 行所需的尺寸略矮，因此初始时会显示垂直滚动条。如果我们不限制滚动窗格容器的大小，滚动窗格将足够大，使文本区域能够显示由 <code>JTextArea</code> 构造函数指定的完整 5 行和 30 列。有关使滚动窗格达到所需大小的技术信息，请参阅<a href="#sizing">调整滚动窗格大小</a>。</p>
+<p>本节的其余部分讨论以下主题：</p>
+<ul>
+<li><a href="#operation">滚动窗格的工作原理</a></li>
+<li><a href="#scrollbars">设置滚动条策略</a></li>
+<li><a href="#decorations">提供自定义装饰</a></li>
+<li><a href="#scrollable">实现一个支持滚动的客户端</a></li>
+<li><a href="#sizing">调整滚动窗格的大小</a></li>
+<li><a href="#update">动态更改客户端的大小</a></li>
+<li><a href="#api">滚动窗格 API</a></li>
+<li><a href="#eg">使用滚动窗格的示例</a></li>
+</ul>
+<p><a id="operation" name="operation"></a></p>
+<h2><a id="operation__1" name="operation__1">滚动窗格的工作原理</a></h2>
+<p>这是一个使用自定义滚动窗格查看照片的应用程序的快照：</p>
+<center><img align="bottom" alt="A snapshot of ScrollDemo" height="315" src="../../figures/uiswing/components/ScrollDemo.png" width="343"/></center><p>此应用程序中的滚动窗格与前一个演示程序中的滚动窗格看起来非常不同。该滚动窗格不显示文本，而是包含一张图像。该滚动窗格还具有两个滚动条、一行标题、一列标题以及四个角，其中三个角已经进行了自定义。<!-- ***************** boilerplate stuff **************** --></p>
+<div class="note"><hr/><strong>试试这个::</strong> <ol>
+<li>点击启动按钮，使用<a class="OutsideLink" href="http://www.oracle.com/technetwork/java/javase/javawebstart/index.html" target="_blank">Java™ Web Start</a> (<a href="http://www.oracle.com/technetwork/java/javase/downloads/index.html">下载 JDK 7 或更高版本</a>）。或者，要自行编译和运行示例，请参阅<a href="../examples/components/index.html#ScrollDemo">示例索引</a>.<a href="https://docs.oracle.com/javase/tutorialJWS/samples/uiswing/ScrollDemoProject/ScrollDemo.jnlp"><img align="bottom" alt="Launches the ScrollDemo example" height="23" src="../../images/jws-launch-button.png" width="88"/></a><br/>
+<p><!--  ******* end boilerplate stuff  *******  -->
+ <!-- ======================================== -->
+ <!-- 
+
+<div class="note"><hr /><strong>Try this:</strong>&nbsp;
+<ol>
+<li> <a href="https://docs.oracle.com/javase/tutorialJWS/samples/uiswing/ScrollDemoProject/ScrollDemo.jnlp">Run ScrollDemo</a> (
+<a class="OutsideLink" target="_blank" href="http://www.oracle.com/technetwork/java/javase/downloads/index.html">download JDK 7 or later</a>).    Or, to compile and run the example yourself,
+     consult the
+     <a href="../examples/components/index.html#ScrollDemo">example index</a>.
+--></p>
+</li>
+<li>移动滚动条上的旋钮。观察图像滚动以及水平和垂直标尺随之滚动。</li>
+<li>如果您的鼠标带有滚轮（通常位于鼠标按钮之间），请使用鼠标滚轮垂直滚动图像。</li>
+<li>点击<strong>cm</strong>点击滚动窗格左上角的切换按钮。行和列标题上的单位将更改为英寸（或恢复为厘米）。</li>
+<li>点击滚动条上的箭头按钮。另外，尝试点击垂直滚动条 knob 上方或下方的轨道，或水平滚动条左侧或右侧的轨道。</li>
+<li>将光标移至图像上并按下光标。持续按住光标，将光标拖动到图像外部的某一点并暂停。图像的可见区域会朝向光标移动。此拖拽滚动功能由滚动窗格启用，并且通过<code>JComponent</code>API，但由显示图像的自定义组件实现。</li>
+<li>调整窗口大小。注意当滚动窗格足够大以显示整个图像时，滚动条会消失；当滚动窗格太小而无法显示整个图像时，滚动条又会重新出现。</li>
+</ol>
+<hr/></div>
+<p>ScrollDemo 程序在创建滚动窗格时设置滚动窗格的客户区：</p>
+<div class="codeblock"><pre>//<em>Where the member variables are declared:</em>
+private ScrollablePicture picture;
+...
+//<em>Where the GUI is created:</em>
+picture = new ScrollablePicture(<em> ... </em>);
+JScrollPane pictureScrollPane = new JScrollPane(picture);
+</pre></div>
+<p>滚动窗格的客户端也被称为 <em>视图</em> 或 <em>视口视图</em>。您可以通过调用 <code>setViewportView</code> 方法动态地更改客户端。请注意，<code>JScrollPane</code> 没有对应的 <code>getViewportView</code> 方法。如果您需要再次引用客户端对象，可以将其缓存在一个变量中，或者在滚动窗格上调用 <code>getViewport().getViewportView()</code>。</p>
+<p>当用户操作滚动窗格中的滚动条时，客户端的可见区域会相应地发生变化。这张图展示了滚动窗格与其客户端之间的关系，并指出了滚动窗格委托以协助其工作的类：</p>
+<center><img align="bottom" alt="The architecture of a scroll pane" height="434" src="../../figures/uiswing/components/scrollarchitecture.png" width="580"/></center><p>滚动窗格使用一个<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JViewport.html" target="_blank"><code>JViewport</code></a>实例来管理客户端的可见区域。视口根据滚动条的位置负责定位和调整客户端的大小并进行显示。</p>
+<p>滚动窗格可以为滚动条使用两个独立的 
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JScrollBar.html" target="_blank"><code>JScrollBar</code></a> 实例。滚动条为用户提供了操作可见区域的接口。下图显示了滚动条的三个区域：滑块（有时称为 <em>拇指</em>）、（箭头）按钮和轨道。</p>
+<center><img align="bottom" alt="The parts of a scroll bar" height="144" src="../../figures/uiswing/components/scrollbarparts.png" width="253"/></center><p>当用户上下移动垂直滚动条上的滑块时，客户端的可见区域也随之上下移动。同样地，当用户左右移动水平滚动条上的滑块时，客户端的可见区域也相应地前后移动。滑块相对于其轨道的位置，与可见区域相对于客户端的位置成比例。在 Java 外观以及其他一些外观中，滑块的大小会提供一个视觉提示，表明客户端有多少部分是可见的。</p>
+<p>通过点击箭头按钮，用户可以按一个<em>单位增量</em>滚动。通过点击轨道区域，用户可以按一个<em>块增量</em>滚动。如果用户使用带有滚轮的鼠标，则可以通过鼠标滚轮进行垂直滚动。鼠标滚轮滚动的量取决于平台。例如，默认情况下在 Windows XP 上，鼠标滚轮滚动三个单位增量；鼠标控制面板允许您指定不同的单位增量数量，或改用块增量。有关单位增量和块增量的更多信息，请参见<a href="#scrollable">实现具有滚动感知能力的客户端</a>。</p>
+<p>典型的程序不会直接实例化视口或滚动条，也不会直接调用它们的方法。相反，程序通过使用 <code>JScrollPane</code> API 以及在<a href="#scrollable">实现具有滚动感知能力的客户端</a>中讨论的 API 来实现其滚动行为。一些具有滚动感知能力的组件，如 <code>JList</code>、<code>JTable</code> 和 <code>JTree</code>，还提供了<a href="#otherAPI">额外的 API</a>，帮助您影响它们的滚动行为。</p>
+<h2><a id="scrollbars" name="scrollbars">设置滚动条策略</a></h2>
+<p>启动时，<code>ScrollDemo</code> 应用程序中的滚动窗格有两个滚动条。如果将窗口放大，两个滚动条都会消失，因为不再需要它们。然后，如果你在不改变宽度的情况下缩小窗口的高度，垂直滚动条会重新出现。进一步的实验表明，在此应用程序中，两个滚动条会根据需要自动消失和重新出现。这种行为由滚动窗格的 <em>滚动条策略</em> 控制。实际上，这是两种策略：每个滚动条都有自己的策略。</p>
+<p><code>ScrollDemo</code> 并未显式设置滚动窗格的滚动条策略——它使用的是默认设置。您可以在创建滚动窗格时设置这些策略，也可以动态地更改它们。</p>
+<p>在 <code>JScrollPane</code> 提供的构造函数中，以下两个构造函数可以在创建滚动面板时设置滚动条策略：</p>
+<div class="codeblock"><pre>JScrollPane(Component, int, int)
+JScrollPane(int, int)
+</pre></div>
+<p>第一个 <code>int</code> 指定垂直滚动条的策略；第二个指定水平滚动条的策略。您也可以使用 <code>setHorizontalScrollBarPolicy</code> 和 <code>setVerticalScrollBarPolicy</code> 方法动态设置这些策略。无论是使用构造函数还是方法，都应使用以下在 
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/ScrollPaneConstants.html" target="_blank"><code>ScrollPaneConstants</code></a> 接口中定义的常量之一（该接口由 <code>JScrollPane</code> 实现）：</p>
+<table summary="ScrollPane Constants">
+<tbody><tr>
+<th align="left" id="h1">Policy</th>
+<th align="left" id="h2">Description</th>
+</tr>
+<tr>
+<td headers="h1" valign="top"><code>VERTICAL_SCROLLBAR_AS_NEEDED</code><br/>
+<code>HORIZONTAL_SCROLLBAR_AS_NEEDED</code></td>
+<td headers="h2" valign="top">默认。当视口小于客户端时，滚动条出现；当视口大于客户端时，滚动条消失。</td>
+</tr>
+<tr>
+<td headers="h1" valign="top"><code>VERTICAL_SCROLLBAR_ALWAYS</code><br/>
+<code>HORIZONTAL_SCROLLBAR_ALWAYS</code></td>
+<td headers="h2" valign="top">始终显示滚动条。如果视口足够大以显示全部客户区域，则滑块会消失。</td>
+</tr>
+<tr>
+<td headers="h1" valign="top"><code>VERTICAL_SCROLLBAR_NEVER</code><br/>
+<code>HORIZONTAL_SCROLLBAR_NEVER</code></td>
+<td headers="h2" valign="top">从不显示滚动条。如果您不希望用户直接控制显示客户端的哪一部分，或者希望他们仅使用非滚动条技术（例如拖动）时，请使用此选项。</td>
+</tr>
+</tbody></table>
+<h2><a id="decorations" name="decorations">提供自定义装饰</a></h2>
+<p>滚动窗格绘制的区域由最多九个部分组成：中心、四个边和四个角。中心是所有滚动窗格中始终存在的唯一组件。除了滚动条外，边还可以包含列标题和行标题。只有当相交于该角的两个边都包含可见组件时，角组件才会显示。</p>
+<center><img align="bottom" alt="Decorations on a scroll pane" height="301" src="../../figures/uiswing/components/scrollpanedecorations.png" width="370"/></center><p>如图所示，<code>ScrollDemo</code> 中的滚动窗格具有自定义的行标题和列标题。此外，由于四个边都已填充，因此四个角都存在。该程序自定义了其中三个角——两个仅用与 <code>Rule</code> 相同的颜色填充其区域，另一个包含一个切换按钮。第四个角，即右下角，是滚动窗格提供的默认设置。请注意，由于在此示例中行标题和列标题始终存在，因此切换按钮也始终存在。</p>
+<p>如果某个角落包含用户始终需要访问的控件，请确保相交于该角落的边始终存在。例如，如果此应用程序将切换按钮放置在滚动条相交的右下角，那么当用户调整窗口大小导致其中一个滚动条消失时，切换按钮也会随之消失。</p>
+<p>滚动窗格的行标题和列标题由一个自定义的 <code>JComponent</code> 子类提供，  
+<a class="SourceLink" href="../examples/components/ScrollDemoProject/src/components/Rule.java" onclick="showCode('../../displayCode.html', '../examples/components/ScrollDemoProject/src/components/Rule.java'); return false;" target="_blank"><code>Rule</code></a>，该类以厘米或英寸为单位绘制尺子。以下是创建并设置滚动窗格的行标题和列标题的代码：</p>
+<div class="codeblock"><pre><em>//Where the member variables are defined:</em>
+private Rule columnView;
+private Rule rowView;
+...
+<em>//Where the GUI is initialized:</em>
+ImageIcon bee = createImageIcon("images/flyingBee.jpg");
+...
+//Create the row and column headers.
+columnView = new Rule(Rule.HORIZONTAL, true);
+rowView = new Rule(Rule.VERTICAL, true);
+
+...
+<strong>pictureScrollPane.setColumnHeaderView(columnView);</strong>
+<strong>pictureScrollPane.setRowHeaderView(rowView);</strong>
+</pre></div>
+<p>你可以使用任何组件作为滚动窗格的行标题和列标题。滚动窗格会将行标题和列标题分别放入它们自己的 <code>JViewPort</code> 中。因此，当水平滚动时，列标题会随之移动，当垂直滚动时，行标题也会随之移动。请确保行标题和列标题的宽度和高度与视图相同，因为 JScrollPane 不会强制这些值保持相同的大小。如果两者不一致，你可能无法获得预期的行为。</p>
+<p>作为 <code>JComponent</code> 的子类，我们的自定义 <code>Rule</code> 类将其渲染代码放在 <code>paintComponent</code> 方法中。<code>Rule</code> 的渲染代码会确保仅在当前裁剪边界内绘制，以保证滚动速度。你的自定义行和列标题也应如此处理。</p>
+<p>您还可以使用任何组件作为滚动窗格的角落。`ScrollDemo` 通过在左上角放置一个切换按钮，并在右上角和左下角放置自定义的<a class="SourceLink" href="../examples/components/ScrollDemoProject/src/components/Corner.java" onclick="showCode('../../displayCode.html', '../examples/components/ScrollDemoProject/src/components/Corner.java'); return false;" target="_blank"><code>Corner</code></a> 对象来说明这一点。以下是创建 <code>Corner</code> 对象并调用 <code>setCorner</code> 方法将其放置的代码：</p>
+<div class="codeblock"><pre>//Create the corners.
+JPanel buttonCorner = new JPanel(); //use FlowLayout
+isMetric = new JToggleButton("cm", true);
+isMetric.setFont(new Font("SansSerif", Font.PLAIN, 11));
+isMetric.setMargin(new Insets(2,2,2,2));
+isMetric.addItemListener(this);
+buttonCorner.add(isMetric);
+...
+//Set the corners.
+<strong>pictureScrollPane.setCorner(JScrollPane.UPPER_LEFT_CORNER,
+                            buttonCorner);
+pictureScrollPane.setCorner(JScrollPane.LOWER_LEFT_CORNER,
+                            new Corner());
+pictureScrollPane.setCorner(JScrollPane.UPPER_RIGHT_CORNER,
+                            new Corner());</strong>
+</pre></div>
+<p>记住，每个角的大小由相交边的大小决定。对于某些组件，你必须确保该组件的特定实例能够适配其所在角落。例如，程序会设置切换按钮的字体和边距，使其能适应标题所确定的空间。而<code>Corner</code>类则不存在这个问题，因为该类会用纯色填充其整个边界，无论边界实际大小如何。</p>
+<p>如您从代码中所见，常量表示角落位置。此图显示了每个位置的常量：</p>
+<center><img align="bottom" alt="Corner constants" height="132" src="../../figures/uiswing/components/6corverns.gif" width="508"/></center><p>常量定义在<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/ScrollPaneConstants.html" target="_blank"><code>ScrollPaneConstants</code></a> 接口中，该接口由 <code>JScrollPane</code> 实现。</p>
+<h2><a id="scrollable" name="scrollable">实现一个支持滚动的客户端</a></h2>
+<p>要自定义客户端组件与其滚动窗格的交互方式，可以令该组件实现<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/Scrollable.html" target="_blank"><code>Scrollable</code></a>接口。通过实现<code>Scrollable</code>，客户端可以指定用于查看它的视口大小以及点击滚动条上不同控件时的滚动量。您还可以指定视图是否应跟踪视口的大小。这通常用于视口大于视图的情况，但视图应填满可用空间。</p>
+<div class="note"><hr/><strong>Note:</strong>如果你无法或不想实现可滚动的客户端，可以使用以下方式指定单位增量和块增量：<code>setUnitIncrement</code> and <code>setBlockIncrement</code>方法<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JScrollBar.html" target="_blank"><code>JScrollBar</code></a>例如，以下代码将垂直滚动的单位增量设置为 10 像素：<div class="codeblock"><pre>scrollPane.getVerticalScrollBar().setUnitIncrement(10);
+</pre></div>
+<hr/></div>
+<p>这里再次列出滚动条的三个控制区域：滑块、按钮和轨道。</p>
+<center><img align="bottom" alt="The parts of a scroll bar" height="144" src="../../figures/uiswing/components/scrollbarparts.png" width="253"/></center><p>您可能已经注意到，在操作 <code>ScrollDemo</code> 中的滚动条时，点击按钮会将图像滚动到一个刻度边界。您可能还注意到，点击轨道会将图片滚动一个“屏幕”的距离。更一般地说，按钮会使可见区域按单位增量滚动，而轨道则使可见区域按块增量滚动。您在示例中看到的行为并不是滚动窗格的默认行为，而是由客户端在其对 <code>Scrollable</code> 接口的实现中指定的。</p>
+<p><code>ScrollDemo</code> 程序的客户端是  
+<a class="SourceLink" href="../examples/components/ScrollDemoProject/src/components/ScrollablePicture.java" onclick="showCode('../../displayCode.html', '../examples/components/ScrollDemoProject/src/components/ScrollablePicture.java'); return false;" target="_blank"><code>ScrollablePicture</code></a>。<code>ScrollablePicture</code> 是 <code>JLabel</code> 的子类，提供了所有五个 <code>Scrollable</code> 方法的实现：</p>
+<ul>
+<li><code>getScrollableBlockIncrement</code></li>
+<li><code>getScrollableUnitIncrement</code></li>
+<li><code>getPreferredScrollableViewportSize</code></li>
+<li><code>getScrollableTracksViewportHeight</code></li>
+<li><code>getScrollableTracksViewportWidth</code></li>
+</ul>
+<p><code>ScrollablePicture</code> 实现 <code>Scrollable</code> 接口主要是为了影响单位增量和块增量。然而，它必须为所有五个方法提供实现。因此，它为其他三个方法提供了合理的默认实现，你可能希望将这些实现复制到你的滚动感知类中。</p>
+<p>滚动窗格在用户点击滚动条上的按钮时，会调用客户端的 <code>getScrollableUnitIncrement</code> 方法。只要客户端实现了 Scrollable，这一行为就成立。该方法返回要滚动的像素数。一个显而易见的实现方式是返回标尺上刻度标记之间的像素数。<code>ScrollablePicture</code> 却做了不同的处理：它返回将图像定位到刻度标记边界所需的值。以下是其实现代码：</p>
+<div class="codeblock"><pre>public int getScrollableUnitIncrement(Rectangle visibleRect,
+                                      int orientation,
+                                      int direction) {
+    //Get the current position.
+    int currentPosition = 0;
+    if (orientation == SwingConstants.HORIZONTAL) {
+        currentPosition = visibleRect.x;
+    } else {
+        currentPosition = visibleRect.y;
+    }
+
+    //Return the number of pixels between currentPosition
+    //and the nearest tick mark in the indicated direction.
+    if (direction &lt; 0) {
+        int newPosition = currentPosition -
+                         (currentPosition / maxUnitIncrement)
+                          * maxUnitIncrement;
+        return (newPosition == 0) ? maxUnitIncrement : newPosition;
+    } else {
+        return ((currentPosition / maxUnitIncrement) + 1)
+                 * maxUnitIncrement
+                 - currentPosition;
+    }
+}
+</pre></div>
+<p>如果图像已经在刻度线边界上，此方法返回刻度之间的像素数。否则，它返回从当前位置到最近刻度的像素数。</p>
+<p>同样，当用户点击轨道时，滚动窗格会调用客户端的 <code>getScrollableBlockIncrement</code> 方法，但前提是客户端实现了 Scrollable。以下是 <code>ScrollablePicture</code> 对此方法的实现：</p>
+<div class="codeblock"><pre>public int getScrollableBlockIncrement(Rectangle visibleRect,
+                                       int orientation,
+                                       int direction) {
+    if (orientation == SwingConstants.HORIZONTAL)
+        return visibleRect.width - maxUnitIncrement;
+    else
+        return visibleRect.height - maxUnitIncrement;
+}
+</pre></div>
+<p>该方法返回可见矩形的高度减去一个刻度标记。这种行为是典型的，但如果垂直滚动，则为高度，否则为宽度。块增量应略小于视口，以保留一些前一可见区域的上下文。例如，文本区域可能会保留一行或两行文本作为上下文，而表格可能会保留一行或一列（取决于滚动方向）。</p>
+<p><code>ScrollablePicture.java</code> 还包含了一段并非 <code>Scrollable</code> 接口所必需的代码，但在可滚动组件中很常见：一个鼠标移动监听器，允许用户通过拖动图片来滚动。以下代码片段中的粗体部分实现了通过拖动进行滚动的功能：</p>
+<div class="codeblock"><pre>public class ScrollablePicture extends JLabel
+                               implements Scrollable,
+                                          <b>MouseMotionListener</b> {
+    ...
+    public ScrollablePicture(...) {
+        ...
+        <b>setAutoscrolls(true);</b> //enable synthetic drag events
+        <b>addMouseMotionListener(this);</b> //handle mouse drags
+    }
+    ...
+    <b>public void mouseDragged(MouseEvent e) {</b>
+        //The user is dragging us, so scroll!
+        <b>Rectangle r = new Rectangle(e.getX(), e.getY(), 1, 1);
+        scrollRectToVisible(r);
+    }</b>
+...
+}
+</pre></div>
+<p>此代码片段会在用户从图片拖动到图片外部位置时滚动图片并暂停。`setAutoscrolls` 方法由 `JComponent` 定义，用于辅助（但不实现）通过拖动进行滚动。将 autoscrolls 属性设置为 `true` 会使组件在鼠标停止移动（在拖动过程中移出组件区域）时仍会触发合成的鼠标拖动事件。是否响应这些事件由组件的鼠标运动监听器决定。</p>
+<h2><a id="sizing" name="sizing">调整滚动窗格的大小</a></h2>
+<p>除非您显式设置滚动窗格的首选大小，否则滚动窗格会根据其九个组件（视口，以及如果存在的话，两个滚动条、行标题和列标题，以及四个角落）的首选大小来计算。其中影响最大的因素，也是大多数程序员最关心的，是用于显示客户端的视口的大小。</p>
+<p>如果客户端不支持滚动，则滚动窗格会自动调整大小以适应客户端的首选大小。对于通常不支持滚动的客户端，这会使滚动窗格变得多余。也就是说，由于客户端的首选大小足够大以显示整个内容，因此滚动窗格不会显示滚动条。在这种情况下，如果客户端不会动态改变大小，你应通过设置滚动窗格的首选大小或其容器的首选大小来限制滚动窗格的大小。</p>
+<p>如果客户端具备滚动感知能力，则滚动窗格会使用客户端的 <code>getPreferredScrollableViewportSize</code> 方法返回的值来计算其视口大小。此方法的实现通常报告一个比组件的标准首选大小更小的滚动首选尺寸。例如，默认情况下，<code>JList</code> 的 <code>getPreferredScrollableViewportSize</code> 实现返回的值仅够显示八行。</p>
+<p>像<a href="list.html">列表</a>、<a href="table.html">表格</a>、<a href="text.html">文本组件</a>和<a href="tree.html">树</a>这类支持滚动的类，通常提供一个或多个方法，允许程序员影响从<code>getPreferredScrollableViewportSize</code>返回的大小。例如，可以通过调用<code>setVisibleRowCount</code>方法来设置列表或树中可见的行数。列表或树会自动计算出显示这么多行所需的大小。</p>
+<p>有关除 <code>JScrollPane</code> 以外的类提供的滚动相关方法的信息，请参阅<a href="#otherAPI">其他类中与滚动相关的的方法</a>。记住——如果不喜欢 <code>getPreferredScrollableViewportSize</code> 返回的值，您随时可以设置滚动窗格或其容器的首选大小。</p>
+<h2><a id="update" name="update">动态更改客户端的大小</a></h2>
+<p>更改滚动窗格客户端的大小是一个两步过程。首先，设置客户端的首选大小。然后，在客户端上调用 <code>revalidate</code>，以便让滚动窗格知道它应该更新自身及其滚动条。让我们来看一个例子。</p>
+<p>这是一个应用程序的图片，每当用户绘制的圆的边界超出客户端当前边界的范围时，该程序就会改变客户端的大小。当用户清空绘图区域时，程序也会改变客户端的大小：</p>
+<center><img align="bottom" alt="A snapshot of ScrollDemo2" height="266" src="../../figures/uiswing/components/ScrollDemo2.png" width="262"/></center><p style="text-align: center">您可以在此处找到本示例的完整源代码  
+<a class="SourceLink" href="../examples/components/ScrollDemo2Project/src/components/ScrollDemo2.java" onclick="showCode('../../displayCode.html', '../examples/components/ScrollDemo2Project/src/components/ScrollDemo2.java'); return false;" target="_blank"><code>ScrollDemo2.java</code></a>，该示例基于教程读者 John Vella 提供的示例。您可以 <a href="https://docs.oracle.com/javase/tutorialJWS/samples/uiswing/ScrollDemo2Project/ScrollDemo2.jnlp" style="font-weight: bold">运行 ScrollDemo2</a>（  
+<a class="OutsideLink" href="http://www.oracle.com/technetwork/java/javase/downloads/index.html" target="_blank">下载 JDK 7 或更高版本</a>）。</p>
+<p>这是在必要时更改绘图区域大小的代码：</p>
+<div class="codeblock"><pre>if (changed) {
+    //Update client's preferred size because
+    //the area taken up by the graphics has
+    //gotten larger or smaller (if cleared).
+    drawingArea.setPreferredSize(<em>/* the new size */</em>);
+
+    //Let the scroll pane know to update itself
+    //and its scroll bars.
+    drawingArea.revalidate();
+}
+</pre></div>
+<p>请注意，当客户端改变大小时，滚动条会相应调整。滚动窗格不会重新调整大小，视口也不会。</p>
+<p>有关客户端对象改变大小的另一个示例，请参阅<a href="../examples/components/index.html#SplitPaneDemo"><code>SplitPaneDemo</code></a>。</p>
+<h2><a id="api" name="api">滚动窗格 API</a></h2>
+<p>下表列出了常用的与滚动相关的构造函数和方法。您最可能在 <code>JScrollPane</code> 对象上调用的其他方法，是其父类提供的那些方法，例如 <code>setPreferredSize</code>。有关常用继承方法的表格，请参阅 <a href="jcomponent.html#api">JComponent API</a>。</p>
+<p>使用滚动窗格的 API 分为以下几类：</p>
+<ul>
+<li><a href="#setup">设置滚动窗格</a></li>
+<li><a href="#decorationsAPI">装饰滚动窗格</a></li>
+<li><a href="#scrollableAPI">实现一个支持滚动的客户端</a></li>
+<li><a href="#otherAPI">其他类中与滚动相关的方法</a></li>
+</ul>
+<table border="1" summary="methods for setting up the scroll pane">
+<caption><a id="setup" name="setup">设置滚动窗格</a><br/>
+(<code>JScrollPane</code>构造函数和方法）</caption>
+<tbody><tr>
+<th align="left" id="h101">方法或构造函数</th>
+<th align="left" id="h102">Purpose</th>
+</tr>
+<tr>
+<td headers="h101">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JScrollPane.html#JScrollPane--" target="_blank">JScrollPane()</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JScrollPane.html#JScrollPane-java.awt.Component-" target="_blank">JScrollPane(Component)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JScrollPane.html#JScrollPane-int-int-" target="_blank">JScrollPane(int, int)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JScrollPane.html#JScrollPane-java.awt.Component-int-int-" target="_blank">JScrollPane(Component, int, int)</a></td>
+<td headers="h102">创建一个滚动面板。该<code>Component</code>参数存在时，将设置滚动窗格的客户端。这两个<code>int</code>如果存在，参数会分别设置垂直和水平滚动条策略。</td>
+</tr>
+<tr>
+<td headers="h101">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JScrollPane.html#setViewportView-java.awt.Component-" target="_blank"><code>void setViewportView(Component)</code></a></td>
+<td headers="h102">设置滚动窗格的客户端。</td>
+</tr>
+<tr>
+<td headers="h101">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JScrollPane.html#setVerticalScrollBarPolicy-int-" target="_blank"><code>void setVerticalScrollBarPolicy(int)</code></a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JScrollPane.html#getVerticalScrollBarPolicy--" target="_blank"><code>int getVerticalScrollBarPolicy()</code></a></td>
+<td headers="h102">设置或获取垂直滚动策略。<code>ScrollPaneConstants</code>定义了三个值来指定此策略：<code>VERTICAL_SCROLLBAR_AS_NEEDED</code>（默认），<code>VERTICAL_SCROLLBAR_ALWAYS</code>, and <code>VERTICAL_SCROLLBAR_NEVER</code>.</td>
+</tr>
+<tr>
+<td headers="h101">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JScrollPane.html#setHorizontalScrollBarPolicy-int-" target="_blank">void setHorizontalScrollBarPolicy(int)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JScrollPane.html#getHorizontalScrollBarPolicy--" target="_blank">int getHorizontalScrollBarPolicy()</a></td>
+<td headers="h102">设置或获取水平滚动策略。<code>ScrollPaneConstants</code>定义了三个值来指定此策略：<code>HORIZONTAL_SCROLLBAR_AS_NEEDED</code>（默认），<code>HORIZONTAL_SCROLLBAR_ALWAYS</code>, and <code>HORIZONTAL_SCROLLBAR_NEVER</code>.</td>
+</tr>
+<tr>
+<td headers="h101">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JScrollPane.html#setViewportBorder-javax.swing.border.Border-" target="_blank">void setViewportBorder(边框)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JScrollPane.html#getViewportBorder--" target="_blank">`Border` getViewportBorder()</a></td>
+<td headers="h102">设置或获取视口周围的边框。建议优先设置视口的边框，而不是组件的边框。</td>
+</tr>
+<tr>
+<td headers="h101">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JScrollPane.html#isWheelScrollingEnabled--" target="_blank">boolean isWheelScrollingEnabled()</a></td>
+<td headers="h102">设置或获取是否在鼠标滚轮操作时发生滚动。默认情况下，鼠标滚轮滚动已启用。</td>
+</tr>
+</tbody></table>
+<table border="1" summary="methods for decorating the scroll pane">
+<caption><a id="decorationsAPI" name="decorationsAPI">装饰滚动窗格</a><br/>
+(<code>JScrollPane</code> methods)</caption>
+<tbody><tr>
+<th align="left" id="h201">Method</th>
+<th align="left" id="h202">Purpose</th>
+</tr>
+<tr>
+<td headers="h201">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JScrollPane.html#setColumnHeaderView-java.awt.Component-" target="_blank">void setColumnHeaderView(组件)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JScrollPane.html#setRowHeaderView-java.awt.Component-" target="_blank">void setRowHeaderView(组件)</a></td>
+<td headers="h202">设置滚动窗格的列或行标题。</td>
+</tr>
+<tr>
+<td headers="h201">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JScrollPane.html#setCorner-java.lang.String-java.awt.Component-" target="_blank">void setCorner(String, Component)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JScrollPane.html#getCorner-java.lang.String-" target="_blank">Component getCorner(String)</a></td>
+<td headers="h202">设置或获取指定的角。该<code>int</code>参数指定哪个角，必须是以下常量之一，这些常量定义在<code>ScrollPaneConstants</code>: <code>UPPER_LEFT_CORNER</code>, <code>UPPER_RIGHT_CORNER</code>, <code>LOWER_LEFT_CORNER</code>, <code>LOWER_RIGHT_CORNER</code>, <code>LOWER_LEADING_CORNER</code>, <code>LOWER_TRAILING_CORNER</code>, <code>UPPER_LEADING_CORNER</code>, and <code>UPPER_TRAILING_CORNER</code>.</td>
+</tr>
+</tbody></table>
+<table border="1" summary="methods for implementing a scrolling-savvy client">
+<caption><a id="scrollableAPI" name="scrollableAPI">实现一个支持滚动的客户端</a></caption>
+<tbody><tr>
+<th align="left" id="h301">Method</th>
+<th align="left" id="h302">Purpose</th>
+</tr>
+<tr>
+<td headers="h301">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/Scrollable.html#getScrollableUnitIncrement-java.awt.Rectangle-int-int-" target="_blank">int getScrollableUnitIncrement(Rectangle, int, int)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/Scrollable.html#getScrollableBlockIncrement-java.awt.Rectangle-int-int-" target="_blank">int getScrollableBlockIncrement(Rectangle, int, int)</a><br/>
+<em>（由以下内容必需）<code>Scrollable</code> interface)</em></td>
+<td headers="h302">获取以像素为单位的单元或块增量。该<code>Rectangle</code>参数是当前可见矩形的边界。第一个<code>int</code>参数是或<code>SwingConstants.HORIZONTAL</code> or <code>SwingConstants.VERTICAL</code>取决于用户点击了哪个滚动条。第二个<code>int</code>参数表示滚动的方向。小于 0 的值表示向上或向左。大于 0 的值表示向下或向右。</td>
+</tr>
+<tr>
+<td headers="h301">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/Scrollable.html#getPreferredScrollableViewportSize--" target="_blank">`Dimension getPreferredScrollableViewportSize()`</a><br/>
+<em>（由以下内容必需）<code>Scrollable</code> interface)</em></td>
+<td headers="h302">获取视口的首选大小。这允许客户端影响其显示的视口大小。如果视口大小不重要，请实现此方法以返回<code>getPreferredSize</code>.</td>
+</tr>
+<tr>
+<td headers="h301">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/Scrollable.html#getScrollableTracksViewportWidth--" target="_blank">boolean getScrollableTracksViewportWidth()</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/Scrollable.html#getScrollableTracksViewportHeight--" target="_blank">boolean getScrollableTracksViewportHeight()</a><br/>
+<em>（由以下内容必需）<code>Scrollable</code> interface)</em></td>
+<td headers="h302">获取滚动窗格是否应强制客户端宽度或高度与视口相同。返回值为<code>true</code>从这两种方法中的任意一种都可以有效地禁止水平或垂直滚动（分别对应）。</td>
+</tr>
+<tr>
+<td headers="h301">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JComponent.html#setAutoscrolls-boolean-" target="_blank">void setAutoscrolls(boolean)</a><br/>
+<em>(in <code>JComponent</code>)</em></td>
+<td headers="h302">设置是否在用户将鼠标拖出组件并停止时生成合成的鼠标拖动事件；这些事件对于通过拖动进行滚动是必需的。默认情况下，该值为<code>false</code>，但许多可滚动组件如<code>JTable</code>并且自定义组件将值设置为<code>true</code>.</td>
+</tr>
+</tbody></table>
+<table border="1" summary="methods in other classes related to scrolling">
+<caption><a id="otherAPI" name="otherAPI">其他类中与滚动相关的方法</a></caption>
+<tbody><tr>
+<th align="left" id="h401">Method</th>
+<th align="left" id="h402">Purpose</th>
+</tr>
+<tr>
+<td headers="h401">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JComponent.html#scrollRectToVisible-java.awt.Rectangle-" target="_blank">void scrollRectToVisible(Rectangle)</a><br/>
+<em>(in <code>JComponent</code>)</em></td>
+<td headers="h402">如果该组件位于支持滚动的容器中，例如滚动窗格，则调用此方法会滚动滚动窗格，使指定的矩形区域可见。</td>
+</tr>
+<tr>
+<td headers="h401">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JList.html#setVisibleRowCount-int-" target="_blank">void setVisibleRowCount(int)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JList.html#getVisibleRowCount--" target="_blank">int getVisibleRowCount()</a><br/>
+<em>(in <code>JList</code>)</em></td>
+<td headers="h402">设置或获取列表中可见的行数。<code>getPreferredScrollableViewportSize</code>该方法使用可见行数来计算其返回值。</td>
+</tr>
+<tr>
+<td headers="h401">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JList.html#ensureIndexIsVisible-int-" target="_blank">void ensureIndexIsVisible(int)</a><br/>
+<em>(in <code>JList</code>)</em></td>
+<td headers="h402">滚动以使指定索引处的行可见。此方法调用<code>scrollRectToVisible</code>并且仅在列表位于支持滚动的容器（如滚动窗格）中时才有效。</td>
+</tr>
+<tr>
+<td headers="h401">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JTree.html#setVisibleRowCount-int-" target="_blank">void setVisibleRowCount(int)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JTree.html#getVisibleRowCount--" target="_blank">int getVisibleRowCount()</a><br/>
+<em>(in <code>JTree</code>)</em></td>
+<td headers="h402">设置或获取树中可见的行数。<code>getPreferredScrollableViewportSize</code>该方法使用可见行数来计算其返回值。</td>
+</tr>
+<tr>
+<td headers="h401">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JTree.html#scrollPathToVisible-javax.swing.tree.TreePath-" target="_blank">void scrollPathToVisible(TreePath)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JTree.html#scrollRowToVisible-int-" target="_blank">void scrollRowToVisible(int)</a><br/>
+<em>(in <code>JTree</code>)</em></td>
+<td headers="h402">滚动以使指定的树路径或指定索引处的行可见。这些方法调用<code>scrollRectToVisible</code>并且仅当树位于支持滚动的容器（如滚动窗格）中时才有效。</td>
+</tr>
+<tr>
+<td headers="h401">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JTree.html#setScrollsOnExpand-boolean-" target="_blank">void setScrollsOnExpand(boolean)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JTree.html#getScrollsOnExpand--" target="_blank">boolean getScrollsOnExpand()</a><br/>
+<em>(in <code>JTree</code>)</em></td>
+<td headers="h402">设置或获取当用户展开节点时是否自动滚动。默认为 True。此功能仅在树位于支持滚动的容器（如滚动窗格）中时才有效。</td>
+</tr>
+<tr>
+<td headers="h401">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JTable.html#setPreferredScrollableViewportSize-java.awt.Dimension-" target="_blank">void setPreferredScrollableViewportSize(Dimension)</a><br/>
+<em>(in <code>JTable</code>)</em></td>
+<td headers="h402">设置由<code>getPreferredScrollableViewportSize</code>.</td>
+</tr>
+</tbody></table>
+<h2><a id="eg" name="eg">使用滚动窗格的示例</a></h2>
+<p>此表显示了使用 <code>JScrollPane</code> 的示例及其描述位置。</p>
+<table summary="Information about examples">
+<tbody><tr>
+<th align="left" id="h501">Example</th>
+<th align="left" id="h502">在哪里描述</th>
+<th align="left" id="h503">Notes</th>
+</tr>
+<tr>
+<td headers="h501"><a href="../examples/components/index.html#ToolBarDemo"><code>ToolBarDemo</code></a></td>
+<td headers="h502">本节，<br/>
+<a href="toolbar.html">如何使用工具栏</a></td>
+<td headers="h503">显示了一个简单但典型的滚动窗格用法。</td>
+</tr>
+<tr>
+<td headers="h501"><a href="../examples/components/index.html#ScrollDemo"><code>ScrollDemo</code></a></td>
+<td headers="h502">本节</td>
+<td headers="h503">使用了滚动窗格的许多高级功能。</td>
+</tr>
+<tr>
+<td headers="h501"><a href="../examples/components/index.html#ScrollDemo2"><code>ScrollDemo2</code></a></td>
+<td headers="h502">本节</td>
+<td headers="h503">展示如何更改客户端的大小。</td>
+</tr>
+<tr>
+<td headers="h501"><a href="../examples/components/index.html#SplitPaneDemo"><code>SplitPaneDemo</code></a></td>
+<td headers="h502"><a href="splitpane.html">如何使用拆分窗格</a>,<br/>
+<a href="list.html">如何使用列表</a></td>
+<td headers="h503">将列表和标签放入滚动窗格中。同时，展示了如何处理滚动窗格的客户端大小发生变化的情况。</td>
+</tr>
+<tr>
+<td headers="h501"><a href="../examples/components/index.html#TableDemo"><code>TableDemo</code></a></td>
+<td headers="h502"><a href="table.html">如何使用表格</a></td>
+<td headers="h503">将表格放入滚动窗格中。</td>
+</tr>
+<tr>
+<td headers="h501"><a href="../examples/components/index.html#TextSamplerDemo"><code>TextSamplerDemo</code></a></td>
+<td headers="h502"><a href="text.html">使用文本组件</a></td>
+<td headers="h503">将一个文本区域、一个编辑面板和一个文本面板分别放入滚动窗格中。</td>
+</tr>
+<tr>
+<td headers="h501"><a href="../examples/components/index.html#TreeDemo"><code>TreeDemo</code></a></td>
+<td headers="h502"><a href="tree.html">如何使用树结构</a></td>
+<td headers="h503">将一棵树放入滚动窗格中。</td>
+</tr>
+</tbody></table>
+
+<p>如果你使用 JavaFX 编程，请参阅
+<a class="OutsideLink" href="https://docs.oracle.com/javase/8/javafx/user-interface-tutorial/scrollpane.htm" target="_blank">滚动窗格</a>。</p>
+
+
+<!-- 
+-->
+
+
+        </div>
+        <div class="NavBit">
+            <a href="rootpane.html" target="_top">« Previous</a>
+            •
+            <a href="../TOC.html" target="_top">Trail</a>
+            •
+            <a href="separator.html" target="_top">Next »</a>
+        </div>
+    </div>
+    
+<hr class="clearfloat"/>
+
+<div id="Footer">
+
+<p class="footertext"><a href="https://www.oracle.com/corporate/">关于 Oracle</a> | 
+<a href="https://www.oracle.com/corporate/contact/">联系我们</a> | 
+<a href="https://www.oracle.com/legal/">法律声明</a> | 
+<a href="https://www.oracle.com/legal/terms.html">使用条款</a> | 
+<a href="https://www.oracle.com/legal/privacy/">您的隐私权</a></p>
+
+<p class="footertext"><a href="http://www.oracle.com/pls/topic/lookup?ctx=cpyr&amp;id=en-US">
+版权所有 © 1995, 2022  Oracle 和/或其附属公司。保留所有权利。</a></p>
+       
+</div>    
+    <div class="PrintHeaders"><b>上一页：</b>如何使用根面板
+        <br/><b>下一页：</b>如何使用分隔符</div>
+
+ 
+</body></html>

@@ -1,0 +1,645 @@
+<!--?xml version="1.0" encoding="utf-8"?--><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en-US" xmlns="http://www.w3.org/1999/xhtml"><head>
+        <title>采样包概述（Java™ 教程 &gt; 声音）</title>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+     <meta content="This Java tutorial describes the sampled-audio system, the MIDI system, and the Java Sound API packages." name="description"/>
+     <meta content="java programming, learn java, java sample code, java sound API, sampled audio, MIDI, sequencer, audio" name="keywords"/>
+        
+<style type="text/css">
+    body {
+        margin-left:10px;
+        margin-right:10px;
+        line-height: 1.5;
+        FONT-FAMILY: Arial, Helvetica, sans-serif; 
+        font-size: 0.8em;
+    }
+    
+    a:link{text-decoration:none; color:#09569d;}
+    a:visited{text-decoration:none; color: #3a87cf;}
+    a:hover{text-decoration:underline; }
+        
+    code{
+        font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .header-container {
+        background-color: #fff;
+        border-bottom: 1px solid #C1CFDA;
+        -webkit-box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+        box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+    }
+    
+    .bookwrapper {
+        width: auto;
+        margin: auto;
+    }
+    
+    .clearfix {
+    }
+    
+    .clearfloat {
+        clear: both;
+        overflow: auto;
+        height: 0px;
+        font-size: 1px;
+        line-height: 0px;
+    }
+    
+    #brandProdName {
+        width: auto;
+        height: auto;
+    }
+    
+    #logocover {
+        display: block;
+        background: transparent url(../images/oracle-java-logo.png) 0px 0px no-repeat;
+        height: 50px;
+        width: 229px;
+        float: left;
+    }
+    
+    #productName {
+        font-size: 16px;
+        position: relative;
+        top: 19px;
+        padding-left: 3px;
+        color: #457798;
+        white-space: nowrap;
+        width: 340px;
+    }
+
+
+    .FigureCaption   { 
+        font-family: sans-serif; 
+        text-align: center;
+    }
+    
+    #TopBar_bl {        
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_br {
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_tl {
+        margin-left: -110px;
+        margin-right: -100px;       
+		align: left;
+        height: 60px;
+    }
+    #TopBar_tr {
+        width: 100%;
+        height: 60px;
+    }
+    
+    #TopBar {
+        min-width:700px;
+        padding:25px 100px 10px;
+        margin-bottom:25px;
+        clear:both;
+        
+        border-bottom:1px solid #d2dde5;
+        border-radius: 3px;
+    
+        background:#efefef; /* Old browsers */
+        /* IE9 SVG, needs conditional override of 'filter' to 'none' */
+        background: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiA/Pgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgdmlld0JveD0iMCAwIDEgMSIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJncmFkLXVjZ2ctZ2VuZXJhdGVkIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjAlIiB5MT0iMCUiIHgyPSIwJSIgeTI9IjEwMCUiPgogICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIgc3RvcC1vcGFjaXR5PSIxIi8+CiAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNlMmVmZjkiIHN0b3Atb3BhY2l0eT0iMSIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0idXJsKCNncmFkLXVjZ2ctZ2VuZXJhdGVkKSIgLz4KPC9zdmc+);
+        background: -moz-linear-gradient(top,  #ffffff 0%, #e2eff9 100%); /* FF3.6+ */
+        background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#ffffff), color-stop(100%,#e2eff9)); /* Chrome,Safari4+ */
+        background: -webkit-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Chrome10+,Safari5.1+ */
+        background: -o-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Opera 11.10+ */
+        background: -ms-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* IE10+ */
+        background: linear-gradient(to bottom,  #ffffff 0%,#e2eff9 100%); /* W3C */
+        filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ffffff', endColorstr='#e2eff9',GradientType=0 ); /* IE6-8 */
+        
+    }
+    
+    #TopBar_left {
+        line-height: 14px;
+        position: absolute;
+        padding-top: 30px;
+        padding-right: 30px;
+        padding-left: 30px;
+        text-align: left;
+        font: 13px/20px Arial, Helvetica, sans-serif;
+        font-weight: bold;
+        font-size: 20px;
+        color: #333;
+    }
+    
+    #TopBar_right {
+        line-height: 12px;
+        float: right;
+        padding-top: 10px;
+        padding-right: 30px;
+        text-align: left;
+    }
+    
+
+    @media print {
+        #BreadCrumbs, #Download {
+            display: none;
+        }
+    }
+    
+     
+    @media print {
+        #TopBar_right {
+            display: none;
+        }
+    }
+    #TopBar_right a {
+        font-size: 10px;
+        margin: 3px;
+        padding: 0;
+    }
+ 
+    #BreadCrumbs {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+        float: right;
+    }
+    
+    #BreadCrumbs a {
+        color:#09569d;
+    }
+    
+    #BreadCrumbs a:visited, #BreadCrumbs a:link {
+        text-decoration: none;
+    }
+    
+    #BreadCrumbs a:hover, #BreadCrumbs a:active {
+        text-decoration: underline;
+    }
+    
+    #PageTitle {
+        margin: 0 5px 0.5em 0;
+        color: #F90000;
+    }
+    
+    #PageContent{
+        margin: 0 5px 0 20px;
+    }
+    
+    .LeftBar_shown {
+        width: 13em;
+        float: left;
+    }
+    
+    @media print {
+        .LeftBar_shown {
+            display: none;
+        }
+    }
+    
+    .LeftBar_hidden {
+        display: none;
+    }
+    
+    #Footer {
+        padding-top: 10px;
+        padding-left: 10px;
+        margin-right: 10px;       
+    }
+    
+    .footertext {
+        font-size: 10px;
+        font-family: sans-serif; 
+        margin-top: 1px;
+    }
+
+    .NavBit  {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+    }
+    
+    @media print {
+        .NavBit {
+            display: none;
+        }
+    }
+    
+    #TagNotes {
+        text-align: right;        
+    }
+    
+    @media print {
+        #TagNotes a:visited, #TagNotes a:link {
+            color: #35556B;
+            text-decoration: none;
+        }
+    }
+    
+    #Contents a, .NavBit a, #TagNotes a {
+        color:#09569d;
+    }
+    
+    #TagNotes a:visited, #TagNotes a:link,
+    #Contents a:visited, #Contents a:link,
+    .NavBit a:visited, .NavBit a:link {
+        text-decoration: none;
+    }
+    
+    #TagNotes a:hover, #TagNotes a:active,   
+    #Contents a:hover, #Contents a:active,   
+    .NavBit a:hover, .NavBit a:active {  
+        text-decoration: underline;
+    }
+    
+    #Contents {
+        float: left;
+        font-family: sans-serif; 
+    }
+    @media print {
+        #Contents {
+            display: none;
+        }
+    }
+    @media screen {
+        div.PrintHeaders {
+            display: none;
+        }
+    }
+    .linkLESSON, .nolinkLESSON {
+        margin-left: 0.5em;
+        text-indent: -0.5em;
+    }
+    .linkAHEAD, .nolinkAHEAD, .linkQUESTIONS, .nolinkQUESTIONS   {
+        margin-left: 1.5em; 
+        text-indent: -0.5em
+    }
+    .linkBHEAD, .nolinkBHEAD   {
+        margin-left: 2.5em;
+        text-indent: -0.5em
+    }
+    .linkCHEAD, .nolinkCHEAD   {
+        margin-left: 3.5em;
+        text-indent: -0.5em
+    }
+    .nolinkLESSON, .nolinkAHEAD, .nolinkBHEAD, .nolinkCHEAD,
+    .nolinkQUESTIONS {
+        font-weight: bold;
+        color: #333;
+		
+		
+    }
+    .MainFlow_indented {
+        margin-right: 10px;
+        margin-left: 15em;
+        margin-bottom: 2em;
+
+    }
+    .MainFlow_wide {
+	
+        margin-right: 10px;
+        margin-left: 10px;
+        margin-bottom: 2em;
+
+    }
+    @media print {
+        .MainFlow_indented, .MainFlow_wide {
+            padding-top: 0;
+            margin-top: 10px;
+            margin-right: 10px;
+            margin-left: 0;
+        }
+    }
+    h1, h2, h3, h4, h5 {
+        color: #333;
+        
+    }
+
+    h1 {
+        font-weight: bold;
+        font-size: 20px;
+    }
+
+    h2 {
+        font-weight: bold;
+        font-size: 17px;
+    }
+
+    h3 {
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    h4 {
+        font-size: 15px;
+    }
+
+    h5 {
+        font-size: 12px;
+    }
+
+
+    #ToggleLeft {
+        display: none;
+    }
+    
+    .note {
+        margin: 0 30px 0px 30px;
+    }
+    
+    .codeblock {
+        margin: 0 30px 0px 30px;
+		font-size:12px;
+		font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .tocli {
+        list-style-type:none;
+    }
+
+    .betadraft {
+        color: red;
+    }
+
+</style>
+<script type="text/javascript">
+/* <![CDATA[ */
+    function leftBar() {
+        var nameq = 'tutorial_showLeftBar='
+        var cookies = document.cookie.split(';');
+        for (var i = 0; i < cookies.length; i++) {
+            var cookieString = cookies[i];
+            while (cookieString.charAt(0) == ' ') {
+                cookieString = cookieString.substring(1, cookieString.length);
+            }
+            if (cookieString.indexOf(nameq) == 0) {
+                cookieValue =  cookieString.substring(nameq.length,
+                        cookieString.length);
+                return cookieValue == 'yes';
+            }
+        }
+        return true;
+    }
+
+    function showLeft(b) {
+        var contents = document.getElementById("LeftBar");
+        var main = document.getElementById("MainFlow");
+        var toggle = document.getElementById("ToggleLeft");
+        if (b) {
+            contents.className = "LeftBar_shown";
+            main.className = "MainFlow_indented";
+            toggle.innerHTML = "Hide TOC";
+            document.cookie = 'tutorial_showLeftBar=yes; path=/';
+        } else {
+            contents.className = "LeftBar_hidden";
+            main.className = "MainFlow_wide";
+            toggle.innerHTML = "Show the TOC";
+            document.cookie = 'tutorial_showLeftBar=no; path=/';
+        }
+    }
+
+    function toggleLeft() {
+        showLeft(document.getElementById("LeftBar").className ==
+                "LeftBar_hidden");
+        document.getElementById("ToggleLeft").blur();
+    }
+
+    function load() {
+        showLeft(leftBar());
+        document.getElementById("ToggleLeft").style.display="inline";
+    }
+
+    function showCode(displayCodePage, codePath) {
+        var codePathEls = codePath.split("/");
+        var currDocPathEls = location.href.split("/");
+        //alert ("codePathEls = " + codePathEls + "\n" + "currDocPathEls = " + currDocPathEls);
+        currDocPathEls.pop(); // remove file name at the end
+        while (codePathEls.length > 0) {
+            if (codePathEls[0] == "..") {
+                codePathEls.shift();
+                currDocPathEls.pop();
+            } else {
+                break;
+            }
+        }
+        var fullCodePath = currDocPathEls.join("/") + "/" + codePathEls.join("/");
+        //alert ("fullCodePath = " + fullCodePath );
+        if (codePath.indexOf(".java") != -1 || codePath.indexOf(".jnlp") != -1) {
+            window.location.href = displayCodePage + "?code=" + encodeURI(fullCodePath);
+        } else {
+            window.location.href = fullCodePath;
+        }
+    }
+/* ]]> */    
+</script>
+
+
+    </head>
+<body onload="load()">
+    <noscript>
+        A browser with JavaScript enabled is required for this page to operate properly.
+    </noscript>
+        <!-- header -->
+    <div class="header-container">
+        <div class="bookwrapper clearfix">       
+            <div id="brandProdName">
+                <div id="logocover"></div>
+                <div id="productName">Documentation</div>
+            </div> 
+            <br class="clearfloat"/>
+        </div>
+    </div>
+    
+    <div id="TopBar">
+        <div id="TopBar_tr">
+            <div id="TopBar_tl">
+                <div id="TopBar_br"> <div id="TopBar_bl"> 
+                    <div id="TopBar_left">Java™ 教程</div>
+                        <div id="TopBar_right"><!--
+                            <a href="URL" target="_blank">外部链接</a><br/>
+                            -->
+<script type="text/javascript">function search() { var sform = document.getElementById("searchForm"); var srchelem = document.getElementById("searchField"); var srchelemreal = document.getElementById("keywordreal"); var srchval = srchelem.value; if (srchval.length == 0) { return false; } srchelemreal.value = srchval; sform.action = "http://docs.oracle.com/apps/search/search.jsp"; sform.method = "get"; sform.target = "_blank"; sform.submit(); }</script><form id="searchForm" onsubmit="return search()"><input name="category" type="hidden" value="java"/><input name="product" type="hidden" value="e25407-01"/><input id="keywordreal" name="q" type="hidden" value=""/><label for="searchField"><input id="searchField" onclick="this.value='';" size="30" type="text"/></label><input type="submit" value="搜索"/></form>
+<a href="javascript:toggleLeft()" id="ToggleLeft">隐藏目录</a></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="LeftBar_shown" id="LeftBar">
+        <div id="Contents">
+            <div class="nolinkAHEAD">采样包概述</div>
+<div class="linkAHEAD"><a href="accessing.html">访问音频系统资源</a></div>
+<div class="linkAHEAD"><a href="playing.html">播放音频</a></div>
+<div class="linkAHEAD"><a href="capturing.html">捕获音频</a></div>
+<div class="linkAHEAD"><a href="controls.html">使用控件处理音频</a></div>
+<div class="linkAHEAD"><a href="converters.html">使用文件和格式转换器</a></div>
+<div class="linkAHEAD"><a href="overview-MIDI.html">MIDI 包概述</a></div>
+<div class="linkAHEAD"><a href="accessing-MIDI.html">访问 MIDI 系统资源</a></div>
+<div class="linkAHEAD"><a href="MIDI-messages.html">发送和接收 MIDI 消息</a></div>
+<div class="linkAHEAD"><a href="MIDI-seq-intro.html">序列器简介</a></div>
+<div class="linkAHEAD"><a href="MIDI-seq-methods.html">使用 Sequencer 方法</a></div>
+<div class="linkAHEAD"><a href="MIDI-seq-adv.html">使用高级序列器功能</a></div>
+<div class="linkAHEAD"><a href="MIDI-synth.html">合成声音</a></div>
+<div class="linkAHEAD"><a href="SPI-intro.html">服务提供者接口简介</a></div>
+<div class="linkAHEAD"><a href="SPI-providing-sampled.html">提供采样音频服务</a></div>
+<div class="linkAHEAD"><a href="SPI-providing-MIDI.html">提供 MIDI 服务</a></div>
+</div>
+    </div>
+    <div class="MainFlow_indented" id="MainFlow">
+    <div class="PrintHeaders">
+        <b>Trail:</b> Sound
+    </div>
+            <div id="BreadCrumbs"><a href="../index.html" target="_top">首页</a>
+                &gt;
+                <a href="./index.html" target="_top">声音</a></div>
+            <div class="NavBit">
+                <a href="TOC.html" target="_top">« Previous</a> • <a href="./TOC.html" target="_top">Trail</a> • <a href="accessing.html" target="_top">Next »</a>
+            </div>
+            <div class="Banner"><p style="background-color: rgb(247, 248, 249); border-width: 1px; padding: 10px; font-style: italic; border-style: solid; border-color: rgb(64, 74, 91);">Java 教程是为 JDK 8 编写的。本页面中描述的示例和实践未利用后续版本引入的改进，可能使用了现已不可用的技术。<br/>有关 Java SE 9 及后续版本中更新的语言特性的概要，请参见<a href="https://docs.oracle.com/pls/topic/lookup?ctx=en/java/javase&amp;id=java_language_changes">Java 语言变更</a>。<br/>有关所有 JDK 版本的新功能、改进以及已移除或已弃用选项的信息，请参见<a href="https://www.oracle.com/technetwork/java/javase/jdk-relnotes-index-2162236.html">JDK 版本说明</a>。</p></div>
+            <div id="PageTitle"><h1>采样包概述</h1></div>
+            <div id="PageContent">
+
+<p><a name="112330"></a> <a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/sound/sampled/package-summary.html" target="_blank"><code>javax.sound.sampled</code></a> 包主要关注音频传输——换句话说，Java Sound API 专注于播放和捕获。Java Sound API 解决的核心任务是如何将格式化的音频数据字节移入和移出系统。这项任务涉及打开音频输入和输出设备并管理填充实时声音数据的缓冲区。它还可能涉及将多个音频流混合成一个流（无论是输入还是输出）。当用户请求启动、暂停、恢复或停止音频流时，必须正确处理音频进出系统的传输。</p>
+<p><a name="112332"></a> 为了支持对基本音频输入和输出的关注，Java Sound API 提供了在各种音频数据格式之间进行转换的方法，以及读取和写入常见类型声音文件的方法。然而，它并不试图成为一个全面的声音文件工具包。Java Sound API 的特定实现无需支持大量文件类型或数据格式转换。第三方服务提供商可以提供模块，这些模块可以“插入”到现有实现中以支持额外的文件类型和转换。</p>
+<p><a name="112334"></a></p>
+<p><a name="112336"></a> Java Sound API 可以以流式缓冲和内存中无缓冲两种方式处理音频传输。这里的“流式”是广义的，指的是对音频字节进行实时处理；它并不特指通过某种特定格式在互联网上发送音频这种众所周知的情况。换句话说，音频流只是一个连续的音频字节序列，这些字节以大致相同的速率到达并被处理（播放、录制等）。在所有数据到达之前，对字节的操作就已经开始。在流式模型中，特别是音频输入而非音频输出的情况下，你不一定能提前知道声音的持续时间以及何时会结束到达。你只需一次处理一个缓冲区的音频数据，直到操作被终止。在音频输出（播放）的情况下，如果你想要播放的声音太大而无法一次性全部放入内存，你也需要缓冲数据。换句话说，你将音频字节分块交付给声音引擎，它负责在正确的时间播放每个样本。系统提供了机制，使你能够轻松地知道每次应交付多少数据。</p>
+<p><a name="112339"></a> Java Sound API 还允许仅在播放情况下使用无缓冲传输，前提是您已经拥有全部音频数据且数据量不大到无法放入内存。在这种情况下，应用程序无需缓冲音频，尽管如果需要，仍可选择使用缓冲的实时方法。相反，可以将整个声音一次性预加载到内存中以供后续播放。由于所有音频数据都已预先加载，播放可以立即开始——例如，用户点击“开始”按钮后即可开始。这相比缓冲模型具有优势，因为缓冲模型必须等待第一个缓冲区填满才能开始播放。此外，内存中的无缓冲模型使得声音更容易循环（重复）或设置到数据中的任意位置。</p>
+<p>要使用 Java Sound API 播放或捕获声音，至少需要三个要素：格式化的音频数据、混音器和线路。以下是这些概念的概述。</p>
+<h2><a id="formatted" name="formatted">什么是格式化音频数据？</a></h2>
+<p>格式化的音频数据指的是以多种标准格式之一表示的声音。Java Sound API 将 <em>数据格式</em> 和 <em>文件格式</em> 区分开来。<a name="112352"></a></p>
+<h3>数据格式</h3>
+<p><a name="112354"></a> 数据格式告诉您如何解释一系列“原始”的采样音频数据，例如已经从音频文件读取的采样数据，或从麦克风输入捕获的采样数据。您可能需要知道，一个采样由多少位构成（表示最短声音瞬间的表示方式），同样可能需要知道声音的采样率（采样数据应以多快的速度连续播放）。在设置播放或捕获时，您需要指定要捕获或播放的声音的数据格式。</p>
+<p><a name="112356"></a> 在 Java Sound API 中，数据格式由一个 
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/sound/sampled/AudioFormat.html" target="_blank"><code>AudioFormat</code></a> 对象表示，该对象包含以下属性：</p>
+<ul>
+<li><a name="112358"></a>编码技术，通常为脉冲编码调制（PCM）</li>
+<li><a name="112359"></a>通道数量（1 表示单声道，2 表示立体声，等等）</li>
+<li><a name="112360"></a>采样率（每秒每通道的采样次数）</li>
+<li><a name="112361"></a>每样本（每通道）的位数</li>
+<li><a name="112362"></a>帧率</li>
+<li><a name="112363"></a>帧大小（字节）</li>
+<li><a name="112364"></a>字节顺序（大端或小端）</li>
+</ul>
+<p><a name="114719"></a> PCM 是一种声音波形的编码方式。Java Sound API 包含两种使用幅度线性量化以及有符号或无符号整数值的 PCM 编码。线性量化意味着每个样本中存储的数值与该时刻原始声压成正比（除任何失真外）——同样也与以该时刻振动的声音驱动扬声器或耳膜的位移成正比。例如，紧凑型光盘就使用线性 PCM 编码的声音。Mu-law 编码和 a-law 编码是常见的非线性编码，它们能提供更压缩的音频数据版本；这些编码通常用于电话通信或语音录音。非线性编码使用非线性函数将原始声音的幅度映射到存储值，这种函数可以设计为对安静声音提供比对响亮声音更多的幅度分辨率。</p>
+<p><a name="112368"></a> 帧包含某一时刻所有通道的数据。对于PCM编码的数据，帧只是在某一瞬间所有通道的同步样本集合，不包含任何额外信息。在这种情况下，帧速率等于采样速率，帧大小（以字节为单位）等于通道数乘以每个样本的位数，再除以一个字节中的位数。</p>
+<p><a name="112370"></a> 对于其他类型的编码，帧可能包含除样本之外的额外信息，且帧速率可能与采样率完全不同。例如，考虑 MP3（MPEG-1 音频层 3）编码，尽管当前版本的 Java Sound API 中并未明确提及，但该编码可通过 Java Sound API 的实现或第三方服务提供商得到支持。在 MP3 中，每个帧包含一系列样本的压缩数据，而不仅仅是每通道一个样本。由于每个帧封装了多个样本，因此帧速率低于采样率。帧还包含一个头信息。尽管有头信息，但帧的字节大小仍小于等量 PCM 帧的字节大小。（毕竟，MP3 的目的就是比 PCM 数据更紧凑。）对于此类编码，采样率和样本大小指的是编码声音最终被转换为 PCM 数据后，在传送到数字到模拟转换器（DAC）之前所对应的参数。</p>
+<p><a name="112373"></a></p>
+<h3>文件格式</h3>
+<p><a name="112375"></a> 一种文件格式指定了声音文件的结构，不仅包括文件中原始音频数据的格式，还包括可以存储在文件中的其他信息。声音文件有多种标准类型，例如 WAVE（也称为 WAV，通常与 PC 相关联）、AIFF（通常与 Macintosh 相关联）以及 AU（通常与 UNIX 系统相关联）。不同种类的声音文件具有不同的结构。例如，它们在文件“头”部分的数据排列方式可能不同。头包含描述性信息，通常位于文件的实际音频样本之前，尽管某些文件格式允许连续的“块”形式的描述性和音频数据。头包含用于存储声音文件中音频数据的格式说明。这些声音文件类型中的任何一种都可以包含各种数据格式（尽管通常一个文件中只有一种数据格式），并且相同的数据格式可以在具有不同文件格式的文件中使用。</p>
+<p><a name="112377"></a> 在 Java Sound API 中，文件格式由一个 
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/sound/sampled/AudioFileFormat.html" target="_blank"><code>AudioFileFormat</code></a> 对象表示，该对象包含：</p>
+<ul>
+<li><a name="112379"></a>文件类型（WAVE、AIFF 等）</li>
+<li><a name="112380"></a>文件的字节长度</li>
+<li><a name="112381"></a>文件中包含的音频数据的帧长度</li>
+<li><a name="112382"></a>一个 `AudioFormat` 对象，用于指定文件中包含的音频数据的数据格式</li>
+</ul>
+<p><a name="112383"></a> <a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/sound/sampled/AudioSystem.html" target="_blank"><code>AudioSystem</code></a> 类提供了读取和写入不同文件格式声音的方法，以及在不同数据格式之间进行转换的方法。其中一些方法允许您通过一种称为 <a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/sound/sampled/AudioInputStream.html" target="_blank"><code>AudioInputStream</code></a> 的流来访问文件内容。<code>AudioInputStream</code> 是 <a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/io/InputStream.html" target="_blank"><code>InputStream</code></a> 类的子类，它封装了一系列可以按顺序读取的字节。与它的父类相比，<code>AudioInputStream</code> 类还知道这些字节的音频数据格式（由 <code>AudioFormat</code> 对象表示）。通过将声音文件作为 <code>AudioInputStream</code> 读取，您可以立即访问样本，而无需关心声音文件的结构（如其头信息、块等）。一次方法调用即可获得有关数据格式和文件类型的全部信息。</p>
+<p><a name="112387"></a></p>
+<h2>什么是 Mixer？</h2>
+<p><a name="112389"></a> 许多用于声音的应用程序编程接口（API）都使用了音频 <em>设备</em> 的概念。设备通常是对物理输入/输出设备的软件接口。例如，声音输入设备可能表示声卡的输入功能，包括麦克风输入、线路电平模拟输入以及可能的数字音频输入。</p>
+<p><a name="112391"></a> 在 Java Sound API 中，设备由 <a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/sound/sampled/Mixer.html" target="_blank"><code>Mixer</code></a> 对象表示。混音器的用途是处理一个或多个音频输入流以及一个或多个音频输出流。在典型情况下，它会将多个输入流混合成一个输出流。<code>Mixer</code> 对象可以表示物理设备（如声卡）的声音混合功能，该设备可能需要混合来自各种输入的计算机音频输入，或者来自应用程序程序并输出到扬声器的音频。</p>
+<p><a name="113681"></a> 或者，<code>Mixer</code> 对象可以表示完全在软件中实现的声音混合功能，而无需与物理设备有任何固有接口。</p>
+<p><a name="112393"></a> 在 Java Sound API 中，声卡上的麦克风输入等组件本身并不被视为设备——即混音器——而是视为进入或离开混音器的 <em>端口</em>。一个端口通常提供一条音频流进入或离开混音器（尽管该流可以是多通道的，例如立体声）。混音器可能具有多个这样的端口。例如，表示声卡输出功能的混音器可能会将多条音频流混合在一起，然后将混合后的信号发送到连接到混音器的任意或全部输出端口。这些输出端口可以是（例如）耳机插孔、内置扬声器或线路电平输出。</p>
+<p><a name="112395"></a> 要理解 Java Sound API 中混音器的概念，不妨想象一下实际的混音台，比如现场演出和录音室中使用的那种。</p>
+<p><a name="112397"></a></p>
+<center><img align="bottom" alt="The following context describes this figure." height="390" src="../figures/sound/chapter2.anc1.gif" width="485"/><p></p><p class="FigureCaption">一个实体混音台</p></center><p>一个实体混音台有“条带”（也称为“声道”），每一条代表一条音频信号进入混音台进行处理的路径。每条条带上都有旋钮和其他控制装置，用于调节该条带信号的音量和声像（在立体声图像中的位置）。此外，混音台可能还设有专门用于效果（如混响）的总线，该总线可以连接到内部或外部的混响单元。每条条带都配有电位器，用于控制该条带信号进入混响混合部分的比例。随后，混响后的（“湿”）信号会与各条带的原始信号（“干”信号）混合在一起。实体混音台将最终的混合信号发送至输出总线，通常连接到磁带录音机（或基于磁盘的录音系统）和/或扬声器。</p>
+<p><a name="112401"></a> 想象一场正在以立体声录制的现场演出。来自舞台上众多麦克风和电乐器的电缆（或无线连接）被插入调音台的输入端口。每个输入都连接到调音台的一个独立推子，如图所示。音响工程师决定增益、平衡和混响控制的设置。所有推子和混响单元的输出混合成两个声道。这两个声道传输到调音台的两个输出端口，通过电缆连接到立体声录音机的输入端口。根据音乐类型和场地大小，这两个声道也可能通过放大器传输到大厅中的扬声器。</p>
+<p><a name="112403"></a> 现在想象一个录音室，其中每种乐器或歌手都被录制到多轨磁带录音机的一个独立音轨上。当所有乐器和歌手都录制完成后，录音工程师会进行“混音”操作，将所有录制的音轨合并成一个双声道（立体声）录音，以便通过光盘发行。在这种情况下，混音台每个推子的输入不再是麦克风，而是多轨录音中的一个音轨。工程师再次可以使用推子上的控制来调整每个音轨的音量、声像位置和混响量。混音台的输出再次连接到立体声录音机和立体声扬声器，就像现场音乐会的例子一样。</p>
+<p><a name="112817"></a> 这两个示例展示了混音器的两种不同用法：一种是捕获多个输入通道，将它们合并为较少的轨道并保存混合结果；另一种是在播放多个轨道的同时将它们混合为较少的轨道。</p>
+<p><a name="112407"></a> 在 Java Sound API 中，混音器同样可用于输入（捕获音频）或输出（播放音频）。在输入情况下，混音器从一个或多个输入端口获取用于混合的 <em>源</em> 音频。混音器将捕获并混合后的音频流发送到其 <em>目标</em>，该目标是一个缓冲区对象，应用程序可从中检索混合后的音频数据。在音频输出的情况下，情况正好相反。混音器的音频 <em>源</em> 是一个或多个包含缓冲区的对象，一个或多个应用程序向其中写入其声音数据；而混音器的 <em>目标</em> 是一个或多个输出端口。</p>
+<p><a name="113943"></a></p>
+<h2>What is a Line?</h2>
+<p><a name="113931"></a> 物理混音台的类比对于理解 Java Sound API 中的 <em>线</em> 概念也非常有帮助。</p>
+<p><a name="113932"></a> 一条线路是数字音频“流水线”的一个元素，即在系统中传输音频的路径。通常，线路是进入或离开混音器的路径（尽管从技术上讲，混音器本身也是一种线路）。</p>
+<p><a name="112416"></a> 音频输入和输出端口是线路。这些线路类似于连接到物理调音台的麦克风和扬声器。另一种类型的线路是数据路径，应用程序可以通过该路径从混音器获取输入音频，或向混音器发送输出音频。这些数据路径类似于连接到物理调音台的多轨录音机的轨道。</p>
+<p><a name="112418"></a> Java Sound API 中的线路与物理混音器之间的区别之一是，Java Sound API 中线路传输的音频数据可以是单声道或立体声等多声道。相比之下，物理混音器的每个输入和输出通常都是单声道音频。要从物理混音器获得两个或更多声道的输出，通常需要使用两个或多个物理输出（至少在模拟音频的情况下；数字输出接口通常是多声道的）。在 Java Sound API 中，线路中的声道数量由当前通过该线路传输的数据的 
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/sound/sampled/AudioFormat.html" target="_blank"><code>AudioFormat</code></a> 指定。</p>
+<p><a name="112421"></a></p>
+<p><a name="112423"></a> 现在我们来考察一些特定类型的线路和混音器。下图展示了简单音频输出系统中不同类型的线路，该系统可能是 Java Sound API 实现的一部分：</p>
+<center><img align="bottom" alt="The following context describes this figure." height="100" src="../figures/sound/chapter2.anc.gif" width="380 "/><p></p><p class="FigureCaption">音频输出的线路可能配置</p></center><p>在此示例中，应用程序已获得音频输入混音器的一些可用输入：一个或多个<em>片段</em>和<em>源数据行</em>。片段是混音器输入（一种数据行），您可以在播放前向其中加载音频数据；源数据行是接受实时音频数据流的混音器输入。应用程序将音频数据从声音文件预先加载到片段中。然后，它逐缓冲地将其他音频数据推送到源数据行中。混音器从所有这些数据行读取数据，每条数据行可能具有自己的混响、增益和平衡控制，并将干音频信号与湿（混响）混合信号进行混合。混音器将其最终输出传递到一个或多个输出端口，例如扬声器、耳机插孔和线路输出插孔。</p>
+<p><a name="112431"></a> 尽管图中各条线路被描绘为独立的矩形，但它们都由混音器“拥有”，可以被视为混音器的组成部分。混响、增益和平衡矩形代表的是处理控制（而非线路），混音器可将这些控制应用于通过线路流动的数据。</p>
+<p><a name="112433"></a> 请注意，这只是 API 支持的众多混音器之一。并非所有音频配置都会具备上述所有功能。某个独立的源数据行可能不支持左右平衡，混音器可能不实现混响，等等。</p>
+<p><a name="112435"></a></p>
+<p><a name="112437"></a> 一个简单的音频输入系统可能类似：</p>
+<center><img align="bottom" alt="The following context describes this figure" height="90" src="../figures/sound/chapter2.anc2.gif" width="291"/><p></p><p class="FigureCaption">音频输入的线路可能配置</p></center><p>此处，数据从一个或多个输入端口流入混音器，通常是麦克风或线路输入插孔。应用增益和平衡后，混音器通过混音器的目标数据线将捕获的数据传递给应用程序。目标数据线是混音器的输出，包含流式输入声音的混合。最简单的混音器只有一个目标数据线，但某些混音器可以同时将捕获的数据传递到多个目标数据线。<a name="112445"></a></p>
+<h3><a id="lineHierarchy" name="lineHierarchy">行接口层次结构</a></h3>
+<p><a name="112447"></a> 既然我们已经了解了一些关于线和混音器的功能性图示，现在让我们从稍具程序性的角度来讨论它们。基本的 <a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/sound/sampled/Line.html" target="_blank"><code>Line</code></a> 接口的子接口定义了几种类型的线。下图展示了该接口的继承层次结构。</p>
+<center><img align="bottom" alt="The following context describes this figure" height="209" src="../figures/sound/chapter2.anc3.gif" width="402"/><p></p><p class="FigureCaption">行接口层次结构</p></center><p><a name="112452"></a> 基础接口，<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/sound/sampled/Line.html" target="_blank"><code>Line</code></a>，描述了所有线路共有的最小功能：</p>
+<ul>
+<li><a name="112454"></a>控件 – 数据线和端口通常具有一组影响通过线路的音频信号的控件。Java Sound API 指定了可以用来操作声音各个方面的控件类，例如：增益（影响信号的音量，单位为分贝）、平衡（影响声音的左右位置）、混响（为声音添加混响效果以模拟不同类型的房间声学特性）以及采样率（影响播放速率以及声音的音高）。</li>
+<li><a name="112458"></a>打开或关闭状态 – 成功打开一条线路，可保证该线路已分配到资源。混音器的线路数量有限，因此在某些情况下，多个应用程序（或同一个应用程序）可能会争夺混音器线路的使用权。关闭一条线路表示该线路所使用的任何资源现在都可以被释放。</li>
+<li><a name="112462"></a>事件 – 当线路打开或关闭时，会生成事件。子接口包括<code>Line</code>还可以引入其他类型的事件。当某一行生成事件时，该事件会被发送给所有已注册监听该行事件的对象。应用程序可以创建这些对象，将其注册为监听行事件，并按需响应这些事件。<p><a name="112466"></a></p>
+</li>
+</ul>
+<p>现在我们将检查 <code>Line</code> 接口的子接口。</p>
+<p><a name="112468"></a>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/sound/sampled/Port.html" target="_blank"><code>Ports</code></a> 是用于音频设备输入或输出音频的简单线路。如前所述，一些常见的端口类型包括麦克风、线路输入、CD-ROM驱动器、扬声器、耳机和线路输出。</p>
+<p><a name="112470"></a> <a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/sound/sampled/Mixer.html" target="_blank"><code>Mixer</code></a> 接口表示混音器，正如我们所见，它代表硬件或软件设备。 <code>Mixer</code> 接口提供了获取混音器线路的方法。这些包括源线路，用于向混音器输入音频，以及目标线路，混音器将混合后的音频输出到这些线路。对于音频输入混音器，源线路是输入端口，例如麦克风输入，而目标线路是 <a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/sound/sampled/TargetDataLine.html" target="_blank"><code>TargetDataLines</code></a>（如下所述），用于将音频传递给应用程序。而对于音频输出混音器，源线路则是 <a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/sound/sampled/Clip.html" target="_blank"><code>Clips</code></a> 或 <a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/sound/sampled/SourceDataLine.html" target="_blank"><code>SourceDataLines</code></a>（如下所述），应用程序将音频数据输入到这些线路，而目标线路则是输出端口，例如扬声器。</p>
+<p><a name="112472"></a> <code>Mixer</code> 被定义为具有一个或多个源线路和一个或多个目标线路。请注意，此定义意味着混音器实际上并不一定需要混合数据；它可能仅包含一条源线路。<code>Mixer</code> API 的设计旨在涵盖各种设备，但典型情况是支持混音。</p>
+<p><a name="112474"></a> <code>Mixer</code> 接口支持同步；也就是说，您可以指定混音器的两个或多个线路作为一个同步组进行处理。然后，您可以通过向该组中的任意一个线路发送一条消息来同时启动、停止或关闭所有这些数据线路，而无需单独控制每条线路。对于支持此功能的混音器，您可以在线路之间实现采样精度的同步。</p>
+<p><a name="112476"></a> 通用的 <code>Line</code> 接口不提供启动和停止播放或录制的方法。为此，你需要使用数据行。 
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/sound/sampled/DataLine.html" target="_blank"><code>DataLine</code></a> 接口在 <code>Line</code> 接口的基础上提供了以下额外的媒体相关功能：</p>
+<ul>
+<li>音频格式 – 每一行数据都与一个音频格式相关联。</li>
+</ul>
+<ul>
+<li>媒体位置 – 数据行可以报告其在媒体中的当前位置，以采样帧表示。这表示自数据行打开以来，已被捕获或渲染的采样帧数量。</li>
+</ul>
+<ul>
+<li>缓冲区大小 – 这是数据行内部缓冲区的大小，单位为字节。对于源数据行，内部缓冲区是可写入数据的位置；对于目标数据行，内部缓冲区是可读取数据的位置。</li>
+</ul>
+<ul>
+<li>等级（当前音频信号的振幅）</li>
+</ul>
+<ul>
+<li>开始和停止播放或录制</li>
+</ul>
+<ul>
+<li>暂停和恢复播放或捕获</li>
+</ul>
+<ul>
+<li>刷新（丢弃队列中未处理的数据）</li>
+</ul>
+<ul>
+<li>Drain（阻塞直到队列中所有未处理的数据都被排出，且数据行的缓冲区变为空）</li>
+</ul>
+<ul>
+<li>活动状态 – 如果数据行正在向混音器或从混音器进行音频数据的实时播放或采集，则认为该数据行处于活动状态。</li>
+</ul>
+<ul>
+<li>Events – <code>START</code> and <code>STOP</code>当从数据线或向数据线开始或停止主动显示或采集数据时，会产生事件。</li>
+</ul>
+<p><code>TargetDataLine</code> 从混音器接收音频数据。通常，混音器会从麦克风等端口捕获音频数据；它可能会对捕获的音频进行处理或混合，然后再将数据放入目标数据线的缓冲区中。<code>TargetDataLine</code> 接口提供了从目标数据线缓冲区读取数据的方法，以及确定当前有多少数据可供读取的方法。</p>
+<p><a name="112501"></a> <code>SourceDataLine</code> 接收用于播放的音频数据。它提供方法将数据写入源数据行的缓冲区以进行播放，并确定该行在不阻塞的情况下可接收多少数据。</p>
+<p><a name="112503"></a> <code>Clip</code> 是一种数据行，可以在播放前加载音频数据。由于数据是预先加载而非流式传输，因此在播放前即可知道剪辑的持续时间，并且可以选择媒体中的任意起始位置。剪辑可以循环播放，这意味着在播放时，两个指定循环点之间的所有数据将按指定次数重复播放，或无限重复。</p>
+<p><a name="112505"></a> 本节介绍了采样音频 API 中大多数重要的接口和类。后续各节将展示如何在应用程序中访问和使用这些对象。</p>
+<p> </p>
+
+
+        </div>
+        <div class="NavBit">
+            <a href="TOC.html" target="_top">« Previous</a>
+            •
+            <a href="./TOC.html" target="_top">Trail</a>
+            •
+            <a href="accessing.html" target="_top">Next »</a>
+        </div>
+    </div>
+    
+<hr class="clearfloat"/>
+
+<div id="Footer">
+
+<p class="footertext"><a href="https://www.oracle.com/corporate/">关于 Oracle</a> | 
+<a href="https://www.oracle.com/corporate/contact/">联系我们</a> | 
+<a href="https://www.oracle.com/legal/">法律声明</a> | 
+<a href="https://www.oracle.com/legal/terms.html">使用条款</a> | 
+<a href="https://www.oracle.com/legal/privacy/">您的隐私权益</a></p>
+
+<p class="footertext"><a href="http://www.oracle.com/pls/topic/lookup?ctx=cpyr&amp;id=en-US">
+版权所有 © 1995, 2022  Oracle 及其附属公司。保留所有权利。</a></p>
+       
+</div>    
+    <div class="PrintHeaders"><b>上一页：</b> 目录
+        <br/><b>下一页：</b> 访问音频系统资源</div>
+
+ 
+</body></html>

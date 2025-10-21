@@ -1,0 +1,767 @@
+<!--?xml version="1.0" encoding="utf-8"?--><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en-US" xmlns="http://www.w3.org/1999/xhtml"><head>
+        <title>创建区域设置（Java™ 教程 &gt; 国际化 &gt; 设置区域设置）</title>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+     <meta content="This internationalization Java tutorial describes setting locale, isolating locale-specific data, formatting data, internationalized domain name and resource identifier" name="description"/>
+     <meta content="java programming, learn java, java sample code, i18n, internationalization, locale, text formatting, resource bundle" name="keywords"/>
+        
+<style type="text/css">
+    body {
+        margin-left:10px;
+        margin-right:10px;
+        line-height: 1.5;
+        FONT-FAMILY: Arial, Helvetica, sans-serif; 
+        font-size: 0.8em;
+    }
+    
+    a:link{text-decoration:none; color:#09569d;}
+    a:visited{text-decoration:none; color: #3a87cf;}
+    a:hover{text-decoration:underline; }
+        
+    code{
+        font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .header-container {
+        background-color: #fff;
+        border-bottom: 1px solid #C1CFDA;
+        -webkit-box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+        box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+    }
+    
+    .bookwrapper {
+        width: auto;
+        margin: auto;
+    }
+    
+    .clearfix {
+    }
+    
+    .clearfloat {
+        clear: both;
+        overflow: auto;
+        height: 0px;
+        font-size: 1px;
+        line-height: 0px;
+    }
+    
+    #brandProdName {
+        width: auto;
+        height: auto;
+    }
+    
+    #logocover {
+        display: block;
+        background: transparent url(../../images/oracle-java-logo.png) 0px 0px no-repeat;
+        height: 50px;
+        width: 229px;
+        float: left;
+    }
+    
+    #productName {
+        font-size: 16px;
+        position: relative;
+        top: 19px;
+        padding-left: 3px;
+        color: #457798;
+        white-space: nowrap;
+        width: 340px;
+    }
+
+
+    .FigureCaption   { 
+        font-family: sans-serif; 
+        text-align: center;
+    }
+    
+    #TopBar_bl {        
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_br {
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_tl {
+        margin-left: -110px;
+        margin-right: -100px;       
+		align: left;
+        height: 60px;
+    }
+    #TopBar_tr {
+        width: 100%;
+        height: 60px;
+    }
+    
+    #TopBar {
+        min-width:700px;
+        padding:25px 100px 10px;
+        margin-bottom:25px;
+        clear:both;
+        
+        border-bottom:1px solid #d2dde5;
+        border-radius: 3px;
+    
+        background:#efefef; /* Old browsers */
+        /* IE9 SVG, needs conditional override of 'filter' to 'none' */
+        background: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiA/Pgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgdmlld0JveD0iMCAwIDEgMSIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJncmFkLXVjZ2ctZ2VuZXJhdGVkIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjAlIiB5MT0iMCUiIHgyPSIwJSIgeTI9IjEwMCUiPgogICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIgc3RvcC1vcGFjaXR5PSIxIi8+CiAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNlMmVmZjkiIHN0b3Atb3BhY2l0eT0iMSIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0idXJsKCNncmFkLXVjZ2ctZ2VuZXJhdGVkKSIgLz4KPC9zdmc+);
+        background: -moz-linear-gradient(top,  #ffffff 0%, #e2eff9 100%); /* FF3.6+ */
+        background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#ffffff), color-stop(100%,#e2eff9)); /* Chrome,Safari4+ */
+        background: -webkit-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Chrome10+,Safari5.1+ */
+        background: -o-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Opera 11.10+ */
+        background: -ms-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* IE10+ */
+        background: linear-gradient(to bottom,  #ffffff 0%,#e2eff9 100%); /* W3C */
+        filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ffffff', endColorstr='#e2eff9',GradientType=0 ); /* IE6-8 */
+        
+    }
+    
+    #TopBar_left {
+        line-height: 14px;
+        position: absolute;
+        padding-top: 30px;
+        padding-right: 30px;
+        padding-left: 30px;
+        text-align: left;
+        font: 13px/20px Arial, Helvetica, sans-serif;
+        font-weight: bold;
+        font-size: 20px;
+        color: #333;
+    }
+    
+    #TopBar_right {
+        line-height: 12px;
+        float: right;
+        padding-top: 10px;
+        padding-right: 30px;
+        text-align: left;
+    }
+    
+
+    @media print {
+        #BreadCrumbs, #Download {
+            display: none;
+        }
+    }
+    
+     
+    @media print {
+        #TopBar_right {
+            display: none;
+        }
+    }
+    #TopBar_right a {
+        font-size: 10px;
+        margin: 3px;
+        padding: 0;
+    }
+ 
+    #BreadCrumbs {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+        float: right;
+    }
+    
+    #BreadCrumbs a {
+        color:#09569d;
+    }
+    
+    #BreadCrumbs a:visited, #BreadCrumbs a:link {
+        text-decoration: none;
+    }
+    
+    #BreadCrumbs a:hover, #BreadCrumbs a:active {
+        text-decoration: underline;
+    }
+    
+    #PageTitle {
+        margin: 0 5px 0.5em 0;
+        color: #F90000;
+    }
+    
+    #PageContent{
+        margin: 0 5px 0 20px;
+    }
+    
+    .LeftBar_shown {
+        width: 13em;
+        float: left;
+    }
+    
+    @media print {
+        .LeftBar_shown {
+            display: none;
+        }
+    }
+    
+    .LeftBar_hidden {
+        display: none;
+    }
+    
+    #Footer {
+        padding-top: 10px;
+        padding-left: 10px;
+        margin-right: 10px;       
+    }
+    
+    .footertext {
+        font-size: 10px;
+        font-family: sans-serif; 
+        margin-top: 1px;
+    }
+
+    .NavBit  {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+    }
+    
+    @media print {
+        .NavBit {
+            display: none;
+        }
+    }
+    
+    #TagNotes {
+        text-align: right;        
+    }
+    
+    @media print {
+        #TagNotes a:visited, #TagNotes a:link {
+            color: #35556B;
+            text-decoration: none;
+        }
+    }
+    
+    #Contents a, .NavBit a, #TagNotes a {
+        color:#09569d;
+    }
+    
+    #TagNotes a:visited, #TagNotes a:link,
+    #Contents a:visited, #Contents a:link,
+    .NavBit a:visited, .NavBit a:link {
+        text-decoration: none;
+    }
+    
+    #TagNotes a:hover, #TagNotes a:active,   
+    #Contents a:hover, #Contents a:active,   
+    .NavBit a:hover, .NavBit a:active {  
+        text-decoration: underline;
+    }
+    
+    #Contents {
+        float: left;
+        font-family: sans-serif; 
+    }
+    @media print {
+        #Contents {
+            display: none;
+        }
+    }
+    @media screen {
+        div.PrintHeaders {
+            display: none;
+        }
+    }
+    .linkLESSON, .nolinkLESSON {
+        margin-left: 0.5em;
+        text-indent: -0.5em;
+    }
+    .linkAHEAD, .nolinkAHEAD, .linkQUESTIONS, .nolinkQUESTIONS   {
+        margin-left: 1.5em; 
+        text-indent: -0.5em
+    }
+    .linkBHEAD, .nolinkBHEAD   {
+        margin-left: 2.5em;
+        text-indent: -0.5em
+    }
+    .linkCHEAD, .nolinkCHEAD   {
+        margin-left: 3.5em;
+        text-indent: -0.5em
+    }
+    .nolinkLESSON, .nolinkAHEAD, .nolinkBHEAD, .nolinkCHEAD,
+    .nolinkQUESTIONS {
+        font-weight: bold;
+        color: #333;
+		
+		
+    }
+    .MainFlow_indented {
+        margin-right: 10px;
+        margin-left: 15em;
+        margin-bottom: 2em;
+
+    }
+    .MainFlow_wide {
+	
+        margin-right: 10px;
+        margin-left: 10px;
+        margin-bottom: 2em;
+
+    }
+    @media print {
+        .MainFlow_indented, .MainFlow_wide {
+            padding-top: 0;
+            margin-top: 10px;
+            margin-right: 10px;
+            margin-left: 0;
+        }
+    }
+    h1, h2, h3, h4, h5 {
+        color: #333;
+        
+    }
+
+    h1 {
+        font-weight: bold;
+        font-size: 20px;
+    }
+
+    h2 {
+        font-weight: bold;
+        font-size: 17px;
+    }
+
+    h3 {
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    h4 {
+        font-size: 15px;
+    }
+
+    h5 {
+        font-size: 12px;
+    }
+
+
+    #ToggleLeft {
+        display: none;
+    }
+    
+    .note {
+        margin: 0 30px 0px 30px;
+    }
+    
+    .codeblock {
+        margin: 0 30px 0px 30px;
+		font-size:12px;
+		font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .tocli {
+        list-style-type:none;
+    }
+
+    .betadraft {
+        color: red;
+    }
+
+</style>
+<script type="text/javascript">
+/* <![CDATA[ */
+    function leftBar() {
+        var nameq = 'tutorial_showLeftBar='
+        var cookies = document.cookie.split(';');
+        for (var i = 0; i < cookies.length; i++) {
+            var cookieString = cookies[i];
+            while (cookieString.charAt(0) == ' ') {
+                cookieString = cookieString.substring(1, cookieString.length);
+            }
+            if (cookieString.indexOf(nameq) == 0) {
+                cookieValue =  cookieString.substring(nameq.length,
+                        cookieString.length);
+                return cookieValue == 'yes';
+            }
+        }
+        return true;
+    }
+
+    function showLeft(b) {
+        var contents = document.getElementById("LeftBar");
+        var main = document.getElementById("MainFlow");
+        var toggle = document.getElementById("ToggleLeft");
+        if (b) {
+            contents.className = "LeftBar_shown";
+            main.className = "MainFlow_indented";
+            toggle.innerHTML = "Hide TOC";
+            document.cookie = 'tutorial_showLeftBar=yes; path=/';
+        } else {
+            contents.className = "LeftBar_hidden";
+            main.className = "MainFlow_wide";
+            toggle.innerHTML = "Show the TOC";
+            document.cookie = 'tutorial_showLeftBar=no; path=/';
+        }
+    }
+
+    function toggleLeft() {
+        showLeft(document.getElementById("LeftBar").className ==
+                "LeftBar_hidden");
+        document.getElementById("ToggleLeft").blur();
+    }
+
+    function load() {
+        showLeft(leftBar());
+        document.getElementById("ToggleLeft").style.display="inline";
+    }
+
+    function showCode(displayCodePage, codePath) {
+        var codePathEls = codePath.split("/");
+        var currDocPathEls = location.href.split("/");
+        //alert ("codePathEls = " + codePathEls + "\n" + "currDocPathEls = " + currDocPathEls);
+        currDocPathEls.pop(); // remove file name at the end
+        while (codePathEls.length > 0) {
+            if (codePathEls[0] == "..") {
+                codePathEls.shift();
+                currDocPathEls.pop();
+            } else {
+                break;
+            }
+        }
+        var fullCodePath = currDocPathEls.join("/") + "/" + codePathEls.join("/");
+        //alert ("fullCodePath = " + fullCodePath );
+        if (codePath.indexOf(".java") != -1 || codePath.indexOf(".jnlp") != -1) {
+            window.location.href = displayCodePage + "?code=" + encodeURI(fullCodePath);
+        } else {
+            window.location.href = fullCodePath;
+        }
+    }
+/* ]]> */    
+</script>
+
+
+    </head>
+<body onload="load()">
+    <noscript>
+        A browser with JavaScript enabled is required for this page to operate properly.
+    </noscript>
+        <!-- header -->
+    <div class="header-container">
+        <div class="bookwrapper clearfix">       
+            <div id="brandProdName">
+                <div id="logocover"></div>
+                <div id="productName">Documentation</div>
+            </div> 
+            <br class="clearfloat"/>
+        </div>
+    </div>
+    
+    <div id="TopBar">
+        <div id="TopBar_tr">
+            <div id="TopBar_tl">
+                <div id="TopBar_br"> <div id="TopBar_bl"> 
+                    <div id="TopBar_left">Java™ 教程</div>
+                        <div id="TopBar_right"><!--
+                            <a href="URL" target="_blank">外部链接</a><br/>
+                            -->
+<script type="text/javascript">function search() { var sform = document.getElementById("searchForm"); var srchelem = document.getElementById("searchField"); var srchelemreal = document.getElementById("keywordreal"); var srchval = srchelem.value; if (srchval.length == 0) { return false; } srchelemreal.value = srchval; sform.action = "http://docs.oracle.com/apps/search/search.jsp"; sform.method = "get"; sform.target = "_blank"; sform.submit(); }</script><form id="searchForm" onsubmit="return search()"><input name="category" type="hidden" value="java"/><input name="product" type="hidden" value="e25407-01"/><input id="keywordreal" name="q" type="hidden" value=""/><label for="searchField"><input id="searchField" onclick="this.value='';" size="30" type="text"/></label><input type="submit" value="搜索"/></form>
+<a href="javascript:toggleLeft()" id="ToggleLeft">隐藏目录</a></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="LeftBar_shown" id="LeftBar">
+        <div id="Contents">
+            <div class="linkLESSON"><a href="index.html">设置区域设置</a></div>
+<div class="nolinkAHEAD">创建一个 Locale</div>
+<div class="linkAHEAD"><a href="extensions.html">BCP 47 扩展</a></div>
+<div class="linkAHEAD"><a href="identify.html">识别可用区域设置</a></div>
+<div class="linkAHEAD"><a href="matching.html">语言标签过滤与查找</a></div>
+<div class="linkAHEAD"><a href="scope.html">区域设置的作用域</a></div>
+<div class="linkAHEAD"><a href="services.html">本地化敏感服务 SPI</a></div>
+</div>
+    </div>
+    <div class="MainFlow_indented" id="MainFlow">
+    <div class="PrintHeaders"><b>路径：</b> 国际化  
+        <br/><b>课程：</b> 设置区域设置</div>
+            <div id="BreadCrumbs"><a href="../../index.html" target="_top">首页</a>
+                &gt;
+                <a href="../index.html" target="_top">国际化</a>
+                &gt;
+                <a href="index.html" target="_top">设置区域设置</a></div>
+            <div class="NavBit">
+                <a href="index.html" target="_top">« Previous</a> • <a href="../TOC.html" target="_top">Trail</a> • <a href="extensions.html" target="_top">Next »</a>
+            </div>
+            <div class="Banner"><p style="background-color: rgb(247, 248, 249); border-width: 1px; padding: 10px; font-style: italic; border-style: solid; border-color: rgb(64, 74, 91);">Java 教程是为 JDK 8 编写的。本页面中描述的示例和实践未利用后续版本引入的改进，可能使用了现已不可用的技术。<br/>有关 Java SE 9 及后续版本中更新的语言特性的摘要，请参见<a href="https://docs.oracle.com/pls/topic/lookup?ctx=en/java/javase&amp;id=java_language_changes">Java 语言变更</a>。<br/>有关所有 JDK 版本的新功能、增强功能以及已移除或已弃用选项的信息，请参见<a href="https://www.oracle.com/technetwork/java/javase/jdk-relnotes-index-2162236.html">JDK 版本说明</a>。</p></div>
+            <div id="PageTitle"><h1>创建区域设置</h1></div>
+            <div id="PageContent">
+
+<!-- Creating a Locale -->
+<p>创建 <code>Locale</code> 对象有多种方式。无论使用哪种技术，创建过程都可以简单到只需指定语言代码。不过，您还可以通过设置区域（也称为“国家”）和变体代码来进一步区分地区设置。如果您使用的是 JDK 7 版本或更高版本，还可以指定脚本代码和 Unicode 地区设置扩展。</p>
+<p>创建 <code>Locale</code> 对象的四种方式是：</p>
+<ul>
+<li><a href="#builder"><code>Locale.Builder</code> Class</a></li>
+<li><a href="#constructors"><code>Locale</code> Constructors</a></li>
+<li><a href="#factory"><code>Locale.forLanguageTag</code>工厂方法</a></li>
+<li><a href="#constants"><code>Locale</code> Constants</a></li>
+</ul>
+<div class="note"><hr/><strong>版本说明：</strong> <code>Locale.Builder</code> 类和 <code>forLanguageTag</code> 方法在 Java SE 7 版本中添加。</div>
+<h2><a id="builder" name="builder"><code>LocaleBuilder</code> Class</a></h2>
+<p><a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/util/Locale.Builder.html" target="_blank"><code>Locale.Builder</code></a> 工具类可用于构建符合 IETF BCP 47 语法的 <code>Locale</code> 对象。例如，要指定法语和加拿大国家，可以调用 <code>Locale.Builder</code> 构造函数，然后链式调用设置方法如下：</p>
+<div class="codeblock"><pre>Locale aLocale = new Locale.Builder().setLanguage("fr").setRegion("CA").build();
+</pre></div>
+<p>下一个示例为美国和英国的英语语言创建 <code>Locale</code> 对象：</p>
+<div class="codeblock"><pre>Locale bLocale = new Locale.Builder().setLanguage("en").setRegion("US").build();
+Locale cLocale = new Locale.Builder().setLanguage("en").setRegion("GB").build();
+</pre></div>
+<p>最后一个示例为俄语创建了一个 <code>Locale</code> 对象：</p>
+<div class="codeblock"><pre>Locale dLocale = new Locale.Builder().setLanguage("ru").setScript("Cyrl").build();
+</pre></div>
+<h2><a id="constructors" name="constructors"><code>Locale</code> Constructors</a></h2>
+<p><code>Locale</code> 类中有三个可用的构造函数用于创建 <code>Locale</code> 对象：</p>
+<ul>
+<li>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/util/Locale.html#Locale-java.lang.String-" target="_blank"><code>Locale(String language)</code></a></li>
+<li>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/util/Locale.html#Locale-java.lang.String-java.lang.String-" target="_blank"><code>Locale(String language, String country)</code></a></li>
+<li>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/util/Locale.html#Locale-java.lang.String-java.lang.String-java.lang.String-" target="_blank"><code>Locale(String language, String country, String variant)</code></a></li>
+</ul>
+<p>以下示例创建了用于加拿大法语、美国和英国英语以及俄语的 <code>Locale</code> 对象。</p>
+<div class="codeblock"><pre>aLocale = new Locale("fr", "CA");
+bLocale = new Locale("en", "US");
+cLocale = new Locale("en", "GB");
+dLocale = new Locale("ru");
+</pre></div>
+<p>在 JDK 7 之前的版本中，无法在 <code>Locale</code> 对象上设置脚本代码。</p>
+<h2><a id="factory" name="factory"><code>forLanguageTag</code>工厂方法</a></h2>
+<p>如果您有一个符合 IETF BCP 47 标准的语言标签字符串，可以使用在 Java SE 7 版本中引入的
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/util/Locale.html#forLanguageTag-java.lang.String-" target="_blank"><code>forLanguageTag(String)</code></a> 工厂方法。例如：</p>
+<div class="codeblock"><pre>Locale aLocale = Locale.forLanguageTag("en-US");
+Locale bLocale = Locale.forLanguageTag("ja-JP-u-ca-japanese");
+</pre></div>
+<h2><a id="constants" name="constants"><code>Locale</code> Constants</a></h2>
+<p>为了方便起见，<code>Locale</code> 类提供了某些语言和国家的
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/util/Locale.html#field_summary" target="_blank">常量</a>。例如：</p>
+<div class="codeblock"><pre>cLocale = Locale.JAPAN;
+dLocale = Locale.CANADA_FRENCH;
+</pre></div>
+<p>指定语言常量时，<code>Locale</code> 的区域部分未定义。接下来的三条语句创建了等效的 <code>Locale</code> 对象：</p>
+<div class="codeblock"><pre>j1Locale = Locale.JAPANESE;
+j2Locale = new Locale.Builder().setLanguage("ja").build();
+j3Locale = new Locale("ja");
+</pre></div>
+<p>由以下三条语句创建的 <code>Locale</code> 对象也是等价的：</p>
+<div class="codeblock"><pre>j4Locale = Locale.JAPAN;
+j5Locale = new Locale.Builder().setLanguage("ja").setRegion("JP").build();
+j6Locale = new Locale("ja", "JP");
+</pre></div>
+<h2>Codes</h2>
+<p>以下各节讨论语言代码以及可选的脚本、区域和变体代码。</p>
+<h3>语言代码</h3>
+<p>语言代码是符合 ISO 639 标准的两个或三个小写字母。您可以在以下位置找到完整的 ISO 639 代码列表：
+<a class="OutsideLink" href="http://www.loc.gov/standards/iso639-2/php/code_list.php" target="_blank">http://www.loc.gov/standards/iso639-2/php/code_list.php</a>。</p>
+<p>下表列出了部分语言代码。</p>
+<table border="1" summary="This table lists some sample language codes">
+<caption>示例语言代码</caption>
+<thead>
+<tr>
+<th id="h1">语言代码</th>
+<th id="h2">Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td headers="h1"><code>de</code></td>
+<td headers="h2">German</td>
+</tr>
+<tr>
+<td headers="h1"><code>en</code></td>
+<td headers="h2">English</td>
+</tr>
+<tr>
+<td headers="h1"><code>fr</code></td>
+<td headers="h2">French</td>
+</tr>
+<tr>
+<td headers="h1"><code>ru</code></td>
+<td headers="h2">Russian</td>
+</tr>
+<tr>
+<td headers="h1"><code>ja</code></td>
+<td headers="h2">Japanese</td>
+</tr>
+<tr>
+<td headers="h1"><code>jv</code></td>
+<td headers="h2">Javanese</td>
+</tr>
+<tr>
+<td headers="h1"><code>ko</code></td>
+<td headers="h2">Korean</td>
+</tr>
+<tr>
+<td headers="h1"><code>zh</code></td>
+<td headers="h2">Chinese</td>
+</tr>
+</tbody></table>
+<h3>脚本代码</h3>
+<p>脚本代码以一个大写字母开头，后跟三个小写字母，并符合 ISO 15924 标准。您可以在以下链接找到完整的 ISO 15924 代码列表：
+<a class="OutsideLink" href="http://unicode.org/iso15924/iso15924-codes.html" target="_blank">http://unicode.org/iso15924/iso15924-codes.html</a>。</p>
+<p>下表列出了部分脚本代码。</p>
+<table border="1" summary="This table lists some sample script codes">
+<caption>示例脚本代码</caption>
+<thead>
+<tr>
+<th id="h101">脚本代码</th>
+<th id="h102">Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td headers="h101"><code>Arab</code></td>
+<td headers="h102">Arabic</td>
+</tr>
+<tr>
+<td headers="h101"><code>Cyrl</code></td>
+<td headers="h102">Cyrillic</td>
+</tr>
+<tr>
+<td headers="h101"><code>Kana</code></td>
+<td headers="h102">Katakana</td>
+</tr>
+<tr>
+<td headers="h101"><code>Latn</code></td>
+<td headers="h102">Latin</td>
+</tr>
+</tbody></table>
+<p>获取 <code>Locale</code> 脚本信息的三种方法如下：</p>
+<ul>
+<li>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/util/Locale.html#getScript--" target="_blank"><code>getScript()</code></a>– 返回语言的4字母脚本代码<code>Locale</code>object。如果未为该区域设置脚本，则返回空字符串。</li>
+<li>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/util/Locale.html#getDisplayScript--" target="_blank"><code>getDisplayScript()</code></a>– 返回适合显示给用户的区域设置的脚本名称。如果可能，名称将根据默认区域设置进行本地化。例如，如果脚本代码是 "Latn"，则对于英语语言区域设置，返回的显示脚本名称将是字符串 "Latin"。</li>
+<li>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/util/Locale.html#getDisplayScript-java.util.Locale-" target="_blank"><code>getDisplayScript(Locale)</code></a>– 返回指定的显示名称<code>Locale</code>如果可能的话，针对该区域设置进行本地化。</li>
+</ul>
+<h3>区域代码</h3>
+<p>区域（国家）代码由两个或三个大写字母组成，符合 ISO 3166 标准，或由三个数字组成，符合联合国 M.49 标准。代码副本可在此处找到
+<a class="OutsideLink" href="http://www.chemie.fu-berlin.de/diverse/doc/ISO_3166.html" target="_blank">http://www.chemie.fu-berlin.de/diverse/doc/ISO_3166.html</a>。</p>
+<p>下表包含几个示例国家和地区代码。</p>
+<table border="1" summary="This table lists some sample country codes">
+<caption>示例区域代码</caption>
+<tbody><tr>
+<th id="h201">A-2 代码</th>
+<th id="h202">A-3 代码</th>
+<th id="h203">数值代码</th>
+<th id="h204">Description</th>
+</tr>
+<tr>
+<td headers="h201"><code>AU</code></td>
+<td headers="h202"><code>AUS</code></td>
+<td headers="h203"><code>036</code></td>
+<td headers="h204">Australia</td>
+</tr>
+<tr>
+<td headers="h201"><code>BR</code></td>
+<td headers="h202"><code>BRA</code></td>
+<td headers="h203"><code>076</code></td>
+<td headers="h204">Brazil</td>
+</tr>
+<tr>
+<td headers="h201"><code>CA</code></td>
+<td headers="h202"><code>CAN</code></td>
+<td headers="h203"><code>124</code></td>
+<td headers="h204">Canada</td>
+</tr>
+<tr>
+<td headers="h201"><code>CN</code></td>
+<td headers="h202"><code>CHN</code></td>
+<td headers="h203"><code>156</code></td>
+<td headers="h204">China</td>
+</tr>
+<tr>
+<td headers="h201"><code>DE</code></td>
+<td headers="h202"><code>DEU</code></td>
+<td headers="h203"><code>276</code></td>
+<td headers="h204">Germany</td>
+</tr>
+<tr>
+<td headers="h201"><code>FR</code></td>
+<td headers="h202"><code>FRA</code></td>
+<td headers="h203"><code>250</code></td>
+<td headers="h204">France</td>
+</tr>
+<tr>
+<td headers="h201"><code>IN</code></td>
+<td headers="h202"><code>IND</code></td>
+<td headers="h203"><code>356</code></td>
+<td headers="h204">India</td>
+</tr>
+<tr>
+<td headers="h201"><code>RU</code></td>
+<td headers="h202"><code>RUS</code></td>
+<td headers="h203"><code>643</code></td>
+<td headers="h204">俄罗斯联邦</td>
+</tr>
+<tr>
+<td headers="h201"><code>US</code></td>
+<td headers="h202"><code>USA</code></td>
+<td headers="h203"><code>840</code></td>
+<td headers="h204">美国</td>
+</tr>
+</tbody></table>
+
+<h3><a name="variant-code">变体代码</a></h3>
+
+<p>可选的 <code>variant</code> 代码可用于进一步区分您的 <code>Locale</code>。例如，该变体代码可用于表示区域代码未涵盖的方言差异。</p>
+
+<div class="note"><hr/><strong>版本说明：</strong> 
+在 Java SE 7 发布之前，变体代码有时被用来标识与语言或地区无关的差异。例如，它可能被用于区分计算平台之间的差异，如 Windows 或 UNIX。根据 IETF BCP 47 标准，这种用法不被推荐。<br/><br/>
+要定义与语言无关但与您的环境相关的变体，请使用扩展机制，如
+
+<a class="TutorialLink" href="extensions.html" target="_top">BCP 47 扩展</a>中所述。</div>
+
+<p>从 Java SE 7 版本开始，该版本符合 IETF BCP 47 标准，变体代码专门用于表示定义语言或其方言的额外变体。IETF BCP 47 标准对变体子标签施加了语法限制。您可以在以下地址查看变体代码列表（搜索 <em>variant</em>）：
+<a class="OutsideLink" href="http://www.iana.org/assignments/language-subtag-registry" target="_blank">http://www.iana.org/assignments/language-subtag-registry</a>。</p>
+
+<p>例如，Java SE 使用变体代码来支持泰语。按照惯例，针对 <code>th</code> 和 <code>th_TH</code> 区域设置的 <code>NumberFormat</code> 对象将使用通用阿拉伯数字形状，即阿拉伯数字来格式化泰语数字。然而，针对 <code>th_TH_TH</code> 区域设置的 <code>NumberFormat</code> 则使用泰语数字形状。来自
+<a class="SourceLink" href="examples/ThaiDigits.java" onclick="showCode('../../displayCode.html', 'examples/ThaiDigits.java'); return false;" target="_blank"><code>ThaiDigits.java</code></a> 的代码片段展示了这一点：</p>
+
+<div class="codeblock"><pre>String outputString = new String();
+Locale[] thaiLocale = {
+             new Locale("th"),
+             new Locale("th", "TH"),
+             new Locale("th", "TH", "TH")
+         };
+
+for (Locale locale : thaiLocale) {
+    NumberFormat nf = NumberFormat.getNumberInstance(locale);
+    outputString = outputString + locale.toString() + ": ";
+    outputString = outputString + nf.format(573.34) + "\n";
+}
+</pre></div>
+
+<p>以下是此示例的截图：</p>
+
+<center><img align="bottom" alt="Screenshot of Sample ThaiDigits.java" height="141" src="../../figures/i18n/locale/thaidigits.jpg" width="347"/></center>
+
+
+        </div>
+        <div class="NavBit">
+            <a href="index.html" target="_top">« Previous</a>
+            •
+            <a href="../TOC.html" target="_top">Trail</a>
+            •
+            <a href="extensions.html" target="_top">Next »</a>
+        </div>
+    </div>
+    
+<hr class="clearfloat"/>
+
+<div id="Footer">
+
+<p class="footertext"><a href="https://www.oracle.com/corporate/">关于 Oracle</a> | 
+<a href="https://www.oracle.com/corporate/contact/">联系我们</a> | 
+<a href="https://www.oracle.com/legal/">法律声明</a> | 
+<a href="https://www.oracle.com/legal/terms.html">使用条款</a> | 
+<a href="https://www.oracle.com/legal/privacy/">您的隐私权益</a></p>
+
+<p class="footertext"><a href="http://www.oracle.com/pls/topic/lookup?ctx=cpyr&amp;id=en-US">
+版权所有 © 1995, 2022  Oracle 及其附属公司。保留所有权利。</a></p>
+       
+</div>    
+    <div class="PrintHeaders"><b>上一页：</b>设置区域设置
+        <br/><b>下一页：</b>BCP 47 扩展</div>
+
+ 
+</body></html>

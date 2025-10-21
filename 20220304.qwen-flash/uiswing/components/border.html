@@ -1,0 +1,875 @@
+<!--?xml version="1.0" encoding="utf-8"?--><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en-US" xmlns="http://www.w3.org/1999/xhtml"><head>
+        <title>如何使用边框（Java™ 教程 &gt; 使用 Swing 创建 GUI &gt; 使用 Swing 组件）</title>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+     <meta content="This Swing Java Tutorial describes developing graphical user interfaces (GUIs) for applications and applets using Swing components" name="description"/>
+     <meta content="java programming, learn java, java sample code, java swing, java ui, java user interface, swing components, swing events, swing layout, jfc, look and feel" name="keywords"/>
+        
+<style type="text/css">
+    body {
+        margin-left:10px;
+        margin-right:10px;
+        line-height: 1.5;
+        FONT-FAMILY: Arial, Helvetica, sans-serif; 
+        font-size: 0.8em;
+    }
+    
+    a:link{text-decoration:none; color:#09569d;}
+    a:visited{text-decoration:none; color: #3a87cf;}
+    a:hover{text-decoration:underline; }
+        
+    code{
+        font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .header-container {
+        background-color: #fff;
+        border-bottom: 1px solid #C1CFDA;
+        -webkit-box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+        box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+    }
+    
+    .bookwrapper {
+        width: auto;
+        margin: auto;
+    }
+    
+    .clearfix {
+    }
+    
+    .clearfloat {
+        clear: both;
+        overflow: auto;
+        height: 0px;
+        font-size: 1px;
+        line-height: 0px;
+    }
+    
+    #brandProdName {
+        width: auto;
+        height: auto;
+    }
+    
+    #logocover {
+        display: block;
+        background: transparent url(../../images/oracle-java-logo.png) 0px 0px no-repeat;
+        height: 50px;
+        width: 229px;
+        float: left;
+    }
+    
+    #productName {
+        font-size: 16px;
+        position: relative;
+        top: 19px;
+        padding-left: 3px;
+        color: #457798;
+        white-space: nowrap;
+        width: 340px;
+    }
+
+
+    .FigureCaption   { 
+        font-family: sans-serif; 
+        text-align: center;
+    }
+    
+    #TopBar_bl {        
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_br {
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_tl {
+        margin-left: -110px;
+        margin-right: -100px;       
+		align: left;
+        height: 60px;
+    }
+    #TopBar_tr {
+        width: 100%;
+        height: 60px;
+    }
+    
+    #TopBar {
+        min-width:700px;
+        padding:25px 100px 10px;
+        margin-bottom:25px;
+        clear:both;
+        
+        border-bottom:1px solid #d2dde5;
+        border-radius: 3px;
+    
+        background:#efefef; /* Old browsers */
+        /* IE9 SVG, needs conditional override of 'filter' to 'none' */
+        background: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiA/Pgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgdmlld0JveD0iMCAwIDEgMSIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJncmFkLXVjZ2ctZ2VuZXJhdGVkIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjAlIiB5MT0iMCUiIHgyPSIwJSIgeTI9IjEwMCUiPgogICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIgc3RvcC1vcGFjaXR5PSIxIi8+CiAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNlMmVmZjkiIHN0b3Atb3BhY2l0eT0iMSIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0idXJsKCNncmFkLXVjZ2ctZ2VuZXJhdGVkKSIgLz4KPC9zdmc+);
+        background: -moz-linear-gradient(top,  #ffffff 0%, #e2eff9 100%); /* FF3.6+ */
+        background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#ffffff), color-stop(100%,#e2eff9)); /* Chrome,Safari4+ */
+        background: -webkit-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Chrome10+,Safari5.1+ */
+        background: -o-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Opera 11.10+ */
+        background: -ms-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* IE10+ */
+        background: linear-gradient(to bottom,  #ffffff 0%,#e2eff9 100%); /* W3C */
+        filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ffffff', endColorstr='#e2eff9',GradientType=0 ); /* IE6-8 */
+        
+    }
+    
+    #TopBar_left {
+        line-height: 14px;
+        position: absolute;
+        padding-top: 30px;
+        padding-right: 30px;
+        padding-left: 30px;
+        text-align: left;
+        font: 13px/20px Arial, Helvetica, sans-serif;
+        font-weight: bold;
+        font-size: 20px;
+        color: #333;
+    }
+    
+    #TopBar_right {
+        line-height: 12px;
+        float: right;
+        padding-top: 10px;
+        padding-right: 30px;
+        text-align: left;
+    }
+    
+
+    @media print {
+        #BreadCrumbs, #Download {
+            display: none;
+        }
+    }
+    
+     
+    @media print {
+        #TopBar_right {
+            display: none;
+        }
+    }
+    #TopBar_right a {
+        font-size: 10px;
+        margin: 3px;
+        padding: 0;
+    }
+ 
+    #BreadCrumbs {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+        float: right;
+    }
+    
+    #BreadCrumbs a {
+        color:#09569d;
+    }
+    
+    #BreadCrumbs a:visited, #BreadCrumbs a:link {
+        text-decoration: none;
+    }
+    
+    #BreadCrumbs a:hover, #BreadCrumbs a:active {
+        text-decoration: underline;
+    }
+    
+    #PageTitle {
+        margin: 0 5px 0.5em 0;
+        color: #F90000;
+    }
+    
+    #PageContent{
+        margin: 0 5px 0 20px;
+    }
+    
+    .LeftBar_shown {
+        width: 13em;
+        float: left;
+    }
+    
+    @media print {
+        .LeftBar_shown {
+            display: none;
+        }
+    }
+    
+    .LeftBar_hidden {
+        display: none;
+    }
+    
+    #Footer {
+        padding-top: 10px;
+        padding-left: 10px;
+        margin-right: 10px;       
+    }
+    
+    .footertext {
+        font-size: 10px;
+        font-family: sans-serif; 
+        margin-top: 1px;
+    }
+
+    .NavBit  {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+    }
+    
+    @media print {
+        .NavBit {
+            display: none;
+        }
+    }
+    
+    #TagNotes {
+        text-align: right;        
+    }
+    
+    @media print {
+        #TagNotes a:visited, #TagNotes a:link {
+            color: #35556B;
+            text-decoration: none;
+        }
+    }
+    
+    #Contents a, .NavBit a, #TagNotes a {
+        color:#09569d;
+    }
+    
+    #TagNotes a:visited, #TagNotes a:link,
+    #Contents a:visited, #Contents a:link,
+    .NavBit a:visited, .NavBit a:link {
+        text-decoration: none;
+    }
+    
+    #TagNotes a:hover, #TagNotes a:active,   
+    #Contents a:hover, #Contents a:active,   
+    .NavBit a:hover, .NavBit a:active {  
+        text-decoration: underline;
+    }
+    
+    #Contents {
+        float: left;
+        font-family: sans-serif; 
+    }
+    @media print {
+        #Contents {
+            display: none;
+        }
+    }
+    @media screen {
+        div.PrintHeaders {
+            display: none;
+        }
+    }
+    .linkLESSON, .nolinkLESSON {
+        margin-left: 0.5em;
+        text-indent: -0.5em;
+    }
+    .linkAHEAD, .nolinkAHEAD, .linkQUESTIONS, .nolinkQUESTIONS   {
+        margin-left: 1.5em; 
+        text-indent: -0.5em
+    }
+    .linkBHEAD, .nolinkBHEAD   {
+        margin-left: 2.5em;
+        text-indent: -0.5em
+    }
+    .linkCHEAD, .nolinkCHEAD   {
+        margin-left: 3.5em;
+        text-indent: -0.5em
+    }
+    .nolinkLESSON, .nolinkAHEAD, .nolinkBHEAD, .nolinkCHEAD,
+    .nolinkQUESTIONS {
+        font-weight: bold;
+        color: #333;
+		
+		
+    }
+    .MainFlow_indented {
+        margin-right: 10px;
+        margin-left: 15em;
+        margin-bottom: 2em;
+
+    }
+    .MainFlow_wide {
+	
+        margin-right: 10px;
+        margin-left: 10px;
+        margin-bottom: 2em;
+
+    }
+    @media print {
+        .MainFlow_indented, .MainFlow_wide {
+            padding-top: 0;
+            margin-top: 10px;
+            margin-right: 10px;
+            margin-left: 0;
+        }
+    }
+    h1, h2, h3, h4, h5 {
+        color: #333;
+        
+    }
+
+    h1 {
+        font-weight: bold;
+        font-size: 20px;
+    }
+
+    h2 {
+        font-weight: bold;
+        font-size: 17px;
+    }
+
+    h3 {
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    h4 {
+        font-size: 15px;
+    }
+
+    h5 {
+        font-size: 12px;
+    }
+
+
+    #ToggleLeft {
+        display: none;
+    }
+    
+    .note {
+        margin: 0 30px 0px 30px;
+    }
+    
+    .codeblock {
+        margin: 0 30px 0px 30px;
+		font-size:12px;
+		font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .tocli {
+        list-style-type:none;
+    }
+
+    .betadraft {
+        color: red;
+    }
+
+</style>
+<script type="text/javascript">
+/* <![CDATA[ */
+    function leftBar() {
+        var nameq = 'tutorial_showLeftBar='
+        var cookies = document.cookie.split(';');
+        for (var i = 0; i < cookies.length; i++) {
+            var cookieString = cookies[i];
+            while (cookieString.charAt(0) == ' ') {
+                cookieString = cookieString.substring(1, cookieString.length);
+            }
+            if (cookieString.indexOf(nameq) == 0) {
+                cookieValue =  cookieString.substring(nameq.length,
+                        cookieString.length);
+                return cookieValue == 'yes';
+            }
+        }
+        return true;
+    }
+
+    function showLeft(b) {
+        var contents = document.getElementById("LeftBar");
+        var main = document.getElementById("MainFlow");
+        var toggle = document.getElementById("ToggleLeft");
+        if (b) {
+            contents.className = "LeftBar_shown";
+            main.className = "MainFlow_indented";
+            toggle.innerHTML = "Hide TOC";
+            document.cookie = 'tutorial_showLeftBar=yes; path=/';
+        } else {
+            contents.className = "LeftBar_hidden";
+            main.className = "MainFlow_wide";
+            toggle.innerHTML = "Show the TOC";
+            document.cookie = 'tutorial_showLeftBar=no; path=/';
+        }
+    }
+
+    function toggleLeft() {
+        showLeft(document.getElementById("LeftBar").className ==
+                "LeftBar_hidden");
+        document.getElementById("ToggleLeft").blur();
+    }
+
+    function load() {
+        showLeft(leftBar());
+        document.getElementById("ToggleLeft").style.display="inline";
+    }
+
+    function showCode(displayCodePage, codePath) {
+        var codePathEls = codePath.split("/");
+        var currDocPathEls = location.href.split("/");
+        //alert ("codePathEls = " + codePathEls + "\n" + "currDocPathEls = " + currDocPathEls);
+        currDocPathEls.pop(); // remove file name at the end
+        while (codePathEls.length > 0) {
+            if (codePathEls[0] == "..") {
+                codePathEls.shift();
+                currDocPathEls.pop();
+            } else {
+                break;
+            }
+        }
+        var fullCodePath = currDocPathEls.join("/") + "/" + codePathEls.join("/");
+        //alert ("fullCodePath = " + fullCodePath );
+        if (codePath.indexOf(".java") != -1 || codePath.indexOf(".jnlp") != -1) {
+            window.location.href = displayCodePage + "?code=" + encodeURI(fullCodePath);
+        } else {
+            window.location.href = fullCodePath;
+        }
+    }
+/* ]]> */    
+</script>
+
+
+    </head>
+<body onload="load()">
+    <noscript>
+        A browser with JavaScript enabled is required for this page to operate properly.
+    </noscript>
+        <!-- header -->
+    <div class="header-container">
+        <div class="bookwrapper clearfix">       
+            <div id="brandProdName">
+                <div id="logocover"></div>
+                <div id="productName">Documentation</div>
+            </div> 
+            <br class="clearfloat"/>
+        </div>
+    </div>
+    
+    <div id="TopBar">
+        <div id="TopBar_tr">
+            <div id="TopBar_tl">
+                <div id="TopBar_br"> <div id="TopBar_bl"> 
+                    <div id="TopBar_left">Java™ 教程</div>
+                        <div id="TopBar_right"><!--
+                            <a href="URL" target="_blank">外部链接</a><br/>
+                            -->
+<script type="text/javascript">function search() { var sform = document.getElementById("searchForm"); var srchelem = document.getElementById("searchField"); var srchelemreal = document.getElementById("keywordreal"); var srchval = srchelem.value; if (srchval.length == 0) { return false; } srchelemreal.value = srchval; sform.action = "http://docs.oracle.com/apps/search/search.jsp"; sform.method = "get"; sform.target = "_blank"; sform.submit(); }</script><form id="searchForm" onsubmit="return search()"><input name="category" type="hidden" value="java"/><input name="product" type="hidden" value="e25407-01"/><input id="keywordreal" name="q" type="hidden" value=""/><label for="searchField"><input id="searchField" onclick="this.value='';" size="30" type="text"/></label><input type="submit" value="搜索"/></form>
+<a href="javascript:toggleLeft()" id="ToggleLeft">隐藏目录</a></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="LeftBar_shown" id="LeftBar">
+        <div id="Contents">
+            <div class="linkLESSON"><a href="index.html">使用 Swing 组件</a></div>
+<div class="linkAHEAD"><a href="toplevel.html">使用顶层容器</a></div>
+<div class="linkAHEAD"><a href="jcomponent.html">JComponent 类</a></div>
+<div class="linkAHEAD"><a href="text.html">使用文本组件</a></div>
+<div class="linkBHEAD"><a href="generaltext.html">文本组件功能</a></div>
+<div class="linkBHEAD"><a href="textapi.html">文本组件 API</a></div>
+<div class="linkAHEAD"><a href="componentlist.html">如何使用各种组件</a></div>
+<div class="linkBHEAD"><a href="applet.html">如何创建小程序</a></div>
+<div class="linkBHEAD"><a href="button.html">如何使用按钮、复选框和单选按钮</a></div>
+<div class="linkBHEAD"><a href="buttongroup.html">如何使用 ButtonGroup 组件</a></div>
+<div class="linkBHEAD"><a href="colorchooser.html">如何使用颜色选择器</a></div>
+<div class="linkBHEAD"><a href="combobox.html">如何使用组合框</a></div>
+<div class="linkBHEAD"><a href="dialog.html">如何创建对话框</a></div>
+<div class="linkBHEAD"><a href="editorpane.html">如何使用编辑窗格和文本窗格</a></div>
+<div class="linkBHEAD"><a href="filechooser.html">如何使用文件选择器</a></div>
+<div class="linkBHEAD"><a href="formattedtextfield.html">如何使用格式化文本字段</a></div>
+<div class="linkBHEAD"><a href="frame.html">如何创建框架（主窗口）</a></div>
+<div class="linkBHEAD"><a href="internalframe.html">如何使用内部框架</a></div>
+<div class="linkBHEAD"><a href="label.html">标签的使用方法</a></div>
+<div class="linkBHEAD"><a href="layeredpane.html">如何使用分层面板</a></div>
+<div class="linkBHEAD"><a href="list.html">如何使用列表</a></div>
+<div class="linkBHEAD"><a href="menu.html">如何使用菜单</a></div>
+<div class="linkBHEAD"><a href="panel.html">如何使用面板</a></div>
+<div class="linkBHEAD"><a href="passwordfield.html">如何使用密码字段</a></div>
+<div class="linkBHEAD"><a href="progress.html">如何使用进度条</a></div>
+<div class="linkBHEAD"><a href="rootpane.html">如何使用根面板</a></div>
+<div class="linkBHEAD"><a href="scrollpane.html">如何使用滚动窗格</a></div>
+<div class="linkBHEAD"><a href="separator.html">如何使用分隔符</a></div>
+<div class="linkBHEAD"><a href="slider.html">如何使用滑块</a></div>
+<div class="linkBHEAD"><a href="spinner.html">如何使用下拉框</a></div>
+<div class="linkBHEAD"><a href="splitpane.html">如何使用分隔面板</a></div>
+<div class="linkBHEAD"><a href="tabbedpane.html">如何使用选项卡面板</a></div>
+<div class="linkBHEAD"><a href="table.html">如何使用表格</a></div>
+<div class="linkBHEAD"><a href="textarea.html">如何使用文本区域</a></div>
+<div class="linkBHEAD"><a href="textfield.html">如何使用文本字段</a></div>
+<div class="linkBHEAD"><a href="toolbar.html">如何使用工具栏</a></div>
+<div class="linkBHEAD"><a href="tooltip.html">如何使用工具提示</a></div>
+<div class="linkBHEAD"><a href="tree.html">如何使用树结构</a></div>
+<div class="linkAHEAD"><a href="html.html">如何在 Swing 组件中使用 HTML</a></div>
+<div class="linkAHEAD"><a href="model.html">如何使用模型</a></div>
+<div class="linkAHEAD"><a href="icon.html">如何使用图标</a></div>
+<div class="nolinkAHEAD">如何使用边框</div>
+<div class="linkAHEAD"><a href="problems.html">解决常见组件问题</a></div>
+</div>
+    </div>
+    <div class="MainFlow_indented" id="MainFlow">
+    <div class="PrintHeaders"><b>路径：</b>使用 Swing 创建 GUI  
+        <br/><b>课程：</b>使用 Swing 组件</div>
+            <div id="BreadCrumbs"><a href="../../index.html" target="_top">首页</a>
+                &gt;
+                <a href="../index.html" target="_top">使用 Swing 创建 GUI</a>
+                &gt;
+                <a href="index.html" target="_top">使用 Swing 组件</a></div>
+            <div class="NavBit">
+                <a href="icon.html" target="_top">« Previous</a> • <a href="../TOC.html" target="_top">Trail</a> • <a href="problems.html" target="_top">Next »</a>
+            </div>
+            <div class="Banner"><p style="background-color: rgb(247, 248, 249); border-width: 1px; padding: 10px; font-style: italic; border-style: solid; border-color: rgb(64, 74, 91);">Java 教程是为 JDK 8 编写的。本页面中描述的示例和实践未利用后续版本引入的改进，可能使用了现已不可用的技术。<br/>有关 Java SE 9 及后续版本中更新的语言特性的概要，请参见<a href="https://docs.oracle.com/pls/topic/lookup?ctx=en/java/javase&amp;id=java_language_changes">Java 语言变更</a>。<br/>有关所有 JDK 版本的新功能、改进以及已移除或已弃用选项的信息，请参见<a href="https://www.oracle.com/technetwork/java/javase/jdk-relnotes-index-2162236.html">JDK 版本说明</a>。</p></div>
+            <div id="PageTitle"><h1>如何使用边框</h1></div>
+            <div id="PageContent">
+
+<!-- How to Use Borders -->
+<!-- PENDING:  When Scott finishes his rewrite of How Swing Components
+are Displayed" include a link to make it clear when the border is painted -->
+<p>每个 <code>JComponent</code> 都可以有一个或多个边框。边框是极其有用的对象，虽然它们本身不是组件，但却知道如何绘制 Swing 组件的边缘。边框不仅可用于绘制线条和复杂的边缘，还可用于为组件提供标题和周围的空白区域。</p>
+<div class="note"><hr/><strong>Note:</strong> <p>我们的示例在 <code>JPanel</code>、<code>JLabel</code> 以及 <code>JComponent</code> 的自定义子类上设置了边框。尽管从技术上讲，您可以为任何继承自 <code>JComponent</code> 的对象设置边框，但许多标准 Swing 组件的外观和感觉实现与用户自定义的边框配合得并不理想。通常情况下，如果您希望为除 <code>JPanel</code> 或 <code>JLabel</code> 以外的标准 Swing 组件设置边框，我们建议您将该组件放入一个 <code>JPanel</code> 中，并在 <code>JPanel</code> 上设置边框。</p>
+<hr/></div>
+<p>要在 <code>JComponent</code> 周围添加边框，可以使用其 <code>setBorder</code> 方法。您可以使用 
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/BorderFactory.html" target="_blank"><code>BorderFactory</code></a> 类来创建 Swing 提供的大多数边框。如果您需要一个边框的引用——例如，因为您希望在多个组件中使用它——可以将其保存在类型为 
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/border/Border.html" target="_blank"><code>Border</code></a> 的变量中。以下是创建带边框容器的代码示例：</p>
+<div class="codeblock"><pre>JPanel pane = new JPanel();
+pane.setBorder(BorderFactory.createLineBorder(Color.black));
+</pre></div>
+<p>这是一张包含标签组件的容器的图片。边框绘制的黑线标记了容器的边缘。</p>
+<center><img align="bottom" alt="A line border" height="38" src="../../figures/uiswing/components/BorderDemo-line.png" width="300"/></center><p>本页其余部分讨论以下主题：</p>
+<ul>
+<li><a href="#demo">BorderDemo 示例</a></li>
+<li><a href="#code">使用 Swing 提供的边框</a></li>
+<li><a href="#custom">创建自定义边框</a></li>
+<li><a href="#api">边框 API</a></li>
+<li><a href="#eg">边框使用的示例</a></li>
+</ul>
+<h2><a id="demo" name="demo">BorderDemo 示例</a></h2>
+<p>以下图片展示了一个名为 <code>BorderDemo</code> 的应用程序，该程序显示了 Swing 提供的各种边框。稍后在 <a href="#code">使用 Swing 提供的边框</a> 中，我们将展示创建这些边框的代码。</p>
+<p>点击启动按钮，使用<a class="OutsideLink" href="http://www.oracle.com/technetwork/java/javase/javawebstart/index.html" target="_blank">Java™ Web Start</a>（<a href="http://www.oracle.com/technetwork/java/javase/downloads/index.html">下载 JDK 7 或更高版本</a>）运行 BorderDemo 示例。或者，若要自行编译和运行该示例，请参阅<a href="../examples/components/index.html#BorderDemo">示例索引</a>。</p>
+<a href="https://docs.oracle.com/javase/tutorialJWS/samples/uiswing/BorderDemoProject/BorderDemo.jnlp"><img align="bottom" alt="Launches the BorderDemo example" height="23" src="../../images/jws-launch-button.png" width="88"/></a><br/>
+<center><img align="bottom" alt="BorderDemo: Simple Borders" height="336" src="../../figures/uiswing/components/BorderDemo1.png" width="328"/></center><p>下图显示了一些哑光边框。创建哑光边框时，您需要指定它在组件的上、左、下、右各占据多少像素。然后，您需要指定哑光边框绘制的颜色或图标。在选择图标并确定组件大小时需要格外小心，否则图标可能会被截断或在组件角落处出现不匹配的情况。</p>
+<center><img align="bottom" alt="BorderDemo: Matte Borders" height="336" src="../../figures/uiswing/components/BorderDemo2.png" width="328"/></center><p>下图显示了带标题的边框。使用带标题的边框，可以将任意边框转换为显示文本说明的边框。如果没有指定边框，则会使用与外观和感觉相关的边框。例如，Java 外观和感觉中的默认带标题边框使用灰色线条，而 Windows 外观和感觉中的默认带标题边框使用凹陷边框。默认情况下，标题位于边框的左上角，如以下图示顶部所示。</p>
+<center><img align="bottom" alt="BorderDemo: Titled Borders" height="336" src="../../figures/uiswing/components/BorderDemo3.png" width="328"/></center><p>下图显示了复合边框。使用复合边框，您可以组合任意两个边框，而这两个边框本身也可以是复合边框。</p>
+<center><img align="bottom" alt="BorderDemo: Compound Borders" height="336" src="../../figures/uiswing/components/BorderDemo4.png" width="328"/></center><h2><a id="code" name="code">使用 Swing 提供的边框</a></h2>
+<p>接下来的代码展示了如何创建并设置前面图示中的边框。您可以在 <a class="SourceLink" href="../examples/components/BorderDemoProject/src/components/BorderDemo.java" onclick="showCode('../../displayCode.html', '../examples/components/BorderDemo.java'); return false;" target="_blank"><code>BorderDemo.java</code></a> 中找到该程序的代码。</p>
+<div class="codeblock"><pre>//Keep references to the next few borders,
+//for use in titles and compound borders.
+Border blackline, raisedetched, loweredetched,
+       raisedbevel, loweredbevel, empty;
+
+blackline = BorderFactory.createLineBorder(Color.black);
+raisedetched = BorderFactory.createEtchedBorder(EtchedBorder.RAISED);
+loweredetched = BorderFactory.createEtchedBorder(EtchedBorder.LOWERED);
+raisedbevel = BorderFactory.createRaisedBevelBorder();
+loweredbevel = BorderFactory.createLoweredBevelBorder();
+empty = BorderFactory.createEmptyBorder();
+
+//Simple borders
+jComp1.setBorder(blackline);
+jComp2.setBorder(raisedbevel);
+jComp3.setBorder(loweredbevel);
+jComp4.setBorder(empty);
+
+//Matte borders
+ImageIcon icon = createImageIcon("images/wavy.gif",
+                                 "wavy-line border icon"); //20x22
+
+jComp5.setBorder(BorderFactory.createMatteBorder(
+                                   -1, -1, -1, -1, icon));
+jComp6.setBorder(BorderFactory.createMatteBorder(
+                                    1, 5, 1, 1, Color.red));
+jComp7.setBorder(BorderFactory.createMatteBorder(
+                                    0, 20, 0, 0, icon));
+
+//Titled borders
+TitledBorder title;
+title = BorderFactory.createTitledBorder("title");
+jComp8.setBorder(title);
+
+title = BorderFactory.createTitledBorder(
+                       blackline, "title");
+title.setTitleJustification(TitledBorder.CENTER);
+jComp9.setBorder(title);
+
+title = BorderFactory.createTitledBorder(
+                       loweredetched, "title");
+title.setTitleJustification(TitledBorder.RIGHT);
+jComp10.setBorder(title);
+
+title = BorderFactory.createTitledBorder(
+                       loweredbevel, "title");
+title.setTitlePosition(TitledBorder.ABOVE_TOP);
+jComp11.setBorder(title);
+
+title = BorderFactory.createTitledBorder(
+                       empty, "title");
+title.setTitlePosition(TitledBorder.BOTTOM);
+jComp12.setBorder(title);
+
+//Compound borders
+Border compound;
+Border redline = BorderFactory.createLineBorder(Color.red);
+
+//This creates a nice frame.
+compound = BorderFactory.createCompoundBorder(
+                          raisedbevel, loweredbevel);
+jComp13.setBorder(compound);
+
+//Add a red outline to the frame.
+compound = BorderFactory.createCompoundBorder(
+                          redline, compound);
+jComp14.setBorder(compound);
+
+//Add a title to the red-outlined frame.
+compound = BorderFactory.createTitledBorder(
+                          compound, "title",
+                          TitledBorder.CENTER,
+                          TitledBorder.BELOW_BOTTOM);
+jComp15.setBorder(compound);
+</pre></div>
+<p>正如你可能注意到的，这段代码使用 <code>BorderFactory</code> 类来创建每个边框。  
+<code>BorderFactory</code> 类位于 <code>javax.swing</code> 包中，它返回实现  
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/border/Border.html" target="_blank"><code>Border</code></a> 接口的对象。</p>
+<p><code>Border</code> 接口及其 Swing 提供的实现类位于 
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/border/package-summary.html" target="_blank"><code>javax.swing.border</code></a> 包中。通常情况下，您不需要直接使用边框包中的任何内容，除非需要指定特定边框类特有的常量，或者引用 <code>Border</code> 类型时。</p>
+<h2><a id="custom" name="custom">创建自定义边框</a></h2>
+<p>如果 <code>BorderFactory</code> 无法提供对边框形状的足够控制，那么你可能需要直接使用边框包中的 API —— 或者甚至定义自己的边框。除了包含 <code>Border</code> 接口外，边框包还包含你已经见过的各种边框的实现类：
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/border/LineBorder.html" target="_blank"><code>LineBorder</code></a>，
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/border/EtchedBorder.html" target="_blank"><code>EtchedBorder</code></a>，
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/border/BevelBorder.html" target="_blank"><code>BevelBorder</code></a>，
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/border/EmptyBorder.html" target="_blank"><code>EmptyBorder</code></a>，
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/border/MatteBorder.html" target="_blank"><code>MatteBorder</code></a>，
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/border/TitledBorder.html" target="_blank"><code>TitledBorder</code></a>，以及
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/border/CompoundBorder.html" target="_blank"><code>CompoundBorder</code></a>。边框包还包含一个名为
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/border/SoftBevelBorder.html" target="_blank"><code>SoftBevelBorder</code></a> 的类，它产生的效果与 <code>BevelBorder</code> 类似，但边缘更柔和。</p>
+<p>如果没有任何一个 Swing 边框适合，你可以实现自己的边框。通常，这是通过创建 
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/border/AbstractBorder.html" target="_blank"><code>AbstractBorder</code></a> 类的子类来完成的。在你的子类中，必须至少实现一个构造函数以及以下两个方法：</p>
+<ul>
+<li><code>paintBorder</code>，其中包含绘图代码<code>JComponent</code>执行以绘制边框。</li>
+<li><code>getBorderInsets</code>，指定边框绘制自身所需的间距。</li>
+</ul>
+<p>如果自定义边框具有内边距（通常都会有内边距），则需要同时重写  
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/border/AbstractBorder.html#getBorderInsets-java.awt.Component-" target="_blank"><code>AbstractBorder.getBorderInsets(Component c)</code></a> 和  
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/border/AbstractBorder.html#getBorderInsets-java.awt.Component-java.awt.Insets-" target="_blank"><code>AbstractBorder.getBorderInsets(Component c, Insets insets)</code></a> 以提供正确的内边距。</p>
+<p>有关实现边框的示例，请参阅 <code>javax.swing.border</code> 包中类的源代码。</p>
+<h2><a id="api" name="api">边框 API</a></h2>
+<p>下表列出了常用的边框方法。使用边框的 API 分为两类：</p>
+<ul>
+<li><a href="#createapi">使用 BorderFactory 创建边框</a></li>
+<li><a href="#setgetapi">设置或获取组件的边框</a></li>
+</ul>
+<table border="1" summary="Creating a Border with BorderFactory">
+<caption><a id="createapi" name="createapi">使用 BorderFactory 创建边框</a></caption>
+<tbody><tr>
+<th align="left" id="h1">Method</th>
+<th align="left" id="h2">Purpose</th>
+</tr>
+<tr>
+<td headers="h1">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/BorderFactory.html#createLineBorder-java.awt.Color-" target="_blank">Border createLineBorder(Color)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/BorderFactory.html#createLineBorder-java.awt.Color-int-" target="_blank">Border createLineBorder(Color, int)</a></td>
+<td headers="h2">创建一条边框线。第一个参数是<code>java.awt.Color</code>指定线条颜色的对象。可选的第二个参数指定线条的宽度（以像素为单位）。</td>
+</tr>
+<tr>
+<td headers="h1">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/BorderFactory.html#createEtchedBorder--" target="_blank">Border createEtchedBorder()</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/BorderFactory.html#createEtchedBorder-java.awt.Color-java.awt.Color-" target="_blank">Border createEtchedBorder(Color, Color)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/BorderFactory.html#createEtchedBorder-int-" target="_blank">Border createEtchedBorder(int)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/BorderFactory.html#createEtchedBorder-int-java.awt.Color-java.awt.Color-" target="_blank">Border createEtchedBorder(int, Color, Color)</a></td>
+<td headers="h2">创建一个蚀刻边框。可选的<code>Color</code>参数指定要使用的高亮和阴影颜色。具有<code>int</code>参数允许将边框方法指定为 either<code>EtchedBorder.RAISED</code> or <code>EtchedBorder.LOWERED</code>。不带的 方法<code>int</code>参数创建一个降低的浮雕边框。</td>
+</tr>
+<tr>
+<td headers="h1">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/BorderFactory.html#createLoweredBevelBorder--" target="_blank">创建一个凹陷的凹槽边框</a></td>
+<td headers="h2">创建一个边框，使组件看起来比周围区域更低。</td>
+</tr>
+<tr>
+<td headers="h1">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/BorderFactory.html#createRaisedBevelBorder--" target="_blank">Border createRaisedBevelBorder()</a></td>
+<td headers="h2">创建一个边框，使组件看起来比周围区域更高。</td>
+</tr>
+<tr>
+<td headers="h1">
+<br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/BorderFactory.html#createBevelBorder-int-java.awt.Color-java.awt.Color-" target="_blank">Border createBevelBorder(int, Color, Color)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/BorderFactory.html#createBevelBorder-int-java.awt.Color-java.awt.Color-java.awt.Color-java.awt.Color-" target="_blank">Border createBevelBorder(int, Color, Color, Color, Color)</a></td>
+<td headers="h2">创建一个凸起或凹陷的斜面边框，指定要使用的颜色。整数参数可以是<code>BevelBorder.RAISED</code> or <code>BevelBorder.LOWERED</code>使用三参数构造函数时，您指定高亮和阴影颜色。使用五参数构造函数时，按顺序指定外侧高亮、内侧高亮、外侧阴影和内侧阴影颜色。</td>
+</tr>
+<tr>
+<td headers="h1">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/BorderFactory.html#createEmptyBorder--" target="_blank">Border createEmptyBorder()</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/BorderFactory.html#createEmptyBorder-int-int-int-int-" target="_blank">Border createEmptyBorder(int, int, int, int)</a></td>
+<td headers="h2">创建一个不可见的边框。如果不指定任何参数，则边框不占用空间，这在创建无可见边界的标题边框时非常有用。可选参数指定边框在使用它的任意组件的上、左、下、右（按此顺序）所占的像素数。此方法有助于在组件周围添加空白区域。</td>
+</tr>
+<tr>
+<td headers="h1">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/BorderFactory.html#createMatteBorder-int-int-int-int-java.awt.Color-" target="_blank">`MatteBorder` `createMatteBorder(int, int, int, int, Color)`</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/BorderFactory.html#createMatteBorder-int-int-int-int-javax.swing.Icon-" target="_blank">`MatteBorder` `createMatteBorder(int, int, int, int, Icon)`</a></td>
+<td headers="h2">创建一个哑光边框。整数参数指定边框在使用它的任意组件的上、左、下、右（按此顺序）占据的像素数。颜色参数指定边框填充其区域的颜色。图标参数指定边框应平铺其区域的图标。</td>
+</tr>
+<tr>
+<td headers="h1">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/BorderFactory.html#createTitledBorder-java.lang.String-" target="_blank">`TitledBorder` createTitledBorder(String)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/BorderFactory.html#createTitledBorder-javax.swing.border.Border-" target="_blank">`TitledBorder` createTitledBorder(Border)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/BorderFactory.html#createTitledBorder-javax.swing.border.Border-java.lang.String-" target="_blank">`TitledBorder createTitledBorder(Border, String)`</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/BorderFactory.html#createTitledBorder-javax.swing.border.Border-java.lang.String-int-int-" target="_blank">`TitledBorder createTitledBorder(Border, String, int, int)`</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/BorderFactory.html#createTitledBorder-javax.swing.border.Border-java.lang.String-int-int-java.awt.Font-" target="_blank">`TitledBorder createTitledBorder(Border, String, int, int, Font)`</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/BorderFactory.html#createTitledBorder-javax.swing.border.Border-java.lang.String-int-int-java.awt.Font-java.awt.Color-" target="_blank">`TitledBorder createTitledBorder(Border, String, int, int, Font, Color)`</a></td>
+<td headers="h2">创建一个带标题的边框。字符串参数指定要显示的标题。可选的字体和颜色参数指定用于标题文本的字体和颜色。边框参数指定应与标题一起显示的边框。如果没有指定边框，则使用与外观和感觉相关的默认边框。<p>默认情况下，标题横跨其配套边框的顶部并左对齐。可选的整数参数按顺序指定标题的位置和对齐方式。  
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/border/TitledBorder.html" target="_blank"><code>TitledBorder</code></a> 定义了以下可能的位置： <code>ABOVE_TOP</code>、<code>TOP</code>（默认）、<code>BELOW_TOP</code>、<code>ABOVE_BOTTOM</code>、<code>BOTTOM</code> 和 <code>BELOW_BOTTOM</code>。  
+您可以将对齐方式指定为 <code>LEADING</code>（默认）、<code>CENTER</code> 或 <code>TRAILING</code>。在使用西文字母的语言环境中，<code>LEADING</code> 等同于 <code>LEFT</code>，<code>TRAILING</code> 等同于 <code>RIGHT</code>。</p>
+</td>
+</tr>
+<tr>
+<td headers="h1">
+<br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/BorderFactory.html#createCompoundBorder-javax.swing.border.Border-javax.swing.border.Border-" target="_blank">`createCompoundBorder(Border, Border)`</a></td>
+<td headers="h2">将两个边框合并为一个。第一个参数指定外边框；第二个参数指定内边框。</td>
+</tr>
+</tbody></table>
+<table border="1" summary="Setting or Getting a Component's Border">
+<caption><a id="setgetapi" name="setgetapi">设置或获取组件的边框</a></caption>
+<tbody><tr>
+<th align="left" id="h101">Method</th>
+<th align="left" id="h102">Purpose</th>
+</tr>
+<tr>
+<td headers="h101">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JComponent.html#setBorder-javax.swing.border.Border-" target="_blank">void setBorder(边框)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JComponent.html#getBorder--" target="_blank">获取边框。</a></td>
+<td headers="h102">设置或获取接收者的边框<code>JComponent</code>.</td>
+</tr>
+<tr>
+<td headers="h101">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/AbstractButton.html#setBorderPainted-boolean-" target="_blank">void setBorderPainted(boolean)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/AbstractButton.html#isBorderPainted--" target="_blank">boolean isBorderPainted()</a><br/>
+(in <code>AbstractButton</code>, <code>JMenuBar</code>, <code>JPopupMenu</code>, <code>JProgressBar</code>, and <code>JToolBar</code>)</td>
+<td headers="h102">设置或获取是否显示组件的边框。</td>
+</tr>
+</tbody></table>
+<h2><a id="eg" name="eg">使用边框的示例</a></h2>
+<p>本课中的许多示例都使用了边框。下表列出了几个有趣的例子。</p>
+<table border="1" summary="Examples that use borders">
+<tbody><tr>
+<th align="left" id="h201">Example</th>
+<th align="left" id="h202">在哪里描述</th>
+<th align="left" id="h203">Notes</th>
+</tr>
+<tr>
+<td headers="h201"><a href="../examples/components/index.html#BorderDemo"><code>BorderDemo</code></a></td>
+<td headers="h202">本节</td>
+<td headers="h203">显示每种边框类型的示例<code>BorderFactory</code>可以创建。还使用了空边框来在每个窗格及其内容之间添加呼吸空间。</td>
+</tr>
+<tr>
+<td headers="h201"><a href="../examples/layout/index.html#BoxAlignmentDemo"><code>BoxAlignmentDemo</code></a></td>
+<td headers="h202"><a href="../layout/box.html">How to Use BoxLayout
+
+BoxLayout is a layout manager that arranges components in a single row or column. It is useful for creating simple, linear layouts.
+
+To use BoxLayout, follow these steps:
+
+1. Create a container (such as a JPanel).
+2. Set the layout manager of the container to BoxLayout.
+3. Add components to the container.
+
+Here's an example:
+
+```java
+JPanel panel = new JPanel();
+panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
+panel.add(new JButton("Button 1"));
+panel.add(new JButton("Button 2"));
+panel.add(new JButton("Button 3"));
+```
+
+In this example, the buttons are stacked vertically. If you want them to be arranged horizontally, use `BoxLayout.X_AXIS` instead.
+
+You can also add glue and struts to control spacing between components:
+
+```java
+panel.add(Box.createHorizontalGlue());
+panel.add(new JButton("Button 4"));
+panel.add(Box.createHorizontalStrut(20));
+```
+
+`Box.createHorizontalGlue()` adds flexible space that expands to fill available space. `Box.createHorizontalStrut(20)` adds a fixed width of 20 pixels.
+
+For more information, see the [BoxLayout API documentation](https://docs.oracle.com/javase/8/docs/api/javax/swing/BoxLayout.html).</a></td>
+<td headers="h203">使用带标题的边框。</td>
+</tr>
+<tr>
+<td headers="h201"><a href="../examples/layout/index.html#BoxLayoutDemo"><code>BoxLayoutDemo</code></a></td>
+<td headers="h202"><a href="../layout/box.html">How to Use BoxLayout
+
+BoxLayout is a layout manager that arranges components in a single row or column. It is useful for creating simple, linear layouts.
+
+To use BoxLayout, follow these steps:
+
+1. Create a container (such as a JPanel).
+2. Set the layout manager of the container to BoxLayout.
+3. Add components to the container.
+
+Here's an example:
+
+```java
+JPanel panel = new JPanel();
+panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
+panel.add(new JButton("Button 1"));
+panel.add(new JButton("Button 2"));
+panel.add(new JButton("Button 3"));
+```
+
+In this example, the buttons are stacked vertically. If you want them to be arranged horizontally, use `BoxLayout.X_AXIS` instead.
+
+You can also add glue and struts to control spacing between components:
+
+```java
+panel.add(Box.createHorizontalGlue());
+panel.add(new JButton("Button 4"));
+panel.add(Box.createHorizontalStrut(20));
+```
+
+`Box.createHorizontalGlue()` adds flexible space that expands to fill available space. `Box.createHorizontalStrut(20)` adds a fixed width of 20 pixels.
+
+For more information, see the [BoxLayout API documentation](https://docs.oracle.com/javase/8/docs/api/javax/swing/BoxLayout.html).</a></td>
+<td headers="h203">使用红色线条显示容器边缘的位置，以便查看盒布局中的额外空间是如何分布的。</td>
+</tr>
+<tr>
+<td headers="h201"><a href="../examples/components/index.html#ComboBoxDemo2"><code>ComboBoxDemo2</code></a></td>
+<td headers="h202"><a href="../components/combobox.html">如何使用组合框</a></td>
+<td headers="h203">使用复合边框将线条边框与空白边框组合在一起。空白边框在线条和组件内部内容之间提供空间。</td>
+</tr>
+</tbody></table>
+
+
+        </div>
+        <div class="NavBit">
+            <a href="icon.html" target="_top">« Previous</a>
+            •
+            <a href="../TOC.html" target="_top">Trail</a>
+            •
+            <a href="problems.html" target="_top">Next »</a>
+        </div>
+    </div>
+    
+<hr class="clearfloat"/>
+
+<div id="Footer">
+
+<p class="footertext"><a href="https://www.oracle.com/corporate/">关于 Oracle</a> | 
+<a href="https://www.oracle.com/corporate/contact/">联系我们</a> | 
+<a href="https://www.oracle.com/legal/">法律声明</a> | 
+<a href="https://www.oracle.com/legal/terms.html">使用条款</a> | 
+<a href="https://www.oracle.com/legal/privacy/">您的隐私权</a></p>
+
+<p class="footertext"><a href="http://www.oracle.com/pls/topic/lookup?ctx=cpyr&amp;id=en-US">
+版权所有 © 1995, 2022  Oracle 及其附属公司。保留所有权利。</a></p>
+       
+</div>    
+    <div class="PrintHeaders"><b>上一页：</b> 如何使用图标
+        <br/><b>下一页：</b> 解决常见组件问题</div>
+
+ 
+</body></html>

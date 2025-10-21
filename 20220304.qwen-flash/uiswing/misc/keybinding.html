@@ -1,0 +1,684 @@
+<!--?xml version="1.0" encoding="utf-8"?--><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en-US" xmlns="http://www.w3.org/1999/xhtml"><head>
+        <title>如何使用快捷键绑定（Java™ 教程 &gt; 使用 Swing 创建 GUI &gt; 使用其他 Swing 功能）</title>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+     <meta content="This Swing Java Tutorial describes developing graphical user interfaces (GUIs) for applications and applets using Swing components" name="description"/>
+     <meta content="java programming, learn java, java sample code, java swing, java ui, java user interface, swing components, swing events, swing layout, jfc, look and feel" name="keywords"/>
+        
+<style type="text/css">
+    body {
+        margin-left:10px;
+        margin-right:10px;
+        line-height: 1.5;
+        FONT-FAMILY: Arial, Helvetica, sans-serif; 
+        font-size: 0.8em;
+    }
+    
+    a:link{text-decoration:none; color:#09569d;}
+    a:visited{text-decoration:none; color: #3a87cf;}
+    a:hover{text-decoration:underline; }
+        
+    code{
+        font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .header-container {
+        background-color: #fff;
+        border-bottom: 1px solid #C1CFDA;
+        -webkit-box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+        box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+    }
+    
+    .bookwrapper {
+        width: auto;
+        margin: auto;
+    }
+    
+    .clearfix {
+    }
+    
+    .clearfloat {
+        clear: both;
+        overflow: auto;
+        height: 0px;
+        font-size: 1px;
+        line-height: 0px;
+    }
+    
+    #brandProdName {
+        width: auto;
+        height: auto;
+    }
+    
+    #logocover {
+        display: block;
+        background: transparent url(../../images/oracle-java-logo.png) 0px 0px no-repeat;
+        height: 50px;
+        width: 229px;
+        float: left;
+    }
+    
+    #productName {
+        font-size: 16px;
+        position: relative;
+        top: 19px;
+        padding-left: 3px;
+        color: #457798;
+        white-space: nowrap;
+        width: 340px;
+    }
+
+
+    .FigureCaption   { 
+        font-family: sans-serif; 
+        text-align: center;
+    }
+    
+    #TopBar_bl {        
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_br {
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_tl {
+        margin-left: -110px;
+        margin-right: -100px;       
+		align: left;
+        height: 60px;
+    }
+    #TopBar_tr {
+        width: 100%;
+        height: 60px;
+    }
+    
+    #TopBar {
+        min-width:700px;
+        padding:25px 100px 10px;
+        margin-bottom:25px;
+        clear:both;
+        
+        border-bottom:1px solid #d2dde5;
+        border-radius: 3px;
+    
+        background:#efefef; /* Old browsers */
+        /* IE9 SVG, needs conditional override of 'filter' to 'none' */
+        background: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiA/Pgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgdmlld0JveD0iMCAwIDEgMSIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJncmFkLXVjZ2ctZ2VuZXJhdGVkIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjAlIiB5MT0iMCUiIHgyPSIwJSIgeTI9IjEwMCUiPgogICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIgc3RvcC1vcGFjaXR5PSIxIi8+CiAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNlMmVmZjkiIHN0b3Atb3BhY2l0eT0iMSIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0idXJsKCNncmFkLXVjZ2ctZ2VuZXJhdGVkKSIgLz4KPC9zdmc+);
+        background: -moz-linear-gradient(top,  #ffffff 0%, #e2eff9 100%); /* FF3.6+ */
+        background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#ffffff), color-stop(100%,#e2eff9)); /* Chrome,Safari4+ */
+        background: -webkit-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Chrome10+,Safari5.1+ */
+        background: -o-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Opera 11.10+ */
+        background: -ms-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* IE10+ */
+        background: linear-gradient(to bottom,  #ffffff 0%,#e2eff9 100%); /* W3C */
+        filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ffffff', endColorstr='#e2eff9',GradientType=0 ); /* IE6-8 */
+        
+    }
+    
+    #TopBar_left {
+        line-height: 14px;
+        position: absolute;
+        padding-top: 30px;
+        padding-right: 30px;
+        padding-left: 30px;
+        text-align: left;
+        font: 13px/20px Arial, Helvetica, sans-serif;
+        font-weight: bold;
+        font-size: 20px;
+        color: #333;
+    }
+    
+    #TopBar_right {
+        line-height: 12px;
+        float: right;
+        padding-top: 10px;
+        padding-right: 30px;
+        text-align: left;
+    }
+    
+
+    @media print {
+        #BreadCrumbs, #Download {
+            display: none;
+        }
+    }
+    
+     
+    @media print {
+        #TopBar_right {
+            display: none;
+        }
+    }
+    #TopBar_right a {
+        font-size: 10px;
+        margin: 3px;
+        padding: 0;
+    }
+ 
+    #BreadCrumbs {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+        float: right;
+    }
+    
+    #BreadCrumbs a {
+        color:#09569d;
+    }
+    
+    #BreadCrumbs a:visited, #BreadCrumbs a:link {
+        text-decoration: none;
+    }
+    
+    #BreadCrumbs a:hover, #BreadCrumbs a:active {
+        text-decoration: underline;
+    }
+    
+    #PageTitle {
+        margin: 0 5px 0.5em 0;
+        color: #F90000;
+    }
+    
+    #PageContent{
+        margin: 0 5px 0 20px;
+    }
+    
+    .LeftBar_shown {
+        width: 13em;
+        float: left;
+    }
+    
+    @media print {
+        .LeftBar_shown {
+            display: none;
+        }
+    }
+    
+    .LeftBar_hidden {
+        display: none;
+    }
+    
+    #Footer {
+        padding-top: 10px;
+        padding-left: 10px;
+        margin-right: 10px;       
+    }
+    
+    .footertext {
+        font-size: 10px;
+        font-family: sans-serif; 
+        margin-top: 1px;
+    }
+
+    .NavBit  {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+    }
+    
+    @media print {
+        .NavBit {
+            display: none;
+        }
+    }
+    
+    #TagNotes {
+        text-align: right;        
+    }
+    
+    @media print {
+        #TagNotes a:visited, #TagNotes a:link {
+            color: #35556B;
+            text-decoration: none;
+        }
+    }
+    
+    #Contents a, .NavBit a, #TagNotes a {
+        color:#09569d;
+    }
+    
+    #TagNotes a:visited, #TagNotes a:link,
+    #Contents a:visited, #Contents a:link,
+    .NavBit a:visited, .NavBit a:link {
+        text-decoration: none;
+    }
+    
+    #TagNotes a:hover, #TagNotes a:active,   
+    #Contents a:hover, #Contents a:active,   
+    .NavBit a:hover, .NavBit a:active {  
+        text-decoration: underline;
+    }
+    
+    #Contents {
+        float: left;
+        font-family: sans-serif; 
+    }
+    @media print {
+        #Contents {
+            display: none;
+        }
+    }
+    @media screen {
+        div.PrintHeaders {
+            display: none;
+        }
+    }
+    .linkLESSON, .nolinkLESSON {
+        margin-left: 0.5em;
+        text-indent: -0.5em;
+    }
+    .linkAHEAD, .nolinkAHEAD, .linkQUESTIONS, .nolinkQUESTIONS   {
+        margin-left: 1.5em; 
+        text-indent: -0.5em
+    }
+    .linkBHEAD, .nolinkBHEAD   {
+        margin-left: 2.5em;
+        text-indent: -0.5em
+    }
+    .linkCHEAD, .nolinkCHEAD   {
+        margin-left: 3.5em;
+        text-indent: -0.5em
+    }
+    .nolinkLESSON, .nolinkAHEAD, .nolinkBHEAD, .nolinkCHEAD,
+    .nolinkQUESTIONS {
+        font-weight: bold;
+        color: #333;
+		
+		
+    }
+    .MainFlow_indented {
+        margin-right: 10px;
+        margin-left: 15em;
+        margin-bottom: 2em;
+
+    }
+    .MainFlow_wide {
+	
+        margin-right: 10px;
+        margin-left: 10px;
+        margin-bottom: 2em;
+
+    }
+    @media print {
+        .MainFlow_indented, .MainFlow_wide {
+            padding-top: 0;
+            margin-top: 10px;
+            margin-right: 10px;
+            margin-left: 0;
+        }
+    }
+    h1, h2, h3, h4, h5 {
+        color: #333;
+        
+    }
+
+    h1 {
+        font-weight: bold;
+        font-size: 20px;
+    }
+
+    h2 {
+        font-weight: bold;
+        font-size: 17px;
+    }
+
+    h3 {
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    h4 {
+        font-size: 15px;
+    }
+
+    h5 {
+        font-size: 12px;
+    }
+
+
+    #ToggleLeft {
+        display: none;
+    }
+    
+    .note {
+        margin: 0 30px 0px 30px;
+    }
+    
+    .codeblock {
+        margin: 0 30px 0px 30px;
+		font-size:12px;
+		font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .tocli {
+        list-style-type:none;
+    }
+
+    .betadraft {
+        color: red;
+    }
+
+</style>
+<script type="text/javascript">
+/* <![CDATA[ */
+    function leftBar() {
+        var nameq = 'tutorial_showLeftBar='
+        var cookies = document.cookie.split(';');
+        for (var i = 0; i < cookies.length; i++) {
+            var cookieString = cookies[i];
+            while (cookieString.charAt(0) == ' ') {
+                cookieString = cookieString.substring(1, cookieString.length);
+            }
+            if (cookieString.indexOf(nameq) == 0) {
+                cookieValue =  cookieString.substring(nameq.length,
+                        cookieString.length);
+                return cookieValue == 'yes';
+            }
+        }
+        return true;
+    }
+
+    function showLeft(b) {
+        var contents = document.getElementById("LeftBar");
+        var main = document.getElementById("MainFlow");
+        var toggle = document.getElementById("ToggleLeft");
+        if (b) {
+            contents.className = "LeftBar_shown";
+            main.className = "MainFlow_indented";
+            toggle.innerHTML = "Hide TOC";
+            document.cookie = 'tutorial_showLeftBar=yes; path=/';
+        } else {
+            contents.className = "LeftBar_hidden";
+            main.className = "MainFlow_wide";
+            toggle.innerHTML = "Show the TOC";
+            document.cookie = 'tutorial_showLeftBar=no; path=/';
+        }
+    }
+
+    function toggleLeft() {
+        showLeft(document.getElementById("LeftBar").className ==
+                "LeftBar_hidden");
+        document.getElementById("ToggleLeft").blur();
+    }
+
+    function load() {
+        showLeft(leftBar());
+        document.getElementById("ToggleLeft").style.display="inline";
+    }
+
+    function showCode(displayCodePage, codePath) {
+        var codePathEls = codePath.split("/");
+        var currDocPathEls = location.href.split("/");
+        //alert ("codePathEls = " + codePathEls + "\n" + "currDocPathEls = " + currDocPathEls);
+        currDocPathEls.pop(); // remove file name at the end
+        while (codePathEls.length > 0) {
+            if (codePathEls[0] == "..") {
+                codePathEls.shift();
+                currDocPathEls.pop();
+            } else {
+                break;
+            }
+        }
+        var fullCodePath = currDocPathEls.join("/") + "/" + codePathEls.join("/");
+        //alert ("fullCodePath = " + fullCodePath );
+        if (codePath.indexOf(".java") != -1 || codePath.indexOf(".jnlp") != -1) {
+            window.location.href = displayCodePage + "?code=" + encodeURI(fullCodePath);
+        } else {
+            window.location.href = fullCodePath;
+        }
+    }
+/* ]]> */    
+</script>
+
+
+    </head>
+<body onload="load()">
+    <noscript>
+        A browser with JavaScript enabled is required for this page to operate properly.
+    </noscript>
+        <!-- header -->
+    <div class="header-container">
+        <div class="bookwrapper clearfix">       
+            <div id="brandProdName">
+                <div id="logocover"></div>
+                <div id="productName">Documentation</div>
+            </div> 
+            <br class="clearfloat"/>
+        </div>
+    </div>
+    
+    <div id="TopBar">
+        <div id="TopBar_tr">
+            <div id="TopBar_tl">
+                <div id="TopBar_br"> <div id="TopBar_bl"> 
+                    <div id="TopBar_left">Java™ 教程</div>
+                        <div id="TopBar_right"><!--
+                            <a href="URL" target="_blank">外部链接</a><br/>
+                            -->
+<script type="text/javascript">function search() { var sform = document.getElementById("searchForm"); var srchelem = document.getElementById("searchField"); var srchelemreal = document.getElementById("keywordreal"); var srchval = srchelem.value; if (srchval.length == 0) { return false; } srchelemreal.value = srchval; sform.action = "http://docs.oracle.com/apps/search/search.jsp"; sform.method = "get"; sform.target = "_blank"; sform.submit(); }</script><form id="searchForm" onsubmit="return search()"><input name="category" type="hidden" value="java"/><input name="product" type="hidden" value="e25407-01"/><input id="keywordreal" name="q" type="hidden" value=""/><label for="searchField"><input id="searchField" onclick="this.value='';" size="30" type="text"/></label><input type="submit" value="搜索"/></form>
+<a href="javascript:toggleLeft()" id="ToggleLeft">隐藏目录</a></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="LeftBar_shown" id="LeftBar">
+        <div id="Contents">
+            <div class="linkLESSON"><a href="index.html">使用其他 Swing 功能</a></div>
+<div class="linkAHEAD"><a href="desktop.html">如何与 Desktop 类集成</a></div>
+<div class="linkAHEAD"><a href="trans_shaped_windows.html">如何创建透明和异形窗口</a></div>
+<div class="linkAHEAD"><a href="jlayer.html">如何使用 JLayer 类装饰组件</a></div>
+<div class="linkAHEAD"><a href="action.html">如何使用操作</a></div>
+<div class="linkAHEAD"><a href="timer.html">如何使用 Swing 定时器</a></div>
+<div class="linkAHEAD"><a href="access.html">如何支持辅助技术</a></div>
+<div class="linkAHEAD"><a href="focus.html">如何使用 Focus 子系统</a></div>
+<div class="nolinkAHEAD">如何使用快捷键</div>
+<div class="linkAHEAD"><a href="modality.html">对话框中如何使用模态</a></div>
+<div class="linkAHEAD"><a href="printtable.html">如何打印表格</a></div>
+<div class="linkAHEAD"><a href="printtext.html">如何打印文本</a></div>
+<div class="linkAHEAD"><a href="splashscreen.html">如何创建启动画面</a></div>
+<div class="linkAHEAD"><a href="systemtray.html">如何使用系统托盘</a></div>
+<div class="linkAHEAD"><a href="problems.html">使用其他 Swing 功能解决常见问题</a></div>
+</div>
+    </div>
+    <div class="MainFlow_indented" id="MainFlow">
+    <div class="PrintHeaders"><b>路径：</b> 使用 Swing 创建 GUI  
+        <br/><b>课程：</b> 使用其他 Swing 功能</div>
+            <div id="BreadCrumbs"><a href="../../index.html" target="_top">主页</a>
+                &gt;
+                <a href="../index.html" target="_top">使用 Swing 创建 GUI</a>
+                &gt;
+                <a href="index.html" target="_top">使用其他 Swing 功能</a></div>
+            <div class="NavBit">
+                <a href="focus.html" target="_top">« Previous</a> • <a href="../TOC.html" target="_top">Trail</a> • <a href="modality.html" target="_top">Next »</a>
+            </div>
+            <div class="Banner"><p style="background-color: rgb(247, 248, 249); border-width: 1px; padding: 10px; font-style: italic; border-style: solid; border-color: rgb(64, 74, 91);">Java 教程是为 JDK 8 编写的。本页面中描述的示例和实践未利用后续版本引入的改进，可能使用了已不再可用的技术。<br/>有关 Java SE 9 及后续版本中更新的语言特性的概要，请参见<a href="https://docs.oracle.com/pls/topic/lookup?ctx=en/java/javase&amp;id=java_language_changes">Java 语言变更</a>。<br/>有关所有 JDK 版本的新功能、增强功能以及已移除或已弃用选项的信息，请参见<a href="https://www.oracle.com/technetwork/java/javase/jdk-relnotes-index-2162236.html">JDK 版本说明</a>。</p></div>
+            <div id="PageTitle"><h1>如何使用快捷键</h1></div>
+            <div id="PageContent">
+
+<p><code>JComponent</code> 类通过快捷键绑定来响应用户输入的单个按键。以下是一些适合使用快捷键绑定的示例：</p>
+<ul>
+<li>你正在创建一个自定义组件并希望支持通过键盘访问它。<br/>例如，您可能希望组件在获得焦点且用户按下空格键时作出响应。</li>
+<li>您想要覆盖现有快捷键绑定的行为。<br/>例如，如果您的应用程序通常以某种特定方式响应 F2 键的按下，您可能希望它执行不同的操作或忽略该按键。</li>
+<li>您想要为现有操作提供一个新的快捷键绑定。<br/>例如，您可能会强烈认为 Ctrl+Shift+Insert 应该执行粘贴操作。</li>
+</ul>
+<p>您通常不需要直接使用键绑定。它们在后台被助记符（所有按钮以及标签页窗格和<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JLabel.html" target="_blank"><code>JLabel</code></a>都支持）和加速器（菜单项支持）所使用。您可以在<a class="TutorialLink" href="../components/menu.html#mnemonic" target="_top">启用键盘操作</a>一节中找到关于助记符和加速器的详细介绍。</p>
+<p>键绑定的替代方案是使用<a class="TutorialLink" href="../events/keylistener.html" target="_top">键监听器</a>。键监听器作为键盘输入的低级接口有其适用场景，但若要响应单个按键，键绑定更为合适，且通常能编写出更易于维护的代码。当组件未获得焦点时，键监听器难以实现键绑定的有效性。键绑定的一些优势在于：它们具有一定的自说明性，考虑了容器层次结构，鼓励使用可重用的代码块（<code>Action</code> 对象），并能轻松移除、自定义或共享操作。此外，它们还便于更改操作所绑定的键。另一个动作的优势是它们具有启用状态，这提供了一种无需跟踪其关联组件即可禁用操作的简便方式。</p>
+<p>本节的其余部分将为您提供使用快捷键所需的详细信息：</p>
+<ul>
+<li><a href="#maps">按键绑定的工作原理</a></li>
+<li><a href="#howto">如何创建和移除快捷键绑定</a></li>
+<li><a href="#api">键绑定 API</a></li>
+<li><a href="#eg">使用快捷键的示例</a></li>
+</ul>
+<h2><a id="maps" name="maps">按键绑定的工作原理</a></h2>
+<p><code>JComponent</code> 提供的键绑定支持依赖于 
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/InputMap.html" target="_blank"><code>InputMap</code></a> 和 
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/ActionMap.html" target="_blank"><code>ActionMap</code></a> 类。输入映射将按键事件绑定到动作名称，而动作映射则指定每个动作名称对应的 
+<a class="TutorialLink" href="action.html" target="_top">动作</a>。从技术上讲，你不需要在映射中使用动作名称；你可以使用任何对象作为映射中的“键”。然而，按照惯例，你应使用一个命名动作的字符串。</p>
+<p>每个 <code>InputMap</code>/<code>ActionMap</code> 都有一个父级，该父级通常来自 UI。每当更改外观和感觉时，父级都会被重置。通过这种方式，开发人员指定的任何绑定在更改外观和感觉时都不会丢失。</p>
+<p>每个 <code>JComponent</code> 都有一个动作映射和三个输入映射。输入映射对应以下焦点状态：</p>
+<dl>
+<dt><code>JComponent.WHEN_FOCUSED</code></dt>
+<dd>该组件具有键盘焦点。该<code>WHEN_FOCUSED</code>input map 通常在组件没有子元素时使用。例如，按钮使用 Space 键进行绑定<code>WHEN_FOCUSED</code> map.<br/>这些绑定仅在组件获得焦点时有效。</dd>
+<dt><code>JComponent.WHEN_ANCESTOR_OF_FOCUSED_COMPONENT</code></dt>
+<dd>该组件包含（或自身）是具有焦点的组件。此输入映射通常用于复合组件——其实现依赖于子组件的组件。例如<code>JTable</code>使用所有绑定<code>WHEN_ANCESTOR_OF_FOCUSED_COMPONENT</code>这样，如果用户正在编辑，上箭头键（例如）仍然会更改所选单元格。</dd>
+<dt><code>JComponent.WHEN_IN_FOCUSED_WINDOW</code></dt>
+<dd>该组件的窗口具有焦点，或者包含具有焦点的组件。此输入映射通常用于快捷键或加速键，无论焦点在窗口中的哪个位置，这些快捷键或加速键都需要处于激活状态。</dd>
+</dl>
+<p>当用户按下某个键时，<code>JComponent</code> 的键盘事件处理代码会搜索一个或多个输入映射以查找该键的有效绑定。找到绑定后，它会在动作映射中查找相应的动作。如果该动作处于启用状态，则该绑定有效并执行该动作；如果该动作被禁用，则继续搜索有效的绑定。</p>
+<p>如果存在多个针对该键的绑定，则仅使用找到的第一个有效绑定。输入映射按以下顺序进行检查：</p>
+<ol>
+<li>获得焦点的组件的<code>WHEN_FOCUSED</code>输入映射。</li>
+<li>获得焦点的组件的<code>WHEN_ANCESTOR_OF_FOCUSED_COMPONENT</code>输入映射。</li>
+<li>The <code>WHEN_ANCESTOR_OF_FOCUSED_COMPONENT</code>输入聚焦组件的父级、然后其父级的父级，依此类推，继续向上遍历包含层次结构。注意：已禁用组件的输入映射将被跳过。</li>
+<li>The <code>WHEN_IN_FOCUSED_WINDOW</code>查找聚焦窗口中所有已启用组件的 input 映射。由于搜索组件的顺序不可预测，<b>避免重复<code>WHEN_IN_FOCUSED_WINDOW</code> bindings!</b></li>
+</ol>
+<p>让我们考虑两种典型的键绑定情况：一个按钮对空格键作出响应，以及一个带有默认按钮的窗口对回车键作出响应。</p>
+<p>在第一种情况下，假设用户按下空格键时，一个 <code>JButton</code> 具有键盘焦点。首先，按钮的键监听器会收到该事件的通知。假设没有键监听器 <em>消耗</em> 该事件（通过在 <code>KeyEvent</code> 上调用 
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/awt/event/InputEvent.html#consume--" target="_blank"><code>consume</code></a> 方法），那么将查询按钮的 <code>WHEN_FOCUSED</code> 输入映射。由于 <code>JButton</code> 使用该输入映射将空格键绑定到一个动作名称，因此找到了一个绑定。接着在按钮的动作映射中查找该动作名称，并调用该动作的 <code>actionPerformed</code> 方法。此时，<code>KeyEvent</code> 被消耗，处理停止。</p>
+<p>在第二种情况下，假设焦点位于具有默认按钮的框架内的任意位置（该默认按钮是通过 <code>JRootPane</code>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JRootPane.html#setDefaultButton-javax.swing.JButton-" target="_blank"><code>setDefaultButton</code></a> 方法设置的），无论当前聚焦的组件是什么，其键盘监听器都会首先被通知。假设这些监听器均未消耗该按键事件，则会查询聚焦组件的 <code>WHEN_FOCUSED</code> 输入映射。如果该输入映射中没有对应按键的绑定，或者绑定到该按键的动作处于禁用状态，则会查询聚焦组件的 <code>WHEN_ANCESTOR_OF_FOCUSED_COMPONENT</code> 输入映射，然后依次查询该组件在容器层次结构中的每个祖先的 <code>WHEN_ANCESTOR_OF_FOCUSED_COMPONENT</code> 输入映射。最终会搜索根面板的 <code>WHEN_ANCESTOR_OF_FOCUSED_COMPONENT</code> 输入映射。由于该输入映射对 Enter 键有有效的绑定，因此会执行相应动作，导致默认按钮被点击。</p>
+<h2><a id="howto" name="howto">如何创建和移除快捷键绑定</a></h2>
+<p>以下是指定组件应响应 F2 键的示例：</p>
+<div class="codeblock"><pre>component.getInputMap().put(KeyStroke.getKeyStroke("F2"),
+                            "doSomething");
+component.getActionMap().put("doSomething",
+                             anAction);
+<em>//where anAction is a javax.swing.Action</em>
+</pre></div>
+<p>如前面的代码所示，要获取组件的动作映射，可以使用 <code>getActionMap</code> 方法（从 <code>JComponent</code> 继承而来）。要获取输入映射，可以使用 <code>getInputMap(int)</code> 方法，其中整数参数是前面列表中显示的 <code>JComponent.WHEN_*FOCUSED*</code> 常量之一。或者，在通常情况下，当常量为 <code>JComponent.WHEN_FOCUSED</code> 时，可以直接使用不带参数的 <code>getInputMap</code>。</p>
+<p>要向其中一个映射中添加条目，请使用 <code>put</code> 方法。您可以通过 <code>KeyStroke</code> 对象指定键，该对象可使用 
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/KeyStroke.html#getKeyStroke-java.lang.String-" target="_blank"><code>KeyStroke.getKeyStroke(String)</code></a> 方法获取。有关创建 <code>Action</code>（用于放入动作映射）的示例，请参见 
+<a class="TutorialLink" href="../misc/action.html" target="_top">如何使用动作</a>。</p>
+<p>这是一个稍微复杂的示例，指定了组件应像用户点击鼠标一样对空格键作出响应。</p>
+<div class="codeblock"><pre>component.getInputMap().put(KeyStroke.getKeyStroke("SPACE"),
+                            "pressed");
+component.getInputMap().put(KeyStroke.getKeyStroke("released SPACE"),
+                            "released");
+component.getActionMap().put("pressed",
+                             pressedAction);
+component.getActionMap().put("released",
+                             releasedAction);
+<em>//where pressedAction and releasedAction are javax.swing.Action objects</em>
+</pre></div>
+<p>要使组件忽略其通常响应的某个键，可以使用特殊的动作名称 "none"。例如，以下代码使组件忽略 F2 键。</p>
+<div class="codeblock"><pre>component.getInputMap().put(KeyStroke.getKeyStroke("F2"),
+                            "none");
+</pre></div>
+<div class="note"><hr/><strong>Note:</strong> <p>前面的代码不会阻止搜索相关的 <code>WHEN_ANCESTOR_OF_FOCUSED_COMPONENT</code> 和 <code>WHEN_IN_FOCUSED_WINDOW</code> 输入映射中的 F2 键绑定。要防止此搜索，您必须使用有效的操作而不是 "none"。例如：</p>
+<div class="codeblock"><pre>Action doNothing = new AbstractAction() {
+    public void actionPerformed(ActionEvent e) {
+        //do nothing
+    }
+};
+component.getInputMap().put(KeyStroke.getKeyStroke("F2"),
+                            "doNothing");
+component.getActionMap().put("doNothing",
+                             doNothing);
+</pre></div>
+<hr/></div>
+<h2><a id="api" name="api">键绑定 API</a></h2>
+<p>下表列出了常用的关键字绑定 API。另请参阅<a class="TutorialLink" href="action.html#actionapi" target="_top">创建和使用 Action</a>一节中的 API 表，位于<a class="TutorialLink" href="action.html" target="_top">如何使用 Actions</a>部分。</p>
+<ul>
+<li><a href="#inputmap">创建和使用 InputMaps</a></li>
+<li><a href="#actionmap">创建和使用 ActionMaps</a></li>
+</ul>
+<table border="1" summary="Methods for getting and using InputMaps">
+<caption><a id="inputmap" name="inputmap">获取和使用 InputMaps</a></caption>
+<tbody><tr>
+<th align="left" id="h1">Method</th>
+<th align="left" id="h2">Purpose</th>
+</tr>
+<tr>
+<td headers="h1">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JComponent.html#getInputMap--" target="_blank">获取 InputMap</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JComponent.html#getInputMap-int-" target="_blank">`getInputMap(int)`</a><br/>
+<em>(in <code>JComponent</code>)</em></td>
+<td headers="h2">获取组件的一个输入映射。参数可以是以下之一<code>JComponent</code> constants: <code>WHEN_FOCUSED</code>, <code>WHEN_IN_FOCUSED_WINDOW</code>, or <code>WHEN_ANCESTOR_OF_FOCUSED_COMPONENT</code>. 无参数方法获取<code>WHEN_FOCUSED</code>输入映射。</td>
+</tr>
+<tr>
+<td headers="h1">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/InputMap.html#put-javax.swing.KeyStroke-java.lang.Object-" target="_blank">void put(KeyStroke, Object)</a><br/>
+<em>(in <code>InputMap</code>)</em></td>
+<td headers="h2">设置与指定快捷键关联的操作名称。如果第二个参数是<code>null</code>，此方法会移除快捷键的绑定。若要使快捷键被忽略，请使用<code>"none"</code>作为第二个参数。</td>
+</tr>
+<tr>
+<td headers="h1">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/KeyStroke.html#getKeyStroke-java.lang.String-" target="_blank">static KeyStroke getKeyStroke(String)</a><br/>
+<em>(in <code>KeyStroke</code>)</em></td>
+<td headers="h2">获取指定用户键盘活动的对象。典型参数包括 "alt shift X"、"INSERT" 和 "typed a"。参见<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/KeyStroke.html" target="_blank"><code>KeyStroke</code>API 文档</a>详细信息及其他形式的<code>getKeyStroke</code> method.</td>
+</tr>
+</tbody></table>
+<table border="1" summary="Methods for getting and using ActionMaps">
+<caption><a id="actionmap" name="actionmap">获取和使用 ActionMaps</a></caption>
+<tbody><tr>
+<th align="left" id="h101">Method</th>
+<th align="left" id="h102">Purpose</th>
+</tr>
+<tr>
+<td headers="h101">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JComponent.html#getActionMap--" target="_blank">`ActionMap` getActionMap()</a><br/>
+<em>(in <code>JComponent</code>)</em></td>
+<td headers="h102">获取将名称映射到组件动作的对象。</td>
+</tr>
+<tr>
+<td headers="h101">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/ActionMap.html#put-java.lang.Object-javax.swing.Action-" target="_blank">void put(Object, Action)</a><br/>
+<em>(in <code>ActionMap</code>)</em></td>
+<td headers="h102">设置与指定名称关联的操作。如果第二个参数是<code>null</code>，此方法会移除该名称的绑定。</td>
+</tr>
+</tbody></table>
+<h2><a id="eg" name="eg">使用快捷键的示例</a></h2>
+<p>下表列出了使用键绑定的示例：</p>
+<table summary="list of examples that use key bindings">
+<tbody><tr valign="top">
+<th align="left" id="h201">Example</th>
+<th align="left" id="h202">在哪里描述</th>
+<th align="left" id="h203">Notes</th>
+</tr>
+<tr valign="top">
+<td headers="h201"><a href="../examples/components/index.html#TableFTFEditDemo">TableFTFEditDemo</a></td>
+<td headers="h202">
+<a class="TutorialLink" href="../components/table.html" target="_top">如何使用表格</a></td>
+<td headers="h203">The 
+<a class="TutorialLink" href="../components/../examples/components/TableFTFEditDemoProject/src/components/IntegerEditor.java" target="_top">IntegerEditor</a>该类在格式化文本字段上注册了一个键绑定，以便在用户按下 Enter 键时验证输入。</td>
+</tr>
+<tr valign="top">
+<td headers="h201"><a href="../examples/components/index.html#TextComponentDemo">TextComponentDemo</a></td>
+<td headers="h202">
+<a class="TutorialLink" href="../components/generaltext.html" target="_top">文本组件功能</a></td>
+<td headers="h203">按键绑定在文本窗格上注册，以便当用户按下 Control-B、Control-F、Control-P 和 Control-N 键时在文本中导航。</td>
+</tr>
+</tbody></table>
+
+
+        </div>
+        <div class="NavBit">
+            <a href="focus.html" target="_top">« Previous</a>
+            •
+            <a href="../TOC.html" target="_top">Trail</a>
+            •
+            <a href="modality.html" target="_top">Next »</a>
+        </div>
+    </div>
+    
+<hr class="clearfloat"/>
+
+<div id="Footer">
+
+<p class="footertext"><a href="https://www.oracle.com/corporate/">关于 Oracle</a> | 
+<a href="https://www.oracle.com/corporate/contact/">联系我们</a> | 
+<a href="https://www.oracle.com/legal/">法律声明</a> | 
+<a href="https://www.oracle.com/legal/terms.html">使用条款</a> | 
+<a href="https://www.oracle.com/legal/privacy/">您的隐私权利</a></p>
+
+<p class="footertext"><a href="http://www.oracle.com/pls/topic/lookup?ctx=cpyr&amp;id=en-US">
+版权所有 © 1995, 2022  Oracle 及其附属公司。保留所有权利。</a></p>
+       
+</div>    
+    <div class="PrintHeaders"><b>上一页：</b>如何使用焦点子系统
+        <br/><b>下一页：</b>如何在对话框中使用模态</div>
+
+ 
+</body></html>

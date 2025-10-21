@@ -1,0 +1,954 @@
+<!--?xml version="1.0" encoding="utf-8"?--><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en-US" xmlns="http://www.w3.org/1999/xhtml"><head>
+        <title>如何使用列表（Java™ 教程 &gt; 使用 Swing 创建 GUI &gt; 使用 Swing 组件）</title>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+     <meta content="This Swing Java Tutorial describes developing graphical user interfaces (GUIs) for applications and applets using Swing components" name="description"/>
+     <meta content="java programming, learn java, java sample code, java swing, java ui, java user interface, swing components, swing events, swing layout, jfc, look and feel" name="keywords"/>
+        
+<style type="text/css">
+    body {
+        margin-left:10px;
+        margin-right:10px;
+        line-height: 1.5;
+        FONT-FAMILY: Arial, Helvetica, sans-serif; 
+        font-size: 0.8em;
+    }
+    
+    a:link{text-decoration:none; color:#09569d;}
+    a:visited{text-decoration:none; color: #3a87cf;}
+    a:hover{text-decoration:underline; }
+        
+    code{
+        font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .header-container {
+        background-color: #fff;
+        border-bottom: 1px solid #C1CFDA;
+        -webkit-box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+        box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+    }
+    
+    .bookwrapper {
+        width: auto;
+        margin: auto;
+    }
+    
+    .clearfix {
+    }
+    
+    .clearfloat {
+        clear: both;
+        overflow: auto;
+        height: 0px;
+        font-size: 1px;
+        line-height: 0px;
+    }
+    
+    #brandProdName {
+        width: auto;
+        height: auto;
+    }
+    
+    #logocover {
+        display: block;
+        background: transparent url(../../images/oracle-java-logo.png) 0px 0px no-repeat;
+        height: 50px;
+        width: 229px;
+        float: left;
+    }
+    
+    #productName {
+        font-size: 16px;
+        position: relative;
+        top: 19px;
+        padding-left: 3px;
+        color: #457798;
+        white-space: nowrap;
+        width: 340px;
+    }
+
+
+    .FigureCaption   { 
+        font-family: sans-serif; 
+        text-align: center;
+    }
+    
+    #TopBar_bl {        
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_br {
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_tl {
+        margin-left: -110px;
+        margin-right: -100px;       
+		align: left;
+        height: 60px;
+    }
+    #TopBar_tr {
+        width: 100%;
+        height: 60px;
+    }
+    
+    #TopBar {
+        min-width:700px;
+        padding:25px 100px 10px;
+        margin-bottom:25px;
+        clear:both;
+        
+        border-bottom:1px solid #d2dde5;
+        border-radius: 3px;
+    
+        background:#efefef; /* Old browsers */
+        /* IE9 SVG, needs conditional override of 'filter' to 'none' */
+        background: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiA/Pgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgdmlld0JveD0iMCAwIDEgMSIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJncmFkLXVjZ2ctZ2VuZXJhdGVkIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjAlIiB5MT0iMCUiIHgyPSIwJSIgeTI9IjEwMCUiPgogICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIgc3RvcC1vcGFjaXR5PSIxIi8+CiAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNlMmVmZjkiIHN0b3Atb3BhY2l0eT0iMSIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0idXJsKCNncmFkLXVjZ2ctZ2VuZXJhdGVkKSIgLz4KPC9zdmc+);
+        background: -moz-linear-gradient(top,  #ffffff 0%, #e2eff9 100%); /* FF3.6+ */
+        background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#ffffff), color-stop(100%,#e2eff9)); /* Chrome,Safari4+ */
+        background: -webkit-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Chrome10+,Safari5.1+ */
+        background: -o-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Opera 11.10+ */
+        background: -ms-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* IE10+ */
+        background: linear-gradient(to bottom,  #ffffff 0%,#e2eff9 100%); /* W3C */
+        filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ffffff', endColorstr='#e2eff9',GradientType=0 ); /* IE6-8 */
+        
+    }
+    
+    #TopBar_left {
+        line-height: 14px;
+        position: absolute;
+        padding-top: 30px;
+        padding-right: 30px;
+        padding-left: 30px;
+        text-align: left;
+        font: 13px/20px Arial, Helvetica, sans-serif;
+        font-weight: bold;
+        font-size: 20px;
+        color: #333;
+    }
+    
+    #TopBar_right {
+        line-height: 12px;
+        float: right;
+        padding-top: 10px;
+        padding-right: 30px;
+        text-align: left;
+    }
+    
+
+    @media print {
+        #BreadCrumbs, #Download {
+            display: none;
+        }
+    }
+    
+     
+    @media print {
+        #TopBar_right {
+            display: none;
+        }
+    }
+    #TopBar_right a {
+        font-size: 10px;
+        margin: 3px;
+        padding: 0;
+    }
+ 
+    #BreadCrumbs {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+        float: right;
+    }
+    
+    #BreadCrumbs a {
+        color:#09569d;
+    }
+    
+    #BreadCrumbs a:visited, #BreadCrumbs a:link {
+        text-decoration: none;
+    }
+    
+    #BreadCrumbs a:hover, #BreadCrumbs a:active {
+        text-decoration: underline;
+    }
+    
+    #PageTitle {
+        margin: 0 5px 0.5em 0;
+        color: #F90000;
+    }
+    
+    #PageContent{
+        margin: 0 5px 0 20px;
+    }
+    
+    .LeftBar_shown {
+        width: 13em;
+        float: left;
+    }
+    
+    @media print {
+        .LeftBar_shown {
+            display: none;
+        }
+    }
+    
+    .LeftBar_hidden {
+        display: none;
+    }
+    
+    #Footer {
+        padding-top: 10px;
+        padding-left: 10px;
+        margin-right: 10px;       
+    }
+    
+    .footertext {
+        font-size: 10px;
+        font-family: sans-serif; 
+        margin-top: 1px;
+    }
+
+    .NavBit  {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+    }
+    
+    @media print {
+        .NavBit {
+            display: none;
+        }
+    }
+    
+    #TagNotes {
+        text-align: right;        
+    }
+    
+    @media print {
+        #TagNotes a:visited, #TagNotes a:link {
+            color: #35556B;
+            text-decoration: none;
+        }
+    }
+    
+    #Contents a, .NavBit a, #TagNotes a {
+        color:#09569d;
+    }
+    
+    #TagNotes a:visited, #TagNotes a:link,
+    #Contents a:visited, #Contents a:link,
+    .NavBit a:visited, .NavBit a:link {
+        text-decoration: none;
+    }
+    
+    #TagNotes a:hover, #TagNotes a:active,   
+    #Contents a:hover, #Contents a:active,   
+    .NavBit a:hover, .NavBit a:active {  
+        text-decoration: underline;
+    }
+    
+    #Contents {
+        float: left;
+        font-family: sans-serif; 
+    }
+    @media print {
+        #Contents {
+            display: none;
+        }
+    }
+    @media screen {
+        div.PrintHeaders {
+            display: none;
+        }
+    }
+    .linkLESSON, .nolinkLESSON {
+        margin-left: 0.5em;
+        text-indent: -0.5em;
+    }
+    .linkAHEAD, .nolinkAHEAD, .linkQUESTIONS, .nolinkQUESTIONS   {
+        margin-left: 1.5em; 
+        text-indent: -0.5em
+    }
+    .linkBHEAD, .nolinkBHEAD   {
+        margin-left: 2.5em;
+        text-indent: -0.5em
+    }
+    .linkCHEAD, .nolinkCHEAD   {
+        margin-left: 3.5em;
+        text-indent: -0.5em
+    }
+    .nolinkLESSON, .nolinkAHEAD, .nolinkBHEAD, .nolinkCHEAD,
+    .nolinkQUESTIONS {
+        font-weight: bold;
+        color: #333;
+		
+		
+    }
+    .MainFlow_indented {
+        margin-right: 10px;
+        margin-left: 15em;
+        margin-bottom: 2em;
+
+    }
+    .MainFlow_wide {
+	
+        margin-right: 10px;
+        margin-left: 10px;
+        margin-bottom: 2em;
+
+    }
+    @media print {
+        .MainFlow_indented, .MainFlow_wide {
+            padding-top: 0;
+            margin-top: 10px;
+            margin-right: 10px;
+            margin-left: 0;
+        }
+    }
+    h1, h2, h3, h4, h5 {
+        color: #333;
+        
+    }
+
+    h1 {
+        font-weight: bold;
+        font-size: 20px;
+    }
+
+    h2 {
+        font-weight: bold;
+        font-size: 17px;
+    }
+
+    h3 {
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    h4 {
+        font-size: 15px;
+    }
+
+    h5 {
+        font-size: 12px;
+    }
+
+
+    #ToggleLeft {
+        display: none;
+    }
+    
+    .note {
+        margin: 0 30px 0px 30px;
+    }
+    
+    .codeblock {
+        margin: 0 30px 0px 30px;
+		font-size:12px;
+		font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .tocli {
+        list-style-type:none;
+    }
+
+    .betadraft {
+        color: red;
+    }
+
+</style>
+<script type="text/javascript">
+/* <![CDATA[ */
+    function leftBar() {
+        var nameq = 'tutorial_showLeftBar='
+        var cookies = document.cookie.split(';');
+        for (var i = 0; i < cookies.length; i++) {
+            var cookieString = cookies[i];
+            while (cookieString.charAt(0) == ' ') {
+                cookieString = cookieString.substring(1, cookieString.length);
+            }
+            if (cookieString.indexOf(nameq) == 0) {
+                cookieValue =  cookieString.substring(nameq.length,
+                        cookieString.length);
+                return cookieValue == 'yes';
+            }
+        }
+        return true;
+    }
+
+    function showLeft(b) {
+        var contents = document.getElementById("LeftBar");
+        var main = document.getElementById("MainFlow");
+        var toggle = document.getElementById("ToggleLeft");
+        if (b) {
+            contents.className = "LeftBar_shown";
+            main.className = "MainFlow_indented";
+            toggle.innerHTML = "Hide TOC";
+            document.cookie = 'tutorial_showLeftBar=yes; path=/';
+        } else {
+            contents.className = "LeftBar_hidden";
+            main.className = "MainFlow_wide";
+            toggle.innerHTML = "Show the TOC";
+            document.cookie = 'tutorial_showLeftBar=no; path=/';
+        }
+    }
+
+    function toggleLeft() {
+        showLeft(document.getElementById("LeftBar").className ==
+                "LeftBar_hidden");
+        document.getElementById("ToggleLeft").blur();
+    }
+
+    function load() {
+        showLeft(leftBar());
+        document.getElementById("ToggleLeft").style.display="inline";
+    }
+
+    function showCode(displayCodePage, codePath) {
+        var codePathEls = codePath.split("/");
+        var currDocPathEls = location.href.split("/");
+        //alert ("codePathEls = " + codePathEls + "\n" + "currDocPathEls = " + currDocPathEls);
+        currDocPathEls.pop(); // remove file name at the end
+        while (codePathEls.length > 0) {
+            if (codePathEls[0] == "..") {
+                codePathEls.shift();
+                currDocPathEls.pop();
+            } else {
+                break;
+            }
+        }
+        var fullCodePath = currDocPathEls.join("/") + "/" + codePathEls.join("/");
+        //alert ("fullCodePath = " + fullCodePath );
+        if (codePath.indexOf(".java") != -1 || codePath.indexOf(".jnlp") != -1) {
+            window.location.href = displayCodePage + "?code=" + encodeURI(fullCodePath);
+        } else {
+            window.location.href = fullCodePath;
+        }
+    }
+/* ]]> */    
+</script>
+
+
+    </head>
+<body onload="load()">
+    <noscript>
+        A browser with JavaScript enabled is required for this page to operate properly.
+    </noscript>
+        <!-- header -->
+    <div class="header-container">
+        <div class="bookwrapper clearfix">       
+            <div id="brandProdName">
+                <div id="logocover"></div>
+                <div id="productName">Documentation</div>
+            </div> 
+            <br class="clearfloat"/>
+        </div>
+    </div>
+    
+    <div id="TopBar">
+        <div id="TopBar_tr">
+            <div id="TopBar_tl">
+                <div id="TopBar_br"> <div id="TopBar_bl"> 
+                    <div id="TopBar_left">Java™ 教程</div>
+                        <div id="TopBar_right"><!--
+                            <a href="URL" target="_blank">外部链接</a><br/>
+                            -->
+<script type="text/javascript">function search() { var sform = document.getElementById("searchForm"); var srchelem = document.getElementById("searchField"); var srchelemreal = document.getElementById("keywordreal"); var srchval = srchelem.value; if (srchval.length == 0) { return false; } srchelemreal.value = srchval; sform.action = "http://docs.oracle.com/apps/search/search.jsp"; sform.method = "get"; sform.target = "_blank"; sform.submit(); }</script><form id="searchForm" onsubmit="return search()"><input name="category" type="hidden" value="java"/><input name="product" type="hidden" value="e25407-01"/><input id="keywordreal" name="q" type="hidden" value=""/><label for="searchField"><input id="searchField" onclick="this.value='';" size="30" type="text"/></label><input type="submit" value="搜索"/></form>
+<a href="javascript:toggleLeft()" id="ToggleLeft">隐藏目录</a></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="LeftBar_shown" id="LeftBar">
+        <div id="Contents">
+            <div class="linkLESSON"><a href="index.html">使用 Swing 组件</a></div>
+<div class="linkAHEAD"><a href="toplevel.html">使用顶层容器</a></div>
+<div class="linkAHEAD"><a href="jcomponent.html">JComponent 类</a></div>
+<div class="linkAHEAD"><a href="text.html">使用文本组件</a></div>
+<div class="linkBHEAD"><a href="generaltext.html">文本组件功能</a></div>
+<div class="linkBHEAD"><a href="textapi.html">文本组件 API</a></div>
+<div class="linkAHEAD"><a href="componentlist.html">如何使用各种组件</a></div>
+<div class="linkBHEAD"><a href="applet.html">如何创建小程序</a></div>
+<div class="linkBHEAD"><a href="button.html">如何使用按钮、复选框和单选按钮</a></div>
+<div class="linkBHEAD"><a href="buttongroup.html">如何使用 ButtonGroup 组件</a></div>
+<div class="linkBHEAD"><a href="colorchooser.html">如何使用颜色选择器</a></div>
+<div class="linkBHEAD"><a href="combobox.html">如何使用组合框</a></div>
+<div class="linkBHEAD"><a href="dialog.html">如何创建对话框</a></div>
+<div class="linkBHEAD"><a href="editorpane.html">如何使用编辑窗格和文本窗格</a></div>
+<div class="linkBHEAD"><a href="filechooser.html">如何使用文件选择器</a></div>
+<div class="linkBHEAD"><a href="formattedtextfield.html">如何使用格式化文本字段</a></div>
+<div class="linkBHEAD"><a href="frame.html">如何创建框架（主窗口）</a></div>
+<div class="linkBHEAD"><a href="internalframe.html">如何使用内部框架</a></div>
+<div class="linkBHEAD"><a href="label.html">标签的使用方法</a></div>
+<div class="linkBHEAD"><a href="layeredpane.html">如何使用分层面板</a></div>
+<div class="nolinkBHEAD">如何使用列表</div>
+<div class="linkBHEAD"><a href="menu.html">如何使用菜单</a></div>
+<div class="linkBHEAD"><a href="panel.html">如何使用面板</a></div>
+<div class="linkBHEAD"><a href="passwordfield.html">如何使用密码字段</a></div>
+<div class="linkBHEAD"><a href="progress.html">如何使用进度条</a></div>
+<div class="linkBHEAD"><a href="rootpane.html">如何使用根面板</a></div>
+<div class="linkBHEAD"><a href="scrollpane.html">如何使用滚动窗格</a></div>
+<div class="linkBHEAD"><a href="separator.html">如何使用分隔符</a></div>
+<div class="linkBHEAD"><a href="slider.html">滑块的使用方法</a></div>
+<div class="linkBHEAD"><a href="spinner.html">如何使用下拉框</a></div>
+<div class="linkBHEAD"><a href="splitpane.html">如何使用分隔面板</a></div>
+<div class="linkBHEAD"><a href="tabbedpane.html">如何使用选项卡面板</a></div>
+<div class="linkBHEAD"><a href="table.html">如何使用表格</a></div>
+<div class="linkBHEAD"><a href="textarea.html">如何使用文本区域</a></div>
+<div class="linkBHEAD"><a href="textfield.html">如何使用文本字段</a></div>
+<div class="linkBHEAD"><a href="toolbar.html">如何使用工具栏</a></div>
+<div class="linkBHEAD"><a href="tooltip.html">如何使用工具提示</a></div>
+<div class="linkBHEAD"><a href="tree.html">如何使用树结构</a></div>
+<div class="linkAHEAD"><a href="html.html">如何在 Swing 组件中使用 HTML</a></div>
+<div class="linkAHEAD"><a href="model.html">如何使用模型</a></div>
+<div class="linkAHEAD"><a href="icon.html">如何使用图标</a></div>
+<div class="linkAHEAD"><a href="border.html">如何使用边框</a></div>
+<div class="linkAHEAD"><a href="problems.html">解决常见组件问题</a></div>
+</div>
+    </div>
+    <div class="MainFlow_indented" id="MainFlow">
+    <div class="PrintHeaders"><b>路径：</b> 使用 Swing 创建 GUI  
+        <br/><b>课程：</b> 使用 Swing 组件  
+        <br/><b>小节：</b> 如何使用各种组件</div>
+            <div id="BreadCrumbs"><a href="../../index.html" target="_top">首页</a>
+                &gt;
+                <a href="../index.html" target="_top">使用 Swing 创建 GUI</a>
+                &gt;
+                <a href="index.html" target="_top">使用 Swing 组件</a></div>
+            <div class="NavBit">
+                <a href="layeredpane.html" target="_top">« Previous</a> • <a href="../TOC.html" target="_top">Trail</a> • <a href="menu.html" target="_top">Next »</a>
+            </div>
+            <div class="Banner"><p style="background-color: rgb(247, 248, 249); border-width: 1px; padding: 10px; font-style: italic; border-style: solid; border-color: rgb(64, 74, 91);">Java 教程是为 JDK 8 编写的。本页面中描述的示例和实践未利用后续版本引入的改进，可能使用了现已不可用的技术。<br/>有关 Java SE 9 及后续版本中更新的语言特性的概要，请参见<a href="https://docs.oracle.com/pls/topic/lookup?ctx=en/java/javase&amp;id=java_language_changes">Java 语言变更</a>。<br/>有关所有 JDK 版本的新功能、改进以及已移除或已弃用选项的信息，请参见<a href="https://www.oracle.com/technetwork/java/javase/jdk-relnotes-index-2162236.html">JDK 发行说明</a>。</p></div>
+            <div id="PageTitle"><h1>如何使用列表</h1></div>
+            <div id="PageContent">
+
+<p><a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JList.html" target="_blank"><code>JList</code></a> 向用户显示一组项目，以一个或多个列的形式供选择。列表可能包含许多项目，因此通常放在<a href="scrollpane.html">滚动窗格</a>中。</p>
+<p>除了列表之外，以下 Swing 组件也向用户展示多个可选项目：<a href="combobox.html">组合框</a>、<a href="menu.html">菜单</a>、<a href="table.html">表格</a> 以及一组 <a href="button.html#checkbox">复选框</a> 或 <a href="button.html#radiobutton">单选按钮</a>。若要显示层次数据，请使用 <a href="tree.html">树</a>。</p>
+<p>下图展示了两个使用列表的应用程序。本节将以这些示例为基础，展开后续的讨论。</p>
+<table summary="">
+<tbody><tr valign="bottom">
+<td>
+<img alt="A snapshot of ListDialog, which displays a simple list" height="191" src="../../figures/uiswing/components/NameChooserMetal.png" width="278"/></td>
+<td>
+<img alt="A snapshot of ListDemo, which lets you add and remove list items" height="159" src="../../figures/uiswing/components/ListDemo.png" width="256"/></td>
+</tr>
+<tr valign="top">
+<td align="center" style="font-weight: bold">ListDialog<br/>（由 ListDialogRunner 使用）</td>
+<td align="center" style="font-weight: bold">ListDemo</td>
+</tr>
+</tbody></table>
+<div class="note"><hr/><strong>试试看：</strong> <ol>
+<li>点击启动按钮，使用<a class="OutsideLink" href="http://www.oracle.com/technetwork/java/javase/javawebstart/index.html" target="_blank">Java™ Web Start</a>运行 ListDemo（<a href="http://www.oracle.com/technetwork/java/javase/downloads/index.html">下载 JDK 7 或更高版本</a>）。或者，若要自行编译和运行该示例，请参阅<a href="../examples/components/index.html#ListDemo">示例索引</a>。<a href="https://docs.oracle.com/javase/tutorialJWS/samples/uiswing/ListDemoProject/ListDemo.jnlp"><img align="bottom" alt="启动 ListDemo 示例" height="23" src="../../images/jws-launch-button.png" width="88"/></a><br/></li>
+<li>点击启动按钮，运行 ListDialogRunner。或者，若要自行编译和运行该示例，请参阅<a href="../examples/components/index.html#ListDialog">示例索引</a>。<a href="https://docs.oracle.com/javase/tutorialJWS/samples/uiswing/ListDialogRunnerProject/ListDialogRunner.jnlp"><img align="bottom" alt="启动 ListDialogRunner 示例" height="23" src="../../images/jws-launch-button.png" width="88"/></a><br/></li>
+<li>要打开 ListDialog，请点击名为 Name That Baby 的窗口中的“选择新名称...”按钮。<br/>
+生成的对话框是一个已自定义为标题“Name Chooser”的 ListDialog 实例。</li>
+<li>在 ListDemo 中，尝试添加（聘用）和删除（解雇）一些项目。</li>
+</ol>
+<hr/></div>本节其余部分讨论以下主题：<ul>
+<li><a href="#creating">创建模型</a></li>
+<li><a href="#init">初始化一个 List</a></li>
+<li><a href="#selection">在列表中选择项目</a></li>
+<li><a href="#mutable">向列表中添加项目和从列表中移除项目</a></li>
+<li><a href="#renderer">编写自定义单元格渲染器</a></li>
+<li><a href="#api">列表 API</a></li>
+<li><a href="#eg">使用列表的示例</a></li>
+</ul>
+ <a id="creating" name="creating"></a>
+<h2><a id="creating__1" name="creating__1">创建模型</a></h2>
+<p>创建列表模型有三种方法：</p>
+<ul>
+<li>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/DefaultListModel.html" target="_blank">DefaultListModel</a>— 几乎所有事情都为你准备好了。本页中的示例使用<code>DefaultListModel</code>.</li>
+<li>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/AbstractListModel.html" target="_blank">AbstractListModel</a>— 你负责管理数据并调用“fire”方法。对于这种方法，你必须进行子类化<code>AbstractListModel</code>并实现<code>getSize</code> and <code>getElementAt</code>从继承的方法<code>ListModel</code> interface.</li>
+<li>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/ListModel.html" target="_blank">ListModel</a>— 您负责管理所有事项。</li>
+</ul>
+<p><a id="init" name="init"></a></p>
+<h2><a id="init__1" name="init__1">初始化一个 List</a></h2>
+<p>以下是来自<a class="SourceLink" href="../examples/components/ListDialogRunnerProject/src/components/ListDialog.java" onclick="showCode('../../displayCode.html', '../examples/components/ListDialogRunnerProject/src/components/ListDialog.java'); return false;" target="_blank"><code>ListDialog.java</code></a> 的代码，用于创建并设置其列表：</p>
+<div class="codeblock"><pre>list = new JList(data); //data has type Object[]
+list.setSelectionMode(ListSelectionModel.SINGLE_INTERVAL_SELECTION);
+list.setLayoutOrientation(JList.HORIZONTAL_WRAP);
+list.setVisibleRowCount(-1);
+...
+JScrollPane listScroller = new JScrollPane(list);
+listScroller.setPreferredSize(new Dimension(250, 80));
+</pre></div>
+<p>该代码将一个数组传递给列表的构造函数。该数组包含从另一个对象传入的字符串。在我们的示例中，这些字符串恰好是男孩的名字。</p>
+<p>其他 <code>JList</code> 构造函数允许您从 <code>Vector</code> 或遵循  
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/ListModel.html" target="_blank"><code>ListModel</code></a> 接口的对象初始化列表。如果您使用数组或向量初始化列表，构造函数会隐式创建一个默认列表模型。默认列表模型是不可变的——您无法添加、删除或替换列表中的项目。要创建一个可以单独更改项目的列表，请将列表的模型设置为可变列表模型类的实例，例如  
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/DefaultListModel.html" target="_blank"><code>DefaultListModel</code></a> 的实例。您可以在创建列表时设置列表的模型，也可以通过调用 <code>setModel</code> 方法来设置。参见 <a href="#mutable">向列表中添加项目和从列表中移除项目</a> 以获取示例。</p>
+<p>对 <code>setSelectionMode</code> 的调用指定了用户可以选择多少项，以及这些项是否必须连续；下一节将详细介绍选择模式。</p>
+<p>对 <code>setLayoutOrientation</code> 的调用使得列表能够以多列形式显示其数据。值 <code>JList.HORIZONTAL_WRAP</code> 指定列表应在换行前从左到右显示其项目。另一个可能的值是 <code>JList.VERTICAL_WRAP</code>，它指定数据应从上到下（如通常情况）显示，然后再换列到新列。下图展示了这两种换行方式，以及默认的 <code>JList.VERTICAL</code>。</p>
+<table summary="">
+<tbody><tr>
+<td>
+<img alt="HORIZONTAL_WRAP" height="84" src="../../figures/uiswing/components/14ListDialog-hwrap.png" width="146"/></td>
+<td>
+<img alt="VERTICAL_WRAP" height="84" src="../../figures/uiswing/components/14ListDialog-vwrap.png" width="142"/></td>
+<td>
+<img alt="VERTICAL" height="84" src="../../figures/uiswing/components/14ListDialog-nowrap.png" width="102"/></td>
+</tr>
+<tr>
+<td><code>HORIZONTAL_WRAP</code></td>
+<td><code>VERTICAL_WRAP</code></td>
+<td><code>VERTICAL</code></td>
+</tr>
+</tbody></table>
+<p>与 <code>setLayoutOrientation</code> 调用结合使用时，调用 <code>setVisibleRowCount(-1)</code> 会使列表在屏幕上可用空间内显示尽可能多的项目。<code>setVisibleRowCount</code> 的另一个常见用途是向列表的滚动面板指定列表希望显示的行数。</p>
+<h2><a id="selection" name="selection">在列表中选择项目</a></h2>
+<p>列表使用一个<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/ListSelectionModel.html" target="_blank"><code>ListSelectionModel</code></a>的实例来管理其选择。默认情况下，列表选择模型允许同时选择任意组合的项目。您可以通过在列表上调用<code>setSelectionMode</code>方法来指定不同的选择模式。例如，<code>ListDialog</code>和<code>ListDemo</code>都将选择模式设置为<code>SINGLE_SELECTION</code>（由<code>ListSelectionModel</code>定义的常量），以便列表中只能选择一项。下表描述了三种列表选择模式：</p>
+<table summary="selection modes in list">
+<tbody><tr>
+<th align="left" id="h201">Mode</th>
+<th align="left" id="h202">Description</th>
+</tr>
+<tr>
+<td headers="h201" valign="top"><code>SINGLE_SELECTION</code><br/>
+<img alt="Single selection means only one item can be selected at once" height="82" src="../../figures/uiswing/components/SingleSelection.gif" width="80"/><br/>
+<br/></td>
+<td headers="h202" valign="top">一次只能选择一个项目。当用户选择一个项目时，会先取消选择之前已选的项目。</td>
+</tr>
+<tr>
+<td headers="h201" valign="top"><code>SINGLE_INTERVAL_SELECTION</code><br/>
+<img alt="Single interval selection means multiple, contiguous items can be selected at once" height="82" src="../../figures/uiswing/components/SingleIntervalSelection.gif" width="80"/><br/>
+<br/></td>
+<td headers="h202" valign="top">可以选中多个连续的项目。当用户开始新的选择范围时，会先取消选择之前的所有项目。</td>
+</tr>
+<tr>
+<td headers="h201" valign="top"><code>MULTIPLE_INTERVAL_SELECTION </code><br/>
+<img alt="Multiple interval selection means any combination of items can be selected at once" height="82" src="../../figures/uiswing/components/MultipleIntervalSelection.gif" width="80"/><br/>
+<br/></td>
+<td headers="h202" valign="top">默认。可以选中任意组合的项目。用户必须显式取消选择项目。</td>
+</tr>
+</tbody></table>
+<p>无论您的列表使用哪种选择模式，只要选择发生变化，列表就会触发列表选择事件。您可以通过使用 <code>addListSelectionListener</code> 方法向列表添加 <a href="../events/listselectionlistener.html">列表选择监听器</a> 来处理这些事件。列表选择监听器必须实现一个方法：<code>valueChanged</code>。以下是 <code>ListDemo</code> 中监听器的 <code>valueChanged</code> 方法：</p>
+<div class="codeblock"><pre>public void valueChanged(ListSelectionEvent e) {
+    if (e.getValueIsAdjusting() == false) {
+
+        if (list.getSelectedIndex() == -1) {
+        //No selection, disable fire button.
+            fireButton.setEnabled(false);
+
+        } else {
+        //Selection, enable the fire button.
+            fireButton.setEnabled(true);
+        }
+    }
+}
+</pre></div>
+<p>一次用户操作（如鼠标点击）可能会生成多个列表选择事件。<code>getValueIsAdjusting</code> 方法返回 <code>true</code> 表示用户仍在调整选择。此程序只关心用户操作的最终结果，因此 <code>valueChanged</code> 方法仅在 <code>getValueIsAdjusting</code> 返回 <code>false</code> 时才执行某些操作。</p>
+<p>由于列表处于单选模式，这段代码可以使用 <code>getSelectedIndex</code> 获取刚刚选中项的索引。<code>JList</code> 提供了其他方法用于<a href="#selectionapi">设置或获取选择</a>，当选择模式允许选择多个项目时。如果你愿意，也可以监听列表的选择模型上的事件，而不是监听列表本身。  
+<a class="TutorialLink" href="../examples/events/index.html#ListSelectionDemo" target="_top">ListSelectionDemo</a> 是一个示例，展示了如何监听列表选择模型上的选择事件，并允许你动态更改列表的选择模式。</p>
+<h2><a id="mutable" name="mutable">向列表中添加项目和从列表中移除项目</a></h2>
+<p>我们之前展示的 ListDemo 示例包含一个内容可变的列表。你可以在以下位置找到 ListDemo 的源代码：
+<a class="SourceLink" href="../examples/components/ListDemoProject/src/components/ListDemo.java" onclick="showCode('../../displayCode.html', '../examples/components/ListDemoProject/src/components/ListDemo.java'); return false;" target="_blank"><code>ListDemo.java</code></a>。以下是创建可变列表模型对象、添加初始项目并使用该列表模型创建列表的 ListDemo 代码：</p>
+<div class="codeblock"><pre>listModel = new DefaultListModel();
+listModel.addElement("Jane Doe");
+listModel.addElement("John Smith");
+listModel.addElement("Kathy Green");
+
+
+list = new JList(listModel);
+</pre></div>
+<p>此程序使用了 Swing 提供的 <code>DefaultListModel</code> 类的一个实例。尽管类名如此，但列表并不具备 <code>DefaultListModel</code>，除非你的程序显式地将其设置为这样。如果 <code>DefaultListModel</code> 不符合你的需求，你可以编写一个自定义列表模型，该模型必须遵循 <code>ListModel</code> 接口。</p>
+<p>下面的代码片段展示了注册在<strong>发射</strong>按钮上的动作监听器的<code>actionPerformed</code>方法。加粗的代码行用于移除列表中选中的项目。该方法中的其余代码会在列表为空时禁用发射按钮，如果列表不为空则进行另一次选择。</p>
+<div class="codeblock"><pre>public void actionPerformed(ActionEvent e) {
+    int index = list.getSelectedIndex();
+    <strong>listModel.remove(index);</strong>
+
+    int size = listModel.getSize();
+
+    if (size == 0) { //Nobody's left, disable firing.
+        fireButton.setEnabled(false);
+
+    } else { //Select an index.
+        if (index == listModel.getSize()) {
+            //removed item in last position
+            index--;
+        }
+
+        list.setSelectedIndex(index);
+        list.ensureIndexIsVisible(index);
+    }
+}
+</pre></div>
+<p>以下是由<strong>雇佣</strong>按钮和文本字段共享的动作监听器的 <code>actionPerformed</code> 方法：</p>
+<div class="codeblock"><pre>public void actionPerformed(ActionEvent e) {
+    String name = employeeName.getText();
+
+    //User did not type in a unique name...
+    if (name.equals("") || alreadyInList(name)) {
+        Toolkit.getDefaultToolkit().beep();
+        employeeName.requestFocusInWindow();
+        employeeName.selectAll();
+        return;
+    }
+
+    int index = list.getSelectedIndex(); //get selected index
+    if (index == -1) { //no selection, so insert at beginning
+        index = 0;
+    } else {           //add after the selected item
+        index++;
+    }
+
+    <b>listModel.insertElementAt(employeeName.getText(), index);</b>
+
+    //Reset the text field.
+    employeeName.requestFocusInWindow();
+    employeeName.setText("");
+
+    //Select the new item and make it visible.
+    list.setSelectedIndex(index);
+    list.ensureIndexIsVisible(index);
+}
+</pre></div>
+<p>这段代码使用列表模型的 <code>insertElementAt</code> 方法将新名称插入到当前选中项之后，如果没有选中项，则插入到列表开头。如果你只想将元素添加到列表末尾，可以改用 <code>DefaultListModel</code> 的 <code>addElement</code> 方法。</p>
+<p>当列表中的项目被添加、移除或修改时，列表模型会触发列表数据事件。有关监听这些事件的信息，请参阅<a class="TutorialLink" href="../events/listdatalistener.html" target="_top">如何编写列表数据监听器</a>。该部分包含一个与<code>ListDemo</code>类似的示例，但增加了可将项目在列表中上下移动的按钮。</p>
+<h2><a id="renderer" name="renderer">编写自定义单元格渲染器</a></h2>
+<p>列表使用一个称为单元格渲染器的对象来显示其每个项目。默认的单元格渲染器知道如何显示字符串和图标，并通过调用 <code>toString</code> 方法来显示 <code>Object</code> 对象。如果您希望更改默认渲染器显示图标或字符串的方式，或者希望提供不同于 <code>toString</code> 所提供的行为，可以实现自定义的单元格渲染器。要为列表提供自定义单元格渲染器，请按以下步骤操作：</p>
+<ul>
+<li>编写一个实现的类<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/ListCellRenderer.html" target="_blank"><code>ListCellRenderer</code></a> interface.</li>
+<li>创建你类的一个实例并调用列表的<code>setCellRenderer</code>使用实例作为参数。</li>
+</ul>
+<p>我们没有提供带有自定义单元格渲染器的列表示例，但我们有一个带有自定义渲染器的组合框示例——组合框使用与列表相同的渲染器类型。请参阅<a href="combobox.html#renderer">提供自定义渲染器</a>中描述的示例。</p>
+<h2><a id="api" name="api">列表 API</a></h2>
+<p>下表列出了常用的 <code>JList</code> 构造函数和方法。您最可能在 <code>JList</code> 对象上调用的其他方法是其父类提供的方法，例如 <code>setPreferredSize</code>。有关常用继承方法的表格，请参见 <a href="jcomponent.html#api">JComponent API</a>。</p>
+<p>列表的大部分操作由其他对象管理。列表中的项目由列表模型对象管理，选择状态由列表选择模型对象管理，大多数程序会将列表放入滚动窗格中以处理滚动。在绝大多数情况下，您无需担心这些模型，因为 <code>JList</code> 会在需要时自动创建它们，您通过 <code>JList</code> 的便捷方法间接与它们交互。</p>
+<p>这样说的话，使用列表的 API 可以分为以下几类：</p>
+<ul>
+<li><a href="#itemsapi">初始化列表数据</a></li>
+<li><a href="#scrollingapi">显示列表</a></li>
+<li><a href="#selectionapi">管理列表的选择</a></li>
+<li><a href="#dataapi">管理列表数据</a></li>
+</ul>
+<table border="1" summary="methods for initializing list data">
+<caption><a id="itemsapi" name="itemsapi">初始化列表数据</a></caption>
+<tbody><tr>
+<th id="h301">方法或构造函数</th>
+<th id="h302">Purpose</th>
+</tr>
+<tr>
+<td headers="h301">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JList.html#JList-javax.swing.ListModel-" target="_blank">JList(ListModel)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JList.html#JList-java.lang.Object:A-" target="_blank">JList(Object[])</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JList.html#JList-java.util.Vector-" target="_blank">JList(Vector)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JList.html#JList--" target="_blank">JList()</a></td>
+<td headers="h302">创建一个列表，其中包含指定的初始列表项。第二个和第三个构造函数隐式创建一个不可变的列表<code>ListModel</code>; 你不应随后修改传入的数组<code>Vector</code>.</td>
+</tr>
+<tr>
+<td headers="h301">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JList.html#setModel-javax.swing.ListModel-" target="_blank">void setModel(ListModel)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JList.html#getModel--" target="_blank">ListModel getModel()</a></td>
+<td headers="h302">设置或获取包含列表内容的模型。</td>
+</tr>
+<tr>
+<td headers="h301">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JList.html#setListData-java.lang.Object:A-" target="_blank">void setListData(Object[])</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JList.html#setListData-java.util.Vector-" target="_blank">void setListData(Vector)</a></td>
+<td headers="h302">设置列表中的项。这些方法隐式创建一个不可变的<code>ListModel</code>.</td>
+</tr>
+</tbody></table>
+<table border="1" summary="methods for displaying the list">
+<caption><a id="scrollingapi" name="scrollingapi">显示列表</a></caption>
+<tbody><tr>
+<th id="h401">Method</th>
+<th id="h402">Purpose</th>
+</tr>
+<tr>
+<td headers="h401">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JList.html#setVisibleRowCount-int-" target="_blank">void setVisibleRowCount(int)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JList.html#getVisibleRowCount--" target="_blank">int getVisibleRowCount()</a></td>
+<td headers="h402">设置或获取<code>visibleRowCount</code>属性。对于一个<code>VERTICAL</code>布局方向，这会设置或获取显示时所需的首选行数，而无需滚动。对于<code>HORIZONTAL_WRAP</code> or <code>VERTICAL_WRAP</code>布局方向，它定义了单元格如何换行。参见<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JList.html#setLayoutOrientation-int-" target="_blank">setLayoutOrientation(int)</a>更多信息。此属性的默认值是<code>VERTICAL</code>.</td>
+</tr>
+<tr>
+<td headers="h401">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JList.html#setLayoutOrientation-int-" target="_blank">void setLayoutOrientation(int)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JList.html#getLayoutOrientation--" target="_blank">int getLayoutOrientation()</a></td>
+<td headers="h402">设置或获取列表单元格的布局方式。可能的布局格式由以下指定<code>JList</code>定义的值<code>VERTICAL</code>（单列单元格；默认情况），<code>HORIZONTAL_WRAP</code>（报纸风格，内容横向流动后纵向排列），以及<code>VERTICAL_WRAP</code>（报纸风格，内容先垂直流动再水平流动）。</td>
+</tr>
+<tr>
+<td headers="h401">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JList.html#getFirstVisibleIndex--" target="_blank">int getFirstVisibleIndex()</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JList.html#getLastVisibleIndex--" target="_blank">int getLastVisibleIndex()</a></td>
+<td headers="h402">获取第一个或最后一个可见项的索引。</td>
+</tr>
+<tr>
+<td headers="h401">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JList.html#ensureIndexIsVisible-int-" target="_blank">void ensureIndexIsVisible(int)</a></td>
+<td headers="h402">滚动以使指定索引在该列表所在的视口内可见。</td>
+</tr>
+</tbody></table>
+<table border="1" summary="methods for managing the list's selection">
+<caption><a id="selectionapi" name="selectionapi">管理列表的选择</a></caption>
+<tbody><tr>
+<th id="h501">Method</th>
+<th id="h502">Purpose</th>
+</tr>
+<tr>
+<td headers="h501">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JList.html#addListSelectionListener-javax.swing.event.ListSelectionListener-" target="_blank">void addListSelectionListener(列表选择监听器)</a></td>
+<td headers="h502">注册以接收选择更改的通知。</td>
+</tr>
+<tr>
+<td headers="h501">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JList.html#setSelectedIndex-int-" target="_blank">void setSelectedIndex(int)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JList.html#setSelectedIndices-int:A-" target="_blank">void setSelectedIndices(int[])</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JList.html#setSelectedValue-java.lang.Object-boolean-" target="_blank">void setSelectedValue(Object, boolean)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JList.html#setSelectionInterval-int-int-" target="_blank">void setSelectionInterval(int, int)</a></td>
+<td headers="h502">将当前选择设置为如所示。使用<code>setSelectionMode</code>用于设置哪些选择范围是可接受的。布尔参数指定列表是否应尝试自行滚动以使所选项目可见。</td>
+</tr>
+<tr>
+<td headers="h501">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JList.html#getAnchorSelectionIndex--" target="_blank">int getAnchorSelectionIndex()</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JList.html#getLeadSelectionIndex--" target="_blank">int getLeadSelectionIndex()</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JList.html#getSelectedIndex--" target="_blank">int getSelectedIndex()</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JList.html#getMinSelectionIndex--" target="_blank">int getMinSelectionIndex()</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JList.html#getMaxSelectionIndex--" target="_blank">int getMaxSelectionIndex()</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JList.html#getSelectedIndices--" target="_blank">int[] getSelectedIndices()</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JList.html#getSelectedValue--" target="_blank">Object getSelectedValue()</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JList.html#getSelectedValues--" target="_blank">Object[] getSelectedValues()</a></td>
+<td headers="h502">获取有关当前选择的信息，如所示。</td>
+</tr>
+<tr>
+<td headers="h501">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JList.html#setSelectionMode-int-" target="_blank">void setSelectionMode(int)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JList.html#getSelectionMode--" target="_blank">int getSelectionMode()</a></td>
+<td headers="h502">设置或获取选择模式。可接受的值为：<code>SINGLE_SELECTION</code>, <code>SINGLE_INTERVAL_SELECTION</code>, or <code>MULTIPLE_INTERVAL_SELECTION</code>（默认），这些定义在<code>ListSelectionModel</code>.</td>
+</tr>
+<tr>
+<td headers="h501">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JList.html#clearSelection--" target="_blank">void clearSelection()</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JList.html#isSelectionEmpty--" target="_blank">boolean isSelectionEmpty()</a></td>
+<td headers="h502">设置或获取是否有任何项目被选中。</td>
+</tr>
+<tr>
+<td headers="h501">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JList.html#isSelectedIndex-int-" target="_blank">boolean isSelectedIndex(int)</a></td>
+<td headers="h502">确定指定索引是否被选中。</td>
+</tr>
+</tbody></table>
+<table border="1" summary="methods for managing list data">
+<caption><a id="dataapi" name="dataapi">管理列表数据</a></caption>
+<tbody><tr>
+<th id="h601">类或方法</th>
+<th id="h602">Purpose</th>
+</tr>
+<tr>
+<td headers="h601">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JList.html#getNextMatch-java.lang.String-int-javax.swing.text.Position.Bias-" target="_blank">int getNextMatch(String, int, javax.swing.text.Position.Bias)</a></td>
+<td headers="h602">给定起始索引，在列表中搜索以指定字符串开头的项并返回该索引（如果未找到该字符串则返回 -1）。第三个参数指定搜索方向，可以是<code>Position.Bias.Forward</code> or <code>Position.Bias.Backward</code>. 例如，如果你有一个6个元素的列表，<code>getNextMatch("Matisse", 5, javax.swing.text.Position.Bias.Forward)</code>在索引 5 处的项中搜索字符串 "Matisse"，然后（如有必要）依次在索引 0、索引 1 等处搜索。</td>
+</tr>
+<tr>
+<td headers="h601">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JList.html#setDragEnabled-boolean-" target="_blank">void setDragEnabled(boolean)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JList.html#getDragEnabled--" target="_blank">boolean getDragEnabled()</a></td>
+<td headers="h602">设置或获取确定是否启用自动拖动处理的属性。请参阅<a class="TutorialLink" href="../dnd/index.html" target="_top">拖拽和数据传输</a>了解更多详情。</td>
+</tr>
+</tbody></table>
+<h2><a id="eg" name="eg">使用列表的示例</a></h2>
+<p>此表显示了使用 <code>JList</code> 的示例及其描述位置。</p>
+<table summary="Information about examples">
+<tbody><tr>
+<th align="left" id="h701">Example</th>
+<th align="left" id="h702">在哪里描述</th>
+<th align="left" id="h703">Notes</th>
+</tr>
+<tr valign="top">
+<td headers="h701"><a href="../examples/components/index.html#SplitPaneDemo"><code>SplitPaneDemo</code></a></td>
+<td headers="h702"><a href="splitpane.html">如何使用拆分窗格</a></td>
+<td headers="h703">包含一个单选、不可变的列表。</td>
+</tr>
+<tr valign="top">
+<td headers="h701"><a href="../examples/components/index.html#ListDemo"><code>ListDemo</code></a></td>
+<td headers="h702">本节</td>
+<td headers="h703">演示如何在运行时向列表中添加和删除项目。</td>
+</tr>
+<tr valign="top">
+<td headers="h701"><a href="../examples/components/index.html#ListDialog"><code>ListDialog</code></a></td>
+<td headers="h702">本节，<a href="../layout/box.html">How to Use BoxLayout
+
+BoxLayout is a layout manager that arranges components in a single row or column. It is useful for creating simple, linear layouts.
+
+To use BoxLayout, follow these steps:
+
+1. Create a container (such as a JPanel).
+2. Set the layout manager of the container to `BoxLayout`.
+3. Add components to the container.
+4. Optionally, set alignment and spacing.
+
+Here's an example:
+
+```java
+JPanel panel = new JPanel();
+panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
+
+panel.add(new JButton("Button 1"));
+panel.add(new JButton("Button 2"));
+panel.add(new JButton("Button 3"));
+```
+
+In this example, the buttons are stacked vertically. You can also use `BoxLayout.X_AXIS` for horizontal arrangement.
+
+For more information, see the [Java Tutorials: Using Layout Managers](https://docs.oracle.com/javase/tutorial/uiswing/layout/index.html).</a></td>
+<td headers="h703">实现一个带有单选列表的模态对话框。</td>
+</tr>
+<tr valign="top">
+<td headers="h701"><a href="../examples/events/index.html#ListDataEventDemo"><code>ListDataEventDemo</code></a></td>
+<td headers="h702"><a href="../events/listdatalistener.html">如何编写列表数据监听器</a></td>
+<td headers="h703">演示如何在列表模型上监听列表数据事件。</td>
+</tr>
+<tr valign="top">
+<td headers="h701"><a href="../examples/events/index.html#ListSelectionDemo"><code>ListSelectionDemo</code></a></td>
+<td headers="h702"><a href="../events/listselectionlistener.html">如何编写列表选择监听器</a></td>
+<td headers="h703">包含一个列表和一个表格，它们共享相同的选中模型。您可以动态选择选中模式。</td>
+</tr>
+<tr valign="top">
+<td headers="h701"><a href="../examples/components/index.html#SharedModelDemo"><code>SharedModelDemo</code></a></td>
+<td headers="h702"><a href="model.html">使用模型</a></td>
+<td headers="h703">Modifies <code>ListSelectionDemo</code>以便列表和表格共享相同的数据模型。</td>
+</tr>
+<tr valign="top">
+<td headers="h701"><a href="../examples/components/index.html#CustomComboBoxDemo"><code>CustomComboBoxDemo</code></a></td>
+<td headers="h702"><a href="combobox.html#renderer">提供自定义渲染器</a></td>
+<td headers="h703">展示如何为组合框提供自定义渲染器。由于列表和组合框使用相同类型的渲染器，你可以从中学到的知识应用到列表上。事实上，列表和组合框可以共享一个渲染器。</td>
+</tr>
+</tbody></table>
+
+<p>参见
+<a class="OutsideLink" href="https://docs.oracle.com/javase/8/javafx/user-interface-tutorial/list-view.htm" target="_blank">使用 JavaFX UI 控件：列表视图</a> 教程，了解如何在 JavaFX 中创建列表。</p>
+
+
+        </div>
+        <div class="NavBit">
+            <a href="layeredpane.html" target="_top">« Previous</a>
+            •
+            <a href="../TOC.html" target="_top">Trail</a>
+            •
+            <a href="menu.html" target="_top">Next »</a>
+        </div>
+    </div>
+    
+<hr class="clearfloat"/>
+
+<div id="Footer">
+
+<p class="footertext"><a href="https://www.oracle.com/corporate/">关于 Oracle</a> | 
+<a href="https://www.oracle.com/corporate/contact/">联系我们</a> | 
+<a href="https://www.oracle.com/legal/">法律声明</a> | 
+<a href="https://www.oracle.com/legal/terms.html">使用条款</a> | 
+<a href="https://www.oracle.com/legal/privacy/">您的隐私权</a></p>
+
+<p class="footertext"><a href="http://www.oracle.com/pls/topic/lookup?ctx=cpyr&amp;id=en-US">
+版权所有 © 1995, 2022  Oracle 及其附属公司。保留所有权利。</a></p>
+       
+</div>    
+    <div class="PrintHeaders"><b>上一页：</b>如何使用分层面板
+        <br/><b>下一页：</b>如何使用菜单</div>
+
+ 
+</body></html>

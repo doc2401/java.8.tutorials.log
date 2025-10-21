@@ -1,0 +1,990 @@
+<!--?xml version="1.0" encoding="utf-8"?--><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en-US" xmlns="http://www.w3.org/1999/xhtml"><head>
+        <title>如何使用进度条（Java™ 教程 &gt; 使用 Swing 创建 GUI &gt; 使用 Swing 组件）</title>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+     <meta content="This Swing Java Tutorial describes developing graphical user interfaces (GUIs) for applications and applets using Swing components" name="description"/>
+     <meta content="java programming, learn java, java sample code, java swing, java ui, java user interface, swing components, swing events, swing layout, jfc, look and feel" name="keywords"/>
+        
+<style type="text/css">
+    body {
+        margin-left:10px;
+        margin-right:10px;
+        line-height: 1.5;
+        FONT-FAMILY: Arial, Helvetica, sans-serif; 
+        font-size: 0.8em;
+    }
+    
+    a:link{text-decoration:none; color:#09569d;}
+    a:visited{text-decoration:none; color: #3a87cf;}
+    a:hover{text-decoration:underline; }
+        
+    code{
+        font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .header-container {
+        background-color: #fff;
+        border-bottom: 1px solid #C1CFDA;
+        -webkit-box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+        box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+    }
+    
+    .bookwrapper {
+        width: auto;
+        margin: auto;
+    }
+    
+    .clearfix {
+    }
+    
+    .clearfloat {
+        clear: both;
+        overflow: auto;
+        height: 0px;
+        font-size: 1px;
+        line-height: 0px;
+    }
+    
+    #brandProdName {
+        width: auto;
+        height: auto;
+    }
+    
+    #logocover {
+        display: block;
+        background: transparent url(../../images/oracle-java-logo.png) 0px 0px no-repeat;
+        height: 50px;
+        width: 229px;
+        float: left;
+    }
+    
+    #productName {
+        font-size: 16px;
+        position: relative;
+        top: 19px;
+        padding-left: 3px;
+        color: #457798;
+        white-space: nowrap;
+        width: 340px;
+    }
+
+
+    .FigureCaption   { 
+        font-family: sans-serif; 
+        text-align: center;
+    }
+    
+    #TopBar_bl {        
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_br {
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_tl {
+        margin-left: -110px;
+        margin-right: -100px;       
+		align: left;
+        height: 60px;
+    }
+    #TopBar_tr {
+        width: 100%;
+        height: 60px;
+    }
+    
+    #TopBar {
+        min-width:700px;
+        padding:25px 100px 10px;
+        margin-bottom:25px;
+        clear:both;
+        
+        border-bottom:1px solid #d2dde5;
+        border-radius: 3px;
+    
+        background:#efefef; /* Old browsers */
+        /* IE9 SVG, needs conditional override of 'filter' to 'none' */
+        background: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiA/Pgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgdmlld0JveD0iMCAwIDEgMSIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJncmFkLXVjZ2ctZ2VuZXJhdGVkIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjAlIiB5MT0iMCUiIHgyPSIwJSIgeTI9IjEwMCUiPgogICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIgc3RvcC1vcGFjaXR5PSIxIi8+CiAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNlMmVmZjkiIHN0b3Atb3BhY2l0eT0iMSIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0idXJsKCNncmFkLXVjZ2ctZ2VuZXJhdGVkKSIgLz4KPC9zdmc+);
+        background: -moz-linear-gradient(top,  #ffffff 0%, #e2eff9 100%); /* FF3.6+ */
+        background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#ffffff), color-stop(100%,#e2eff9)); /* Chrome,Safari4+ */
+        background: -webkit-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Chrome10+,Safari5.1+ */
+        background: -o-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Opera 11.10+ */
+        background: -ms-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* IE10+ */
+        background: linear-gradient(to bottom,  #ffffff 0%,#e2eff9 100%); /* W3C */
+        filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ffffff', endColorstr='#e2eff9',GradientType=0 ); /* IE6-8 */
+        
+    }
+    
+    #TopBar_left {
+        line-height: 14px;
+        position: absolute;
+        padding-top: 30px;
+        padding-right: 30px;
+        padding-left: 30px;
+        text-align: left;
+        font: 13px/20px Arial, Helvetica, sans-serif;
+        font-weight: bold;
+        font-size: 20px;
+        color: #333;
+    }
+    
+    #TopBar_right {
+        line-height: 12px;
+        float: right;
+        padding-top: 10px;
+        padding-right: 30px;
+        text-align: left;
+    }
+    
+
+    @media print {
+        #BreadCrumbs, #Download {
+            display: none;
+        }
+    }
+    
+     
+    @media print {
+        #TopBar_right {
+            display: none;
+        }
+    }
+    #TopBar_right a {
+        font-size: 10px;
+        margin: 3px;
+        padding: 0;
+    }
+ 
+    #BreadCrumbs {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+        float: right;
+    }
+    
+    #BreadCrumbs a {
+        color:#09569d;
+    }
+    
+    #BreadCrumbs a:visited, #BreadCrumbs a:link {
+        text-decoration: none;
+    }
+    
+    #BreadCrumbs a:hover, #BreadCrumbs a:active {
+        text-decoration: underline;
+    }
+    
+    #PageTitle {
+        margin: 0 5px 0.5em 0;
+        color: #F90000;
+    }
+    
+    #PageContent{
+        margin: 0 5px 0 20px;
+    }
+    
+    .LeftBar_shown {
+        width: 13em;
+        float: left;
+    }
+    
+    @media print {
+        .LeftBar_shown {
+            display: none;
+        }
+    }
+    
+    .LeftBar_hidden {
+        display: none;
+    }
+    
+    #Footer {
+        padding-top: 10px;
+        padding-left: 10px;
+        margin-right: 10px;       
+    }
+    
+    .footertext {
+        font-size: 10px;
+        font-family: sans-serif; 
+        margin-top: 1px;
+    }
+
+    .NavBit  {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+    }
+    
+    @media print {
+        .NavBit {
+            display: none;
+        }
+    }
+    
+    #TagNotes {
+        text-align: right;        
+    }
+    
+    @media print {
+        #TagNotes a:visited, #TagNotes a:link {
+            color: #35556B;
+            text-decoration: none;
+        }
+    }
+    
+    #Contents a, .NavBit a, #TagNotes a {
+        color:#09569d;
+    }
+    
+    #TagNotes a:visited, #TagNotes a:link,
+    #Contents a:visited, #Contents a:link,
+    .NavBit a:visited, .NavBit a:link {
+        text-decoration: none;
+    }
+    
+    #TagNotes a:hover, #TagNotes a:active,   
+    #Contents a:hover, #Contents a:active,   
+    .NavBit a:hover, .NavBit a:active {  
+        text-decoration: underline;
+    }
+    
+    #Contents {
+        float: left;
+        font-family: sans-serif; 
+    }
+    @media print {
+        #Contents {
+            display: none;
+        }
+    }
+    @media screen {
+        div.PrintHeaders {
+            display: none;
+        }
+    }
+    .linkLESSON, .nolinkLESSON {
+        margin-left: 0.5em;
+        text-indent: -0.5em;
+    }
+    .linkAHEAD, .nolinkAHEAD, .linkQUESTIONS, .nolinkQUESTIONS   {
+        margin-left: 1.5em; 
+        text-indent: -0.5em
+    }
+    .linkBHEAD, .nolinkBHEAD   {
+        margin-left: 2.5em;
+        text-indent: -0.5em
+    }
+    .linkCHEAD, .nolinkCHEAD   {
+        margin-left: 3.5em;
+        text-indent: -0.5em
+    }
+    .nolinkLESSON, .nolinkAHEAD, .nolinkBHEAD, .nolinkCHEAD,
+    .nolinkQUESTIONS {
+        font-weight: bold;
+        color: #333;
+		
+		
+    }
+    .MainFlow_indented {
+        margin-right: 10px;
+        margin-left: 15em;
+        margin-bottom: 2em;
+
+    }
+    .MainFlow_wide {
+	
+        margin-right: 10px;
+        margin-left: 10px;
+        margin-bottom: 2em;
+
+    }
+    @media print {
+        .MainFlow_indented, .MainFlow_wide {
+            padding-top: 0;
+            margin-top: 10px;
+            margin-right: 10px;
+            margin-left: 0;
+        }
+    }
+    h1, h2, h3, h4, h5 {
+        color: #333;
+        
+    }
+
+    h1 {
+        font-weight: bold;
+        font-size: 20px;
+    }
+
+    h2 {
+        font-weight: bold;
+        font-size: 17px;
+    }
+
+    h3 {
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    h4 {
+        font-size: 15px;
+    }
+
+    h5 {
+        font-size: 12px;
+    }
+
+
+    #ToggleLeft {
+        display: none;
+    }
+    
+    .note {
+        margin: 0 30px 0px 30px;
+    }
+    
+    .codeblock {
+        margin: 0 30px 0px 30px;
+		font-size:12px;
+		font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .tocli {
+        list-style-type:none;
+    }
+
+    .betadraft {
+        color: red;
+    }
+
+</style>
+<script type="text/javascript">
+/* <![CDATA[ */
+    function leftBar() {
+        var nameq = 'tutorial_showLeftBar='
+        var cookies = document.cookie.split(';');
+        for (var i = 0; i < cookies.length; i++) {
+            var cookieString = cookies[i];
+            while (cookieString.charAt(0) == ' ') {
+                cookieString = cookieString.substring(1, cookieString.length);
+            }
+            if (cookieString.indexOf(nameq) == 0) {
+                cookieValue =  cookieString.substring(nameq.length,
+                        cookieString.length);
+                return cookieValue == 'yes';
+            }
+        }
+        return true;
+    }
+
+    function showLeft(b) {
+        var contents = document.getElementById("LeftBar");
+        var main = document.getElementById("MainFlow");
+        var toggle = document.getElementById("ToggleLeft");
+        if (b) {
+            contents.className = "LeftBar_shown";
+            main.className = "MainFlow_indented";
+            toggle.innerHTML = "Hide TOC";
+            document.cookie = 'tutorial_showLeftBar=yes; path=/';
+        } else {
+            contents.className = "LeftBar_hidden";
+            main.className = "MainFlow_wide";
+            toggle.innerHTML = "Show the TOC";
+            document.cookie = 'tutorial_showLeftBar=no; path=/';
+        }
+    }
+
+    function toggleLeft() {
+        showLeft(document.getElementById("LeftBar").className ==
+                "LeftBar_hidden");
+        document.getElementById("ToggleLeft").blur();
+    }
+
+    function load() {
+        showLeft(leftBar());
+        document.getElementById("ToggleLeft").style.display="inline";
+    }
+
+    function showCode(displayCodePage, codePath) {
+        var codePathEls = codePath.split("/");
+        var currDocPathEls = location.href.split("/");
+        //alert ("codePathEls = " + codePathEls + "\n" + "currDocPathEls = " + currDocPathEls);
+        currDocPathEls.pop(); // remove file name at the end
+        while (codePathEls.length > 0) {
+            if (codePathEls[0] == "..") {
+                codePathEls.shift();
+                currDocPathEls.pop();
+            } else {
+                break;
+            }
+        }
+        var fullCodePath = currDocPathEls.join("/") + "/" + codePathEls.join("/");
+        //alert ("fullCodePath = " + fullCodePath );
+        if (codePath.indexOf(".java") != -1 || codePath.indexOf(".jnlp") != -1) {
+            window.location.href = displayCodePage + "?code=" + encodeURI(fullCodePath);
+        } else {
+            window.location.href = fullCodePath;
+        }
+    }
+/* ]]> */    
+</script>
+
+
+    </head>
+<body onload="load()">
+    <noscript>
+        A browser with JavaScript enabled is required for this page to operate properly.
+    </noscript>
+        <!-- header -->
+    <div class="header-container">
+        <div class="bookwrapper clearfix">       
+            <div id="brandProdName">
+                <div id="logocover"></div>
+                <div id="productName">Documentation</div>
+            </div> 
+            <br class="clearfloat"/>
+        </div>
+    </div>
+    
+    <div id="TopBar">
+        <div id="TopBar_tr">
+            <div id="TopBar_tl">
+                <div id="TopBar_br"> <div id="TopBar_bl"> 
+                    <div id="TopBar_left">Java™ 教程</div>
+                        <div id="TopBar_right"><!--
+                            <a href="URL" target="_blank">外部链接</a><br/>
+                            -->
+<script type="text/javascript">function search() { var sform = document.getElementById("searchForm"); var srchelem = document.getElementById("searchField"); var srchelemreal = document.getElementById("keywordreal"); var srchval = srchelem.value; if (srchval.length == 0) { return false; } srchelemreal.value = srchval; sform.action = "http://docs.oracle.com/apps/search/search.jsp"; sform.method = "get"; sform.target = "_blank"; sform.submit(); }</script><form id="searchForm" onsubmit="return search()"><input name="category" type="hidden" value="java"/><input name="product" type="hidden" value="e25407-01"/><input id="keywordreal" name="q" type="hidden" value=""/><label for="searchField"><input id="searchField" onclick="this.value='';" size="30" type="text"/></label><input type="submit" value="搜索"/></form>
+<a href="javascript:toggleLeft()" id="ToggleLeft">隐藏目录</a></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="LeftBar_shown" id="LeftBar">
+        <div id="Contents">
+            <div class="linkLESSON"><a href="index.html">使用 Swing 组件</a></div>
+<div class="linkAHEAD"><a href="toplevel.html">使用顶层容器</a></div>
+<div class="linkAHEAD"><a href="jcomponent.html">JComponent 类</a></div>
+<div class="linkAHEAD"><a href="text.html">使用文本组件</a></div>
+<div class="linkBHEAD"><a href="generaltext.html">文本组件功能</a></div>
+<div class="linkBHEAD"><a href="textapi.html">文本组件 API</a></div>
+<div class="linkAHEAD"><a href="componentlist.html">如何使用各种组件</a></div>
+<div class="linkBHEAD"><a href="applet.html">如何创建小程序</a></div>
+<div class="linkBHEAD"><a href="button.html">如何使用按钮、复选框和单选按钮</a></div>
+<div class="linkBHEAD"><a href="buttongroup.html">如何使用 ButtonGroup 组件</a></div>
+<div class="linkBHEAD"><a href="colorchooser.html">如何使用颜色选择器</a></div>
+<div class="linkBHEAD"><a href="combobox.html">如何使用组合框</a></div>
+<div class="linkBHEAD"><a href="dialog.html">如何创建对话框</a></div>
+<div class="linkBHEAD"><a href="editorpane.html">如何使用编辑窗格和文本窗格</a></div>
+<div class="linkBHEAD"><a href="filechooser.html">如何使用文件选择器</a></div>
+<div class="linkBHEAD"><a href="formattedtextfield.html">如何使用格式化文本字段</a></div>
+<div class="linkBHEAD"><a href="frame.html">如何创建框架（主窗口）</a></div>
+<div class="linkBHEAD"><a href="internalframe.html">如何使用内部框架</a></div>
+<div class="linkBHEAD"><a href="label.html">标签的使用方法</a></div>
+<div class="linkBHEAD"><a href="layeredpane.html">如何使用分层面板</a></div>
+<div class="linkBHEAD"><a href="list.html">如何使用列表</a></div>
+<div class="linkBHEAD"><a href="menu.html">如何使用菜单</a></div>
+<div class="linkBHEAD"><a href="panel.html">如何使用面板</a></div>
+<div class="linkBHEAD"><a href="passwordfield.html">如何使用密码字段</a></div>
+<div class="nolinkBHEAD">如何使用进度条</div>
+<div class="linkBHEAD"><a href="rootpane.html">如何使用根面板</a></div>
+<div class="linkBHEAD"><a href="scrollpane.html">如何使用滚动窗格</a></div>
+<div class="linkBHEAD"><a href="separator.html">如何使用分隔符</a></div>
+<div class="linkBHEAD"><a href="slider.html">如何使用滑块</a></div>
+<div class="linkBHEAD"><a href="spinner.html">如何使用下拉框</a></div>
+<div class="linkBHEAD"><a href="splitpane.html">如何使用分隔面板</a></div>
+<div class="linkBHEAD"><a href="tabbedpane.html">如何使用选项卡面板</a></div>
+<div class="linkBHEAD"><a href="table.html">如何使用表格</a></div>
+<div class="linkBHEAD"><a href="textarea.html">如何使用文本区域</a></div>
+<div class="linkBHEAD"><a href="textfield.html">如何使用文本字段</a></div>
+<div class="linkBHEAD"><a href="toolbar.html">如何使用工具栏</a></div>
+<div class="linkBHEAD"><a href="tooltip.html">如何使用工具提示</a></div>
+<div class="linkBHEAD"><a href="tree.html">如何使用树结构</a></div>
+<div class="linkAHEAD"><a href="html.html">如何在 Swing 组件中使用 HTML</a></div>
+<div class="linkAHEAD"><a href="model.html">如何使用模型</a></div>
+<div class="linkAHEAD"><a href="icon.html">如何使用图标</a></div>
+<div class="linkAHEAD"><a href="border.html">如何使用边框</a></div>
+<div class="linkAHEAD"><a href="problems.html">解决常见组件问题</a></div>
+</div>
+    </div>
+    <div class="MainFlow_indented" id="MainFlow">
+    <div class="PrintHeaders"><b>路径：</b> 使用 Swing 创建 GUI  
+        <br/><b>课程：</b> 使用 Swing 组件  
+        <br/><b>小节：</b> 如何使用各种组件</div>
+            <div id="BreadCrumbs"><a href="../../index.html" target="_top">首页</a>
+                &gt;
+                <a href="../index.html" target="_top">使用 Swing 创建 GUI</a>
+                &gt;
+                <a href="index.html" target="_top">使用 Swing 组件</a></div>
+            <div class="NavBit">
+                <a href="passwordfield.html" target="_top">« Previous</a> • <a href="../TOC.html" target="_top">Trail</a> • <a href="rootpane.html" target="_top">Next »</a>
+            </div>
+            <div class="Banner"><p style="background-color: rgb(247, 248, 249); border-width: 1px; padding: 10px; font-style: italic; border-style: solid; border-color: rgb(64, 74, 91);">Java 教程是为 JDK 8 编写的。本页面中描述的示例和实践未利用后续版本引入的改进，可能使用了已不再可用的技术。<br/>有关 Java SE 9 及后续版本中更新的语言特性的摘要，请参见<a href="https://docs.oracle.com/pls/topic/lookup?ctx=en/java/javase&amp;id=java_language_changes">Java 语言变更</a>。<br/>有关所有 JDK 版本的新功能、改进以及已移除或已弃用选项的信息，请参见<a href="https://www.oracle.com/technetwork/java/javase/jdk-relnotes-index-2162236.html">JDK 版本说明</a>。</p></div>
+            <div id="PageTitle"><h1>如何使用进度条</h1></div>
+            <div id="PageContent">
+
+<p>有时程序中的某个任务可能需要较长时间才能完成。一个友好的程序会向用户提示任务正在进行，任务可能持续的时间，以及已完成的工作量。一种表示工作进度的方法，或许也是显示进度程度的方法，是使用动画图像。</p>
+<p>另一种表示正在进行工作的方式是设置等待光标，使用<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/awt/Cursor.html" target="_blank"><code>Cursor</code></a>类和<code>Component</code>定义的<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/awt/Component.html#setCursor-java.awt.Cursor-" target="_blank"><code>setCursor</code></a>方法。例如，以下代码在光标位于<code>container</code>上时（包括其包含的任何未指定光标的组件）显示等待光标：</p>
+<div class="codeblock"><pre>container.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+</pre></div>
+<p>要表示任务的完成程度，可以使用这样的进度条：</p>
+<center><img align="bottom" alt="A typical progress bar" height="27" src="../../figures/uiswing/components/progressbar.png" width="156"/></center><p>有时，你无法立即确定一个长时间运行任务的长度，或者该任务可能在某个完成状态上停滞很长时间。你可以通过将进度条置于<em>不确定模式</em>来显示正在进行的工作，而无需可测量的进度。处于不确定模式的进度条会显示动画以表明工作正在进行。一旦进度条能够显示更有意义的信息，你应该立即将其切换回默认的确定模式。在 Java 外观中，不确定的进度条看起来像这样：</p>
+<center><img align="bottom" alt="An indeterminate progress bar" height="21" src="../../figures/uiswing/components/indprogressbar.gif" width="148"/></center><p>Swing 提供了三个类来帮助您使用进度条：</p>
+<dl>
+<dt>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JProgressBar.html" target="_blank"><strong><code>JProgressBar</code></strong></a></dt>
+<dd>一个可视组件，用于图形化显示总任务已完成的比例。参见<a href="#bars">使用确定性进度条</a>有关信息和使用典型进度条的示例。该部分<a href="#indeterminate">使用不确定模式</a>告诉您如何动画化进度条以在任务范围未知时显示活动状态。</dd>
+<dt>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/ProgressMonitor.html" target="_blank"><strong><code>ProgressMonitor</code></strong></a></dt>
+<dd><em>Not</em>一个可见的组件。相反，此类的一个实例会监控任务的进度并弹出一个<a href="dialog.html">dialog</a>如有需要。参见<a href="#monitors">如何使用进度监视器</a>有关使用进度监视器的详细信息和示例。</dd>
+<dt>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/ProgressMonitorInputStream.html" target="_blank"><strong><code>ProgressMonitorInputStream</code></strong></a></dt>
+<dd>带有附加进度监视器的输入流，该监视器用于监控从流中读取数据的过程。您可像使用其他输入流一样使用此流的实例，如<a class="TutorialLink" href="../../essential/io/index.html" target="_top">基本输入/输出</a>. 您可以通过调用获取流的进度监视器<code>getProgressMonitor</code>并按照描述进行配置<a href="#monitors">如何使用进度监视器</a>.</dd>
+</dl>
+<p>看到进度条和进度监视器的实际运行效果后，<a href="#deciding">决定是否使用进度条或进度监视器</a> 可帮助您确定哪种更适合您的应用程序。</p>
+<h2><a id="bars" name="bars">使用确定性进度条</a></h2>
+<p>这是一个使用进度条来衡量在独立线程中运行的任务进度的小型演示应用程序的图片：</p>
+<center><img align="bottom" alt="A snapshot of ProgressBarDemo, which uses a progress bar" height="203" src="../../figures/uiswing/components/ProgressBarDemo.png" width="281"/></center><!-- *******  boilerplate stuff ******* -->
+<div class="note"><hr/><strong>试试看：</strong> <ul>
+<li>点击启动按钮，使用<a class="OutsideLink" href="http://www.oracle.com/technetwork/java/javase/javawebstart/index.html" target="_blank">Java™ Web Start</a>运行进度条演示程序（<a href="http://www.oracle.com/technetwork/java/javase/downloads/index.html">下载 JDK 7 或更高版本</a>）。或者，要自行编译和运行该示例，请参阅<a href="../examples/components/index.html#ProgressBarDemo">示例索引</a>。<a href="https://docs.oracle.com/javase/tutorialJWS/samples/uiswing/ProgressBarDemoProject/ProgressBarDemo.jnlp"><img align="bottom" alt="启动进度条演示示例" height="23" src="../../images/jws-launch-button.png" width="88"/></a><br/></li>
+</ul>
+<hr/></div>
+<!--  ******* end boilerplate stuff  *******  -->
+<!-- 
+<div class="note"><hr /><strong>Try this:</strong>&nbsp;<ol>
+<li> <a href="https://docs.oracle.com/javase/tutorialJWS/samples/uiswing/ProgressBarDemoProject/ProgressBarDemo.jnlp">Run ProgressBarDemo</a> (
+<a class="OutsideLink" target="_blank" href="http://www.oracle.com/technetwork/java/javase/downloads/index.html">download JDK 7 or later</a>).    Or, to compile and run the example yourself,
+     consult the
+     <a href="../examples/components/index.html#ProgressBarDemo">example index</a>.
+<p>
+<li> Push the <strong>Start</strong> button.
+     The demo puts up a wait cursor
+     and starts updating 
+     the progress bar.
+     The task displays its output in the text area
+     at the bottom of the window.
+</ol>
+<hr /></div>
+-->
+<p>以下代码来自  
+<a class="SourceLink" href="../examples/components/ProgressBarDemoProject/src/components/ProgressBarDemo.java" onclick="showCode('../../displayCode.html', '../examples/components/ProgressBarDemoProject/src/components/ProgressBarDemo.java'); return false;" target="_blank"><code>ProgressBarDemo.java</code></a>，用于创建并设置进度条：</p>
+<div class="codeblock"><pre><em>//Where member variables are declared:</em>
+JProgressBar progressBar;
+...
+<em>//Where the GUI is constructed:</em>
+progressBar = new JProgressBar(0, task.getLengthOfTask());
+progressBar.setValue(0);
+progressBar.setStringPainted(true);
+</pre></div>
+<p>创建进度条的构造函数会设置进度条的最小值和最大值。您也可以使用 <code>setMinimum</code> 和 <code>setMaximum</code> 来设置这些值。本程序中使用的最小值和最大值分别为 0 和任务的长度，这在许多程序和任务中很常见。然而，进度条的最小值和最大值可以是任意值，甚至可以为负数。该代码片段还将进度条的当前值设置为 0。</p>
+<p>对 <code>setStringPainted</code> 的调用会使进度条在其范围内显示任务已完成百分比的文字指示。默认情况下，进度条会将 <code>getPercentComplete</code> 方法返回的值格式化为百分数形式，例如 <strong>33%</strong>。或者，您可以通过调用 <code>setString</code> 将默认值替换为其他字符串。例如</p>
+<div class="codeblock"><pre>if (<em>/*...half way done...*/</em>)
+    progressBar.setString("Half way there!");
+</pre></div>
+<p>当用户点击<b>开始</b>时，将创建内部类<code>Task</code>的一个实例并执行。</p>
+<div class="codeblock"><pre>public void actionPerformed(ActionEvent evt) {
+    startButton.setEnabled(false);
+    setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+    done = false;
+    <b>task = new Task();
+    task.addPropertyChangeListener(this);
+    task.execute();</b>
+}
+</pre></div>
+<p><code>Task</code> 是 
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/SwingWorker.html" target="_blank"><code>javax.swing.SwingWorker</code></a> 的子类。<code>Task</code> 实例为 <code>ProgressBarDemo</code> 做了三件重要的事情：</p>
+<ol>
+<li>该实例调用<code>doInBackground</code>在单独的线程中执行。这是长时间运行的任务实际执行的地方。使用后台线程而不是事件分发线程可以防止任务运行时用户界面冻结。</li>
+<li>背景任务完成后，该实例将调用<code>done</code>事件分发线程中的方法。</li>
+<li>该实例维护一个绑定属性，<code>progress</code>，用于指示任务的进度。该<code>propertyChange</code>每次调用该方法时<code>progress</code> changes.</li>
+</ol>
+<p>有关 <code>SwingWorker</code> 的更多信息，请参阅 
+<a class="TutorialLink" href="../concurrency/worker.html" target="_top">工作线程与 SwingWorker</a> 以及 
+<a class="TutorialLink" href="../concurrency/index.html" target="_top">Swing 中的并发</a>。</p>
+<p><code>ProgressBarDemo</code> 中的后台任务通过在随机间隔报告随机进度来模拟真实任务。<code>propertyChange</code> 方法响应任务 <code>progress</code> 属性的变化并更新进度条：</p>
+<div class="codeblock"><pre>public void propertyChange(PropertyChangeEvent evt) {
+    if (!done) {
+        int progress = task.getProgress();
+        <b>progressBar.setValue(progress);</b>
+        taskOutput.append(String.format(
+                "Completed %d%% of task.\n", progress));
+    }
+</pre></div>
+<p>背景任务完成后，该任务的 <code>done</code> 方法会重置进度条：</p>
+<div class="codeblock"><pre>public void done() {
+    //Tell progress listener to stop updating progress bar.
+    done = true;
+    Toolkit.getDefaultToolkit().beep();
+    startButton.setEnabled(true);
+    setCursor(null); //turn off the wait cursor
+    <b>progressBar.setValue(progressBar.getMinimum());</b>
+    taskOutput.append("Done!\n");
+}
+</pre></div>
+<p>请注意，<code>done</code> 方法将 <code>done</code> 字段设置为 <code>true</code>，从而阻止 <code>propertyChange</code> 对进度条进行进一步更新。这是必要的，因为 <code>progress</code> 属性的最终更新可能在调用 <code>done</code> 之后发生。</p>
+<h2><a id="indeterminate" name="indeterminate">使用不确定模式</a></h2>
+<p>在 <code>ProgressBarDemo2</code> 中，不确定模式会一直保持，直到实际进度开始：</p>
+<div class="codeblock"><pre>public void propertyChange(PropertyChangeEvent evt) {
+    if (!done) {
+        int progress = task.getProgress();
+        if (progress == 0) {
+            <b>progressBar.setIndeterminate(true);</b>
+            taskOutput.append("No progress yet\n");
+        } else {
+            <b>progressBar.setIndeterminate(false); </b>
+            progressBar.setString(null);
+            progressBar.setValue(progress);
+            taskOutput.append(String.format(
+                    "Completed %d%% of task.\n", progress));
+        }
+    }
+}
+</pre></div>
+<p>代码中的其他更改与字符串显示有关。显示字符串的进度条可能比不显示字符串的进度条更高，作为演示设计者，我们随意决定该进度条仅在默认的确定模式下才显示字符串。然而，我们希望避免进度条在模式切换时高度变化带来的布局不美观问题。因此，代码保留了对 <code>setStringPainted(true)</code> 的调用，但同时添加了 <code>setString("")</code> 的调用，以确保不显示任何文本。稍后，当进度条从不确定模式切换到确定模式时，调用 <code>setString(null)</code> 会使进度条显示其默认字符串。</p>
+<p>我们没有进行的一项更改是，从 <code>progress</code> 事件处理器中移除对 <code>progressBar.setValue</code> 的调用。这一调用并不会造成任何损害，因为不确定进度条并不使用其值属性，除非可能用于在状态字符串中显示该值。实际上，尽可能保持进度条数据的最新状态是一种良好的实践，因为某些外观和感觉可能不支持不确定模式。</p>
+<!-- *******  boilerplate stuff ******* -->
+<div class="note"><hr/><strong>试试看：</strong> <ol>
+<li>点击启动按钮，使用<a class="OutsideLink" href="http://www.oracle.com/technetwork/java/javase/javawebstart/index.html" target="_blank">Java™ Web Start</a>运行 ProgressBar2 示例（<a href="http://www.oracle.com/technetwork/java/javase/downloads/index.html">下载 JDK 7 或更高版本</a>）。或者，若要自行编译和运行该示例，请参阅<a href="../examples/components/index.html#ProgressBarDemo2">示例索引</a>。<a href="https://docs.oracle.com/javase/tutorialJWS/samples/uiswing/ProgressBarDemo2Project/ProgressBarDemo2.jnlp"><img align="bottom" alt="启动 ProgressBar2 示例" height="23" src="../../images/jws-launch-button.png" width="88"/></a><br/></li>
+<li>按下<strong>开始</strong>按钮。注意，一旦按下按钮，进度条立即开始动画，然后切换回确定模式（类似于 ProgressBarDemo）。</li>
+</ol>
+<hr/></div>
+<!--  ******* end boilerplate stuff  *******  -->
+<!--
+
+<div class="note"><hr /><strong>Try this:</strong>&nbsp;<ol>
+<li> <a href="https://docs.oracle.com/javase/tutorialJWS/samples/uiswing/ProgressBarDemo2Project/ProgressBarDemo2.jnlp">Run ProgressBarDemo2</a> (
+<a class="OutsideLink" target="_blank" href="http://www.oracle.com/technetwork/java/javase/downloads/index.html">download JDK 7 or later</a>).    Or, to compile and run the example yourself,
+     consult the
+     <a href="../examples/components/index.html#ProgressBarDemo2">example index</a>.
+
+<p>
+<li> Push the <strong>Start</strong> button.
+     Note that the progress bar starts animating as soon as
+     the button is pressed,
+     and then switches back into
+     determinate mode (like ProgressBarDemo).
+</ol>
+<hr /></div>
+-->
+<h2><a id="monitors" name="monitors">如何使用进度监视器</a></h2>
+<p>现在，让我们重写 ProgressBarDemo，改用进度监视器而不是进度条。以下是新演示程序 ProgressMonitorDemo 的截图：</p>
+<center><img align="bottom" alt="A snapshot of ProgressMonitorDemo and a dialog brought up by a progress monitor" height="267" src="../../figures/uiswing/components/ProgressMonitorDemo.png" width="469"/></center><!-- *******  boilerplate stuff ******* -->
+<div class="note"><hr/><strong>试试看：</strong> <ol>
+<li>点击启动按钮，使用<a class="OutsideLink" href="http://www.oracle.com/technetwork/java/javase/javawebstart/index.html" target="_blank">Java™ Web Start</a>运行进度监视器演示程序（<a href="http://www.oracle.com/technetwork/java/javase/downloads/index.html">下载 JDK 7 或更高版本</a>）。或者，若要自行编译和运行该示例，请参阅<a href="../examples/components/index.html#ProgressMonitorDemo">示例索引</a>。<a href="https://docs.oracle.com/javase/tutorialJWS/samples/uiswing/ProgressMonitorDemoProject/ProgressMonitorDemo.jnlp"><img align="bottom" alt="启动进度监视器演示示例" height="23" src="../../images/jws-launch-button.png" width="88"/></a><br/></li>
+<li>点击<strong>开始</strong>按钮。经过一段时间后，程序会显示一个进度对话框。</li>
+<li>点击<strong>确定</strong>按钮。注意，尽管对话框已消失，任务仍在继续。</li>
+<li>启动另一个任务。当对话框弹出后，点击<strong>取消</strong>按钮。对话框消失，任务也随之停止。</li>
+</ol>
+<hr/></div>
+<!--  ******* end boilerplate stuff  *******  -->
+<!-- 
+<div class="note"><hr /><strong>Try this:</strong>&nbsp;<ol>
+<li> <a href="https://docs.oracle.com/javase/tutorialJWS/samples/uiswing/ProgressMonitorDemoProject/ProgressMonitorDemo.jnlp">Run ProgressMonitorDemo</a> (
+<a class="OutsideLink" target="_blank" href="http://www.oracle.com/technetwork/java/javase/downloads/index.html">download JDK 7 or later</a>).    Or, to compile and run the example yourself,
+     consult the
+     <a href="../examples/components/index.html#ProgressMonitorDemo">example index</a>.
+ 
+<li> Push the <strong>Start</strong> button.
+     After a certain amount of time, the program displays a progress dialog.
+
+<li> Click the <strong>OK</strong> button.
+     Note that the task continues even though the dialog is gone.
+
+<li> Start another task. After the dialog pops up,
+     click the <strong>Cancel</strong> button.
+     The dialog goes away and the task stops.
+
+</ol>
+<hr /></div>
+-->
+<p>进度监视器不能重复使用，因此每次启动新任务时都必须创建一个新的。此程序在用户每次单击 <strong>开始</strong> 按钮启动新任务时都会创建一个进度监视器。</p>
+<p>这是创建进度监视器的语句：</p>
+<div class="codeblock"><pre>progressMonitor = new ProgressMonitor(ProgressMonitorDemo.this,
+                                      "Running a Long Task",
+                                      "", 0, task.getLengthOfTask());
+</pre></div>
+<p>这段代码使用 <code>ProgressMonitor</code> 的唯一构造函数来创建监视器并初始化多个参数：</p>
+<ul>
+<li>第一个参数为进度监视器弹出的对话框提供父组件。</li>
+<li>第二个参数是一个描述被监控任务性质的字符串。该字符串会在对话框中显示。见<a href="#api">进度监控 API</a>有关此参数的详细信息。</li>
+<li>第三个参数是另一个字符串，用于提供可更改的状态说明。该示例使用空字符串表示对话框应为可更改的状态说明留出空间，但初始时说明为空。如果你提供<code>null</code>对于此参数，对话框中省略了备注。该示例每次都会更新备注。<code>progress</code>属性更改。它同时更新监视器的当前值：<div class="codeblock"><pre>int progress = task.getProgress();
+String message = String.format("Completed %d%%.\n", progress);
+<b>progressMonitor.setNote(message);
+progressMonitor.setProgress(progress);</b>
+taskOutput.append(message);
+</pre></div>
+</li>
+<li>最后两个参数分别提供了对话框中显示的进度条的最小值和最大值。</li>
+</ul>
+<p>默认情况下，进度监视器会至少等待 500 毫秒，才会决定是否弹出对话框。它还会等待进度超过最小值。如果计算得出任务完成时间将超过 2000 毫秒，进度对话框就会出现。要调整最小等待时间，请调用 <code>setMillisToDecidedToPopup</code>。要调整对话框出现所需的最小进度时间，请调用 <code>setMillisToPopup</code>。</p>
+<p>由于本示例使用了进度监视器，它增加了一个在使用进度条的程序版本中不存在的功能：用户可以通过点击对话框中的<strong>取消</strong>按钮来取消任务。以下是示例中检查用户是否取消了任务或任务是否正常退出的代码：</p>
+<div class="codeblock"><pre>if (progressMonitor.isCanceled() || task.isDone()) {
+    progressMonitor.close();
+    Toolkit.getDefaultToolkit().beep();
+    if (progressMonitor.isCanceled()) {
+        task.cancel(true);
+        taskOutput.append("Task canceled.\n");
+    } else {
+        taskOutput.append("Task completed.\n");
+    }
+    startButton.setEnabled(true);
+}
+</pre></div>
+<p>请注意，进度监视器本身并不会取消任务。它提供图形界面和 API，以便程序能够轻松地取消任务。</p>
+<h2><a id="deciding" name="deciding">决定是否使用进度条或进度监视器</a></h2>
+<p>如果需要，请使用 <em>进度条</em>：</p>
+<ul>
+<li>您希望对进度条的配置有更多控制权。如果您直接操作进度条，可以将其设置为不确定状态，使其垂直显示，为其提供要显示的字符串，注册更改监听器，以及为其提供一个有界范围模型来控制进度条的最小值、最大值和当前值。</li>
+<li>程序需要显示进度条以及其他组件。</li>
+<li>你可能需要多个进度条。某些任务中，你需要监控多个参数。例如，安装程序除了监控已成功安装的文件数量外，还可能监控磁盘空间使用情况。</li>
+<li>您需要重用进度条。进度条可以重复使用；但进度监视器不行。一旦进度监视器决定显示对话框（或不显示），它就无法再次执行此操作。</li>
+</ul>
+<p>如果需要，请使用 <em>进度监视器</em>。</p>
+<ul>
+<li>您想要一种简单的方式来显示进度<a href="dialog.html">dialog</a>.</li>
+<li>运行的任务是次要的，用户可能并不关心任务的进度。进度监视器为用户提供了一种在任务仍在运行时关闭对话框的方式。</li>
+<li>您希望有一种简便的方法来取消任务。进度监视器为用户提供了一个图形界面以取消任务。您所需要做的就是调用进度监视器的<code>isCanceled</code>方法用于判断用户是否按下了<strong>Cancel</strong> button.</li>
+<li>您的任务在运行时会周期性地显示一条简短消息。进度监视器对话框提供<code>setNote</code>以便任务能够提供其正在执行内容的更多信息。例如，安装任务在安装每个文件时可以报告文件名称。</li>
+<li>该任务可能不需要花费太长时间即可完成。您决定在何时认为一个正在运行的任务已经耗时过长，值得让用户知晓。如果任务在您设定的时间范围内完成，则进度监视器不会弹出对话框。</li>
+</ul>
+<p>如果您决定使用进度监视器 <em>且</em> 您正在监视的任务正在从输入流读取数据，请使用 
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/ProgressMonitorInputStream.html" target="_blank"><strong><code>ProgressMonitorInputStream</code></strong></a> 类。</p>
+<h2><a id="api" name="api">进度监控 API</a></h2>
+<p>下表列出了使用进度条和进度监视器时常用的 API。由于 <code>JProgressBar</code> 是 <code>JComponent</code> 的子类，您可能在 <code>JProgressBar</code> 上调用的其他方法请参见<a href="jcomponent.html">JComponent 类</a>。请注意，<code>ProgressMonitor</code> 是 <code>Object</code> 的子类，它不是一个可视化组件。</p>
+<p>监控进度的 API 分为以下几类：</p>
+<ul>
+<li><a href="#progressbarapi">创建进度条</a></li>
+<li><a href="#contentsapi">设置或获取进度条的约束/值</a></li>
+<li><a href="#looksapi">控制进度条的外观</a></li>
+<li><a href="#progressmonapi">创建进度监视器</a></li>
+<li><a href="#monitorapi">配置进度监视器</a></li>
+<li><a href="#terminateapi">终止进度监视器</a></li>
+</ul>
+<table border="1" summary="methods for creating the progress bar">
+<caption><a id="progressbarapi" name="progressbarapi">创建进度条</a></caption>
+<tbody><tr>
+<th id="h1">Constructor</th>
+<th id="h2">Purpose</th>
+</tr>
+<tr>
+<td headers="h1">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JProgressBar.html#JProgressBar--" target="_blank">JProgressBar()</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JProgressBar.html#JProgressBar-int-int-" target="_blank">JProgressBar(int, int)</a></td>
+<td headers="h2">创建一个水平进度条。无参数构造函数将进度条初始化为最小值和初始值为 0，最大值为 100。带有两个整数参数的构造函数指定最小值和最大值。</td>
+</tr>
+<tr>
+<td headers="h1">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JProgressBar.html#JProgressBar-int-" target="_blank">JProgressBar(int)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JProgressBar.html#JProgressBar-int-int-int-" target="_blank">JProgressBar(int, int, int)</a></td>
+<td headers="h2">创建一个指定方向的进度条，该方向可以是<code>JProgressBar.HORIZONTAL</code> or <code>JProgressBar.VERTICAL</code>. 可选的第二个和第三个参数指定最小值和最大值。</td>
+</tr>
+<tr>
+<td headers="h1">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JProgressBar.html#JProgressBar-javax.swing.BoundedRangeModel-" target="_blank">JProgressBar(BoundedRangeModel)</a></td>
+<td headers="h2">使用指定的范围模型创建一个水平进度条。</td>
+</tr>
+</tbody></table>
+<table border="1" summary="methods for setting or getting the progress bar's constraints/values">
+<caption><a id="contentsapi" name="contentsapi">设置或获取进度条的约束/值</a></caption>
+<tbody><tr>
+<th id="h101">Method</th>
+<th id="h102">Purpose</th>
+</tr>
+<tr>
+<td headers="h101">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JProgressBar.html#setValue-int-" target="_blank">void setValue(int)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JProgressBar.html#getValue--" target="_blank">int getValue()</a></td>
+<td headers="h102">设置或获取进度条的当前值。该值受最小值和最大值的限制。</td>
+</tr>
+<tr>
+<td headers="h101">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JProgressBar.html#getPercentComplete--" target="_blank">double getPercentComplete()</a></td>
+<td headers="h102">获取进度条的完成百分比。</td>
+</tr>
+<tr>
+<td headers="h101">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JProgressBar.html#setMinimum-int-" target="_blank">void setMinimum(int)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JProgressBar.html#getMinimum--" target="_blank">int getMinimum()</a></td>
+<td headers="h102">设置或获取进度条的最小值。</td>
+</tr>
+<tr>
+<td headers="h101">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JProgressBar.html#setMaximum-int-" target="_blank">void setMaximum(int)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JProgressBar.html#getMaximum--" target="_blank">int getMaximum()</a></td>
+<td headers="h102">设置或获取进度条的最大值。</td>
+</tr>
+<tr>
+<td headers="h101">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JProgressBar.html#setModel-javax.swing.BoundedRangeModel-" target="_blank">void setModel(BoundedRangeModel)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JProgressBar.html#getModel--" target="_blank">`BoundedRangeModel` `getModel()`</a></td>
+<td headers="h102">设置或获取进度条使用的模型。该模型建立了进度条的约束和值，因此你可以直接使用它，作为上述各个设置/获取方法的替代方案。</td>
+</tr>
+</tbody></table>
+<table border="1" summary="methods for controlling the progress bar">
+<caption><a id="looksapi" name="looksapi">控制进度条的外观</a></caption>
+<tbody><tr>
+<th id="h201">Method</th>
+<th id="h202">Purpose</th>
+</tr>
+<tr>
+<td headers="h201">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JProgressBar.html#setIndeterminate-boolean-" target="_blank">void setIndeterminate(boolean)</a></td>
+<td headers="h202">通过指定<code>true</code>，将进度条置于不确定模式。指定<code>false</code>将进度条恢复到其默认的确定模式。</td>
+</tr>
+<tr>
+<td headers="h201">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JProgressBar.html#setOrientation-int-" target="_blank">void setOrientation(int)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JProgressBar.html#getOrientation--" target="_blank">int getOrientation()</a></td>
+<td headers="h202">设置或获取进度条是垂直还是水平。可接受的值为<code>JProgressBar.VERTICAL</code> or <code>JProgressBar.HORIZONTAL</code>.</td>
+</tr>
+<tr>
+<td headers="h201">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JProgressBar.html#setBorderPainted-boolean-" target="_blank">void setBorderPainted(boolean)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JProgressBar.html#isBorderPainted--" target="_blank">boolean isBorderPainted()</a></td>
+<td headers="h202">设置或获取进度条是否具有边框。</td>
+</tr>
+<tr>
+<td headers="h201">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JProgressBar.html#setStringPainted-boolean-" target="_blank">void setStringPainted(boolean)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JProgressBar.html#isStringPainted--" target="_blank">boolean isStringPainted()</a></td>
+<td headers="h202">设置或获取进度条是否显示百分比字符串。默认情况下，百分比字符串的值是`getPercentString()`方法返回的值。<code>getPercentComplete</code>以百分比格式显示。您可以设置要显示的字符串<code>setString</code>.</td>
+</tr>
+<tr>
+<td headers="h201">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JProgressBar.html#setString-java.lang.String-" target="_blank">void setString(String)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JProgressBar.html#getString--" target="_blank">`String getString()`</a></td>
+<td headers="h202">设置或获取百分比字符串。</td>
+</tr>
+</tbody></table>
+<table border="1" summary="methods for creating the progress monitor">
+<caption><a id="progressmonapi" name="progressmonapi">创建进度监视器</a></caption>
+<tbody><tr>
+<th id="h301">方法或构造函数</th>
+<th id="h302">Purpose</th>
+</tr>
+<tr>
+<td headers="h301">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/ProgressMonitor.html#ProgressMonitor-java.awt.Component-java.lang.Object-java.lang.String-int-int-" target="_blank">ProgressMonitor(Component, Object, String, int, int)</a></td>
+<td headers="h302">创建一个进度监视器。该<code>Component</code>参数是监视器对话框的父级。<code>Object</code>参数是用于显示的消息<a href="dialog.html">选项面板</a>对话框内。此对象的值通常为<code>String</code>. The <code>String</code>参数是一个可变的状态备注。最后两个<code>int</code>arguments 分别设置对话框中进度条的最小值和最大值。</td>
+</tr>
+<tr>
+<td headers="h301">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/ProgressMonitorInputStream.html#getProgressMonitor--" target="_blank">`ProgressMonitor` getProgressMonitor()</a><br/>
+<em>(in <code>ProgressMonitorInputStream</code>)</em></td>
+<td headers="h302">获取一个进度监视器，用于监视从输入流读取数据的过程。</td>
+</tr>
+</tbody></table>
+<table border="1" summary="methods for configuring the progress monitor">
+<caption><a id="monitorapi" name="monitorapi">配置进度监视器</a></caption>
+<tbody><tr>
+<th id="h401">Method</th>
+<th id="h402">Purpose</th>
+</tr>
+<tr>
+<td headers="h401">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JProgressBar.html#setMinimum-int-" target="_blank">void setMinimum(int)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JProgressBar.html#getMinimum--" target="_blank">int getMinimum()</a></td>
+<td headers="h402">设置或获取进度监视器的最小值。此值由监视器用于在对话框中设置进度条。</td>
+</tr>
+<tr>
+<td headers="h401">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JProgressBar.html#setMaximum-int-" target="_blank">void setMaximum(int)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JProgressBar.html#getMaximum--" target="_blank">int getMaximum()</a></td>
+<td headers="h402">设置或获取进度监视器的最大值。此值由监视器用于在对话框中设置进度条。</td>
+</tr>
+<tr>
+<td headers="h401">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/ProgressMonitor.html#setProgress-int-" target="_blank">void setProgress(int)</a></td>
+<td headers="h402">更新监视器的进度。</td>
+</tr>
+<tr>
+<td headers="h401">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/ProgressMonitor.html#setNote-java.lang.String-" target="_blank"><code>void setNote(String)</code></a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/ProgressMonitor.html#getNote--" target="_blank"><code>String getNote()</code></a></td>
+<td headers="h402">设置或获取状态备注。此备注将在对话框中显示。若要从对话框中省略状态备注，请提供<code>null</code>作为监视器构造函数的第三个参数。</td>
+</tr>
+<tr>
+<td headers="h401">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/ProgressMonitor.html#setMillisToDecideToPopup-int-" target="_blank"><code>void setMillisToDecideToPopup(int)</code></a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/ProgressMonitor.html#getMillisToDecideToPopup--" target="_blank"><code>int getMillisToDecideToPopup()</code></a></td>
+<td headers="h402">设置或获取监视器决定是否弹出对话框的时间。</td>
+</tr>
+</tbody></table>
+<table border="1" summary="methods for terminating the progress monitor">
+<caption><a id="terminateapi" name="terminateapi">终止进度监视器</a></caption>
+<tbody><tr>
+<th id="h501">Method</th>
+<th id="h502">Purpose</th>
+</tr>
+<tr>
+<td headers="h501">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/ProgressMonitor.html#close--" target="_blank"><code>void close()</code></a></td>
+<td headers="h502">关闭进度监视器。这会释放对话框。</td>
+</tr>
+<tr>
+<td headers="h501">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/ProgressMonitor.html#isCanceled--" target="_blank"><code>boolean isCanceled()</code></a></td>
+<td headers="h502">确定用户是否按下了<strong>Cancel</strong> button.</td>
+</tr>
+</tbody></table>
+<h2><a id="eg" name="eg">监控进度的示例</a></h2>
+<p>以下示例使用 <code>JProgressBar</code> 或 <code>ProgressMonitor</code>。</p>
+<table summary="Information about examples">
+<tbody><tr>
+<th align="left" id="h601">Example</th>
+<th align="left" id="h602">在哪里描述</th>
+<th align="left" id="h603">Notes</th>
+</tr>
+<tr>
+<td headers="h601"><a href="../examples/components/index.html#ProgressBarDemo"><code>ProgressBarDemo</code></a></td>
+<td headers="h602">本节</td>
+<td headers="h603">使用一个基本的进度条来显示在独立线程中运行的任务的进度。</td>
+</tr>
+<tr>
+<td headers="h601"><a href="../examples/components/index.html#ProgressBarDemo2"><code>ProgressBarDemo2</code></a></td>
+<td headers="h602">本节</td>
+<td headers="h603">使用一个基本的进度条来显示在独立线程中运行的任务的进度。</td>
+</tr>
+<tr>
+<td headers="h601"><a href="../examples/components/index.html#ProgressMonitorDemo"><code>ProgressMonitorDemo</code></a></td>
+<td headers="h602">本节</td>
+<td headers="h603">修改前一个示例，使用进度监视器代替进度条。</td>
+</tr>
+</tbody></table>
+
+<p>如果你使用 JavaFX 编程，请参阅
+<a class="OutsideLink" href="https://docs.oracle.com/javase/8/javafx/user-interface-tutorial/progress.htm" target="_blank">进度条和进度指示器</a>。</p>
+
+
+
+        </div>
+        <div class="NavBit">
+            <a href="passwordfield.html" target="_top">« Previous</a>
+            •
+            <a href="../TOC.html" target="_top">Trail</a>
+            •
+            <a href="rootpane.html" target="_top">Next »</a>
+        </div>
+    </div>
+    
+<hr class="clearfloat"/>
+
+<div id="Footer">
+
+<p class="footertext"><a href="https://www.oracle.com/corporate/">关于 Oracle</a> | 
+<a href="https://www.oracle.com/corporate/contact/">联系我们</a> | 
+<a href="https://www.oracle.com/legal/">法律声明</a> | 
+<a href="https://www.oracle.com/legal/terms.html">使用条款</a> | 
+<a href="https://www.oracle.com/legal/privacy/">您的隐私权利</a></p>
+
+<p class="footertext"><a href="http://www.oracle.com/pls/topic/lookup?ctx=cpyr&amp;id=en-US">
+版权所有 © 1995, 2022  Oracle 及其附属公司。保留所有权利。</a></p>
+       
+</div>    
+    <div class="PrintHeaders"><b>上一页：</b>如何使用密码字段
+        <br/><b>下一页：</b>如何使用根面板</div>
+
+ 
+</body></html>

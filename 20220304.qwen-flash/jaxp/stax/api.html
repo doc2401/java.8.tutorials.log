@@ -1,0 +1,944 @@
+<!--?xml version="1.0" encoding="utf-8"?--><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en-US" xmlns="http://www.w3.org/1999/xhtml"><head>
+        <title>StAX API（Java™ 教程 &gt; Java API for XML 处理 (JAXP) &gt; XML 流式 API）</title>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+     <meta content="This JAXP Java tutorial describes Java API for XML Processing (jaxp), XSLT, SAX, and related XML topics" name="description"/>
+     <meta content="java programming, learn java, java sample code, jaxp, xml, xslt, sax, stax, xpath" name="keywords"/>
+        
+<style type="text/css">
+    body {
+        margin-left:10px;
+        margin-right:10px;
+        line-height: 1.5;
+        FONT-FAMILY: Arial, Helvetica, sans-serif; 
+        font-size: 0.8em;
+    }
+    
+    a:link{text-decoration:none; color:#09569d;}
+    a:visited{text-decoration:none; color: #3a87cf;}
+    a:hover{text-decoration:underline; }
+        
+    code{
+        font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .header-container {
+        background-color: #fff;
+        border-bottom: 1px solid #C1CFDA;
+        -webkit-box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+        box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+    }
+    
+    .bookwrapper {
+        width: auto;
+        margin: auto;
+    }
+    
+    .clearfix {
+    }
+    
+    .clearfloat {
+        clear: both;
+        overflow: auto;
+        height: 0px;
+        font-size: 1px;
+        line-height: 0px;
+    }
+    
+    #brandProdName {
+        width: auto;
+        height: auto;
+    }
+    
+    #logocover {
+        display: block;
+        background: transparent url(../../images/oracle-java-logo.png) 0px 0px no-repeat;
+        height: 50px;
+        width: 229px;
+        float: left;
+    }
+    
+    #productName {
+        font-size: 16px;
+        position: relative;
+        top: 19px;
+        padding-left: 3px;
+        color: #457798;
+        white-space: nowrap;
+        width: 340px;
+    }
+
+
+    .FigureCaption   { 
+        font-family: sans-serif; 
+        text-align: center;
+    }
+    
+    #TopBar_bl {        
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_br {
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_tl {
+        margin-left: -110px;
+        margin-right: -100px;       
+		align: left;
+        height: 60px;
+    }
+    #TopBar_tr {
+        width: 100%;
+        height: 60px;
+    }
+    
+    #TopBar {
+        min-width:700px;
+        padding:25px 100px 10px;
+        margin-bottom:25px;
+        clear:both;
+        
+        border-bottom:1px solid #d2dde5;
+        border-radius: 3px;
+    
+        background:#efefef; /* Old browsers */
+        /* IE9 SVG, needs conditional override of 'filter' to 'none' */
+        background: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiA/Pgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgdmlld0JveD0iMCAwIDEgMSIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJncmFkLXVjZ2ctZ2VuZXJhdGVkIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjAlIiB5MT0iMCUiIHgyPSIwJSIgeTI9IjEwMCUiPgogICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIgc3RvcC1vcGFjaXR5PSIxIi8+CiAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNlMmVmZjkiIHN0b3Atb3BhY2l0eT0iMSIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0idXJsKCNncmFkLXVjZ2ctZ2VuZXJhdGVkKSIgLz4KPC9zdmc+);
+        background: -moz-linear-gradient(top,  #ffffff 0%, #e2eff9 100%); /* FF3.6+ */
+        background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#ffffff), color-stop(100%,#e2eff9)); /* Chrome,Safari4+ */
+        background: -webkit-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Chrome10+,Safari5.1+ */
+        background: -o-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Opera 11.10+ */
+        background: -ms-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* IE10+ */
+        background: linear-gradient(to bottom,  #ffffff 0%,#e2eff9 100%); /* W3C */
+        filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ffffff', endColorstr='#e2eff9',GradientType=0 ); /* IE6-8 */
+        
+    }
+    
+    #TopBar_left {
+        line-height: 14px;
+        position: absolute;
+        padding-top: 30px;
+        padding-right: 30px;
+        padding-left: 30px;
+        text-align: left;
+        font: 13px/20px Arial, Helvetica, sans-serif;
+        font-weight: bold;
+        font-size: 20px;
+        color: #333;
+    }
+    
+    #TopBar_right {
+        line-height: 12px;
+        float: right;
+        padding-top: 10px;
+        padding-right: 30px;
+        text-align: left;
+    }
+    
+
+    @media print {
+        #BreadCrumbs, #Download {
+            display: none;
+        }
+    }
+    
+     
+    @media print {
+        #TopBar_right {
+            display: none;
+        }
+    }
+    #TopBar_right a {
+        font-size: 10px;
+        margin: 3px;
+        padding: 0;
+    }
+ 
+    #BreadCrumbs {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+        float: right;
+    }
+    
+    #BreadCrumbs a {
+        color:#09569d;
+    }
+    
+    #BreadCrumbs a:visited, #BreadCrumbs a:link {
+        text-decoration: none;
+    }
+    
+    #BreadCrumbs a:hover, #BreadCrumbs a:active {
+        text-decoration: underline;
+    }
+    
+    #PageTitle {
+        margin: 0 5px 0.5em 0;
+        color: #F90000;
+    }
+    
+    #PageContent{
+        margin: 0 5px 0 20px;
+    }
+    
+    .LeftBar_shown {
+        width: 13em;
+        float: left;
+    }
+    
+    @media print {
+        .LeftBar_shown {
+            display: none;
+        }
+    }
+    
+    .LeftBar_hidden {
+        display: none;
+    }
+    
+    #Footer {
+        padding-top: 10px;
+        padding-left: 10px;
+        margin-right: 10px;       
+    }
+    
+    .footertext {
+        font-size: 10px;
+        font-family: sans-serif; 
+        margin-top: 1px;
+    }
+
+    .NavBit  {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+    }
+    
+    @media print {
+        .NavBit {
+            display: none;
+        }
+    }
+    
+    #TagNotes {
+        text-align: right;        
+    }
+    
+    @media print {
+        #TagNotes a:visited, #TagNotes a:link {
+            color: #35556B;
+            text-decoration: none;
+        }
+    }
+    
+    #Contents a, .NavBit a, #TagNotes a {
+        color:#09569d;
+    }
+    
+    #TagNotes a:visited, #TagNotes a:link,
+    #Contents a:visited, #Contents a:link,
+    .NavBit a:visited, .NavBit a:link {
+        text-decoration: none;
+    }
+    
+    #TagNotes a:hover, #TagNotes a:active,   
+    #Contents a:hover, #Contents a:active,   
+    .NavBit a:hover, .NavBit a:active {  
+        text-decoration: underline;
+    }
+    
+    #Contents {
+        float: left;
+        font-family: sans-serif; 
+    }
+    @media print {
+        #Contents {
+            display: none;
+        }
+    }
+    @media screen {
+        div.PrintHeaders {
+            display: none;
+        }
+    }
+    .linkLESSON, .nolinkLESSON {
+        margin-left: 0.5em;
+        text-indent: -0.5em;
+    }
+    .linkAHEAD, .nolinkAHEAD, .linkQUESTIONS, .nolinkQUESTIONS   {
+        margin-left: 1.5em; 
+        text-indent: -0.5em
+    }
+    .linkBHEAD, .nolinkBHEAD   {
+        margin-left: 2.5em;
+        text-indent: -0.5em
+    }
+    .linkCHEAD, .nolinkCHEAD   {
+        margin-left: 3.5em;
+        text-indent: -0.5em
+    }
+    .nolinkLESSON, .nolinkAHEAD, .nolinkBHEAD, .nolinkCHEAD,
+    .nolinkQUESTIONS {
+        font-weight: bold;
+        color: #333;
+		
+		
+    }
+    .MainFlow_indented {
+        margin-right: 10px;
+        margin-left: 15em;
+        margin-bottom: 2em;
+
+    }
+    .MainFlow_wide {
+	
+        margin-right: 10px;
+        margin-left: 10px;
+        margin-bottom: 2em;
+
+    }
+    @media print {
+        .MainFlow_indented, .MainFlow_wide {
+            padding-top: 0;
+            margin-top: 10px;
+            margin-right: 10px;
+            margin-left: 0;
+        }
+    }
+    h1, h2, h3, h4, h5 {
+        color: #333;
+        
+    }
+
+    h1 {
+        font-weight: bold;
+        font-size: 20px;
+    }
+
+    h2 {
+        font-weight: bold;
+        font-size: 17px;
+    }
+
+    h3 {
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    h4 {
+        font-size: 15px;
+    }
+
+    h5 {
+        font-size: 12px;
+    }
+
+
+    #ToggleLeft {
+        display: none;
+    }
+    
+    .note {
+        margin: 0 30px 0px 30px;
+    }
+    
+    .codeblock {
+        margin: 0 30px 0px 30px;
+		font-size:12px;
+		font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .tocli {
+        list-style-type:none;
+    }
+
+    .betadraft {
+        color: red;
+    }
+
+</style>
+<script type="text/javascript">
+/* <![CDATA[ */
+    function leftBar() {
+        var nameq = 'tutorial_showLeftBar='
+        var cookies = document.cookie.split(';');
+        for (var i = 0; i < cookies.length; i++) {
+            var cookieString = cookies[i];
+            while (cookieString.charAt(0) == ' ') {
+                cookieString = cookieString.substring(1, cookieString.length);
+            }
+            if (cookieString.indexOf(nameq) == 0) {
+                cookieValue =  cookieString.substring(nameq.length,
+                        cookieString.length);
+                return cookieValue == 'yes';
+            }
+        }
+        return true;
+    }
+
+    function showLeft(b) {
+        var contents = document.getElementById("LeftBar");
+        var main = document.getElementById("MainFlow");
+        var toggle = document.getElementById("ToggleLeft");
+        if (b) {
+            contents.className = "LeftBar_shown";
+            main.className = "MainFlow_indented";
+            toggle.innerHTML = "Hide TOC";
+            document.cookie = 'tutorial_showLeftBar=yes; path=/';
+        } else {
+            contents.className = "LeftBar_hidden";
+            main.className = "MainFlow_wide";
+            toggle.innerHTML = "Show the TOC";
+            document.cookie = 'tutorial_showLeftBar=no; path=/';
+        }
+    }
+
+    function toggleLeft() {
+        showLeft(document.getElementById("LeftBar").className ==
+                "LeftBar_hidden");
+        document.getElementById("ToggleLeft").blur();
+    }
+
+    function load() {
+        showLeft(leftBar());
+        document.getElementById("ToggleLeft").style.display="inline";
+    }
+
+    function showCode(displayCodePage, codePath) {
+        var codePathEls = codePath.split("/");
+        var currDocPathEls = location.href.split("/");
+        //alert ("codePathEls = " + codePathEls + "\n" + "currDocPathEls = " + currDocPathEls);
+        currDocPathEls.pop(); // remove file name at the end
+        while (codePathEls.length > 0) {
+            if (codePathEls[0] == "..") {
+                codePathEls.shift();
+                currDocPathEls.pop();
+            } else {
+                break;
+            }
+        }
+        var fullCodePath = currDocPathEls.join("/") + "/" + codePathEls.join("/");
+        //alert ("fullCodePath = " + fullCodePath );
+        if (codePath.indexOf(".java") != -1 || codePath.indexOf(".jnlp") != -1) {
+            window.location.href = displayCodePage + "?code=" + encodeURI(fullCodePath);
+        } else {
+            window.location.href = fullCodePath;
+        }
+    }
+/* ]]> */    
+</script>
+
+
+    </head>
+<body onload="load()">
+    <noscript>
+        A browser with JavaScript enabled is required for this page to operate properly.
+    </noscript>
+        <!-- header -->
+    <div class="header-container">
+        <div class="bookwrapper clearfix">       
+            <div id="brandProdName">
+                <div id="logocover"></div>
+                <div id="productName">Documentation</div>
+            </div> 
+            <br class="clearfloat"/>
+        </div>
+    </div>
+    
+    <div id="TopBar">
+        <div id="TopBar_tr">
+            <div id="TopBar_tl">
+                <div id="TopBar_br"> <div id="TopBar_bl"> 
+                    <div id="TopBar_left">Java™ 教程</div>
+                        <div id="TopBar_right"><!--
+                            <a href="URL" target="_blank">外部链接</a><br/>
+                            -->
+<script type="text/javascript">function search() { var sform = document.getElementById("searchForm"); var srchelem = document.getElementById("searchField"); var srchelemreal = document.getElementById("keywordreal"); var srchval = srchelem.value; if (srchval.length == 0) { return false; } srchelemreal.value = srchval; sform.action = "http://docs.oracle.com/apps/search/search.jsp"; sform.method = "get"; sform.target = "_blank"; sform.submit(); }</script><form id="searchForm" onsubmit="return search()"><input name="category" type="hidden" value="java"/><input name="product" type="hidden" value="e25407-01"/><input id="keywordreal" name="q" type="hidden" value=""/><label for="searchField"><input id="searchField" onclick="this.value='';" size="30" type="text"/></label><input type="submit" value="搜索"/></form>
+<a href="javascript:toggleLeft()" id="ToggleLeft">隐藏目录</a></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="LeftBar_shown" id="LeftBar">
+        <div id="Contents">
+            <div class="linkLESSON"><a href="index.html">XML 流式 API</a></div>
+<div class="linkAHEAD"><a href="why.html">为什么选择 StAX？</a></div>
+<div class="nolinkAHEAD">StAX API</div>
+<div class="linkAHEAD"><a href="using.html">使用 StAX</a></div>
+<div class="linkAHEAD"><a href="parser.html">Oracle 的流式 XML 解析器实现</a></div>
+<div class="linkAHEAD"><a href="example.html">示例代码</a></div>
+<div class="linkAHEAD"><a href="info.html">更多信息</a></div>
+</div>
+    </div>
+    <div class="MainFlow_indented" id="MainFlow">
+    <div class="PrintHeaders"><b>路径：</b> Java API for XML Processing (JAXP)  
+<br/><b>课程：</b> XML 流式处理 API</div>
+            <div id="BreadCrumbs"><a href="../../index.html" target="_top">首页</a>
+                &gt;
+                <a href="../index.html" target="_top">XML 处理的 Java API (JAXP)</a>
+                &gt;
+                <a href="index.html" target="_top">XML 流式 API</a></div>
+            <div class="NavBit">
+                <a href="why.html" target="_top">« Previous</a> • <a href="../TOC.html" target="_top">Trail</a> • <a href="using.html" target="_top">Next »</a>
+            </div>
+            <div class="Banner"><p style="background-color: rgb(247, 248, 249); border-width: 1px; padding: 10px; font-style: italic; border-style: solid; border-color: rgb(64, 74, 91);">Java 教程是为 JDK 8 编写的。本页面中描述的示例和实践未利用后续版本引入的改进，可能使用了现已不可用的技术。<br/>有关 Java SE 9 及后续版本中更新的语言特性的摘要，请参见<a href="https://docs.oracle.com/pls/topic/lookup?ctx=en/java/javase&amp;id=java_language_changes">Java 语言变更</a>。<br/>有关所有 JDK 版本的新功能、增强功能以及已移除或已弃用选项的信息，请参见<a href="https://www.oracle.com/technetwork/java/javase/jdk-relnotes-index-2162236.html">JDK 版本说明</a>。</p></div>
+            <div id="PageTitle"><h1>StAX API</h1></div>
+            <div id="PageContent">
+
+<!-- StAX API -->
+<p><a id="indexterm-13" name="indexterm-13"></a></p>
+<p>StAX API 提供了用于迭代式事件驱动处理 XML 文档的方法。XML 文档被视为一系列经过筛选的事件，信息集状态可以以过程化的方式存储。此外，与 SAX 不同，StAX API 是双向的，能够同时支持 XML 文档的读取和写入。</p>
+<p>StAX API 实际上是两个不同的 API 集合：一个 <b>光标</b> API 和一个 <b>迭代器</b> API。这两个 API 集合将在本课后面更详细地解释，但它们的主要特性简要描述如下。</p>
+<p><a id="bnbed" name="bnbed"></a></p>
+<h2>光标 API</h2>
+<p><a id="indexterm-14" name="indexterm-14"></a><a id="indexterm-15" name="indexterm-15"></a></p>
+<p>顾名思义，StAX <b>cursor</b> API 表示一个游标，您可以使用该游标从头到尾遍历 XML 文档。此游标一次只能指向一个元素，并且始终向前移动，从不向后，通常一次移动一个 infoset 元素。</p>
+<p>两个主要的游标接口是 <tt>XMLStreamReader</tt> 和 <tt>XMLStreamWriter</tt>。<tt>XMLStreamReader</tt> 包含用于获取 XML 信息模型中所有可能信息的访问方法，包括文档编码、元素名称、属性、命名空间、文本节点、开始标签、注释、处理指令、文档边界等；例如：</p>
+<div class="codeblock"><pre>public interface XMLStreamReader {
+    public int next() throws XMLStreamException;
+    public boolean hasNext() throws XMLStreamException;
+
+    public String getText();
+    public String getLocalName();
+    public String getNamespaceURI();
+    // ... other methods not shown
+}
+</pre></div>
+<p>您可以调用 <tt>XMLStreamReader</tt> 上的方法，例如 <tt>getText</tt> 和 <tt>getName</tt>，以获取当前光标位置的数据。<tt>XMLStreamWriter</tt> 提供了与 <tt>StartElement</tt> 和 <tt>EndElement</tt> 事件类型相对应的方法；例如：</p>
+<div class="codeblock"><pre>public interface XMLStreamWriter {
+    public void writeStartElement(String localName) throws XMLStreamException;
+    public void writeEndElement() throws XMLStreamException;
+    public void writeCharacters(String text) throws XMLStreamException;
+    // ... other methods not shown
+}
+</pre></div>
+<p>游标 API 在许多方面都与 SAX 类似。例如，提供了直接访问字符串和字符信息的方法，并且可以使用整数索引访问属性和命名空间信息。与 SAX 一样，游标 API 的方法将 XML 信息作为字符串返回，从而最大限度地减少了对象分配的需求。</p>
+<p><a id="bnbee" name="bnbee"></a></p>
+<h2>迭代器 API</h2>
+<p><a id="indexterm-16" name="indexterm-16"></a><a id="indexterm-17" name="indexterm-17"></a></p>
+<p>StAX <b>iterator</b> API 将 XML 文档流表示为一组离散的事件对象。这些事件由应用程序拉取，并由解析器按照在源 XML 文档中读取的顺序提供。</p>
+<p>基础迭代器接口称为 <tt>XMLEvent</tt>，并且为 <a href="#indexterm-18"> XMLEvent 表</a> 中列出的每种事件类型提供了子接口。用于读取迭代器事件的主要解析器接口是 <tt>XMLEventReader</tt>，用于写入迭代器事件的主要接口是 <tt>XMLEventWriter</tt>。<tt>XMLEventReader</tt> 接口包含五个方法，其中最重要的是 <tt>nextEvent</tt>，它返回 XML 流中的下一个事件。<tt>XMLEventReader</tt> 实现了 <tt>java.util.Iterator</tt>，这意味着从 <tt>XMLEventReader</tt> 返回的结果可以被缓存或传递给能够处理标准 Java Iterator 的例程；例如：</p>
+<div class="codeblock"><pre>public interface XMLEventReader extends Iterator {
+    public XMLEvent nextEvent() throws XMLStreamException;
+    public boolean hasNext();
+    public XMLEvent peek() throws XMLStreamException;
+    // ...
+}
+</pre></div>
+<p>同样地，在迭代器 API 的输出端，你有：</p>
+<div class="codeblock"><pre>public interface XMLEventWriter {
+    public void flush() throws XMLStreamException;
+    public void close() throws XMLStreamException;
+    public void add(XMLEvent e) throws XMLStreamException;
+    public void add(Attribute attribute) throws XMLStreamException;
+    // ...
+}
+</pre></div>
+<p><a id="bnbef" name="bnbef"></a></p>
+<h3>迭代器事件类型</h3>
+<p><a id="indexterm-18" name="indexterm-18"></a></p>
+<table border="1" summary="XMLEvent Types">
+<caption><tt>XMLEvent</tt>在事件迭代器 API 中定义的类型</caption>
+<colgroup><col width="25%"/>
+<col width="74%"/>
+</colgroup><tbody><tr>
+<th align="left" id="h1" scope="col" valign="top">
+<p>事件类型</p>
+</th>
+<th align="left" id="h2" scope="col" valign="top">
+<p>Description</p>
+</th>
+</tr>
+<tr>
+<td align="left" headers="h1" scope="row" valign="top">
+<p><tt>StartDocument</tt></p>
+</td>
+<td align="left" headers="h2" scope="row" valign="top">
+<p>报告一组 XML 事件的开始，包括编码、XML 版本和独立属性。</p>
+</td>
+</tr>
+<tr>
+<td align="left" headers="h1" scope="row" valign="top">
+<p><tt>StartElement</tt></p>
+</td>
+<td align="left" headers="h2" scope="row" valign="top">
+<p>报告元素的开始，包括任何属性和命名空间声明；还提供对开始标签的前缀、命名空间 URI 和本地名称的访问。</p>
+</td>
+</tr>
+<tr>
+<td align="left" headers="h1" scope="row" valign="top">
+<p><tt>EndElement</tt></p>
+</td>
+<td align="left" headers="h2" scope="row" valign="top">
+<p>报告元素的结束标签。如果已在相应的 <tt>StartElement</tt> 上显式设置，可以在此处重新调用已超出作用域的命名空间。</p>
+</td>
+</tr>
+<tr>
+<td align="left" headers="h1" scope="row" valign="top">
+<p><tt>Characters</tt></p>
+</td>
+<td align="left" headers="h2" scope="row" valign="top">
+<p>对应 XML <tt>CData</tt> 节和 <tt>CharacterData</tt> 实体。请注意，可忽略的空白字符和显著空白字符也会作为 <tt>Character</tt> 事件报告。</p>
+</td>
+</tr>
+<tr>
+<td align="left" headers="h1" scope="row" valign="top">
+<p><tt>EntityReference</tt></p>
+</td>
+<td align="left" headers="h2" scope="row" valign="top">
+<p>字符实体可以作为独立事件报告，应用程序开发者可以选择将其解析或原样传递。默认情况下，实体会被解析。或者，如果您不希望将实体作为事件报告，可以替换为替代文本并作为 <tt>Characters</tt> 报告。</p>
+</td>
+</tr>
+<tr>
+<td align="left" headers="h1" scope="row" valign="top">
+<p><tt>ProcessingInstruction</tt></p>
+</td>
+<td align="left" headers="h2" scope="row" valign="top">
+<p>报告底层处理指令的目标和数据。</p>
+</td>
+</tr>
+<tr>
+<td align="left" headers="h1" scope="row" valign="top">
+<p><tt>Comment</tt></p>
+</td>
+<td align="left" headers="h2" scope="row" valign="top">
+<p>返回注释的文本。</p>
+</td>
+</tr>
+<tr>
+<td align="left" headers="h1" scope="row" valign="top">
+<p><tt>EndDocument</tt></p>
+</td>
+<td align="left" headers="h2" scope="row" valign="top">
+<p>报告一组 XML 事件的结束。</p>
+</td>
+</tr>
+<tr>
+<td align="left" headers="h1" scope="row" valign="top">
+<p><tt>DTD</tt></p>
+</td>
+<td align="left" headers="h2" scope="row" valign="top">
+<p>以 <tt>java.lang.String</tt> 的形式报告与流相关联的 DTD 的信息（如果有的话），并提供一种方法用于返回在 DTD 中找到的自定义对象。</p>
+</td>
+</tr>
+<tr>
+<td align="left" headers="h1" scope="row" valign="top">
+<p><tt>Attribute</tt></p>
+</td>
+<td align="left" headers="h2" scope="row" valign="top">
+<p>属性通常作为 <tt>StartElement</tt> 事件的一部分报告。然而，在某些情况下，将属性作为独立的 <tt>Attribute</tt> 事件返回更为理想；例如，当命名空间是 <tt>XQuery</tt> 或 <tt>XPath</tt> 表达式的结果时。</p>
+</td>
+</tr>
+<tr>
+<td align="left" headers="h1" scope="row" valign="top">
+<p><tt>Namespace</tt></p>
+</td>
+<td align="left" headers="h2" scope="row" valign="top">
+<p>与属性类似，命名空间通常作为 <tt>StartElement</tt> 的一部分报告，但有时希望将命名空间作为独立的 <tt>Namespace</tt> 事件报告。</p>
+</td>
+</tr>
+</tbody></table>
+<p>请注意，只有在正在处理的文档包含 DTD 时才会创建 <tt>DTD</tt>、<tt>EntityDeclaration</tt>、<tt>EntityReference</tt>、<tt>NotationDeclaration</tt> 和 <tt>ProcessingInstruction</tt> 事件。</p>
+<p><a id="bnbeh" name="bnbeh"></a></p>
+<h3>事件映射示例</h3>
+<p><a id="indexterm-19" name="indexterm-19"></a><a id="indexterm-20" name="indexterm-20"></a></p>
+<p>作为事件迭代器 API 如何映射 XML 流的一个示例，考虑以下 XML 文档：</p>
+<div class="codeblock"><pre>&lt;?xml version="1.0"?&gt;
+&lt;BookCatalogue xmlns="http://www.publishing.org"&gt;
+    &lt;Book&gt;
+        &lt;Title&gt;Yogasana Vijnana: the Science of Yoga&lt;/Title&gt;
+        &lt;ISBN&gt;81-40-34319-4&lt;/ISBN&gt;
+        &lt;Cost currency="INR"&gt;11.50&lt;/Cost&gt;
+    &lt;/Book&gt;
+&lt;/BookCatalogue&gt;
+</pre></div>
+<p>本文档将被解析为十八个主要事件和次要事件，如以下表格所示。请注意，次要事件（用大括号 <tt>{}</tt> 表示）通常从主要事件访问，而不是直接访问。</p>
+<p><a id="bnbei" name="bnbei"></a></p>
+<table border="1" summary="Example of Iterator API Event Mapping">
+<caption>迭代器 API 事件映射示例</caption>
+<colgroup><col width="6%"/>
+<col width="72%"/>
+<col width="21%"/>
+</colgroup><tbody><tr>
+<th align="left" id="h101" scope="col" valign="top">
+<p>#</p>
+</th>
+<th align="left" id="h102" scope="col" valign="top">
+<p>Element/Attribute</p>
+</th>
+<th align="left" id="h103" scope="col" valign="top">
+<p>Event</p>
+</th>
+</tr>
+<tr>
+<td align="left" headers="h101" scope="row" valign="top">
+<p>1</p>
+</td>
+<td align="left" headers="h102" scope="row" valign="top"><code>version="1.0"</code></td>
+<td align="left" headers="h103" scope="row" valign="top">
+<p><tt>StartDocument</tt></p>
+</td>
+</tr>
+<tr>
+<td align="left" headers="h101" scope="row" valign="top">
+<p>2</p>
+</td>
+<td align="left" headers="h102" scope="row" valign="top"><code>isCData = false data = "\n" IsWhiteSpace = true</code></td>
+<td align="left" headers="h103" scope="row" valign="top">
+<p><tt>Characters</tt></p>
+</td>
+</tr>
+<tr>
+<td align="left" headers="h101" scope="row" valign="top">
+<p>3</p>
+</td>
+<td align="left" headers="h102" scope="row" valign="top"><code>qname = BookCatalogue:http://www.publishing.org attributes = null namespaces = {BookCatalogue" -&gt; http://www.publishing.org"}</code></td>
+<td align="left" headers="h103" scope="row" valign="top">
+<p><tt>StartElement</tt></p>
+</td>
+</tr>
+<tr>
+<td align="left" headers="h101" scope="row" valign="top">
+<p>4</p>
+</td>
+<td align="left" headers="h102" scope="row" valign="top"><code>qname = Book attributes = null namespaces = null</code></td>
+<td align="left" headers="h103" scope="row" valign="top">
+<p><tt>StartElement</tt></p>
+</td>
+</tr>
+<tr>
+<td align="left" headers="h101" scope="row" valign="top">
+<p>5</p>
+</td>
+<td align="left" headers="h102" scope="row" valign="top"><code>qname = Title attributes = null namespaces = null</code></td>
+<td align="left" headers="h103" scope="row" valign="top">
+<p><tt>StartElement</tt></p>
+</td>
+</tr>
+<tr>
+<td align="left" headers="h101" scope="row" valign="top">
+<p>6</p>
+</td>
+<td align="left" headers="h102" scope="row" valign="top"><code>isCData = false data = "Yogasana Vijnana: the Science of Yoga\n\t" IsWhiteSpace = false</code></td>
+<td align="left" headers="h103" scope="row" valign="top">
+<p><tt>Characters</tt></p>
+</td>
+</tr>
+<tr>
+<td align="left" headers="h101" scope="row" valign="top">
+<p>7</p>
+</td>
+<td align="left" headers="h102" scope="row" valign="top"><code>qname = Title namespaces = null</code></td>
+<td align="left" headers="h103" scope="row" valign="top">
+<p><tt>EndElement</tt></p>
+</td>
+</tr>
+<tr>
+<td align="left" headers="h101" scope="row" valign="top">
+<p>8</p>
+</td>
+<td align="left" headers="h102" scope="row" valign="top"><code>qname = ISBN attributes = null namespaces = null</code></td>
+<td align="left" headers="h103" scope="row" valign="top">
+<p><tt>StartElement</tt></p>
+</td>
+</tr>
+<tr>
+<td align="left" headers="h101" scope="row" valign="top">
+<p>9</p>
+</td>
+<td align="left" headers="h102" scope="row" valign="top"><code>isCData = false data = "81-40-34319-4\n\t" IsWhiteSpace = false</code></td>
+<td align="left" headers="h103" scope="row" valign="top">
+<p><tt>Characters</tt></p>
+</td>
+</tr>
+<tr>
+<td align="left" headers="h101" scope="row" valign="top">
+<p>10</p>
+</td>
+<td align="left" headers="h102" scope="row" valign="top"><code>qname = ISBN namespaces = null</code></td>
+<td align="left" headers="h103" scope="row" valign="top">
+<p><tt>EndElement</tt></p>
+</td>
+</tr>
+<tr>
+<td align="left" headers="h101" scope="row" valign="top">
+<p>11</p>
+</td>
+<td align="left" headers="h102" scope="row" valign="top"><code>qname = Cost attributes = {"currency" -&gt; INR} namespaces = null</code></td>
+<td align="left" headers="h103" scope="row" valign="top">
+<p><tt>StartElement</tt></p>
+</td>
+</tr>
+<tr>
+<td align="left" headers="h101" scope="row" valign="top">
+<p>12</p>
+</td>
+<td align="left" headers="h102" scope="row" valign="top"><code>isCData = false data = "11.50\n\t" IsWhiteSpace = false</code></td>
+<td align="left" headers="h103" scope="row" valign="top">
+<p><tt>Characters</tt></p>
+</td>
+</tr>
+<tr>
+<td align="left" headers="h101" scope="row" valign="top">
+<p>13</p>
+</td>
+<td align="left" headers="h102" scope="row" valign="top"><code>qname = Cost namespaces = null</code></td>
+<td align="left" headers="h103" scope="row" valign="top">
+<p><tt>EndElement</tt></p>
+</td>
+</tr>
+<tr>
+<td align="left" headers="h101" scope="row" valign="top">
+<p>14</p>
+</td>
+<td align="left" headers="h102" scope="row" valign="top"><code>isCData = false data = "\n" IsWhiteSpace = true</code></td>
+<td align="left" headers="h103" scope="row" valign="top">
+<p><tt>Characters</tt></p>
+</td>
+</tr>
+<tr>
+<td align="left" headers="h101" scope="row" valign="top">
+<p>15</p>
+</td>
+<td align="left" headers="h102" scope="row" valign="top"><code>qname = Book namespaces = null</code></td>
+<td align="left" headers="h103" scope="row" valign="top">
+<p><tt>EndElement</tt></p>
+</td>
+</tr>
+<tr>
+<td align="left" headers="h101" scope="row" valign="top">
+<p>16</p>
+</td>
+<td align="left" headers="h102" scope="row" valign="top"><code>isCData = false data = "\n" IsWhiteSpace = true</code></td>
+<td align="left" headers="h103" scope="row" valign="top">
+<p><tt>Characters</tt></p>
+</td>
+</tr>
+<tr>
+<td align="left" headers="h101" scope="row" valign="top">
+<p>17</p>
+</td>
+<td align="left" headers="h102" scope="row" valign="top"><code>qname = BookCatalogue:http://www.publishing.org namespaces = {BookCatalogue" -&gt; http://www.publishing.org"}</code></td>
+<td align="left" headers="h103" scope="row" valign="top">
+<p><tt>EndElement</tt></p>
+</td>
+</tr>
+<tr>
+<td align="left" headers="h101" scope="row" valign="top">
+<p>18</p>
+</td>
+<td align="left" headers="h102" scope="row" valign="top"></td>
+<td align="left" headers="h103" scope="row" valign="top">
+<p><tt>EndDocument</tt></p>
+</td>
+</tr>
+</tbody></table>
+<p>此示例中有几点需要注意：</p>
+<ul>
+<li>
+<p>事件按照在文档中遇到相应 XML 元素的顺序创建，包括元素的嵌套、元素的打开和关闭、属性顺序、文档开始和文档结束等。</p>
+</li>
+<li>
+<p>与正确的 XML 语法一样，所有容器元素都有对应的开始和结束事件；例如，每个 <tt>StartElement</tt> 都有对应的 <tt>EndElement</tt>，即使对于空元素也是如此。</p>
+</li>
+<li>
+<p><tt>Attribute</tt> 事件被视为次要事件，需从其对应的 <tt>StartElement</tt> 事件中访问。</p>
+</li>
+<li>
+<p>与 <tt>Attribute</tt> 事件类似，<tt>Namespace</tt> 事件被视为次要事件，但在事件流中会出现两次，并且可以从其对应的 <tt>StartElement</tt> 和 <tt>EndElement</tt> 中分别访问两次。</p>
+</li>
+<li>
+<p><tt>Character</tt> 事件为所有元素指定，即使这些元素没有字符数据也是如此。同样，<tt>Character</tt> 事件可以跨事件分割。</p>
+</li>
+<li>
+<p>StAX 解析器维护一个命名空间栈，该栈保存了当前元素及其祖先元素所定义的所有 XML 命名空间的信息。通过 <tt>javax.xml.namespace.NamespaceContext</tt> 接口公开的命名空间栈，可以通过命名空间前缀或 URI 进行访问。</p>
+</li>
+</ul>
+<p><a id="bnbej" name="bnbej"></a></p>
+<h2>在 Cursor 和 Iterator API 之间进行选择</h2>
+<p><a id="indexterm-21" name="indexterm-21"></a></p>
+<p>此时提出一个问题是很合理的：“我应该选择哪个 API？我应该创建 <tt>XMLStreamReader</tt> 或 <tt>XMLEventReader</tt> 的实例吗？为什么会有两种不同的 API 呢？”</p>
+<p><a id="bnbek" name="bnbek"></a></p>
+<h3>开发目标</h3>
+<p>StAX 规范的作者针对了三类开发者：</p>
+<ul>
+<li>
+<p><b>库和基础设施开发者</b>：创建应用服务器、JAXM、JAXB、JAX-RPC 及类似实现；需要高效且低级别的 API，对可扩展性要求极低。</p>
+</li>
+<li>
+<p><b>Java ME 开发者</b>：需要小巧、简单、支持拉模式解析的库，并且对扩展性需求极少。</p>
+</li>
+<li>
+<p><b>Java 平台企业版（Java EE）和 Java 平台标准版（Java SE）开发者</b>：需要简洁高效的拉式解析库，同时需要具备读写 XML 流的灵活性，创建新的事件类型，并扩展 XML 文档元素和属性。</p>
+</li>
+</ul>
+<p>鉴于这些广泛的发展类别，StAX 的作者认为定义两个小巧高效的 API 比在一个更大且必然更复杂的 API 上进行过度加载更有用。</p>
+<p><a id="bnbel" name="bnbel"></a></p>
+<h3>比较 Cursor 和 Iterator API</h3>
+<p>在选择游标和迭代器 API 之前，你应该注意一些使用迭代器 API 可以实现但无法通过游标 API 实现的功能：</p>
+<ul>
+<li>
+<p>从 <tt>XMLEvent</tt> 子类创建的对象是不可变的，可以用于数组、列表和映射中，并且即使解析器已移至后续事件，也可以在您的应用程序中传递。</p>
+</li>
+<li>
+<p>您可以创建 <tt>XMLEvent</tt> 的子类型，这些子类型可以是全新的信息项，也可以是现有信息项的扩展，但带有额外的方法。</p>
+</li>
+<li>
+<p>您可以以比使用游标 API 更简单的方式向 XML 事件流中添加和移除事件。</p>
+</li>
+</ul>
+<p>同样，在做出选择时，请牢记一些通用建议：</p>
+<ul>
+<li>
+<p>如果你正在为特别受限的内存环境编程，比如 Java ME，可以使用游标 API 来编写更小、更高效的代码。</p>
+</li>
+<li>
+<p>如果性能是你的最高优先级——例如在创建底层库或基础设施时——光标 API 会更高效。</p>
+</li>
+<li>
+<p>如果要创建 XML 处理管道，请使用迭代器 API。</p>
+</li>
+<li>
+<p>如果要修改事件流，请使用迭代器 API。</p>
+</li>
+<li>
+<p>如果希望您的应用程序能够处理事件流的可插拔式处理，请使用迭代器 API。</p>
+</li>
+<li>
+<p>一般来说，如果你没有特别的偏好，建议使用迭代器 API，因为它更具灵活性和可扩展性，从而让您的应用程序更具“前瞻性”。</p>
+</li>
+</ul>
+
+
+        </div>
+        <div class="NavBit">
+            <a href="why.html" target="_top">« Previous</a>
+            •
+            <a href="../TOC.html" target="_top">Trail</a>
+            •
+            <a href="using.html" target="_top">Next »</a>
+        </div>
+    </div>
+    
+<hr class="clearfloat"/>
+
+<div id="Footer">
+
+<p class="footertext"><a href="https://www.oracle.com/corporate/">关于 Oracle</a> | 
+<a href="https://www.oracle.com/corporate/contact/">联系我们</a> | 
+<a href="https://www.oracle.com/legal/">法律声明</a> | 
+<a href="https://www.oracle.com/legal/terms.html">使用条款</a> | 
+<a href="https://www.oracle.com/legal/privacy/">您的隐私权</a></p>
+
+<p class="footertext"><a href="http://www.oracle.com/pls/topic/lookup?ctx=cpyr&amp;id=en-US">
+版权所有 © 1995, 2022  Oracle 及其附属公司。保留所有权利。</a></p>
+       
+</div>    
+    <div class="PrintHeaders"><b>上一页：</b> 为什么选择 StAX？
+        <br/><b>下一页：</b> 使用 StAX</div>
+
+ 
+</body></html>

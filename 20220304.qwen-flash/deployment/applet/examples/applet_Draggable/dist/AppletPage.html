@@ -1,0 +1,54 @@
+<!--
+/*
+ * Copyright (c) 2009, 2011 Oracle and/or its affiliates. All rights reserved.
+ *
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions
+ * are met:
+ *
+ *   - Redistributions of source code must retain the above copyright
+ *     notice, this list of conditions and the following disclaimer.
+ *
+ *   - Redistributions in binary form must reproduce the above copyright
+ *     notice, this list of conditions and the following disclaimer in the
+ *     documentation and/or other materials provided with the distribution.
+ *
+ *   - Neither the name of Oracle or the names of its
+ *     contributors may be used to endorse or promote products derived
+ *     from this software without specific prior written permission.
+ *
+ * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS
+ * IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO,
+ * THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+ * PURPOSE ARE DISCLAIMED.  IN NO EVENT SHALL THE COPYRIGHT OWNER OR
+ * CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
+ * EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
+ * PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR
+ * PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF
+ * LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING
+ * NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+ * SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ */
+--><!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="en-US"><head>
+    <title>可拖动菜单选择器小应用程序</title>
+    <meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+  </head>
+  <body>
+    <noscript>A browser with JavaScript enabled is required for this page to operate properly.</noscript>
+    <h1>可拖动菜单选择器Applet</h1>
+    <p>按住鼠标左键并拖动小程序。</p>
+    <p>使用 <b>下一步</b> 和 <b>上一步</b> 按钮查看菜单项。
+为每个菜单项输入数量。按下 <b>下单</b> 按钮以提交订单。</p>
+    <p>当您拖动小程序时，<b>关闭</b> 按钮将被启用。按下 <b>关闭</b> 按钮可将拖动的小程序放回网页中。</p>
+    <br/>
+
+    <script src="https://www.java.com/js/deployJava.js"></script>
+    <script>
+        var attributes = { code:'MenuChooserApplet', width:900, height:300 };
+        var parameters = {jnlp_href: 'draggableapplet.jnlp', draggable: 'true'} ;
+        deployJava.runApplet(attributes, parameters, '1.6');
+    </script>
+  
+
+</body></html>

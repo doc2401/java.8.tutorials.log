@@ -1,0 +1,1918 @@
+<html lang="en-US"><head>
+  <meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+  <title>超大索引</title>
+<style type="text/css">
+/*<![CDATA[*/
+    body {
+        margin-left:10px;
+        margin-right:10px;
+        line-height: 1.5;
+        FONT-FAMILY: Arial, Helvetica, sans-serif; 
+        font-size: 0.8em;
+    }
+    
+    a:link{text-decoration:none; color:#09569d;}
+    a:visited{text-decoration:none; color: #3a87cf;}
+    a:hover{text-decoration:underline; }
+               
+    .header-container {
+        background-color: #fff;
+        border-bottom: 1px solid #C1CFDA;
+        -webkit-box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+        box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+    }
+    
+    .bookwrapper {
+        width: auto;
+        margin: auto;
+    }
+    
+    .clearfix {
+    }
+    
+    .clearfloat {
+        clear: both;
+        overflow: auto;
+        height: 0px;
+        font-size: 1px;
+        line-height: 0px;
+    }
+    
+    #brandProdName {
+        width: auto;
+        height: auto;
+    }
+    
+    #logocover {
+        display: block;
+        background: transparent url(images/oracle-java-logo.png) 0px 0px no-repeat;
+        height: 50px;
+        width: 229px;
+        float: left;
+    }
+    
+    #productName {
+        font-size: 16px;
+        position: relative;
+        top: 19px;
+        padding-left: 3px;
+        color: #457798;
+        white-space: nowrap;
+        width: 340px;
+    }
+
+    #TopBar_bl {        
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_br {
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_tl {
+        margin-left: -110px;
+        margin-right: -100px;    
+		align: left;
+        height: 60px;
+    }
+    #TopBar_tr {
+        width: 100%;
+        height: 60px;
+    }
+    
+    #TopBar {
+        min-width:700px;
+        padding:25px 100px 10px;
+        margin-bottom:25px;
+        clear:both;
+        
+        border-bottom:1px solid #d2dde5;
+        border-radius: 3px;
+    
+        background:#efefef; /* Old browsers */
+        /* IE9 SVG, needs conditional override of 'filter' to 'none' */
+        background: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiA/Pgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgdmlld0JveD0iMCAwIDEgMSIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJncmFkLXVjZ2ctZ2VuZXJhdGVkIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjAlIiB5MT0iMCUiIHgyPSIwJSIgeTI9IjEwMCUiPgogICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIgc3RvcC1vcGFjaXR5PSIxIi8+CiAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNlMmVmZjkiIHN0b3Atb3BhY2l0eT0iMSIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0idXJsKCNncmFkLXVjZ2ctZ2VuZXJhdGVkKSIgLz4KPC9zdmc+);
+        background: -moz-linear-gradient(top,  #ffffff 0%, #e2eff9 100%); /* FF3.6+ */
+        background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#ffffff), color-stop(100%,#e2eff9)); /* Chrome,Safari4+ */
+        background: -webkit-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Chrome10+,Safari5.1+ */
+        background: -o-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Opera 11.10+ */
+        background: -ms-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* IE10+ */
+        background: linear-gradient(to bottom,  #ffffff 0%,#e2eff9 100%); /* W3C */
+        filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ffffff', endColorstr='#e2eff9',GradientType=0 ); /* IE6-8 */
+        
+    }
+    
+    #TopBar_left {
+        line-height: 14px;
+        position: absolute;
+        padding-top: 30px;
+        padding-right: 30px;
+        padding-left: 30px;
+        text-align: left;
+        font: 13px/20px Arial, Helvetica, sans-serif;
+        font-weight: bold;
+        font-size: 20px;
+        color: #333;
+    }
+    
+     print {
+        div#TopBar_left {
+            margin-left: 0;
+        }
+    }
+
+     print {
+        div#TopBar_right {
+            display: none;
+        }
+    }
+    
+    #TopBar_right {
+        line-height: 12px;
+        float: right;
+        padding-top: 10px;
+        padding-right: 30px;
+        text-align: left;
+    }
+    
+    #TopBar_right a {
+        font-size: 12px;
+        margin: 3px;
+        padding: 0;
+    }
+
+    #Footer {
+        padding-top: 10px;
+        padding-left: 10px;
+        margin-right: 10px;       
+    }
+    
+    .footertext {
+        font-size: 10px;
+        font-family: sans-serif; 
+        margin-top: 1px;
+    }
+    
+    div#TutBody {
+        margin: 10px 20em 10px 3em;
+    }
+    div.RightBar {
+        font-family: sans-serif; 
+        float: right;
+    }
+    div.RightBar img {
+        margin: 0 0 1em 0;
+    }
+    div.RightBox {
+        margin: 10px 3em 10px 0;
+        width: 15em;
+        border-style: double;
+    }
+    div.BlueRightBox {
+        margin: 10px 3em 10px 0;
+        width: 15em;
+        border-style: double;
+        background:#efefef; /* Old browsers */
+        /* IE9 SVG, needs conditional override of 'filter' to 'none' */
+        background: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiA/Pgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgdmlld0JveD0iMCAwIDEgMSIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJncmFkLXVjZ2ctZ2VuZXJhdGVkIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjAlIiB5MT0iMCUiIHgyPSIwJSIgeTI9IjEwMCUiPgogICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIgc3RvcC1vcGFjaXR5PSIxIi8+CiAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNlMmVmZjkiIHN0b3Atb3BhY2l0eT0iMSIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0idXJsKCNncmFkLXVjZ2ctZ2VuZXJhdGVkKSIgLz4KPC9zdmc+);
+        background: -moz-linear-gradient(top,  #ffffff 0%, #e2eff9 100%); /* FF3.6+ */
+        background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#ffffff), color-stop(100%,#e2eff9)); /* Chrome,Safari4+ */
+        background: -webkit-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Chrome10+,Safari5.1+ */
+        background: -o-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Opera 11.10+ */
+        background: -ms-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* IE10+ */
+        background: linear-gradient(to bottom,  #ffffff 0%,#e2eff9 100%); /* W3C */
+        filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ffffff', endColorstr='#e2eff9',GradientType=0 ); /* IE6-8 */
+        
+    }
+    div.Pad {
+        font-size: 80%;
+        padding: 1em;
+    }
+    div.Pad h2 {
+        text-align: center;
+        margin: 0;
+    }
+    div.Pad div {
+        display: list-item;
+        list-style-image: url(images/arrow-right-gray.gif);
+        margin: 0.3em 1em;
+    }
+    ul.BlueArrows {
+        list-style-image: url(images/ar_dbl_blue.gif);
+    }
+    ul.BlueArrows a:visited, ul.BlueArrows a:link {
+        text-decoration: none;
+    }
+    ul.BlueArrows a:hover, ul.BlueArrows a:active {
+        text-decoration: underline;
+    }
+     h1, h2, h3, h4, h5 {
+        color: #333;
+        font-family: sans-serif;
+    }
+
+    h1 {
+        font-weight: bold;
+        font-size: 20px;
+    }
+
+    h2 {
+        font-weight: bold;
+        font-size: 17px;
+    }
+
+    h3 {
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    h4 {
+        font-size: 15px;
+    }
+
+    h5 {
+        font-size: 12px;
+    }
+
+/*]]>*/
+</style>
+</head>
+
+
+<body alink="#000099" bgcolor="#ffffff" link="#000099">
+
+<h1>Java™ 教程<img align="right" alt="Duke holding a sign" border="0" height="104" naturalsizeflag="3" src="images/dukesign.GIF" width="130"/>
+</h1>
+
+<p style="background-color: rgb(247, 248, 249); border-width: 1px; padding: 10px; font-style: italic; border-style: solid; border-color: rgb(64, 74, 91);">Java 教程是为 JDK 8 编写的。本页面中描述的示例和实践未利用后续版本引入的改进，可能使用了现已不可用的技术。</p>
+
+<h2>超大索引</h2>
+<p>所有内容页面的列表位于
+    <a href="index.html">The Java™ Tutorials</a></p>
+
+<h3><a href="legal/cpyr.htm">Oracle 法律声明</a></h3>
+
+<dl>
+<a name="getStarted">
+</a><h3><a name="getStarted">Trail: </a><a href="getStarted/index.html">入门</a></h3>
+
+<dl><strong><a href="getStarted/intro/index.html">Java 技术现象</a></strong>
+<dl>
+<dt><a href="getStarted/intro/definition.html">关于 Java 技术</a>
+</dt><dt><a href="getStarted/intro/cando.html">Java 技术能做什么？</a>
+</dt><dt><a href="getStarted/intro/changemylife.html">Java 技术将如何改变我的生活？</a>
+</dt></dl>
+</dl>
+<dl><strong><a href="getStarted/cupojava/index.html">"Hello World!" 应用程序</a></strong>
+<dl>
+<dt><a href="getStarted/cupojava/netbeans.html">"Hello World!" for the NetBeans IDE</a>
+</dt><dt><a href="getStarted/cupojava/win32.html">"Hello World!" for Microsoft Windows</a>
+</dt><dt><a href="getStarted/cupojava/unix.html">"Hello World!" 适用于 Solaris OS、Linux 和 Mac OS X</a>
+</dt></dl>
+</dl>
+<dl><strong><a href="getStarted/application/index.html">深入剖析 "Hello World!" 应用程序</a></strong>
+<dl>
+<dt><a href="getStarted/QandE/questions.html">问题与练习：入门</a>
+</dt></dl>
+</dl>
+<dl><strong><a href="getStarted/problems/index.html">常见问题（及其解决方案）</a></strong>
+<dl>
+</dl>
+</dl>
+</dl>
+<dl>
+<a name="java">
+</a><h3><a name="java">Trail: </a><a href="java/index.html">学习 Java 语言</a></h3>
+
+<dl><strong><a href="java/concepts/index.html">面向对象编程概念</a></strong>
+<dl>
+<dt><a href="java/concepts/object.html">什么是对象？</a>
+</dt><dt><a href="java/concepts/class.html">什么是类？</a>
+</dt><dt><a href="java/concepts/inheritance.html">什么是继承？</a>
+</dt><dt><a href="java/concepts/interface.html">什么是接口？</a>
+</dt><dt><a href="java/concepts/package.html">什么是包？</a>
+</dt><dt><a href="java/concepts/QandE/questions.html">问题与练习：面向对象编程概念</a>
+</dt></dl>
+</dl>
+<dl><strong><a href="java/nutsandbolts/index.html">语言基础</a></strong>
+<dl>
+<dt><a href="java/nutsandbolts/variables.html">Variables</a>
+</dt><dt>    <a href="java/nutsandbolts/datatypes.html">基本数据类型</a>
+</dt><dt>    <a href="java/nutsandbolts/arrays.html">Arrays</a>
+</dt><dt>    <a href="java/nutsandbolts/variablesummary.html">变量摘要</a>
+</dt><dt>    <a href="java/nutsandbolts/QandE/questions_variables.html">问题与练习：变量</a>
+</dt><dt><a href="java/nutsandbolts/operators.html">Operators</a>
+</dt><dt>    <a href="java/nutsandbolts/op1.html">赋值、算术和一元运算符</a>
+</dt><dt>    <a href="java/nutsandbolts/op2.html">相等、关系和条件运算符</a>
+</dt><dt>    <a href="java/nutsandbolts/op3.html">位运算符和移位运算符</a>
+</dt><dt>    <a href="java/nutsandbolts/opsummary.html">运算符摘要</a>
+</dt><dt>    <a href="java/nutsandbolts/QandE/questions_operators.html">问题与练习：运算符</a>
+</dt><dt><a href="java/nutsandbolts/expressions.html">表达式、语句和代码块</a>
+</dt><dt><a href="java/nutsandbolts/QandE/questions_expressions.html">问题与练习：表达式、语句和代码块</a>
+</dt><dt><a href="java/nutsandbolts/flow.html">控制流语句</a>
+</dt><dt>    <a href="java/nutsandbolts/if.html">if-then 和 if-then-else 语句</a>
+</dt><dt>    <a href="java/nutsandbolts/switch.html">switch 语句</a>
+</dt><dt>    <a href="java/nutsandbolts/while.html">while 和 do-while 语句</a>
+</dt><dt>    <a href="java/nutsandbolts/for.html">for 语句</a>
+</dt><dt>    <a href="java/nutsandbolts/branch.html">分支语句</a>
+</dt><dt>    <a href="java/nutsandbolts/flowsummary.html">控制流语句概要</a>
+</dt><dt>    <a href="java/nutsandbolts/QandE/questions_flow.html">问题与练习：控制流语句</a>
+</dt></dl>
+</dl>
+<dl><strong><a href="java/javaOO/index.html">类和对象</a></strong>
+<dl>
+<dt><a href="java/javaOO/classes.html">Classes</a>
+</dt><dt>    <a href="java/javaOO/classdecl.html">声明类</a>
+</dt><dt>    <a href="java/javaOO/variables.html">声明成员变量</a>
+</dt><dt>    <a href="java/javaOO/methods.html">定义方法</a>
+</dt><dt>    <a href="java/javaOO/constructors.html">为您的类提供构造函数</a>
+</dt><dt>    <a href="java/javaOO/arguments.html">向方法或构造函数传递信息</a>
+</dt><dt><a href="java/javaOO/objects.html">Objects</a>
+</dt><dt>    <a href="java/javaOO/objectcreation.html">创建对象</a>
+</dt><dt>    <a href="java/javaOO/usingobject.html">使用对象</a>
+</dt><dt><a href="java/javaOO/more.html">类的更多内容</a>
+</dt><dt>    <a href="java/javaOO/returnvalue.html">从方法返回一个值</a>
+</dt><dt>    <a href="java/javaOO/thiskey.html">使用 this 关键字</a>
+</dt><dt>    <a href="java/javaOO/accesscontrol.html">控制对类成员的访问</a>
+</dt><dt>    <a href="java/javaOO/classvars.html">理解类成员</a>
+</dt><dt>    <a href="java/javaOO/initial.html">初始化字段</a>
+</dt><dt>    <a href="java/javaOO/summaryclasses.html">类和对象的创建与使用概述</a>
+</dt><dt>    <a href="java/javaOO/QandE/creating-questions.html">问题与练习：类</a>
+</dt><dt>    <a href="java/javaOO/QandE/objects-questions.html">问题与练习：对象</a>
+</dt><dt><a href="java/javaOO/nested.html">嵌套类</a>
+</dt><dt>    <a href="java/javaOO/innerclasses.html">内部类示例</a>
+</dt><dt>    <a href="java/javaOO/localclasses.html">局部类</a>
+</dt><dt>    <a href="java/javaOO/anonymousclasses.html">匿名类</a>
+</dt><dt>    <a href="java/javaOO/lambdaexpressions.html">Lambda 表达式</a>
+</dt><dt>        <a href="java/javaOO/methodreferences.html">方法引用</a>
+</dt><dt>    <a href="java/javaOO/whentouse.html">何时使用嵌套类、局部类、匿名类和 lambda 表达式</a>
+</dt><dt>    <a href="java/javaOO/QandE/nested-questions.html">问题与练习：嵌套类</a>
+</dt><dt><a href="java/javaOO/enum.html">枚举类型</a>
+</dt><dt><a href="java/javaOO/QandE/enum-questions.html">问题与练习：枚举类型</a>
+</dt></dl>
+</dl>
+<dl><strong><a href="java/annotations/index.html">Annotations</a></strong>
+<dl>
+<dt><a href="java/annotations/basics.html">注解基础</a>
+</dt><dt><a href="java/annotations/declaring.html">声明注解类型</a>
+</dt><dt><a href="java/annotations/predefined.html">预定义的注解类型</a>
+</dt><dt><a href="java/annotations/type_annotations.html">类型注解和可插拔类型系统</a>
+</dt><dt><a href="java/annotations/repeating.html">重复注解</a>
+</dt><dt><a href="java/annotations/QandE/questions.html">问题与练习：注解</a>
+</dt></dl>
+</dl>
+<dl><strong><a href="java/IandI/index.html">接口和继承</a></strong>
+<dl>
+<dt><a href="java/IandI/createinterface.html">Interfaces</a>
+</dt><dt>    <a href="java/IandI/interfaceDef.html">定义接口</a>
+</dt><dt>    <a href="java/IandI/usinginterface.html">实现接口</a>
+</dt><dt>    <a href="java/IandI/interfaceAsType.html">将接口用作类型</a>
+</dt><dt>    <a href="java/IandI/nogrow.html">演进的接口</a>
+</dt><dt>    <a href="java/IandI/defaultmethods.html">默认方法</a>
+</dt><dt>    <a href="java/IandI/summary-interface.html">接口概要</a>
+</dt><dt>    <a href="java/IandI/QandE/interfaces-questions.html">问题与练习：接口</a>
+</dt><dt><a href="java/IandI/subclasses.html">Inheritance</a>
+</dt><dt>    <a href="java/IandI/multipleinheritance.html">状态、实现和类型的多重继承</a>
+</dt><dt>    <a href="java/IandI/override.html">重写和隐藏方法</a>
+</dt><dt>    <a href="java/IandI/polymorphism.html">Polymorphism</a>
+</dt><dt>    <a href="java/IandI/hidevariables.html">隐藏字段</a>
+</dt><dt>    <a href="java/IandI/super.html">使用关键字 super</a>
+</dt><dt>    <a href="java/IandI/objectclass.html">对象作为超类</a>
+</dt><dt>    <a href="java/IandI/final.html">编写最终类和方法</a>
+</dt><dt>    <a href="java/IandI/abstract.html">抽象方法和类</a>
+</dt><dt>    <a href="java/IandI/summaryinherit.html">Summary of Inheritance</a>
+</dt><dt>    <a href="java/IandI/QandE/inherit-questions.html">问题与练习：继承</a>
+</dt></dl>
+</dl>
+<dl><strong><a href="java/data/index.html">数字和字符串</a></strong>
+<dl>
+<dt><a href="java/data/numbers.html">Numbers</a>
+</dt><dt>    <a href="java/data/numberclasses.html">数字类</a>
+</dt><dt>    <a href="java/data/numberformat.html">格式化数值打印输出</a>
+</dt><dt>    <a href="java/data/beyondmath.html">基础算术之外</a>
+</dt><dt>    <a href="java/data/numbersummary.html">数字概要</a>
+</dt><dt>    <a href="java/data/QandE/numbers-questions.html">问题与练习：数字</a>
+</dt><dt><a href="java/data/characters.html">Characters</a>
+</dt><dt><a href="java/data/strings.html">Strings</a>
+</dt><dt>    <a href="java/data/converting.html">数字与字符串之间的转换</a>
+</dt><dt>    <a href="java/data/manipstrings.html">字符串中字符的操作</a>
+</dt><dt>    <a href="java/data/comparestrings.html">比较字符串和字符串的一部分</a>
+</dt><dt>    <a href="java/data/buffers.html">StringBuilder 类</a>
+</dt><dt>    <a href="java/data/stringsummary.html">字符和字符串的概要</a>
+</dt><dt><a href="java/data/autoboxing.html">自动装箱和拆箱</a>
+</dt><dt><a href="java/data/QandE/characters-questions.html">问题与练习：字符与字符串</a>
+</dt></dl>
+</dl>
+<dl><strong><a href="java/generics/index.html">Generics (Updated)</a></strong>
+<dl>
+<dt><a href="java/generics/why.html">为什么要使用泛型？</a>
+</dt><dt><a href="java/generics/types.html">泛型类型</a>
+</dt><dt>    <a href="java/generics/rawTypes.html">原始类型</a>
+</dt><dt><a href="java/generics/methods.html">泛型方法</a>
+</dt><dt><a href="java/generics/bounded.html">限定类型参数</a>
+</dt><dt>    <a href="java/generics/boundedTypeParams.html">泛型方法和有界类型参数</a>
+</dt><dt><a href="java/generics/inheritance.html">泛型、继承与子类型</a>
+</dt><dt><a href="java/generics/genTypeInference.html">类型推断</a>
+</dt><dt><a href="java/generics/wildcards.html">Wildcards</a>
+</dt><dt>    <a href="java/generics/upperBounded.html">上限通配符</a>
+</dt><dt>    <a href="java/generics/unboundedWildcards.html">无界通配符</a>
+</dt><dt>    <a href="java/generics/lowerBounded.html">下界通配符</a>
+</dt><dt>    <a href="java/generics/subtyping.html">通配符和子类型</a>
+</dt><dt>    <a href="java/generics/capture.html">通配符捕获和辅助方法</a>
+</dt><dt>    <a href="java/generics/wildcardGuidelines.html">通配符使用指南</a>
+</dt><dt><a href="java/generics/erasure.html">类型擦除</a>
+</dt><dt>    <a href="java/generics/genTypes.html">泛型类型的擦除</a>
+</dt><dt>    <a href="java/generics/genMethods.html">泛型方法的擦除</a>
+</dt><dt>    <a href="java/generics/bridgeMethods.html">类型擦除和桥接方法的影响</a>
+</dt><dt>    <a href="java/generics/nonReifiableVarargsType.html">非可重化类型</a>
+</dt><dt><a href="java/generics/restrictions.html">泛型的限制</a>
+</dt><dt><a href="java/generics/QandE/generics-questions.html">问题与练习：泛型</a>
+</dt></dl>
+</dl>
+<dl><strong><a href="java/package/index.html">Packages</a></strong>
+<dl>
+<dt><a href="java/package/packages.html">创建和使用包</a>
+</dt><dt>    <a href="java/package/createpkgs.html">创建一个包</a>
+</dt><dt>    <a href="java/package/namingpkgs.html">命名一个包</a>
+</dt><dt>    <a href="java/package/usepkgs.html">使用包成员</a>
+</dt><dt>    <a href="java/package/managingfiles.html">管理源文件和类文件</a>
+</dt><dt>    <a href="java/package/summary-package.html">创建和使用包的摘要</a>
+</dt><dt>    <a href="java/package/QandE/packages-questions.html">问题与练习：创建和使用包</a>
+</dt></dl>
+</dl>
+</dl>
+<dl>
+<a name="essential">
+</a><h3><a name="essential">Trail: </a><a href="essential/index.html">核心 Java 类</a></h3>
+
+<dl><strong><a href="essential/exceptions/index.html">Exceptions</a></strong>
+<dl>
+<dt><a href="essential/exceptions/definition.html">什么是异常？</a>
+</dt><dt><a href="essential/exceptions/catchOrDeclare.html">捕获或声明要求</a>
+</dt><dt><a href="essential/exceptions/handling.html">捕获和处理异常</a>
+</dt><dt>    <a href="essential/exceptions/try.html">try 块</a>
+</dt><dt>    <a href="essential/exceptions/catch.html">catch 块</a>
+</dt><dt>    <a href="essential/exceptions/finally.html">finally 块</a>
+</dt><dt>    <a href="essential/exceptions/tryResourceClose.html">try-with-resources 语句</a>
+</dt><dt>    <a href="essential/exceptions/putItTogether.html">把所有内容整合在一起</a>
+</dt><dt><a href="essential/exceptions/declaring.html">指定方法抛出的异常</a>
+</dt><dt><a href="essential/exceptions/throwing.html">如何抛出异常</a>
+</dt><dt>    <a href="essential/exceptions/chained.html">链式异常</a>
+</dt><dt>    <a href="essential/exceptions/creating.html">创建异常类</a>
+</dt><dt><a href="essential/exceptions/runtime.html">未检查异常 —— 争议</a>
+</dt><dt><a href="essential/exceptions/advantages.html">异常的优点</a>
+</dt><dt><a href="essential/exceptions/summary.html">Summary</a>
+</dt><dt><a href="essential/exceptions/QandE/questions.html">问题与练习</a>
+</dt></dl>
+</dl>
+<dl><strong><a href="essential/io/index.html">基本输入/输出</a></strong>
+<dl>
+<dt><a href="essential/io/streams.html">I/O 流</a>
+</dt><dt>    <a href="essential/io/bytestreams.html">字节流</a>
+</dt><dt>    <a href="essential/io/charstreams.html">字符流</a>
+</dt><dt>    <a href="essential/io/buffers.html">缓冲流</a>
+</dt><dt>    <a href="essential/io/scanfor.html">扫描和格式化</a>
+</dt><dt>        <a href="essential/io/scanning.html">Scanning</a>
+</dt><dt>        <a href="essential/io/formatting.html">Formatting</a>
+</dt><dt>    <a href="essential/io/cl.html">命令行输入输出</a>
+</dt><dt>    <a href="essential/io/datastreams.html">数据流</a>
+</dt><dt>    <a href="essential/io/objectstreams.html">对象流</a>
+</dt><dt><a href="essential/io/fileio.html">文件 I/O（支持 NIO.2）</a>
+</dt><dt>    <a href="essential/io/path.html">什么是路径？（以及其他文件系统事实）</a>
+</dt><dt>    <a href="essential/io/pathClass.html">Path 类</a>
+</dt><dt>        <a href="essential/io/pathOps.html">路径操作</a>
+</dt><dt>    <a href="essential/io/fileOps.html">文件操作</a>
+</dt><dt>    <a href="essential/io/check.html">检查文件或目录</a>
+</dt><dt>    <a href="essential/io/delete.html">删除文件或目录</a>
+</dt><dt>    <a href="essential/io/copy.html">复制文件或目录</a>
+</dt><dt>    <a href="essential/io/move.html">移动文件或目录</a>
+</dt><dt>    <a href="essential/io/fileAttr.html">管理元数据（文件和文件存储属性）</a>
+</dt><dt>    <a href="essential/io/file.html">读取、写入和创建文件</a>
+</dt><dt>    <a href="essential/io/rafs.html">随机访问文件</a>
+</dt><dt>    <a href="essential/io/dirs.html">创建和读取目录</a>
+</dt><dt>    <a href="essential/io/links.html">链接，符号的或其它的</a>
+</dt><dt>    <a href="essential/io/walk.html">遍历文件树</a>
+</dt><dt>    <a href="essential/io/find.html">查找文件</a>
+</dt><dt>    <a href="essential/io/notification.html">监视目录的更改</a>
+</dt><dt>    <a href="essential/io/misc.html">其他有用的方法</a>
+</dt><dt>    <a href="essential/io/legacy.html">旧版文件 I/O 代码</a>
+</dt><dt><a href="essential/io/summary.html">Summary</a>
+</dt><dt><a href="essential/io/QandE/questions.html">问题与练习：基本 I/O</a>
+</dt></dl>
+</dl>
+<dl><strong><a href="essential/concurrency/index.html">Concurrency</a></strong>
+<dl>
+<dt><a href="essential/concurrency/procthread.html">进程和线程</a>
+</dt><dt><a href="essential/concurrency/threads.html">线程对象</a>
+</dt><dt>    <a href="essential/concurrency/runthread.html">定义和启动线程</a>
+</dt><dt>    <a href="essential/concurrency/sleep.html">使用 Sleep 暂停执行</a>
+</dt><dt>    <a href="essential/concurrency/interrupt.html">Interrupts</a>
+</dt><dt>    <a href="essential/concurrency/join.html">Joins</a>
+</dt><dt>    <a href="essential/concurrency/simple.html">SimpleThreads 示例</a>
+</dt><dt><a href="essential/concurrency/sync.html">Synchronization</a>
+</dt><dt>    <a href="essential/concurrency/interfere.html">线程干扰</a>
+</dt><dt>    <a href="essential/concurrency/memconsist.html">内存一致性错误</a>
+</dt><dt>    <a href="essential/concurrency/syncmeth.html">同步方法</a>
+</dt><dt>    <a href="essential/concurrency/locksync.html">内在锁和同步</a>
+</dt><dt>    <a href="essential/concurrency/atomic.html">原子访问</a>
+</dt><dt><a href="essential/concurrency/liveness.html">Liveness</a>
+</dt><dt>    <a href="essential/concurrency/deadlock.html">Deadlock</a>
+</dt><dt>    <a href="essential/concurrency/starvelive.html">饥饿和活锁</a>
+</dt><dt><a href="essential/concurrency/guardmeth.html">受保护的代码块</a>
+</dt><dt><a href="essential/concurrency/immutable.html">不可变对象</a>
+</dt><dt>    <a href="essential/concurrency/syncrgb.html">一个同步类示例</a>
+</dt><dt>    <a href="essential/concurrency/imstrat.html">定义不可变对象的策略</a>
+</dt><dt><a href="essential/concurrency/highlevel.html">高级并发对象</a>
+</dt><dt>    <a href="essential/concurrency/newlocks.html">锁对象</a>
+</dt><dt>    <a href="essential/concurrency/executors.html">Executors</a>
+</dt><dt>        <a href="essential/concurrency/exinter.html">执行器接口</a>
+</dt><dt>        <a href="essential/concurrency/pools.html">线程池</a>
+</dt><dt>        <a href="essential/concurrency/forkjoin.html">Fork/Join</a>
+</dt><dt>    <a href="essential/concurrency/collections.html">并发集合</a>
+</dt><dt>    <a href="essential/concurrency/atomicvars.html">原子变量</a>
+</dt><dt>    <a href="essential/concurrency/threadlocalrandom.html">并发随机数</a>
+</dt><dt><a href="essential/concurrency/further.html">更多阅读</a>
+</dt><dt><a href="essential/concurrency/QandE/questions.html">问题与练习：并发</a>
+</dt></dl>
+</dl>
+<dl><strong><a href="essential/environment/index.html">平台环境</a></strong>
+<dl>
+<dt><a href="essential/environment/config.html">配置工具</a>
+</dt><dt>    <a href="essential/environment/properties.html">Properties</a>
+</dt><dt>    <a href="essential/environment/cmdLineArgs.html">命令行参数</a>
+</dt><dt>    <a href="essential/environment/env.html">环境变量</a>
+</dt><dt>    <a href="essential/environment/other.html">其他配置工具</a>
+</dt><dt><a href="essential/environment/system.html">系统工具</a>
+</dt><dt>    <a href="essential/environment/cl.html">命令行输入输出对象</a>
+</dt><dt>    <a href="essential/environment/sysprop.html">系统属性</a>
+</dt><dt>    <a href="essential/environment/security.html">安全管理器</a>
+</dt><dt>    <a href="essential/environment/sysmisc.html">System 中的其他方法</a>
+</dt><dt><a href="essential/environment/paths.html">PATH 和 CLASSPATH</a>
+</dt><dt><a href="essential/environment/QandE/questions.html">问题与练习：平台环境</a>
+</dt></dl>
+</dl>
+<dl><strong><a href="essential/regex/index.html">正则表达式</a></strong>
+<dl>
+<dt><a href="essential/regex/intro.html">Introduction</a>
+</dt><dt><a href="essential/regex/test_harness.html">测试框架</a>
+</dt><dt><a href="essential/regex/literals.html">字符串字面量</a>
+</dt><dt><a href="essential/regex/char_classes.html">字符类</a>
+</dt><dt><a href="essential/regex/pre_char_classes.html">预定义的字符类</a>
+</dt><dt><a href="essential/regex/quant.html">Quantifiers</a>
+</dt><dt><a href="essential/regex/groups.html">捕获组</a>
+</dt><dt><a href="essential/regex/bounds.html">边界匹配器</a>
+</dt><dt><a href="essential/regex/pattern.html">Pattern 类的方法</a>
+</dt><dt><a href="essential/regex/matcher.html">Matcher 类的方法</a>
+</dt><dt><a href="essential/regex/pse.html">PatternSyntaxException 类的方法</a>
+</dt><dt><a href="essential/regex/unicode.html">Unicode 支持</a>
+</dt><dt><a href="essential/regex/resources.html">其他资源</a>
+</dt><dt><a href="essential/regex/QandE/questions.html">问题与练习：正则表达式</a>
+</dt></dl>
+</dl>
+</dl>
+<dl>
+<a name="deployment">
+</a><h3><a name="deployment">Trail: </a><a href="deployment/index.html">Deployment</a></h3>
+
+<dl><strong><a href="deployment/applet/index.html">Java 小程序</a></strong>
+<dl>
+<dt><a href="deployment/applet/getStarted.html">使用小程序入门</a>
+</dt><dt>    <a href="deployment/applet/subclass.html">定义一个 Applet 子类</a>
+</dt><dt>    <a href="deployment/applet/appletMethods.html">里程碑的方法</a>
+</dt><dt>    <a href="deployment/applet/lifeCycle.html">小程序的生命周期</a>
+</dt><dt>    <a href="deployment/applet/appletExecutionEnv.html">小程序的执行环境</a>
+</dt><dt>    <a href="deployment/applet/developingApplet.html">开发一个小程序</a>
+</dt><dt>    <a href="deployment/applet/deployingApplet.html">部署小程序</a>
+</dt><dt>        <a href="deployment/applet/html.html">使用 Applet 标签进行部署</a>
+</dt><dt><a href="deployment/applet/doingMoreWithApplets.html">使用小程序做更多事情</a>
+</dt><dt>    <a href="deployment/applet/data.html">查找和加载数据文件</a>
+</dt><dt>    <a href="deployment/applet/param.html">定义和使用小程序参数</a>
+</dt><dt>    <a href="deployment/applet/showStatus.html">显示简短状态字符串</a>
+</dt><dt>    <a href="deployment/applet/browser.html">在浏览器中显示文档</a>
+</dt><dt>    <a href="deployment/applet/invokingJavaScriptFromApplet.html">从小程序调用 JavaScript 代码</a>
+</dt><dt>    <a href="deployment/applet/invokingAppletMethodsFromJavaScript.html">从 JavaScript 代码调用 Applet 方法</a>
+</dt><dt>    <a href="deployment/applet/appletStatus.html">使用事件处理器处理初始化状态</a>
+</dt><dt>    <a href="deployment/applet/manipulatingDOMFromApplet.html">操作小程序的网页 DOM</a>
+</dt><dt>    <a href="deployment/applet/stdout.html">将诊断信息写入标准输出和错误流</a>
+</dt><dt>    <a href="deployment/applet/draggableApplet.html">开发可拖动的小应用程序</a>
+</dt><dt>    <a href="deployment/applet/iac.html">与其他小程序通信</a>
+</dt><dt>    <a href="deployment/applet/server.html">与服务器端应用程序一起工作</a>
+</dt><dt>        <a href="deployment/applet/clientExample.html">网络客户端小程序示例</a>
+</dt><dt>    <a href="deployment/applet/security.html">Applet 可以做什么和不能做什么</a>
+</dt><dt><a href="deployment/applet/problemsindex.html">解决常见小程序问题</a>
+</dt><dt><a href="deployment/applet/QandE/questions.html">问题与练习：小程序</a>
+</dt></dl>
+</dl>
+<dl><strong><a href="deployment/webstart/index.html">Java Web Start</a></strong>
+<dl>
+<dt><a href="deployment/webstart/developing.html">开发 Java Web Start 应用程序</a>
+</dt><dt>    <a href="deployment/webstart/retrievingResources.html">获取资源</a>
+</dt><dt><a href="deployment/webstart/deploying.html">部署 Java Web Start 应用程序</a>
+</dt><dt>    <a href="deployment/webstart/settingUpWebServerMimeType.html">设置 Web 服务器</a>
+</dt><dt><a href="deployment/webstart/running.html">运行 Java Web Start 应用程序</a>
+</dt><dt><a href="deployment/webstart/security.html">Java Web Start 与安全</a>
+</dt><dt><a href="deployment/webstart/problems.html">常见的 Java Web Start 问题</a>
+</dt><dt><a href="deployment/webstart/QandE/questions.html">问题与练习：Java Web Start</a>
+</dt></dl>
+</dl>
+<dl><strong><a href="deployment/doingMoreWithRIA/index.html">使用 Java 富互联网应用程序做更多事情</a></strong>
+<dl>
+<dt><a href="deployment/doingMoreWithRIA/settingArgsProperties.html">设置受信任的参数和安全属性</a>
+</dt><dt>    <a href="deployment/doingMoreWithRIA/properties.html">系统属性</a>
+</dt><dt><a href="deployment/doingMoreWithRIA/jnlpAPI.html">JNLP API</a>
+</dt><dt>    <a href="deployment/doingMoreWithRIA/usingJNLPAPI.html">使用 JNLP API 访问客户端</a>
+</dt><dt><a href="deployment/doingMoreWithRIA/cookies.html">Cookies</a>
+</dt><dt>    <a href="deployment/doingMoreWithRIA/accessingCookies.html">访问 Cookies</a>
+</dt><dt><a href="deployment/doingMoreWithRIA/security.html">富互联网应用程序中的安全</a>
+</dt><dt><a href="deployment/doingMoreWithRIA/devGuidelines.html">富互联网应用程序的安全指南</a>
+</dt><dt><a href="deployment/doingMoreWithRIA/QandE/questions.html">问题与练习：深入探索富互联网应用程序</a>
+</dt></dl>
+</dl>
+<dl><strong><a href="deployment/deploymentInDepth/index.html">部署深入详解</a></strong>
+<dl>
+<dt><a href="deployment/deploymentInDepth/userAcceptance.html">RIAs 的用户接受度</a>
+</dt><dt><a href="deployment/deploymentInDepth/depltoolkit_index.html">部署工具包</a>
+</dt><dt>    <a href="deployment/deploymentInDepth/runAppletFunction.html">部署小程序</a>
+</dt><dt>        <a href="deployment/deploymentInDepth/embeddingJNLPFileInWebPage.html">在 Applet 标签中嵌入 JNLP 文件</a>
+</dt><dt>    <a href="deployment/deploymentInDepth/createWebStartLaunchButtonFunction.html">部署 Java Web Start 应用程序</a>
+</dt><dt>        <a href="deployment/deploymentInDepth/changeLaunchButtonOfJWS.html">更改启动按钮</a>
+</dt><dt>        <a href="deployment/deploymentInDepth/deployingWithoutCodebase.html">无需代码库进行部署</a>
+</dt><dt>    <a href="deployment/deploymentInDepth/jreVersionCheck.html">检查客户端 JRE 软件版本</a>
+</dt><dt><a href="deployment/deploymentInDepth/jnlp.html">Java 网络启动协议</a>
+</dt><dt>    <a href="deployment/deploymentInDepth/jnlpFileSyntax.html">JNLP 文件的结构</a>
+</dt><dt><a href="deployment/deploymentInDepth/bestPractices.html">部署最佳实践</a>
+</dt><dt>    <a href="deployment/deploymentInDepth/reducingDownloadTime.html">减少下载时间</a>
+</dt><dt>    <a href="deployment/deploymentInDepth/avoidingUnnecessaryUpdateChecks.html">避免不必要的更新检查</a>
+</dt><dt>    <a href="deployment/deploymentInDepth/ensuringJRE.html">确保 JRE 软件的存在</a>
+</dt><dt>    <a href="deployment/deploymentInDepth/QandE/questions.html">问题与练习：深入部署</a>
+</dt></dl>
+</dl>
+<dl><strong><a href="deployment/selfContainedApps/index.html">部署自包含应用程序</a></strong>
+<dl>
+<dt><a href="deployment/selfContainedApps/prereqs.html">打包自包含应用程序的先决条件</a>
+</dt><dt><a href="deployment/selfContainedApps/converting.html">将现有应用程序转换为</a>
+</dt><dt><a href="deployment/selfContainedApps/fileassociation.html">使用文件关联</a>
+</dt><dt>    <a href="deployment/selfContainedApps/addlibrary.html">添加外部库</a>
+</dt><dt>    <a href="deployment/selfContainedApps/defaultarg.html">提供默认参数</a>
+</dt><dt>    <a href="deployment/selfContainedApps/commonbuild.html">为所有平台使用通用的构建文件</a>
+</dt><dt><a href="deployment/selfContainedApps/multiplelaunchers.html">使用多个入口点</a>
+</dt><dt><a href="deployment/selfContainedApps/QandE/questions.html">问题与练习：自包含应用程序</a>
+</dt></dl>
+</dl>
+<dl><strong><a href="deployment/jar/index.html">将程序打包成 JAR 文件</a></strong>
+<dl>
+<dt><a href="deployment/jar/basicsindex.html">使用 JAR 文件：基础知识</a>
+</dt><dt>    <a href="deployment/jar/build.html">创建 JAR 文件</a>
+</dt><dt>    <a href="deployment/jar/view.html">查看 JAR 文件的内容</a>
+</dt><dt>    <a href="deployment/jar/unpack.html">提取 JAR 文件的内容</a>
+</dt><dt>    <a href="deployment/jar/update.html">更新 JAR 文件</a>
+</dt><dt>    <a href="deployment/jar/run.html">运行打包为 JAR 的软件</a>
+</dt><dt><a href="deployment/jar/manifestindex.html">使用清单文件：基础知识</a>
+</dt><dt>    <a href="deployment/jar/defman.html">了解默认清单</a>
+</dt><dt>    <a href="deployment/jar/modman.html">修改清单文件</a>
+</dt><dt>    <a href="deployment/jar/appman.html">设置应用程序的入口点</a>
+</dt><dt>    <a href="deployment/jar/downman.html">将类添加到 JAR 文件的类路径中</a>
+</dt><dt>    <a href="deployment/jar/packageman.html">设置包版本信息</a>
+</dt><dt>    <a href="deployment/jar/sealman.html">在 JAR 文件中密封包</a>
+</dt><dt>    <a href="deployment/jar/secman.html">通过清单属性增强安全性</a>
+</dt><dt><a href="deployment/jar/signindex.html">签名和验证 JAR 文件</a>
+</dt><dt>    <a href="deployment/jar/intro.html">了解签名与验证</a>
+</dt><dt>    <a href="deployment/jar/signing.html">签名 JAR 文件</a>
+</dt><dt>    <a href="deployment/jar/verify.html">验证已签名的 JAR 文件</a>
+</dt><dt><a href="deployment/jar/apiindex.html">使用 JAR 相关的 API</a>
+</dt><dt>    <a href="deployment/jar/jarclassloader.html">JarClassLoader 类</a>
+</dt><dt>    <a href="deployment/jar/jarrunner.html">JarRunner 类</a>
+</dt><dt>    <a href="deployment/jar/QandE/questions.html">问题与练习：JAR</a>
+</dt></dl>
+</dl>
+</dl>
+<dl>
+<a name="uiswing">
+</a><h3><a name="uiswing">Trail: </a><a href="uiswing/index.html">使用 Swing 创建 GUI</a></h3>
+
+<dl><strong><a href="uiswing/start/index.html">使用 Swing 入门</a></strong>
+<dl>
+<dt><a href="uiswing/start/about.html">关于 JFC 和 Swing</a>
+</dt><dt><a href="uiswing/start/compile.html">编译和运行 Swing 程序</a>
+</dt></dl>
+</dl>
+<dl><strong><a href="uiswing/learn/index.html">使用 NetBeans IDE 学习 Swing</a></strong>
+<dl>
+<dt><a href="uiswing/learn/settingup.html">设置 CelsiusConverter 项目</a>
+</dt><dt><a href="uiswing/learn/netbeansbasics.html">NetBeans IDE 基础知识</a>
+</dt><dt><a href="uiswing/learn/creatinggui.html">创建 CelsiusConverter GUI</a>
+</dt><dt><a href="uiswing/learn/adjustinggui.html">调整 CelsiusConverter GUI</a>
+</dt><dt><a href="uiswing/learn/logic.html">添加应用程序逻辑</a>
+</dt><dt><a href="uiswing/QandE/questions-learn.html">问题与练习：使用 NetBeans IDE 学习 Swing</a>
+</dt></dl>
+</dl>
+<dl><strong><a href="uiswing/components/index.html">使用 Swing 组件</a></strong>
+<dl>
+<dt><a href="uiswing/components/toplevel.html">使用顶层容器</a>
+</dt><dt><a href="uiswing/components/jcomponent.html">JComponent 类</a>
+</dt><dt><a href="uiswing/components/text.html">使用文本组件</a>
+</dt><dt>    <a href="uiswing/components/generaltext.html">文本组件功能</a>
+</dt><dt>    <a href="uiswing/components/textapi.html">文本组件 API</a>
+</dt><dt><a href="uiswing/components/componentlist.html">如何使用各种组件</a>
+</dt><dt>    <a href="uiswing/components/applet.html">如何制作小程序</a>
+</dt><dt>    <a href="uiswing/components/button.html">如何使用按钮、复选框和单选按钮</a>
+</dt><dt>    <a href="uiswing/components/buttongroup.html">如何使用 ButtonGroup 组件</a>
+</dt><dt>    <a href="uiswing/components/colorchooser.html">如何使用颜色选择器</a>
+</dt><dt>    <a href="uiswing/components/combobox.html">如何使用组合框</a>
+</dt><dt>    <a href="uiswing/components/dialog.html">如何创建对话框</a>
+</dt><dt>    <a href="uiswing/components/editorpane.html">如何使用编辑窗格和文本窗格</a>
+</dt><dt>    <a href="uiswing/components/filechooser.html">如何使用文件选择器</a>
+</dt><dt>    <a href="uiswing/components/formattedtextfield.html">如何使用格式化文本字段</a>
+</dt><dt>    <a href="uiswing/components/frame.html">如何创建框架（主窗口）</a>
+</dt><dt>    <a href="uiswing/components/internalframe.html">如何使用内部框架</a>
+</dt><dt>    <a href="uiswing/components/label.html">如何使用标签</a>
+</dt><dt>    <a href="uiswing/components/layeredpane.html">如何使用分层面板</a>
+</dt><dt>    <a href="uiswing/components/list.html">如何使用列表</a>
+</dt><dt>    <a href="uiswing/components/menu.html">如何使用菜单</a>
+</dt><dt>    <a href="uiswing/components/panel.html">如何使用面板</a>
+</dt><dt>    <a href="uiswing/components/passwordfield.html">如何使用密码字段</a>
+</dt><dt>    <a href="uiswing/components/progress.html">如何使用进度条</a>
+</dt><dt>    <a href="uiswing/components/rootpane.html">如何使用根面板</a>
+</dt><dt>    <a href="uiswing/components/scrollpane.html">如何使用滚动窗格</a>
+</dt><dt>    <a href="uiswing/components/separator.html">如何使用分隔符</a>
+</dt><dt>    <a href="uiswing/components/slider.html">如何使用滑块</a>
+</dt><dt>    <a href="uiswing/components/spinner.html">如何使用下拉选择框</a>
+</dt><dt>    <a href="uiswing/components/splitpane.html">如何使用拆分窗格</a>
+</dt><dt>    <a href="uiswing/components/tabbedpane.html">如何使用选项卡窗格</a>
+</dt><dt>    <a href="uiswing/components/table.html">如何使用表格</a>
+</dt><dt>    <a href="uiswing/components/textarea.html">如何使用文本区域</a>
+</dt><dt>    <a href="uiswing/components/textfield.html">如何使用文本字段</a>
+</dt><dt>    <a href="uiswing/components/toolbar.html">如何使用工具栏</a>
+</dt><dt>    <a href="uiswing/components/tooltip.html">如何使用工具提示</a>
+</dt><dt>    <a href="uiswing/components/tree.html">如何使用树结构</a>
+</dt><dt><a href="uiswing/components/html.html">如何在 Swing 组件中使用 HTML</a>
+</dt><dt><a href="uiswing/components/model.html">如何使用模型</a>
+</dt><dt><a href="uiswing/components/icon.html">如何使用图标</a>
+</dt><dt><a href="uiswing/components/border.html">如何使用边框</a>
+</dt><dt><a href="uiswing/components/problems.html">解决常见组件问题</a>
+</dt><dt><a href="uiswing/QandE/questions-ch3.html">问题与练习：使用 Swing 组件</a>
+</dt></dl>
+</dl>
+<dl><strong><a href="uiswing/concurrency/index.html">Swing 中的并发</a></strong>
+<dl>
+<dt><a href="uiswing/concurrency/initial.html">初始线程</a>
+</dt><dt><a href="uiswing/concurrency/dispatch.html">事件分发线程</a>
+</dt><dt><a href="uiswing/concurrency/worker.html">工作线程和 SwingWorker</a>
+</dt><dt>    <a href="uiswing/concurrency/simple.html">简单背景任务</a>
+</dt><dt>    <a href="uiswing/concurrency/interim.html">具有中间结果的任务</a>
+</dt><dt>    <a href="uiswing/concurrency/cancel.html">取消后台任务</a>
+</dt><dt>    <a href="uiswing/concurrency/bound.html">绑定属性和状态方法</a>
+</dt><dt>    <a href="uiswing/QandE/questions-concurrency.html">问题与练习：Swing 中的并发</a>
+</dt></dl>
+</dl>
+<dl><strong><a href="uiswing/misc/index.html">使用其他 Swing 功能</a></strong>
+<dl>
+<dt><a href="uiswing/misc/desktop.html">如何与 Desktop 类集成</a>
+</dt><dt><a href="uiswing/misc/trans_shaped_windows.html">如何创建透明和非矩形窗口</a>
+</dt><dt><a href="uiswing/misc/jlayer.html">如何使用 JLayer 类装饰组件</a>
+</dt><dt><a href="uiswing/misc/action.html">如何使用操作</a>
+</dt><dt><a href="uiswing/misc/timer.html">如何使用 Swing 定时器</a>
+</dt><dt><a href="uiswing/misc/access.html">如何支持辅助技术</a>
+</dt><dt><a href="uiswing/misc/focus.html">如何使用焦点子系统</a>
+</dt><dt><a href="uiswing/misc/keybinding.html">如何使用快捷键</a>
+</dt><dt><a href="uiswing/misc/modality.html">如何在对话框中使用模态</a>
+</dt><dt><a href="uiswing/misc/printtable.html">How to Print Tables</a>
+</dt><dt><a href="uiswing/misc/printtext.html">如何打印文本</a>
+</dt><dt><a href="uiswing/misc/splashscreen.html">如何创建启动画面</a>
+</dt><dt><a href="uiswing/misc/systemtray.html">如何使用系统托盘</a>
+</dt><dt><a href="uiswing/misc/problems.html">使用其他 Swing 功能解决常见问题</a>
+</dt></dl>
+</dl>
+<dl><strong><a href="uiswing/layout/index.html">在容器内布局组件</a></strong>
+<dl>
+<dt><a href="uiswing/layout/visual.html">布局管理器的视觉指南</a>
+</dt><dt><a href="uiswing/layout/using.html">使用布局管理器</a>
+</dt><dt><a href="uiswing/layout/howLayoutWorks.html">布局管理如何工作</a>
+</dt><dt><a href="uiswing/layout/layoutlist.html">如何使用各种布局管理器</a>
+</dt><dt><a href="uiswing/layout/border.html">How to Use BorderLayout
+
+The `BorderLayout` manager is used to position components in five regions: `NORTH`, `SOUTH`, `EAST`, `WEST`, and `CENTER`. Each region can hold at most one component. If a component is added to a region that already contains a component, the previous component is replaced.
+
+To use `BorderLayout`, you can create a container (such as a `JFrame`) and set its layout to `BorderLayout`. Then, add components using the `add(Component comp, Object constraints)` method with one of the constants: `BorderLayout.NORTH`, `BorderLayout.SOUTH`, `BorderLayout.EAST`, `BorderLayout.WEST`, or `BorderLayout.CENTER`.
+
+For example:
+
+```java
+import javax.swing.*;
+import java.awt.*;
+
+public class BorderLayoutExample extends JFrame {
+    public BorderLayoutExample() {
+        setTitle("BorderLayout Example");
+        setSize(400, 300);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+
+        // Set BorderLayout as the layout manager
+        setLayout(new BorderLayout());
+
+        // Add components to different regions
+        add(new JButton("North"), BorderLayout.NORTH);
+        add(new JButton("South"), BorderLayout.SOUTH);
+        add(new JButton("East"), BorderLayout.EAST);
+        add(new JButton("West"), BorderLayout.WEST);
+        add(new JButton("Center"), BorderLayout.CENTER);
+    }
+
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -&gt; {
+            new BorderLayoutExample().setVisible(true);
+        });
+    }
+}
+```
+
+In this example:
+- The `JButton` labeled "North" is placed at the top.
+- The button labeled "South" is placed at the bottom.
+- "East" and "West" buttons are on the right and left sides, respectively.
+- "Center" is in the middle and takes up the remaining space.
+
+Note: When a component is added to `CENTER`, it expands to fill all available space. The other regions are sized based on their preferred size, but they do not expand to fill extra space.
+
+You can also use `null` as a constraint for `CENTER` if you want to avoid automatic expansion, though this is rarely needed.
+
+For more information, see the [Java documentation for BorderLayout](https://docs.oracle.com/javase/8/docs/api/java/awt/BorderLayout.html).</a>
+</dt><dt><a href="uiswing/layout/box.html">How to Use BoxLayout
+
+BoxLayout is a layout manager that arranges components in a single row or column. It is useful for creating simple, linear layouts.
+
+To use BoxLayout, follow these steps:
+
+1. Create a container (such as a JPanel).
+2. Set the layout of the container to BoxLayout.
+3. Add components to the container.
+
+Here's an example:
+
+```java
+JPanel panel = new JPanel();
+panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
+panel.add(new JButton("Button 1"));
+panel.add(new JButton("Button 2"));
+panel.add(new JButton("Button 3"));
+```
+
+In this example, the buttons are stacked vertically. If you want them to be arranged horizontally, use `BoxLayout.X_AXIS` instead.
+
+You can also add glue and struts to control spacing between components:
+
+```java
+panel.add(Box.createVerticalGlue());
+panel.add(new JButton("Button 4"));
+panel.add(Box.createVerticalStrut(10));
+```
+
+`Box.createVerticalGlue()` adds flexible space that expands to fill available space. `Box.createVerticalStrut(10)` adds a fixed vertical gap of 10 pixels.
+
+For more information, see the [BoxLayout API documentation](https://docs.oracle.com/javase/8/docs/api/java/awt/BoxLayout.html).
+
+Note: BoxLayout is part of the Java AWT package and is commonly used with Swing components.</a>
+</dt><dt><a href="uiswing/layout/card.html">如何使用 CardLayout</a>
+</dt><dt><a href="uiswing/layout/flow.html">How to Use FlowLayout
+
+FlowLayout is one of the simplest layout managers in Java Swing. It arranges components in a left-to-right flow, similar to how words are arranged in a paragraph. When a row is full, it wraps to the next line.
+
+To use FlowLayout:
+
+1. Create a container (such as a JPanel).
+2. Set the layout manager of the container to FlowLayout.
+3. Add components to the container.
+
+Here's an example:
+
+```java
+import javax.swing.*;
+import java.awt.*;
+
+public class FlowLayoutExample extends JFrame {
+    public FlowLayoutExample() {
+        // Set up the frame
+        setTitle("FlowLayout Example");
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setSize(400, 200);
+
+        // Create a panel and set its layout to FlowLayout
+        JPanel panel = new JPanel();
+        panel.setLayout(new FlowLayout());
+
+        // Add buttons to the panel
+        panel.add(new JButton("Button 1"));
+        panel.add(new JButton("Button 2"));
+        panel.add(new JButton("Button 3"));
+        panel.add(new JButton("Button 4"));
+
+        // Add the panel to the frame
+        add(panel);
+
+        // Make the frame visible
+        setVisible(true);
+    }
+
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -&gt; new FlowLayoutExample());
+    }
+}
+```
+
+In this example:
+- The `FlowLayout` arranges the buttons from left to right.
+- When there isn't enough space on the current line, the buttons wrap to the next line.
+- You can customize the alignment using `FlowLayout.LEFT`, `FlowLayout.CENTER`, or `FlowLayout.RIGHT`.
+
+For example:
+```java
+panel.setLayout(new FlowLayout(FlowLayout.CENTER));
+```
+
+This centers all components horizontally within the container.
+
+FlowLayout is ideal for simple forms or toolbars where you want components to be laid out naturally without complex positioning.</a>
+</dt><dt><a href="uiswing/layout/gridbag.html">如何使用 GridBagLayout</a>
+</dt><dt><a href="uiswing/layout/grid.html">如何使用 GridLayout</a>
+</dt><dt><a href="uiswing/layout/group.html">How to Use GroupLayout</a>
+</dt><dt>    <a href="uiswing/layout/groupExample.html">一个 GroupLayout 示例</a>
+</dt><dt><a href="uiswing/layout/spring.html">How to Use SpringLayout</a>
+</dt><dt><a href="uiswing/layout/custom.html">创建自定义布局管理器</a>
+</dt><dt><a href="uiswing/layout/none.html">不使用布局管理器（绝对定位）</a>
+</dt><dt><a href="uiswing/layout/problems.html">解决常见的布局问题</a>
+</dt><dt><a href="uiswing/QandE/questions-ch4.html">问题与练习：在容器中布局组件</a>
+</dt></dl>
+</dl>
+<dl><strong><a href="uiswing/lookandfeel/index.html">修改外观和感觉</a></strong>
+<dl>
+<dt><a href="uiswing/lookandfeel/plaf.html">如何设置外观和感觉</a>
+</dt><dt><a href="uiswing/lookandfeel/synth.html">合成外观样式</a>
+</dt><dt>    <a href="uiswing/lookandfeel/synthExample.html">一个合成示例</a>
+</dt><dt><a href="uiswing/lookandfeel/nimbus.html">Nimbus 皮肤</a>
+</dt><dt>    <a href="uiswing/lookandfeel/custom.html">更改 Nimbus 的外观</a>
+</dt><dt>    <a href="uiswing/lookandfeel/size.html">调整组件大小</a>
+</dt><dt>    <a href="uiswing/lookandfeel/color.html">更改颜色主题</a>
+</dt></dl>
+</dl>
+<dl><strong><a href="uiswing/dnd/index.html">拖拽和数据传输</a></strong>
+<dl>
+<dt><a href="uiswing/dnd/intro.html">DnD 是一种用于在用户界面中拖动和放置元素的机制。它允许用户通过鼠标将一个元素从一个位置拖到另一个位置，通常用于重新排序列表、移动项目或在不同区域之间传输数据。DnD 通常与 `DragSource` 和 `DropTarget` 组件配合使用，这些组件负责处理拖动过程中的事件。
+
+在 Java 中，DnD 功能由 `java.awt.dnd` 包提供，该包包含用于实现拖放操作的类和接口。例如，`Transferable` 接口定义了可以被拖动的数据格式，而 `DragGestureListener` 和 `DropTargetListener` 接口则用于监听拖动开始和结束时的事件。
+
+要启用 DnD，你需要：
+
+1. 为源组件（如按钮或标签）注册一个 `DragSource`。
+2. 为目标组件（如面板或列表）注册一个 `DropTarget`。
+3. 实现适当的监听器来处理拖动和放置事件。
+
+例如，你可以使用 `DragSource` 的 `createDefaultDragGestureRecognizer` 方法来创建一个默认的拖动识别器，该识别器会在用户按下鼠标并拖动时触发拖动操作。
+
+```java
+DragSource dragSource = DragSource.getDefaultDragSource();
+dragSource.createDefaultDragGestureRecognizer(button, DnDConstants.ACTION_COPY_OR_MOVE, new DragGestureListener() {
+    public void dragGestureRecognized(DragGestureEvent dge) {
+        // 创建一个 Transferable 对象来封装要拖动的数据
+        String data = "This is the dragged text";
+        Transferable transferable = new StringSelection(data);
+        dge.startDrag(DnDConstants.ACTION_COPY_OR_MOVE, transferable, new Cursor(Cursor.HAND_CURSOR));
+    }
+});
+```
+
+在目标组件上，你可以通过 `DropTarget` 来接收拖入的数据：
+
+```java
+DropTarget dropTarget = new DropTarget(panel, DnDConstants.ACTION_COPY_OR_MOVE, new DropTargetAdapter() {
+    public void drop(DropTargetDropEvent dtde) {
+        try {
+            Transferable transferable = dtde.getTransferable();
+            if (transferable.isDataFlavorSupported(DataFlavor.stringFlavor)) {
+                String data = (String) transferable.getTransferData(DataFlavor.stringFlavor);
+                System.out.println("Received: " + data);
+                dtde.acceptDrop(DnDConstants.ACTION_COPY_OR_MOVE);
+                dtde.dropComplete(true);
+            } else {
+                dtde.rejectDrop();
+            }
+        } catch (Exception e) {
+            dtde.rejectDrop();
+        }
+    }
+});
+```
+
+DnD 可以用于各种场景，比如文件管理器中的文件拖放、图形编辑器中的对象移动，或者在应用程序中重新排列列表项。通过合理使用 DnD，可以显著提升用户体验。
+
+注意：DnD 的行为可能因操作系统和平台而异。确保在目标平台上进行充分测试。
+
+更多详细信息，请参考 [Oracle's DnD documentation](https://docs.oracle.com/javase/tutorial/uiswing/dnd/index.html)。
+
+&gt; **提示**：如果你正在开发一个现代桌面应用，考虑使用像 `JavaFX` 这样的框架，它提供了更强大和现代化的 DnD 支持。</a>
+</dt><dt><a href="uiswing/dnd/defaultsupport.html">默认拖放支持</a>
+</dt><dt>    <a href="uiswing/dnd/basicdemo.html">Demo - BasicDnD</a>
+</dt><dt><a href="uiswing/dnd/transferhandler.html">TransferHandler 类</a>
+</dt><dt>    <a href="uiswing/dnd/export.html">导出方法</a>
+</dt><dt>    <a href="uiswing/dnd/import.html">导入方法</a>
+</dt><dt><a href="uiswing/dnd/transfersupport.html">TransferSupport 类</a>
+</dt><dt><a href="uiswing/dnd/dropmodes.html">设置拖放模式</a>
+</dt><dt>    <a href="uiswing/dnd/dropmodedemo.html">Demo - DropDemo</a>
+</dt><dt><a href="uiswing/dnd/dropaction.html">选择删除操作</a>
+</dt><dt>    <a href="uiswing/dnd/dropactiondemo.html">Demo - ChooseDropAction</a>
+</dt><dt><a href="uiswing/dnd/showdroploc.html">显示投放位置</a>
+</dt><dt><a href="uiswing/dnd/locsensitivedrop.html">位置敏感的下拉</a>
+</dt><dt>    <a href="uiswing/dnd/locsensitivedemo.html">Demo - LocationSensitiveDemo</a>
+</dt><dt><a href="uiswing/dnd/emptytable.html">空表删除</a>
+</dt><dt><a href="uiswing/dnd/droplocation.html">位置丢弃渲染</a>
+</dt><dt><a href="uiswing/dnd/toplevel.html">顶级下拉</a>
+</dt><dt><a href="uiswing/dnd/cutpaste.html">添加剪切、复制和粘贴（CCP）</a>
+</dt><dt><a href="uiswing/dnd/textpaste.html">文本组件中的 CCP</a>
+</dt><dt><a href="uiswing/dnd/listpaste.html">非文本组件中的 CCP</a>
+</dt><dt><a href="uiswing/dnd/dataflavor.html">使用和创建 DataFlavor</a>
+</dt><dt><a href="uiswing/dnd/together.html">整合全部内容 - 拖放与CCP</a>
+</dt><dt><a href="uiswing/dnd/problems.html">解决常见的数据传输问题</a>
+</dt></dl>
+</dl>
+<dl><strong><a href="uiswing/events/index.html">编写事件监听器</a></strong>
+<dl>
+<dt><a href="uiswing/events/intro.html">事件监听器简介</a>
+</dt><dt><a href="uiswing/events/generalrules.html">编写事件监听器的一般信息</a>
+</dt><dt><a href="uiswing/events/eventsandcomponents.html">Swing 组件支持的监听器</a>
+</dt><dt><a href="uiswing/events/handling.html">为常被处理的事件实现监听器</a>
+</dt><dt>    <a href="uiswing/events/actionlistener.html">如何编写一个动作监听器</a>
+</dt><dt>    <a href="uiswing/events/caretlistener.html">如何编写光标监听器</a>
+</dt><dt>    <a href="uiswing/events/changelistener.html">如何编写一个更改监听器</a>
+</dt><dt>    <a href="uiswing/events/componentlistener.html">如何编写组件监听器</a>
+</dt><dt>    <a href="uiswing/events/containerlistener.html">如何编写容器监听器</a>
+</dt><dt>    <a href="uiswing/events/documentlistener.html">如何编写文档监听器</a>
+</dt><dt>    <a href="uiswing/events/focuslistener.html">如何编写焦点监听器</a>
+</dt><dt>    <a href="uiswing/events/internalframelistener.html">如何编写内部框架监听器</a>
+</dt><dt>    <a href="uiswing/events/itemlistener.html">如何编写项监听器</a>
+</dt><dt>    <a href="uiswing/events/keylistener.html">如何编写一个按键监听器</a>
+</dt><dt>    <a href="uiswing/events/listdatalistener.html">如何编写列表数据监听器</a>
+</dt><dt>    <a href="uiswing/events/listselectionlistener.html">如何编写列表选择监听器</a>
+</dt><dt>    <a href="uiswing/events/mouselistener.html">如何编写鼠标监听器</a>
+</dt><dt>    <a href="uiswing/events/mousemotionlistener.html">如何编写鼠标移动监听器</a>
+</dt><dt>    <a href="uiswing/events/mousewheellistener.html">如何编写鼠标滚轮监听器</a>
+</dt><dt>    <a href="uiswing/events/propertychangelistener.html">如何编写属性更改监听器</a>
+</dt><dt>    <a href="uiswing/events/tablemodellistener.html">如何编写表格模型监听器</a>
+</dt><dt>    <a href="uiswing/events/treeexpansionlistener.html">如何编写树展开监听器</a>
+</dt><dt>    <a href="uiswing/events/treemodellistener.html">如何编写树模型监听器</a>
+</dt><dt>    <a href="uiswing/events/treeselectionlistener.html">如何编写树选择监听器</a>
+</dt><dt>    <a href="uiswing/events/treewillexpandlistener.html">如何编写一个树将展开的监听器</a>
+</dt><dt>    <a href="uiswing/events/undoableeditlistener.html">如何编写一个可撤销的编辑监听器</a>
+</dt><dt>    <a href="uiswing/events/windowlistener.html">如何编写窗口监听器</a>
+</dt><dt><a href="uiswing/events/api.html">监听器 API 表</a>
+</dt><dt><a href="uiswing/events/problems.html">解决常见的事件处理问题</a>
+</dt><dt><a href="uiswing/QandE/questions-ch5.html">问题与练习：编写事件监听器</a>
+</dt></dl>
+</dl>
+<dl><strong><a href="uiswing/painting/index.html">执行自定义绘制</a></strong>
+<dl>
+<dt><a href="uiswing/painting/step1.html">创建演示应用程序（步骤 1）</a>
+</dt><dt><a href="uiswing/painting/step2.html">创建演示应用程序（步骤 2）</a>
+</dt><dt><a href="uiswing/painting/step3.html">创建演示应用程序（第 3 步）</a>
+</dt><dt><a href="uiswing/painting/refining.html">优化设计</a>
+</dt><dt><a href="uiswing/painting/closer.html">深入探究绘图机制</a>
+</dt><dt><a href="uiswing/painting/summary.html">Summary</a>
+</dt><dt><a href="uiswing/painting/problems.html">解决常见的油漆问题</a>
+</dt><dt><a href="uiswing/QandE/questions-ch6.html">问题与练习：执行自定义绘制</a>
+</dt></dl>
+</dl>
+</dl>
+<dl>
+<a name="collections">
+</a><h3><a name="collections">Trail: </a><a href="collections/index.html">Collections</a></h3>
+
+<dl><strong><a href="collections/intro/index.html">集合简介</a></strong>
+<dl>
+</dl>
+</dl>
+<dl><strong><a href="collections/interfaces/index.html">Interfaces</a></strong>
+<dl>
+<dt><a href="collections/interfaces/collection.html">集合接口</a>
+</dt><dt><a href="collections/interfaces/set.html">Set 接口</a>
+</dt><dt><a href="collections/interfaces/list.html">List 接口</a>
+</dt><dt><a href="collections/interfaces/queue.html">队列接口</a>
+</dt><dt><a href="collections/interfaces/deque.html">Deque 接口</a>
+</dt><dt><a href="collections/interfaces/map.html">Map 接口</a>
+</dt><dt><a href="collections/interfaces/order.html">对象排序</a>
+</dt><dt><a href="collections/interfaces/sorted-set.html">SortedSet 接口</a>
+</dt><dt><a href="collections/interfaces/sorted-map.html">SortedMap 接口</a>
+</dt><dt><a href="collections/interfaces/summary.html">接口概要</a>
+</dt><dt><a href="collections/interfaces/QandE/questions.html">问题与练习：接口</a>
+</dt></dl>
+</dl>
+<dl><strong><a href="collections/streams/index.html">聚合操作</a></strong>
+<dl>
+<dt><a href="collections/streams/reduction.html">Reduction</a>
+</dt><dt><a href="collections/streams/parallelism.html">Parallelism</a>
+</dt><dt><a href="collections/streams/QandE/questions.html">问题与练习：聚合操作</a>
+</dt></dl>
+</dl>
+<dl><strong><a href="collections/implementations/index.html">Implementations</a></strong>
+<dl>
+<dt><a href="collections/implementations/set.html">集合实现</a>
+</dt><dt><a href="collections/implementations/list.html">列表实现</a>
+</dt><dt><a href="collections/implementations/map.html">映射实现</a>
+</dt><dt><a href="collections/implementations/queue.html">队列实现</a>
+</dt><dt><a href="collections/implementations/deque.html">Deque 实现</a>
+</dt><dt><a href="collections/implementations/wrapper.html">包装器实现</a>
+</dt><dt><a href="collections/implementations/convenience.html">便捷实现</a>
+</dt><dt><a href="collections/implementations/summary.html">实现概要</a>
+</dt><dt><a href="collections/implementations/QandE/questions.html">问题与练习：实现</a>
+</dt></dl>
+</dl>
+<dl><strong><a href="collections/algorithms/index.html">Algorithms</a></strong>
+<dl>
+</dl>
+</dl>
+<dl><strong><a href="collections/custom-implementations/index.html">自定义集合实现</a></strong>
+<dl>
+</dl>
+</dl>
+<dl><strong><a href="collections/interoperability/index.html">Interoperability</a></strong>
+<dl>
+<dt><a href="collections/interoperability/compatibility.html">Compatibility</a>
+</dt><dt><a href="collections/interoperability/api-design.html">API 设计</a>
+</dt></dl>
+</dl>
+</dl>
+<dl>
+<a name="datetime">
+</a><h3><a name="datetime">Trail: </a><a href="datetime/index.html">日期时间</a></h3>
+
+<dl><strong><a href="datetime/overview/index.html">日期时间概述</a></strong>
+<dl>
+<dt><a href="datetime/overview/design.html">日期时间设计原则</a>
+</dt><dt><a href="datetime/overview/packages.html">日期时间包</a>
+</dt><dt><a href="datetime/overview/naming.html">方法命名约定</a>
+</dt></dl>
+</dl>
+<dl><strong><a href="datetime/iso/index.html">标准日历</a></strong>
+<dl>
+<dt><a href="datetime/iso/overview.html">Overview</a>
+</dt><dt><a href="datetime/iso/enum.html">DayOfWeek 和 Month 枚举</a>
+</dt><dt><a href="datetime/iso/date.html">日期类</a>
+</dt><dt><a href="datetime/iso/datetime.html">日期和时间类</a>
+</dt><dt><a href="datetime/iso/timezones.html">时区和偏移量类</a>
+</dt><dt><a href="datetime/iso/instant.html">即时类</a>
+</dt><dt><a href="datetime/iso/format.html">解析和格式化</a>
+</dt><dt><a href="datetime/iso/temporal.html">时间包</a>
+</dt><dt>    <a href="datetime/iso/adjusters.html">时间调整器</a>
+</dt><dt>    <a href="datetime/iso/queries.html">时间查询</a>
+</dt><dt><a href="datetime/iso/period.html">周期和持续时间</a>
+</dt><dt><a href="datetime/iso/clock.html">Clock</a>
+</dt><dt><a href="datetime/iso/nonIso.html">非 ISO 日期转换</a>
+</dt><dt><a href="datetime/iso/legacy.html">旧版日期时间代码</a>
+</dt><dt><a href="datetime/iso/summary.html">Summary</a>
+</dt><dt><a href="datetime/iso/QandE/questions.html">问题与练习：日期时间 API</a>
+</dt></dl>
+</dl>
+</dl>
+<dl>
+<a name="i18n">
+</a><h3><a name="i18n">Trail: </a><a href="i18n/index.html">Internationalization</a></h3>
+
+<dl><strong><a href="i18n/intro/index.html">Introduction</a></strong>
+<dl>
+<dt><a href="i18n/intro/quick.html">一个快速示例</a>
+</dt><dt>    <a href="i18n/intro/before.html">国际化之前</a>
+</dt><dt>    <a href="i18n/intro/after.html">国际化之后</a>
+</dt><dt>    <a href="i18n/intro/run.html">运行示例程序</a>
+</dt><dt>    <a href="i18n/intro/steps.html">国际化示例程序</a>
+</dt><dt><a href="i18n/intro/checklist.html">Checklist</a>
+</dt></dl>
+</dl>
+<dl><strong><a href="i18n/locale/index.html">设置区域设置</a></strong>
+<dl>
+<dt><a href="i18n/locale/create.html">创建一个 Locale</a>
+</dt><dt><a href="i18n/locale/extensions.html">BCP 47 扩展</a>
+</dt><dt><a href="i18n/locale/identify.html">识别可用区域设置</a>
+</dt><dt><a href="i18n/locale/matching.html">语言标签过滤和查找</a>
+</dt><dt><a href="i18n/locale/scope.html">区域设置的范围</a>
+</dt><dt><a href="i18n/locale/services.html">本地化敏感服务 SPI</a>
+</dt></dl>
+</dl>
+<dl><strong><a href="i18n/resbundle/index.html">隔离特定区域的数据</a></strong>
+<dl>
+<dt><a href="i18n/resbundle/concept.html">关于 ResourceBundle 类</a>
+</dt><dt><a href="i18n/resbundle/prepare.html">准备使用 ResourceBundle</a>
+</dt><dt><a href="i18n/resbundle/propfile.html">使用属性文件支持 ResourceBundle</a>
+</dt><dt><a href="i18n/resbundle/list.html">使用 ListResourceBundle</a>
+</dt><dt><a href="i18n/resbundle/control.html">自定义资源包加载</a>
+</dt></dl>
+</dl>
+<dl><strong><a href="i18n/format/index.html">Formatting</a></strong>
+<dl>
+<dt><a href="i18n/format/numberintro.html">数字和货币</a>
+</dt><dt>    <a href="i18n/format/numberFormat.html">使用预定义格式</a>
+</dt><dt>    <a href="i18n/format/decimalFormat.html">自定义格式</a>
+</dt><dt><a href="i18n/format/dateintro.html">日期和时间</a>
+</dt><dt>    <a href="i18n/format/dateFormat.html">使用预定义格式</a>
+</dt><dt>    <a href="i18n/format/simpleDateFormat.html">自定义格式</a>
+</dt><dt>    <a href="i18n/format/dateFormatSymbols.html">更改日期格式符号</a>
+</dt><dt><a href="i18n/format/messageintro.html">Messages</a>
+</dt><dt>    <a href="i18n/format/messageFormat.html">处理复合消息</a>
+</dt><dt>    <a href="i18n/format/choiceFormat.html">处理复数形式</a>
+</dt></dl>
+</dl>
+<dl><strong><a href="i18n/text/index.html">处理文本</a></strong>
+<dl>
+<dt><a href="i18n/text/charintro.html">检查字符属性</a>
+</dt><dt><a href="i18n/text/collationintro.html">比较字符串</a>
+</dt><dt>    <a href="i18n/text/locale.html">执行与区域设置无关的比较</a>
+</dt><dt>    <a href="i18n/text/rule.html">自定义排序规则</a>
+</dt><dt>    <a href="i18n/text/perform.html">提高排序性能</a>
+</dt><dt><a href="i18n/text/unicode.html">Unicode</a>
+</dt><dt>    <a href="i18n/text/terminology.html">Terminology</a>
+</dt><dt>    <a href="i18n/text/supplementaryChars.html">补充字符作为代理项</a>
+</dt><dt>    <a href="i18n/text/characterClass.html">字符和字符串 API</a>
+</dt><dt>    <a href="i18n/text/usage.html">示例用法</a>
+</dt><dt>    <a href="i18n/text/design.html">设计考虑事项</a>
+</dt><dt>    <a href="i18n/text/info.html">更多信息</a>
+</dt><dt><a href="i18n/text/boundaryintro.html">检测文本边界</a>
+</dt><dt>    <a href="i18n/text/about.html">关于 BreakIterator 类</a>
+</dt><dt>    <a href="i18n/text/char.html">字符边界</a>
+</dt><dt>    <a href="i18n/text/word.html">单词边界</a>
+</dt><dt>    <a href="i18n/text/sentence.html">句边界</a>
+</dt><dt>    <a href="i18n/text/line.html">行边界</a>
+</dt><dt><a href="i18n/text/shapedDigits.html">将拉丁数字转换为其他 Unicode 数字</a>
+</dt><dt><a href="i18n/text/convertintro.html">转换非 Unicode 文本</a>
+</dt><dt>    <a href="i18n/text/string.html">字节编码和字符串</a>
+</dt><dt>    <a href="i18n/text/stream.html">字符流和字节流</a>
+</dt><dt><a href="i18n/text/normalizerapi.html">标准化文本</a>
+</dt><dt><a href="i18n/text/bidi.html">使用 JTextComponent 类处理双向文本</a>
+</dt></dl>
+</dl>
+<dl><strong><a href="i18n/network/index.html">网络资源的国际化</a></strong>
+<dl>
+<dt><a href="i18n/network/idn.html">国际化域名</a>
+</dt></dl>
+</dl>
+<dl><strong><a href="i18n/serviceproviders/index.html">国际化服务提供者</a></strong>
+<dl>
+<dt><a href="i18n/serviceproviders/resourcebundlecontrolprovider.html">作为扩展安装自定义资源包</a>
+</dt></dl>
+</dl>
+</dl>
+<dl>
+<a name="2d">
+</a><h3><a name="2d">Trail: </a><a href="2d/index.html">2D 图形</a></h3>
+
+<dl><strong><a href="2d/overview/index.html">Java 2D API 概念概述</a></strong>
+<dl>
+<dt><a href="2d/overview/coordinate.html">Coordinates</a>
+</dt><dt><a href="2d/overview/rendering.html">Java 2D 渲染</a>
+</dt><dt><a href="2d/overview/primitives.html">几何原始类型</a>
+</dt><dt><a href="2d/overview/text.html">Text</a>
+</dt><dt><a href="2d/overview/images.html">Images</a>
+</dt><dt><a href="2d/overview/printing.html">Printing</a>
+</dt></dl>
+</dl>
+<dl><strong><a href="2d/basic2d/index.html">图形入门</a></strong>
+<dl>
+</dl>
+</dl>
+<dl><strong><a href="2d/geometry/index.html">处理几何图形</a></strong>
+<dl>
+<dt><a href="2d/geometry/primitives.html">绘制几何图元</a>
+</dt><dt><a href="2d/geometry/arbitrary.html">绘制任意形状</a>
+</dt><dt><a href="2d/geometry/strokeandfill.html">描边和填充图形原语</a>
+</dt></dl>
+</dl>
+<dl><strong><a href="2d/text/index.html">使用文本 API</a></strong>
+<dl>
+<dt><a href="2d/text/fontconcepts.html">字体概念</a>
+</dt><dt><a href="2d/text/textlayoutconcepts.html">文本布局概念</a>
+</dt><dt><a href="2d/text/fonts.html">物理字体和逻辑字体</a>
+</dt><dt><a href="2d/text/measuringtext.html">测量文本</a>
+</dt><dt><a href="2d/text/advanced.html">高级文本显示</a>
+</dt><dt>    <a href="2d/text/renderinghints.html">通过使用渲染提示来显示抗锯齿文本</a>
+</dt><dt>    <a href="2d/text/textattributes.html">使用文本属性来设置文本样式</a>
+</dt><dt>    <a href="2d/text/drawmulstring.html">绘制多行文本</a>
+</dt><dt>    <a href="2d/text/textlayoutbidirectionaltext.html">处理双向文本</a>
+</dt></dl>
+</dl>
+<dl><strong><a href="2d/images/index.html">处理图像</a></strong>
+<dl>
+<dt><a href="2d/images/loadimage.html">读取/加载图像</a>
+</dt><dt><a href="2d/images/drawimage.html">绘制图像</a>
+</dt><dt><a href="2d/images/drawonimage.html">创建并绘制到图像</a>
+</dt><dt><a href="2d/images/saveimage.html">写入/保存图像</a>
+</dt></dl>
+</dl>
+<dl><strong><a href="2d/printing/index.html">Printing</a></strong>
+<dl>
+<dt><a href="2d/printing/printable.html">一个基本的打印程序</a>
+</dt><dt><a href="2d/printing/dialog.html">使用打印设置对话框</a>
+</dt><dt><a href="2d/printing/set.html">打印多页文档</a>
+</dt><dt><a href="2d/printing/services.html">使用打印服务和属性</a>
+</dt><dt><a href="2d/printing/gui.html">打印用户界面的内容</a>
+</dt><dt><a href="2d/printing/swing.html">Swing 组件中的打印支持</a>
+</dt></dl>
+</dl>
+<dl><strong><a href="2d/advanced/index.html">Java2D 中的高级主题</a></strong>
+<dl>
+<dt><a href="2d/advanced/transforming.html">转换形状、文本和图像</a>
+</dt><dt><a href="2d/advanced/clipping.html">裁剪绘图区域</a>
+</dt><dt><a href="2d/advanced/compositing.html">合成图形</a>
+</dt><dt><a href="2d/advanced/quality.html">控制渲染质量</a>
+</dt><dt><a href="2d/advanced/complexshapes.html">从几何基本形状构建复杂形状</a>
+</dt><dt><a href="2d/advanced/user.html">支持用户交互</a>
+</dt></dl>
+</dl>
+</dl>
+<dl>
+<a name="sound">
+</a><h3><a name="sound">Trail: </a><a href="sound/index.html">Sound</a></h3>
+
+<dl>
+<dt><a href="sound/sampled-overview.html">采样包概述</a>
+</dt><dt><a href="sound/accessing.html">访问音频系统资源</a>
+</dt><dt><a href="sound/playing.html">播放音频</a>
+</dt><dt><a href="sound/capturing.html">捕获音频</a>
+</dt><dt><a href="sound/controls.html">使用控件处理音频</a>
+</dt><dt><a href="sound/converters.html">使用 Files 和格式转换器</a>
+</dt><dt><a href="sound/overview-MIDI.html">MIDI 包概述</a>
+</dt><dt><a href="sound/accessing-MIDI.html">访问 MIDI 系统资源</a>
+</dt><dt><a href="sound/MIDI-messages.html">发送和接收 MIDI 消息</a>
+</dt><dt><a href="sound/MIDI-seq-intro.html">序列器简介</a>
+</dt><dt><a href="sound/MIDI-seq-methods.html">使用 Sequencer 方法</a>
+</dt><dt><a href="sound/MIDI-seq-adv.html">使用高级序列器功能</a>
+</dt><dt><a href="sound/MIDI-synth.html">合成声音</a>
+</dt><dt><a href="sound/SPI-intro.html">服务提供者接口简介</a>
+</dt><dt><a href="sound/SPI-providing-sampled.html">提供采样音频服务</a>
+</dt><dt><a href="sound/SPI-providing-MIDI.html">提供 MIDI 服务</a>
+</dt></dl>
+</dl>
+<dl>
+<a name="javabeans">
+</a><h3><a name="javabeans">Trail: </a><a href="javabeans/index.html">JavaBeans(TM)</a></h3>
+
+<dl><strong><a href="javabeans/quick/index.html">快速入门</a></strong>
+<dl>
+<dt><a href="javabeans/quick/project.html">创建项目</a>
+</dt><dt><a href="javabeans/quick/button.html">按钮是一个 Bean</a>
+</dt><dt><a href="javabeans/quick/wiring.html">配置应用程序</a>
+</dt><dt><a href="javabeans/quick/addbean.html">使用第三方 Bean</a>
+</dt></dl>
+</dl>
+<dl><strong><a href="javabeans/writing/index.html">编写 JavaBeans 组件</a></strong>
+<dl>
+<dt><a href="javabeans/writing/properties.html">Properties</a>
+</dt><dt><a href="javabeans/writing/methods.html">Methods</a>
+</dt><dt><a href="javabeans/writing/events.html">Events</a>
+</dt><dt><a href="javabeans/writing/beaninfo.html">使用 BeanInfo</a>
+</dt></dl>
+</dl>
+<dl><strong><a href="javabeans/advanced/index.html">高级 JavaBeans 主题</a></strong>
+<dl>
+<dt><a href="javabeans/advanced/persistence.html">Bean 持久化</a>
+</dt><dt><a href="javabeans/advanced/longpersistence.html">长期持久化</a>
+</dt><dt><a href="javabeans/advanced/customization.html">Bean 自定义</a>
+</dt></dl>
+</dl>
+</dl>
+<dl>
+<a name="jdbc">
+</a><h3><a name="jdbc">Trail: </a><a href="jdbc/index.html">JDBC 数据库访问</a></h3>
+
+<dl><strong><a href="jdbc/overview/index.html">JDBC 介绍</a></strong>
+<dl>
+<dt><a href="jdbc/overview/architecture.html">JDBC 架构</a>
+</dt><dt><a href="jdbc/overview/database.html">关系型数据库概述</a>
+</dt></dl>
+</dl>
+<dl><strong><a href="jdbc/basics/index.html">JDBC 基础</a></strong>
+<dl>
+<dt><a href="jdbc/basics/gettingstarted.html">入门</a>
+</dt><dt><a href="jdbc/basics/processingsqlstatements.html">使用 JDBC 处理 SQL 语句</a>
+</dt><dt><a href="jdbc/basics/connecting.html">建立连接</a>
+</dt><dt><a href="jdbc/basics/sqldatasources.html">与 DataSource 对象连接</a>
+</dt><dt><a href="jdbc/basics/sqlexception.html">处理 SQLException</a>
+</dt><dt><a href="jdbc/basics/tables.html">设置表</a>
+</dt><dt><a href="jdbc/basics/retrieving.html">从结果集中检索和修改值</a>
+</dt><dt><a href="jdbc/basics/prepared.html">使用预处理语句</a>
+</dt><dt><a href="jdbc/basics/transactions.html">使用事务</a>
+</dt><dt><a href="jdbc/basics/rowset.html">使用 RowSet 对象</a>
+</dt><dt><a href="jdbc/basics/jdbcrowset.html">使用 JdbcRowSet 对象</a>
+</dt><dt><a href="jdbc/basics/cachedrowset.html">使用 CachedRowSetObjects</a>
+</dt><dt><a href="jdbc/basics/joinrowset.html">使用 JoinRowSet 对象</a>
+</dt><dt><a href="jdbc/basics/filteredrowset.html">使用 FilteredRowSet 对象</a>
+</dt><dt><a href="jdbc/basics/webrowset.html">使用 WebRowSet 对象</a>
+</dt><dt><a href="jdbc/basics/sqltypes.html">使用高级数据类型</a>
+</dt><dt><a href="jdbc/basics/blob.html">使用大对象</a>
+</dt><dt><a href="jdbc/basics/sqlxml.html">使用 SQLXML 对象</a>
+</dt><dt><a href="jdbc/basics/array.html">使用数组对象</a>
+</dt><dt><a href="jdbc/basics/distinct.html">使用 DISTINCT 数据类型</a>
+</dt><dt><a href="jdbc/basics/sqlstructured.html">使用结构化对象</a>
+</dt><dt><a href="jdbc/basics/sqlcustommapping.html">使用自定义类型映射</a>
+</dt><dt><a href="jdbc/basics/sqldatalink.html">使用 Datalink 对象</a>
+</dt><dt><a href="jdbc/basics/sqlrowid.html">使用 RowId 对象</a>
+</dt><dt><a href="jdbc/basics/storedprocedures.html">使用存储过程</a>
+</dt><dt><a href="jdbc/basics/jdbcswing.html">使用 JDBC 与 GUI API</a>
+</dt></dl>
+</dl>
+</dl>
+<dl>
+<a name="jmx">
+</a><h3><a name="jmx">Trail: </a><a href="jmx/index.html">Java 管理扩展（JMX）</a></h3>
+
+<dl><strong><a href="jmx/overview/index.html">JMX 技术概述</a></strong>
+<dl>
+<dt><a href="jmx/overview/why.html">为什么要使用 JMX 技术？</a>
+</dt><dt><a href="jmx/overview/architecture.html">JMX 技术的架构</a>
+</dt><dt><a href="jmx/overview/javavm.html">Java 虚拟机的监控与管理</a>
+</dt></dl>
+</dl>
+<dl><strong><a href="jmx/mbeans/index.html">引入 MBeans</a></strong>
+<dl>
+<dt><a href="jmx/mbeans/standard.html">标准 MBeans</a>
+</dt><dt><a href="jmx/mbeans/mxbeans.html">MXBeans</a>
+</dt></dl>
+</dl>
+<dl><strong><a href="jmx/notifs/index.html">Notifications</a></strong>
+<dl>
+</dl>
+</dl>
+<dl><strong><a href="jmx/remote/index.html">远程管理</a></strong>
+<dl>
+<dt><a href="jmx/remote/jconsole.html">通过 JConsole 暴露资源以供远程管理</a>
+</dt><dt><a href="jmx/remote/custom.html">创建自定义 JMX 客户端</a>
+</dt></dl>
+</dl>
+</dl>
+<dl>
+<a name="jaxp">
+</a><h3><a name="jaxp">Trail: </a><a href="jaxp/index.html">Java XML 处理 API（JAXP）</a></h3>
+
+<dl><strong><a href="jaxp/intro/index.html">JAXP 简介</a></strong>
+<dl>
+<dt><a href="jaxp/intro/package.html">包的概述</a>
+</dt><dt><a href="jaxp/intro/simple.html">XML APIs 的简单 API</a>
+</dt><dt><a href="jaxp/intro/dom.html">文档对象模型 API</a>
+</dt><dt><a href="jaxp/intro/extensible.html">可扩展样式表语言转换API</a>
+</dt><dt><a href="jaxp/intro/streaming.html">XML API 的流式 API</a>
+</dt><dt><a href="jaxp/intro/sample.html">查找 JAXP 示例程序</a>
+</dt><dt><a href="jaxp/intro/next.html">接下来你该去哪里？</a>
+</dt></dl>
+</dl>
+<dl><strong><a href="jaxp/sax/index.html">XML 的简单 API</a></strong>
+<dl>
+<dt><a href="jaxp/sax/when.html">何时使用 SAX</a>
+</dt><dt><a href="jaxp/sax/parsing.html">使用 SAX 解析 XML 文件</a>
+</dt><dt><a href="jaxp/sax/validation.html">实现 SAX 验证</a>
+</dt><dt><a href="jaxp/sax/events.html">处理词法事件</a>
+</dt><dt><a href="jaxp/sax/using.html">使用<tt>DTDHandler</tt> and <tt>EntityResolver</tt></a>
+</dt><dt><a href="jaxp/sax/info.html">更多信息</a>
+</dt></dl>
+</dl>
+<dl><strong><a href="jaxp/dom/index.html">文档对象模型</a></strong>
+<dl>
+<dt><a href="jaxp/dom/when.html">何时使用 DOM</a>
+</dt><dt><a href="jaxp/dom/readingXML.html">将 XML 数据读入 DOM</a>
+</dt><dt><a href="jaxp/dom/validating.html">使用 XML Schema 进行验证</a>
+</dt><dt><a href="jaxp/dom/info.html">更多信息</a>
+</dt></dl>
+</dl>
+<dl><strong><a href="jaxp/xslt/index.html">可扩展样式表语言转换</a></strong>
+<dl>
+<dt><a href="jaxp/xslt/intro.html">介绍 XSL、XSLT 和 XPath</a>
+</dt><dt><a href="jaxp/xslt/xpath.html">XPath 的工作原理</a>
+</dt><dt><a href="jaxp/xslt/writingDom.html">将 DOM 写入 XML 文件</a>
+</dt><dt><a href="jaxp/xslt/generatingXML.html">从任意数据结构生成 XML</a>
+</dt><dt><a href="jaxp/xslt/transformingXML.html">使用 XSLT 转换 XML 数据</a>
+</dt></dl>
+</dl>
+<dl><strong><a href="jaxp/stax/index.html">XML 的流式 API</a></strong>
+<dl>
+<dt><a href="jaxp/stax/why.html">为什么选择 StAX？</a>
+</dt><dt><a href="jaxp/stax/api.html">StAX API</a>
+</dt><dt><a href="jaxp/stax/using.html">使用 StAX</a>
+</dt><dt><a href="jaxp/stax/parser.html">Oracle 的流式 XML 解析器实现</a>
+</dt><dt><a href="jaxp/stax/example.html">示例代码</a>
+</dt><dt><a href="jaxp/stax/info.html">更多信息</a>
+</dt></dl>
+</dl>
+<dl><strong><a href="jaxp/properties/index.html">JAXP 1.5 与新属性</a></strong>
+<dl>
+<dt><a href="jaxp/properties/backgnd.html">Background</a>
+</dt><dt><a href="jaxp/properties/resources.html">外部资源</a>
+</dt><dt><a href="jaxp/properties/properties.html">新属性</a>
+</dt><dt><a href="jaxp/properties/scope.html">作用域和顺序</a>
+</dt><dt><a href="jaxp/properties/security.html">与 SecurityManager 的关系</a>
+</dt><dt><a href="jaxp/properties/propSettings.html">JDK 中的属性设置</a>
+</dt><dt><a href="jaxp/properties/usingProps.html">使用 Properties</a>
+</dt><dt><a href="jaxp/properties/error.html">错误处理</a>
+</dt><dt><a href="jaxp/properties/stax.html">StAX</a>
+</dt><dt><a href="jaxp/properties/conclusion.html">Conclusion</a>
+</dt><dt><a href="jaxp/properties/references.html">References</a>
+</dt></dl>
+</dl>
+<dl><strong><a href="jaxp/limits/index.html">处理限制</a></strong>
+<dl>
+<dt><a href="jaxp/limits/limits.html">处理限制定义</a>
+</dt><dt><a href="jaxp/limits/scope.html">作用域和顺序</a>
+</dt><dt><a href="jaxp/limits/using.html">使用限制</a>
+</dt><dt><a href="jaxp/limits/error.html">错误处理</a>
+</dt><dt><a href="jaxp/limits/stax.html">StAX</a>
+</dt><dt><a href="jaxp/limits/sample.html">Samples</a>
+</dt></dl>
+</dl>
+</dl>
+<dl>
+<a name="rmi">
+</a><h3><a name="rmi">Trail: </a><a href="rmi/index.html">RMI</a></h3>
+
+<dl>
+<dt><a href="rmi/overview.html">RMI 应用程序概述</a>
+</dt><dt><a href="rmi/server.html">编写 RMI 服务器</a>
+</dt><dt>    <a href="rmi/designing.html">设计远程接口</a>
+</dt><dt>    <a href="rmi/implementing.html">实现远程接口</a>
+</dt><dt><a href="rmi/client.html">创建客户端程序</a>
+</dt><dt><a href="rmi/example.html">编译和运行示例</a>
+</dt><dt>    <a href="rmi/compiling.html">编译示例程序</a>
+</dt><dt>    <a href="rmi/running.html">运行示例程序</a>
+</dt></dl>
+</dl>
+<dl>
+<a name="security">
+</a><h3><a name="security">Trail: </a><a href="security/index.html">Java SE 中的安全功能</a></h3>
+
+<dl><strong><a href="security/overview/index.html">安全功能概览</a></strong>
+<dl>
+</dl>
+</dl>
+<dl><strong><a href="security/tour1/index.html">创建策略文件</a></strong>
+<dl>
+<dt><a href="security/tour1/step2.html">设置策略文件以授予所需权限</a>
+</dt><dt>    <a href="security/tour1/wstep1.html">启动策略工具</a>
+</dt><dt>    <a href="security/tour1/wstep2.html">授予所需权限</a>
+</dt><dt>    <a href="security/tour1/wstep3.html">保存策略文件</a>
+</dt></dl>
+</dl>
+<dl><strong><a href="security/tour2/index.html">应用程序控制快速入门</a></strong>
+<dl>
+<dt><a href="security/tour2/step1.html">观察应用程序自由度</a>
+</dt><dt><a href="security/tour2/step2.html">查看如何限制应用程序</a>
+</dt><dt><a href="security/tour2/step3.html">设置策略文件以授予所需权限</a>
+</dt><dt>    <a href="security/tour2/wstep1.html">打开策略文件</a>
+</dt><dt>    <a href="security/tour2/wstep2.html">授予所需权限</a>
+</dt><dt>    <a href="security/tour2/wstep3.html">保存策略文件</a>
+</dt><dt><a href="security/tour2/step4.html">查看策略文件效果</a>
+</dt></dl>
+</dl>
+<dl><strong><a href="security/sigcert/index.html">API 和工具用于安全的代码和文件交换</a></strong>
+<dl>
+</dl>
+</dl>
+<dl><strong><a href="security/toolsign/index.html">签名代码并授予其权限</a></strong>
+<dl>
+<dt><a href="security/toolsign/signer.html">代码签名者的步骤</a>
+</dt><dt>    <a href="security/toolsign/step1.html">下载并试用示例应用程序</a>
+</dt><dt>    <a href="security/toolsign/step2.html">创建包含类文件的 JAR 文件</a>
+</dt><dt>    <a href="security/toolsign/step3.html">生成密钥</a>
+</dt><dt>    <a href="security/toolsign/step4.html">签署 JAR 文件</a>
+</dt><dt>    <a href="security/toolsign/step5.html">导出公钥证书</a>
+</dt><dt><a href="security/toolsign/receiver.html">代码接收者的步骤</a>
+</dt><dt>    <a href="security/toolsign/rstep1.html">观察受限应用</a>
+</dt><dt>    <a href="security/toolsign/rstep2.html">将证书导入为受信任的证书</a>
+</dt><dt>    <a href="security/toolsign/rstep3.html">设置一个策略文件以授予所需的权限</a>
+</dt><dt>        <a href="security/toolsign/wstep1.html">启动策略工具</a>
+</dt><dt>        <a href="security/toolsign/wstep2.html">指定密钥库</a>
+</dt><dt>        <a href="security/toolsign/wstep3.html">添加带有 SignedBy 别名的策略条目</a>
+</dt><dt>        <a href="security/toolsign/wstep4.html">保存策略文件</a>
+</dt><dt>    <a href="security/toolsign/rstep4.html">查看策略文件效果</a>
+</dt></dl>
+</dl>
+<dl><strong><a href="security/toolfilex/index.html">文件交换</a></strong>
+<dl>
+<dt><a href="security/toolfilex/sender.html">合同发送方的步骤</a>
+</dt><dt>    <a href="security/toolfilex/step1.html">创建包含合约的 JAR 文件</a>
+</dt><dt>    <a href="security/toolfilex/step2.html">生成密钥</a>
+</dt><dt>    <a href="security/toolfilex/step3.html">签署 JAR 文件</a>
+</dt><dt>    <a href="security/toolfilex/step4.html">导出公钥证书</a>
+</dt><dt><a href="security/toolfilex/receiver.html">合同接收方的步骤</a>
+</dt><dt>    <a href="security/toolfilex/rstep1.html">将证书导入为受信任的证书</a>
+</dt><dt>    <a href="security/toolfilex/rstep2.html">验证 JAR 文件签名</a>
+</dt></dl>
+</dl>
+<dl><strong><a href="security/apisign/index.html">生成和验证签名</a></strong>
+<dl>
+<dt><a href="security/apisign/gensig.html">生成数字签名</a>
+</dt><dt>    <a href="security/apisign/step1.html">准备初始程序结构</a>
+</dt><dt>    <a href="security/apisign/step2.html">生成公钥和私钥</a>
+</dt><dt>    <a href="security/apisign/step3.html">签署数据</a>
+</dt><dt>    <a href="security/apisign/step4.html">将签名和公钥保存到文件中</a>
+</dt><dt>    <a href="security/apisign/step5.html">编译并运行程序</a>
+</dt><dt><a href="security/apisign/versig.html">验证数字签名</a>
+</dt><dt>    <a href="security/apisign/vstep1.html">准备初始程序结构</a>
+</dt><dt>    <a href="security/apisign/vstep2.html">输入并转换编码的公钥字节</a>
+</dt><dt>    <a href="security/apisign/vstep3.html">输入签名字节</a>
+</dt><dt>    <a href="security/apisign/vstep4.html">验证签名</a>
+</dt><dt>    <a href="security/apisign/vstep5.html">编译并运行程序</a>
+</dt><dt><a href="security/apisign/enhancements.html">弱点和替代方案</a>
+</dt></dl>
+</dl>
+<dl><strong><a href="security/userperm/index.html">实现您自己的权限</a></strong>
+<dl>
+<dt><a href="security/userperm/game.html">ExampleGame</a>
+</dt><dt><a href="security/userperm/highscore.html">HighScore 类</a>
+</dt><dt><a href="security/userperm/perm.html">HighScorePermission 类</a>
+</dt><dt><a href="security/userperm/policy.html">一个示例策略文件</a>
+</dt><dt><a href="security/userperm/together.html">把所有内容整合在一起</a>
+</dt><dt>    <a href="security/userperm/chris.html">高分开发者（Chris）的步骤</a>
+</dt><dt>    <a href="security/userperm/terry.html">示例游戏开发者（特里）的步骤</a>
+</dt><dt>    <a href="security/userperm/kim.html">用户运行 ExampleGame（Kim）的步骤</a>
+</dt></dl>
+</dl>
+</dl>
+<dl>
+<a name="ext">
+</a><h3><a name="ext">Trail: </a><a href="ext/index.html">扩展机制</a></h3>
+
+<dl><strong><a href="ext/basics/index.html">创建和使用扩展</a></strong>
+<dl>
+<dt><a href="ext/basics/install.html">已安装的扩展</a>
+</dt><dt><a href="ext/basics/download.html">下载扩展</a>
+</dt><dt><a href="ext/basics/load.html">理解扩展类加载</a>
+</dt><dt><a href="ext/basics/spi.html">创建可扩展的应用程序</a>
+</dt></dl>
+</dl>
+<dl><strong><a href="ext/security/index.html">使扩展保持安全</a></strong>
+<dl>
+<dt><a href="ext/security/policy.html">设置扩展的权限</a>
+</dt><dt><a href="ext/security/sealing.html">在扩展中密封包</a>
+</dt></dl>
+</dl>
+</dl>
+<dl>
+<a name="reflect">
+</a><h3><a name="reflect">Trail: </a><a href="reflect/index.html">反射 API</a></h3>
+
+<dl><strong><a href="reflect/class/index.html">Classes</a></strong>
+<dl>
+<dt><a href="reflect/class/classNew.html">获取类对象</a>
+</dt><dt><a href="reflect/class/classModifiers.html">检查类修饰符和类型</a>
+</dt><dt><a href="reflect/class/classMembers.html">发现类成员</a>
+</dt><dt><a href="reflect/class/classTrouble.html">Troubleshooting</a>
+</dt></dl>
+</dl>
+<dl><strong><a href="reflect/member/index.html">Members</a></strong>
+<dl>
+<dt><a href="reflect/member/field.html">Fields</a>
+</dt><dt>    <a href="reflect/member/fieldTypes.html">获取字段类型</a>
+</dt><dt>    <a href="reflect/member/fieldModifiers.html">获取和解析字段修饰符</a>
+</dt><dt>    <a href="reflect/member/fieldValues.html">获取和设置字段值</a>
+</dt><dt>    <a href="reflect/member/fieldTrouble.html">Troubleshooting</a>
+</dt><dt><a href="reflect/member/method.html">Methods</a>
+</dt><dt>    <a href="reflect/member/methodType.html">获取方法类型信息</a>
+</dt><dt>    <a href="reflect/member/methodparameterreflection.html">获取方法参数名称</a>
+</dt><dt>    <a href="reflect/member/methodModifiers.html">获取和解析方法修饰符</a>
+</dt><dt>    <a href="reflect/member/methodInvocation.html">调用方法</a>
+</dt><dt>    <a href="reflect/member/methodTrouble.html">Troubleshooting</a>
+</dt><dt><a href="reflect/member/ctor.html">Constructors</a>
+</dt><dt>    <a href="reflect/member/ctorLocation.html">查找构造函数</a>
+</dt><dt>    <a href="reflect/member/ctorModifiers.html">获取和解析构造函数修饰符</a>
+</dt><dt>    <a href="reflect/member/ctorInstance.html">创建新类实例</a>
+</dt><dt>    <a href="reflect/member/ctorTrouble.html">Troubleshooting</a>
+</dt></dl>
+</dl>
+<dl><strong><a href="reflect/special/index.html">数组和枚举类型</a></strong>
+<dl>
+<dt><a href="reflect/special/array.html">Arrays</a>
+</dt><dt>    <a href="reflect/special/arrayComponents.html">识别数组类型</a>
+</dt><dt>    <a href="reflect/special/arrayInstance.html">创建新数组</a>
+</dt><dt>    <a href="reflect/special/arraySetGet.html">获取和设置数组及其组件</a>
+</dt><dt>    <a href="reflect/special/arrayTrouble.html">Troubleshooting</a>
+</dt><dt><a href="reflect/special/enum.html">枚举类型</a>
+</dt><dt>    <a href="reflect/special/enumMembers.html">检查枚举</a>
+</dt><dt>    <a href="reflect/special/enumSetGet.html">使用枚举类型获取和设置字段</a>
+</dt><dt>    <a href="reflect/special/enumTrouble.html">Troubleshooting</a>
+</dt></dl>
+</dl>
+</dl>
+<dl>
+<a name="networking">
+</a><h3><a name="networking">Trail: </a><a href="networking/index.html">自定义网络</a></h3>
+
+<dl><strong><a href="networking/overview/index.html">网络概述</a></strong>
+<dl>
+<dt><a href="networking/overview/alreadyknow.html">您可能已经了解的 Java 网络编程知识</a>
+</dt><dt><a href="networking/overview/networking.html">网络基础知识</a>
+</dt></dl>
+</dl>
+<dl><strong><a href="networking/urls/index.html">处理 URL</a></strong>
+<dl>
+<dt><a href="networking/urls/definition.html">什么是 URL？</a>
+</dt><dt><a href="networking/urls/creatingUrls.html">创建一个 URL</a>
+</dt><dt><a href="networking/urls/urlInfo.html">解析 URL</a>
+</dt><dt><a href="networking/urls/readingURL.html">直接从 URL 读取</a>
+</dt><dt><a href="networking/urls/connecting.html">连接到一个 URL</a>
+</dt><dt><a href="networking/urls/readingWriting.html">从 URLConnection 读取和写入</a>
+</dt></dl>
+</dl>
+<dl><strong><a href="networking/sockets/index.html">关于套接字的一切</a></strong>
+<dl>
+<dt><a href="networking/sockets/definition.html">什么是套接字？</a>
+</dt><dt><a href="networking/sockets/readingWriting.html">从套接字读取和写入</a>
+</dt><dt><a href="networking/sockets/clientServer.html">编写套接字的服务器端</a>
+</dt></dl>
+</dl>
+<dl><strong><a href="networking/datagrams/index.html">关于数据报</a></strong>
+<dl>
+<dt><a href="networking/datagrams/definition.html">什么是数据报？</a>
+</dt><dt><a href="networking/datagrams/clientServer.html">编写数据报客户端和服务器</a>
+</dt><dt><a href="networking/datagrams/broadcasting.html">向多个接收者广播</a>
+</dt></dl>
+</dl>
+<dl><strong><a href="networking/nifs/index.html">网络参数的程序化访问</a></strong>
+<dl>
+<dt><a href="networking/nifs/definition.html">什么是网络接口？</a>
+</dt><dt><a href="networking/nifs/retrieving.html">获取网络接口</a>
+</dt><dt><a href="networking/nifs/listing.html">列出网络接口地址</a>
+</dt><dt><a href="networking/nifs/parameters.html">网络接口参数</a>
+</dt></dl>
+</dl>
+<dl><strong><a href="networking/cookies/index.html">处理 Cookie</a></strong>
+<dl>
+<dt><a href="networking/cookies/definition.html">使用 Cookie 进行 HTTP 状态管理</a>
+</dt><dt><a href="networking/cookies/cookiehandler.html">CookieHandler 回调机制</a>
+</dt><dt><a href="networking/cookies/cookiemanager.html">默认 CookieManager</a>
+</dt><dt><a href="networking/cookies/custom.html">自定义 CookieManager</a>
+</dt></dl>
+</dl>
+</dl>
+<dl>
+<a name="extra">
+</a><h3><a name="extra">Trail: </a><a href="extra/index.html">Bonus</a></h3>
+
+<dl><strong><a href="extra/generics/index.html">Generics</a></strong>
+<dl>
+<dt><a href="extra/generics/intro.html">Introduction</a>
+</dt><dt><a href="extra/generics/simple.html">定义简单泛型</a>
+</dt><dt><a href="extra/generics/subtype.html">泛型与子类型化</a>
+</dt><dt><a href="extra/generics/wildcards.html">Wildcards</a>
+</dt><dt><a href="extra/generics/methods.html">泛型方法</a>
+</dt><dt><a href="extra/generics/legacy.html">与遗留代码互操作</a>
+</dt><dt><a href="extra/generics/fineprint.html">注意事项</a>
+</dt><dt><a href="extra/generics/literals.html">类字面量作为运行时类型标记</a>
+</dt><dt><a href="extra/generics/morefun.html">通配符的更多乐趣</a>
+</dt><dt><a href="extra/generics/convert.html">将旧代码转换为使用泛型</a>
+</dt><dt><a href="extra/generics/acknowledgements.html">Acknowledgements</a>
+</dt></dl>
+</dl>
+<dl><strong><a href="extra/fullscreen/index.html">全屏独占模式 API</a></strong>
+<dl>
+<dt><a href="extra/fullscreen/exclusivemode.html">全屏独占模式</a>
+</dt><dt><a href="extra/fullscreen/displaymode.html">显示模式</a>
+</dt><dt><a href="extra/fullscreen/rendering.html">被动渲染与主动渲染</a>
+</dt><dt><a href="extra/fullscreen/doublebuf.html">双缓冲和页面翻转</a>
+</dt><dt><a href="extra/fullscreen/bufferstrategy.html">BufferStrategy 和 BufferCapabilities</a>
+</dt><dt><a href="extra/fullscreen/example.html">Examples</a>
+</dt></dl>
+</dl>
+<dl><strong><a href="extra/certification/index.html">Java程序员语言认证准备</a></strong>
+<dl>
+</dl>
+</dl>
+</dl>
+<dl>
+<a name="jndi">
+</a><h3><a name="jndi">Trail: </a><a href="jndi/index.html">Java 命名与目录接口</a></h3>
+
+<dl><strong><a href="jndi/concepts/index.html">命名和目录概念</a></strong>
+<dl>
+<dt><a href="jndi/concepts/directory.html">目录概念</a>
+</dt></dl>
+</dl>
+<dl><strong><a href="jndi/overview/index.html">JNDI 概述</a></strong>
+<dl>
+<dt><a href="jndi/overview/naming.html">命名包</a>
+</dt><dt><a href="jndi/overview/dir.html">目录和 LDAP 包</a>
+</dt><dt><a href="jndi/overview/event.html">事件和服务提供者包</a>
+</dt></dl>
+</dl>
+<dl><strong><a href="jndi/software/index.html">软件设置</a></strong>
+<dl>
+<dt><a href="jndi/software/content.html">LDAP 设置</a>
+</dt><dt><a href="jndi/software/package.html">Java 应用设置</a>
+</dt></dl>
+</dl>
+<dl><strong><a href="jndi/ops/index.html">命名和目录操作</a></strong>
+<dl>
+<dt><a href="jndi/ops/exception.html">命名异常</a>
+</dt><dt><a href="jndi/ops/lookup.html">查找一个对象</a>
+</dt><dt><a href="jndi/ops/list.html">列出上下文</a>
+</dt><dt><a href="jndi/ops/bind.html">添加、替换或移除绑定</a>
+</dt><dt><a href="jndi/ops/rename.html">Rename</a>
+</dt><dt><a href="jndi/ops/create.html">创建和销毁子上下文</a>
+</dt><dt><a href="jndi/ops/attrnames.html">属性名称</a>
+</dt><dt><a href="jndi/ops/getattrs.html">读取属性</a>
+</dt><dt><a href="jndi/ops/modattrs.html">修改属性</a>
+</dt><dt><a href="jndi/ops/bindattr.html">添加、替换绑定为属性</a>
+</dt><dt><a href="jndi/ops/search.html">Search</a>
+</dt><dt>    <a href="jndi/ops/basicsearch.html">基本搜索</a>
+</dt><dt>    <a href="jndi/ops/filter.html">Filters</a>
+</dt><dt>    <a href="jndi/ops/scope.html">Scope</a>
+</dt><dt>    <a href="jndi/ops/countlimit.html">结果数量</a>
+</dt><dt>    <a href="jndi/ops/timelimit.html">超时时间</a>
+</dt><dt><a href="jndi/ops/faq.html">故障排除提示</a>
+</dt></dl>
+</dl>
+<dl><strong><a href="jndi/ldap/index.html">LDAP 用户的高级主题</a></strong>
+<dl>
+<dt><a href="jndi/ldap/ldap.html">LDAP v3</a>
+</dt><dt><a href="jndi/ldap/jndi.html">JNDI 作为 LDAP API</a>
+</dt><dt>    <a href="jndi/ldap/operations.html">LDAP 操作如何映射到 JNDI API</a>
+</dt><dt>    <a href="jndi/ldap/exceptions.html">LDAP 错误码如何映射到 JNDI 异常</a>
+</dt><dt><a href="jndi/ldap/security.html">Security</a>
+</dt><dt>    <a href="jndi/ldap/authentication.html">LDAP 身份验证模式</a>
+</dt><dt>    <a href="jndi/ldap/auth_mechs.html">认证机制</a>
+</dt><dt>    <a href="jndi/ldap/anonymous.html">Anonymous</a>
+</dt><dt>    <a href="jndi/ldap/simple.html">Simple</a>
+</dt><dt>    <a href="jndi/ldap/sasl.html">SASL</a>
+</dt><dt>    <a href="jndi/ldap/digest.html">Digest-MD5</a>
+</dt><dt>    <a href="jndi/ldap/ssl.html">SSL 和自定义套接字</a>
+</dt><dt><a href="jndi/ldap/rename.html">更多 LDAP 操作</a>
+</dt><dt>    <a href="jndi/ldap/compare.html">LDAP 比较</a>
+</dt><dt>    <a href="jndi/ldap/result.html">搜索结果</a>
+</dt><dt>    <a href="jndi/ldap/unsol.html">LDAP 未请求通知</a>
+</dt><dt><a href="jndi/ldap/connect.html">连接管理</a>
+</dt><dt>    <a href="jndi/ldap/create.html">Creation</a>
+</dt><dt>    <a href="jndi/ldap/close.html"> Closing</a>
+</dt><dt>    <a href="jndi/ldap/pool.html">Pooling</a>
+</dt><dt>    <a href="jndi/ldap/config.html">Configuration</a>
+</dt><dt><a href="jndi/ldap/faq.html">常见问题</a>
+</dt></dl>
+</dl>
+<dl><strong><a href="jndi/objects/index.html">目录中的 Java 对象</a></strong>
+<dl>
+<dt><a href="jndi/objects/store.html">存储和读取对象</a>
+</dt><dt><a href="jndi/objects/serial.html">可序列化对象</a>
+</dt></dl>
+</dl>
+<dl><strong><a href="jndi/newstuff/index.html">JDK 5.0 与 JDK 6 的新特性</a></strong>
+<dl>
+<dt><a href="jndi/newstuff/dn.html">获取区分名</a>
+</dt><dt><a href="jndi/newstuff/controls-std.html">标准 LDAP 控制</a>
+</dt><dt><a href="jndi/newstuff/paged-results.html">分页结果控制</a>
+</dt><dt><a href="jndi/newstuff/sort.html">排序控件</a>
+</dt><dt><a href="jndi/newstuff/mdsaIT.html">管理推荐控制</a>
+</dt><dt><a href="jndi/newstuff/ldapname.html">操作 LdapName（可区分名称）</a>
+</dt><dt><a href="jndi/newstuff/rdn.html">操作相对区分名（RDN）</a>
+</dt><dt><a href="jndi/newstuff/readtimeout.html">设置 LDAP 操作的超时时间</a>
+</dt></dl>
+</dl>
+</dl>
+<dl>
+<a name="sdp">
+</a><h3><a name="sdp">Trail: </a><a href="sdp/index.html">套接字直接协议</a></h3>
+
+<dl><strong><a href="sdp/sockets/index.html">了解 Sockets Direct 协议</a></strong>
+<dl>
+<dt><a href="sdp/sockets/overview.html">Overview</a>
+</dt><dt><a href="sdp/sockets/file.html">创建 SDP 配置文件</a>
+</dt><dt><a href="sdp/sockets/enable.html">启用 SDP 协议</a>
+</dt><dt><a href="sdp/sockets/debug.html">调试 SDP</a>
+</dt><dt><a href="sdp/sockets/issues.html">SDP 相关的技术问题</a>
+</dt><dt><a href="sdp/sockets/support.html">Solaris 和 Linux 支持</a>
+</dt><dt><a href="sdp/sockets/supported.html">支持的 Java API</a>
+</dt><dt><a href="sdp/sockets/info.html">有关更多信息</a>
+</dt></dl>
+</dl>
+</dl>
+<dl>
+<a name="jaxb">
+</a><h3><a name="jaxb">Trail: </a><a href="jaxb/index.html">XML绑定的Java架构</a></h3>
+
+<dl><strong><a href="jaxb/intro/index.html">JAXB 简介</a></strong>
+<dl>
+<dt><a href="jaxb/intro/arch.html">JAXB 架构</a>
+</dt><dt><a href="jaxb/intro/repcon.html">表示 XML 内容</a>
+</dt><dt><a href="jaxb/intro/bind.html">绑定 XML 架构</a>
+</dt><dt><a href="jaxb/intro/customize.html">自定义生成的类和 Java 程序元素</a>
+</dt><dt><a href="jaxb/intro/examples.html">JAXB 示例</a>
+</dt><dt><a href="jaxb/intro/basic.html">基本示例</a>
+</dt><dt><a href="jaxb/intro/custom.html">自定义 JAXB 绑定</a>
+</dt><dt><a href="jaxb/intro/j2schema.html">Java-to-Schema 示例</a>
+</dt><dt><a href="jaxb/intro/info.html">有关更多信息</a>
+</dt></dl>
+</dl>
+<hr class="clearfloat"/>
+
+<div id="Footer">
+
+<p class="footertext"><a href="https://www.oracle.com/corporate/">关于 Oracle</a> | 
+<a href="https://www.oracle.com/corporate/contact/">联系我们</a> | 
+<a href="https://www.oracle.com/legal/">法律声明</a> | 
+<a href="https://www.oracle.com/legal/terms.html">使用条款</a> | 
+<a href="https://www.oracle.com/legal/privacy/">您的隐私权</a></p>
+
+<p class="footertext"><a href="http://www.oracle.com/pls/topic/lookup?ctx=cpyr&amp;id=en-US">
+版权所有 © 1995, 2022  Oracle 及其附属公司。保留所有权利。</a></p>
+       
+</div>
+
+</dl></body></html>

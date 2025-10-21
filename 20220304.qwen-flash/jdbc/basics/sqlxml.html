@@ -1,0 +1,706 @@
+<!--?xml version="1.0" encoding="utf-8"?--><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en-US" xmlns="http://www.w3.org/1999/xhtml"><head>
+        <title>使用 SQLXML 对象（Java™ 教程 &gt; JDBC 数据库访问 &gt; JDBC 基础）</title>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+     <meta content="This JDBC Java tutorial describes how to use JDBC API to create, insert into, update, and query tables. You will also learn how to use simple and prepared statements, stored procedures and perform transactions" name="description"/>
+     <meta content="java programming, learn java, java sample code, jdbc, prepared statement, result set, database, sql, transaction" name="keywords"/>
+        
+<style type="text/css">
+    body {
+        margin-left:10px;
+        margin-right:10px;
+        line-height: 1.5;
+        FONT-FAMILY: Arial, Helvetica, sans-serif; 
+        font-size: 0.8em;
+    }
+    
+    a:link{text-decoration:none; color:#09569d;}
+    a:visited{text-decoration:none; color: #3a87cf;}
+    a:hover{text-decoration:underline; }
+        
+    code{
+        font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .header-container {
+        background-color: #fff;
+        border-bottom: 1px solid #C1CFDA;
+        -webkit-box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+        box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+    }
+    
+    .bookwrapper {
+        width: auto;
+        margin: auto;
+    }
+    
+    .clearfix {
+    }
+    
+    .clearfloat {
+        clear: both;
+        overflow: auto;
+        height: 0px;
+        font-size: 1px;
+        line-height: 0px;
+    }
+    
+    #brandProdName {
+        width: auto;
+        height: auto;
+    }
+    
+    #logocover {
+        display: block;
+        background: transparent url(../../images/oracle-java-logo.png) 0px 0px no-repeat;
+        height: 50px;
+        width: 229px;
+        float: left;
+    }
+    
+    #productName {
+        font-size: 16px;
+        position: relative;
+        top: 19px;
+        padding-left: 3px;
+        color: #457798;
+        white-space: nowrap;
+        width: 340px;
+    }
+
+
+    .FigureCaption   { 
+        font-family: sans-serif; 
+        text-align: center;
+    }
+    
+    #TopBar_bl {        
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_br {
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_tl {
+        margin-left: -110px;
+        margin-right: -100px;       
+		align: left;
+        height: 60px;
+    }
+    #TopBar_tr {
+        width: 100%;
+        height: 60px;
+    }
+    
+    #TopBar {
+        min-width:700px;
+        padding:25px 100px 10px;
+        margin-bottom:25px;
+        clear:both;
+        
+        border-bottom:1px solid #d2dde5;
+        border-radius: 3px;
+    
+        background:#efefef; /* Old browsers */
+        /* IE9 SVG, needs conditional override of 'filter' to 'none' */
+        background: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiA/Pgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgdmlld0JveD0iMCAwIDEgMSIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJncmFkLXVjZ2ctZ2VuZXJhdGVkIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjAlIiB5MT0iMCUiIHgyPSIwJSIgeTI9IjEwMCUiPgogICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIgc3RvcC1vcGFjaXR5PSIxIi8+CiAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNlMmVmZjkiIHN0b3Atb3BhY2l0eT0iMSIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0idXJsKCNncmFkLXVjZ2ctZ2VuZXJhdGVkKSIgLz4KPC9zdmc+);
+        background: -moz-linear-gradient(top,  #ffffff 0%, #e2eff9 100%); /* FF3.6+ */
+        background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#ffffff), color-stop(100%,#e2eff9)); /* Chrome,Safari4+ */
+        background: -webkit-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Chrome10+,Safari5.1+ */
+        background: -o-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Opera 11.10+ */
+        background: -ms-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* IE10+ */
+        background: linear-gradient(to bottom,  #ffffff 0%,#e2eff9 100%); /* W3C */
+        filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ffffff', endColorstr='#e2eff9',GradientType=0 ); /* IE6-8 */
+        
+    }
+    
+    #TopBar_left {
+        line-height: 14px;
+        position: absolute;
+        padding-top: 30px;
+        padding-right: 30px;
+        padding-left: 30px;
+        text-align: left;
+        font: 13px/20px Arial, Helvetica, sans-serif;
+        font-weight: bold;
+        font-size: 20px;
+        color: #333;
+    }
+    
+    #TopBar_right {
+        line-height: 12px;
+        float: right;
+        padding-top: 10px;
+        padding-right: 30px;
+        text-align: left;
+    }
+    
+
+    @media print {
+        #BreadCrumbs, #Download {
+            display: none;
+        }
+    }
+    
+     
+    @media print {
+        #TopBar_right {
+            display: none;
+        }
+    }
+    #TopBar_right a {
+        font-size: 10px;
+        margin: 3px;
+        padding: 0;
+    }
+ 
+    #BreadCrumbs {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+        float: right;
+    }
+    
+    #BreadCrumbs a {
+        color:#09569d;
+    }
+    
+    #BreadCrumbs a:visited, #BreadCrumbs a:link {
+        text-decoration: none;
+    }
+    
+    #BreadCrumbs a:hover, #BreadCrumbs a:active {
+        text-decoration: underline;
+    }
+    
+    #PageTitle {
+        margin: 0 5px 0.5em 0;
+        color: #F90000;
+    }
+    
+    #PageContent{
+        margin: 0 5px 0 20px;
+    }
+    
+    .LeftBar_shown {
+        width: 13em;
+        float: left;
+    }
+    
+    @media print {
+        .LeftBar_shown {
+            display: none;
+        }
+    }
+    
+    .LeftBar_hidden {
+        display: none;
+    }
+    
+    #Footer {
+        padding-top: 10px;
+        padding-left: 10px;
+        margin-right: 10px;       
+    }
+    
+    .footertext {
+        font-size: 10px;
+        font-family: sans-serif; 
+        margin-top: 1px;
+    }
+
+    .NavBit  {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+    }
+    
+    @media print {
+        .NavBit {
+            display: none;
+        }
+    }
+    
+    #TagNotes {
+        text-align: right;        
+    }
+    
+    @media print {
+        #TagNotes a:visited, #TagNotes a:link {
+            color: #35556B;
+            text-decoration: none;
+        }
+    }
+    
+    #Contents a, .NavBit a, #TagNotes a {
+        color:#09569d;
+    }
+    
+    #TagNotes a:visited, #TagNotes a:link,
+    #Contents a:visited, #Contents a:link,
+    .NavBit a:visited, .NavBit a:link {
+        text-decoration: none;
+    }
+    
+    #TagNotes a:hover, #TagNotes a:active,   
+    #Contents a:hover, #Contents a:active,   
+    .NavBit a:hover, .NavBit a:active {  
+        text-decoration: underline;
+    }
+    
+    #Contents {
+        float: left;
+        font-family: sans-serif; 
+    }
+    @media print {
+        #Contents {
+            display: none;
+        }
+    }
+    @media screen {
+        div.PrintHeaders {
+            display: none;
+        }
+    }
+    .linkLESSON, .nolinkLESSON {
+        margin-left: 0.5em;
+        text-indent: -0.5em;
+    }
+    .linkAHEAD, .nolinkAHEAD, .linkQUESTIONS, .nolinkQUESTIONS   {
+        margin-left: 1.5em; 
+        text-indent: -0.5em
+    }
+    .linkBHEAD, .nolinkBHEAD   {
+        margin-left: 2.5em;
+        text-indent: -0.5em
+    }
+    .linkCHEAD, .nolinkCHEAD   {
+        margin-left: 3.5em;
+        text-indent: -0.5em
+    }
+    .nolinkLESSON, .nolinkAHEAD, .nolinkBHEAD, .nolinkCHEAD,
+    .nolinkQUESTIONS {
+        font-weight: bold;
+        color: #333;
+		
+		
+    }
+    .MainFlow_indented {
+        margin-right: 10px;
+        margin-left: 15em;
+        margin-bottom: 2em;
+
+    }
+    .MainFlow_wide {
+	
+        margin-right: 10px;
+        margin-left: 10px;
+        margin-bottom: 2em;
+
+    }
+    @media print {
+        .MainFlow_indented, .MainFlow_wide {
+            padding-top: 0;
+            margin-top: 10px;
+            margin-right: 10px;
+            margin-left: 0;
+        }
+    }
+    h1, h2, h3, h4, h5 {
+        color: #333;
+        
+    }
+
+    h1 {
+        font-weight: bold;
+        font-size: 20px;
+    }
+
+    h2 {
+        font-weight: bold;
+        font-size: 17px;
+    }
+
+    h3 {
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    h4 {
+        font-size: 15px;
+    }
+
+    h5 {
+        font-size: 12px;
+    }
+
+
+    #ToggleLeft {
+        display: none;
+    }
+    
+    .note {
+        margin: 0 30px 0px 30px;
+    }
+    
+    .codeblock {
+        margin: 0 30px 0px 30px;
+		font-size:12px;
+		font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .tocli {
+        list-style-type:none;
+    }
+
+    .betadraft {
+        color: red;
+    }
+
+</style>
+<script type="text/javascript">
+/* <![CDATA[ */
+    function leftBar() {
+        var nameq = 'tutorial_showLeftBar='
+        var cookies = document.cookie.split(';');
+        for (var i = 0; i < cookies.length; i++) {
+            var cookieString = cookies[i];
+            while (cookieString.charAt(0) == ' ') {
+                cookieString = cookieString.substring(1, cookieString.length);
+            }
+            if (cookieString.indexOf(nameq) == 0) {
+                cookieValue =  cookieString.substring(nameq.length,
+                        cookieString.length);
+                return cookieValue == 'yes';
+            }
+        }
+        return true;
+    }
+
+    function showLeft(b) {
+        var contents = document.getElementById("LeftBar");
+        var main = document.getElementById("MainFlow");
+        var toggle = document.getElementById("ToggleLeft");
+        if (b) {
+            contents.className = "LeftBar_shown";
+            main.className = "MainFlow_indented";
+            toggle.innerHTML = "Hide TOC";
+            document.cookie = 'tutorial_showLeftBar=yes; path=/';
+        } else {
+            contents.className = "LeftBar_hidden";
+            main.className = "MainFlow_wide";
+            toggle.innerHTML = "Show the TOC";
+            document.cookie = 'tutorial_showLeftBar=no; path=/';
+        }
+    }
+
+    function toggleLeft() {
+        showLeft(document.getElementById("LeftBar").className ==
+                "LeftBar_hidden");
+        document.getElementById("ToggleLeft").blur();
+    }
+
+    function load() {
+        showLeft(leftBar());
+        document.getElementById("ToggleLeft").style.display="inline";
+    }
+
+    function showCode(displayCodePage, codePath) {
+        var codePathEls = codePath.split("/");
+        var currDocPathEls = location.href.split("/");
+        //alert ("codePathEls = " + codePathEls + "\n" + "currDocPathEls = " + currDocPathEls);
+        currDocPathEls.pop(); // remove file name at the end
+        while (codePathEls.length > 0) {
+            if (codePathEls[0] == "..") {
+                codePathEls.shift();
+                currDocPathEls.pop();
+            } else {
+                break;
+            }
+        }
+        var fullCodePath = currDocPathEls.join("/") + "/" + codePathEls.join("/");
+        //alert ("fullCodePath = " + fullCodePath );
+        if (codePath.indexOf(".java") != -1 || codePath.indexOf(".jnlp") != -1) {
+            window.location.href = displayCodePage + "?code=" + encodeURI(fullCodePath);
+        } else {
+            window.location.href = fullCodePath;
+        }
+    }
+/* ]]> */    
+</script>
+
+
+    </head>
+<body onload="load()">
+    <noscript>
+        A browser with JavaScript enabled is required for this page to operate properly.
+    </noscript>
+        <!-- header -->
+    <div class="header-container">
+        <div class="bookwrapper clearfix">       
+            <div id="brandProdName">
+                <div id="logocover"></div>
+                <div id="productName">Documentation</div>
+            </div> 
+            <br class="clearfloat"/>
+        </div>
+    </div>
+    
+    <div id="TopBar">
+        <div id="TopBar_tr">
+            <div id="TopBar_tl">
+                <div id="TopBar_br"> <div id="TopBar_bl"> 
+                    <div id="TopBar_left">Java™ 教程</div>
+                        <div id="TopBar_right"><!--
+                            <a href="URL" target="_blank">外部链接</a><br/>
+                            -->
+<script type="text/javascript">function search() { var sform = document.getElementById("searchForm"); var srchelem = document.getElementById("searchField"); var srchelemreal = document.getElementById("keywordreal"); var srchval = srchelem.value; if (srchval.length == 0) { return false; } srchelemreal.value = srchval; sform.action = "http://docs.oracle.com/apps/search/search.jsp"; sform.method = "get"; sform.target = "_blank"; sform.submit(); }</script><form id="searchForm" onsubmit="return search()"><input name="category" type="hidden" value="java"/><input name="product" type="hidden" value="e25407-01"/><input id="keywordreal" name="q" type="hidden" value=""/><label for="searchField"><input id="searchField" onclick="this.value='';" size="30" type="text"/></label><input type="submit" value="搜索"/></form>
+<a href="javascript:toggleLeft()" id="ToggleLeft">隐藏目录</a></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="LeftBar_shown" id="LeftBar">
+        <div id="Contents">
+            <div class="linkLESSON"><a href="index.html">JDBC 基础</a></div>
+<div class="linkAHEAD"><a href="gettingstarted.html">入门指南</a></div>
+<div class="linkAHEAD"><a href="processingsqlstatements.html">使用 JDBC 处理 SQL 语句</a></div>
+<div class="linkAHEAD"><a href="connecting.html">建立连接</a></div>
+<div class="linkAHEAD"><a href="sqldatasources.html">使用 DataSource 对象连接</a></div>
+<div class="linkAHEAD"><a href="sqlexception.html">处理 SQLException</a></div>
+<div class="linkAHEAD"><a href="tables.html">设置表格</a></div>
+<div class="linkAHEAD"><a href="retrieving.html">从结果集中检索和修改值</a></div>
+<div class="linkAHEAD"><a href="prepared.html">使用预处理语句</a></div>
+<div class="linkAHEAD"><a href="transactions.html">使用事务</a></div>
+<div class="linkAHEAD"><a href="rowset.html">使用 RowSet 对象</a></div>
+<div class="linkAHEAD"><a href="jdbcrowset.html">使用 JdbcRowSet 对象</a></div>
+<div class="linkAHEAD"><a href="cachedrowset.html">使用 CachedRowSet 对象</a></div>
+<div class="linkAHEAD"><a href="joinrowset.html">使用 JoinRowSet 对象</a></div>
+<div class="linkAHEAD"><a href="filteredrowset.html">使用 FilteredRowSet 对象</a></div>
+<div class="linkAHEAD"><a href="webrowset.html">使用 WebRowSet 对象</a></div>
+<div class="linkAHEAD"><a href="sqltypes.html">使用高级数据类型</a></div>
+<div class="linkAHEAD"><a href="blob.html">使用大对象</a></div>
+<div class="nolinkAHEAD">使用 SQLXML 对象</div>
+<div class="linkAHEAD"><a href="array.html">使用数组对象</a></div>
+<div class="linkAHEAD"><a href="distinct.html">使用 DISTINCT 数据类型</a></div>
+<div class="linkAHEAD"><a href="sqlstructured.html">使用结构化对象</a></div>
+<div class="linkAHEAD"><a href="sqlcustommapping.html">使用自定义类型映射</a></div>
+<div class="linkAHEAD"><a href="sqldatalink.html">使用 Datalink 对象</a></div>
+<div class="linkAHEAD"><a href="sqlrowid.html">使用 RowId 对象</a></div>
+<div class="linkAHEAD"><a href="storedprocedures.html">使用存储过程</a></div>
+<div class="linkAHEAD"><a href="jdbcswing.html">使用 JDBC 与 GUI API</a></div>
+</div>
+    </div>
+    <div class="MainFlow_indented" id="MainFlow">
+    <div class="PrintHeaders"><b>路径：</b> JDBC 数据库访问  
+        <br/><b>课程：</b> JDBC 基础</div>
+            <div id="BreadCrumbs"><a href="../../index.html" target="_top">首页</a>
+                &gt;
+                <a href="../index.html" target="_top">JDBC 数据库访问</a>
+                &gt;
+                <a href="index.html" target="_top">JDBC 基础</a></div>
+            <div class="NavBit">
+                <a href="blob.html" target="_top">« Previous</a> • <a href="../TOC.html" target="_top">Trail</a> • <a href="array.html" target="_top">Next »</a>
+            </div>
+            <div class="Banner"><p style="background-color: rgb(247, 248, 249); border-width: 1px; padding: 10px; font-style: italic; border-style: solid; border-color: rgb(64, 74, 91);">Java 教程是为 JDK 8 编写的。本页面中描述的示例和实践未利用后续版本引入的改进，可能使用了现已不可用的技术。<br/>有关 Java SE 9 及后续版本中更新的语言特性的概要，请参见<a href="https://docs.oracle.com/pls/topic/lookup?ctx=en/java/javase&amp;id=java_language_changes">Java 语言变更</a>。<br/>有关所有 JDK 版本的新功能、增强功能以及已移除或已弃用选项的信息，请参见<a href="https://www.oracle.com/technetwork/java/javase/jdk-relnotes-index-2162236.html">JDK 发行说明</a>。</p></div>
+            <div id="PageTitle"><h1>使用 SQLXML 对象</h1></div>
+            <div id="PageContent">
+
+<p><code>Connection</code> 接口提供对使用 <code>createSQLXML</code> 方法创建 <code>SQLXML</code> 对象的支持。所创建的对象不包含任何数据。可以通过在 <code>SQLXML</code> 接口上调用 <code>setString</code>、<code>setBinaryStream</code>、<code>setCharacterStream</code> 或 <code>setResult</code> 方法向该对象添加数据。</p>
+<p>以下主题已涵盖：</p>
+<ul>
+<li><a href="#creating_sqlxml">创建 SQLXML 对象</a></li>
+<li><a href="#retrieving_sqlxml">从 ResultSet 中检索 SQLXML 值</a></li>
+<li><a href="#accessing_sqlxml">访问 SQLXML 对象数据</a></li>
+<li><a href="#storing_sqlxml">存储 SQLXML 对象</a></li>
+<li><a href="#initializing_sqlxml">初始化 SQLXML 对象</a></li>
+<li><a href="#releasing_sqlxml">释放 SQLXML 资源</a></li>
+<li><a href="#sample_code">示例代码</a></li>
+</ul>
+<h2><a id="creating_sqlxml" name="creating_sqlxml">创建 SQLXML 对象</a></h2>
+<p>在下面的代码片段中，使用方法 <code>Connection.createSQLXML</code> 创建一个空的 <code>SQLXML</code> 对象。使用 <code>SQLXML.setString</code> 方法将数据写入所创建的 <code>SQLXML</code> 对象。</p>
+<div class="codeblock"><pre>Connection con = DriverManager.getConnection(url, props);
+SQLXML xmlVal = con.createSQLXML();
+xmlVal.setString(val);
+</pre></div>
+
+<h2><a id="retrieving_sqlxml" name="retrieving_sqlxml">从 ResultSet 中检索 SQLXML 值</a></h2>
+
+<p><code>SQLXML</code> 数据类型被当作更基本的内置类型处理。可以通过调用 <code>ResultSet</code> 或 <code>CallableStatement</code> 接口中的 <code>getSQLXML</code> 方法来获取 <code>SQLXML</code> 值。</p>
+<p>例如，以下代码片段从结果集 <i>rs</i> 的第一列中检索一个 <code>SQLXML</code> 值：</p>
+<div class="codeblock"><pre>SQLXML xmlVar = rs.getSQLXML(1);
+</pre></div>
+<p><code>SQLXML</code> 对象在创建它们的事务期间至少保持有效，除非调用了它们的 <code>free</code> 方法。</p>
+
+<h2><a id="accessing_sqlxml" name="accessing_sqlxml">访问 SQLXML 对象数据</a></h2>
+
+<p><code>SQLXML</code> 接口提供了 <code>getString</code>、<code>getBinaryStream</code>、<code>getCharacterStream</code> 和 <code>getSource</code> 方法来访问其内部内容。以下代码片段使用 <code>getString</code> 方法获取 <code>SQLXML</code> 对象的内容：</p>
+<div class="codeblock"><pre>SQLXML xmlVal= rs.getSQLXML(1);
+String val = xmlVal.getString();
+</pre></div>
+<p><code>getBinaryStream</code> 或 <code>getCharacterStream</code> 方法可用于获取一个 <code>InputStream</code> 或 <code>Reader</code> 对象，该对象可直接传递给 XML 解析器。以下代码片段从 <code>SQLXML</code> 对象获取一个 <code>InputStream</code> 对象，然后使用 DOM（文档对象模型）解析器处理该流：</p>
+<div class="codeblock"><pre>SQLXML sqlxml = rs.getSQLXML(column);
+InputStream binaryStream = sqlxml.getBinaryStream();
+DocumentBuilder parser = 
+    DocumentBuilderFactory.newInstance().newDocumentBuilder();
+Document result = parser.parse(binaryStream);
+</pre></div>
+<p><code>getSource</code> 方法返回一个 <code>javax.xml.transform.Source</code> 对象。源对象用作 XML 解析器和 XSLT 转换器的输入。</p>
+<p>以下摘录通过调用 <code>getSource</code> 方法返回的 <code>SAXSource</code> 对象，从 <code>SQLXML</code> 对象中检索并解析数据：</p>
+<div class="codeblock"><pre>SQLXML xmlVal= rs.getSQLXML(1);
+SAXSource saxSource = sqlxml.getSource(SAXSource.class);
+XMLReader xmlReader = saxSource.getXMLReader();
+xmlReader.setContentHandler(myHandler);
+xmlReader.parse(saxSource.getInputSource());
+</pre></div>
+<h2><a id="storing_sqlxml" name="storing_sqlxml">存储 SQLXML 对象</a></h2>
+<p><code>SQLXML</code> 对象可以像其他数据类型一样作为 <code>PreparedStatement</code> 对象的输入参数传递。<code>setSQLXML</code> 方法将指定的 <code>PreparedStatement</code> 参数设置为 <code>SQLXML</code> 对象。</p>
+<p>在下面的代码片段中，<code>authorData</code> 是 <code>java.sql.SQLXML</code> 接口的一个实例，其数据已提前初始化。</p>
+<div class="codeblock"><pre>PreparedStatement pstmt = conn.prepareStatement("INSERT INTO bio " +
+                              "(xmlData, authId) VALUES (?, ?)");
+pstmt.setSQLXML(1, authorData);
+pstmt.setInt(2, authorId);
+</pre></div>
+<p><code>updateSQLXML</code> 方法可用于更新可更新结果集中的列值。</p>
+<p>如果在调用 <code>setSQLXML</code> 或 <code>updateSQLXML</code> 之前，<code>SQLXML</code> 对象的 <code>java.xml.transform.Result</code>、<code>Writer</code> 或 <code>OutputStream</code> 对象尚未关闭，则会抛出 <code>SQLException</code>。</p>
+<h2><a id="initializing_sqlxml" name="initializing_sqlxml">初始化 SQLXML 对象</a></h2>
+<p><code>SQLXML</code> 接口提供 <code>setString</code>、<code>setBinaryStream</code>、<code>setCharacterStream</code> 或 <code>setResult</code> 方法，用于初始化通过调用 <code>Connection.createSQLXML</code> 方法创建的 <code>SQLXML</code> 对象的内容。</p>
+<p>以下摘录使用 <code>setResult</code> 方法返回一个 <code>SAXResult</code> 对象，以填充新创建的 <code>SQLXML</code> 对象：</p>
+<div class="codeblock"><pre>SQLXML sqlxml = con.createSQLXML();
+SAXResult saxResult = sqlxml.setResult(SAXResult.class);
+ContentHandler contentHandler = saxResult.getXMLReader().getContentHandler();
+contentHandler.startDocument();
+    
+// set the XML elements and
+// attributes into the result
+contentHandler.endDocument();
+</pre></div>
+<p>以下示例使用 <code>setCharacterStream</code> 方法获取 <code>java.io.Writer</code> 对象，以初始化 <code>SQLXML</code> 对象：</p>
+<div class="codeblock"><pre>SQLXML sqlxml = con.createSQLXML();
+Writer out= sqlxml.setCharacterStream();
+BufferedReader in = new BufferedReader(new FileReader("xml/foo.xml"));
+String line = null;
+while((line = in.readLine() != null) {
+    out.write(line);
+}
+</pre></div>
+<p>同样，可以使用 <code>SQLXML</code> <code>setString</code> 方法来初始化一个 <code>SQLXML</code> 对象。</p>
+<p>如果尝试对一个已初始化的 <code>SQLXML</code> 对象调用 <code>setString</code>、<code>setBinaryStream</code>、<code>setCharacterStream</code> 和 <code>setResult</code> 方法，将抛出 <code>SQLException</code>。如果对同一个 <code>SQLXML</code> 对象多次调用 <code>setBinaryStream</code>、<code>setCharacterStream</code> 和 <code>setResult</code> 方法，将抛出 <code>SQLException</code>，且之前返回的 <code>javax.xml.transform.Result</code>、<code>Writer</code> 或 <code>OutputStream</code> 对象不受影响。</p>
+<h2><a id="releasing_sqlxml" name="releasing_sqlxml">释放 SQLXML 资源</a></h2>
+<p><code>SQLXML</code> 对象在其创建的事务期间至少保持有效。这可能导致长时间运行的事务中应用程序耗尽资源。应用程序可通过调用其 <code>free</code> 方法来释放 <code>SQLXML</code> 资源。</p>
+<p>在下面的代码片段中，调用了 <code>method SQLXML.free</code> 来释放之前创建的 <code>SQLXML</code> 对象所持有的资源。</p>
+<div class="codeblock"><pre>SQLXML xmlVar = con.createSQLXML();
+xmlVar.setString(val);
+xmlVar.free();
+</pre></div>
+<h2><a id="sample_code" name="sample_code">示例代码</a></h2>
+<p>MySQL 和 Java DB 以及它们各自的 JDBC 驱动程序并未完全支持本节所述的 <code>SQLXML</code> JDBC 数据类型。然而，示例
+<a class="SourceLink" href="examples/JDBCTutorial/src/com/oracle/tutorial/jdbc/RSSFeedsTable.java" onclick="showCode('../../displayCode.html', 'examples/JDBCTutorial/src/com/oracle/tutorial/jdbc/RSSFeedsTable.java'); return false;" target="_blank"><code>RSSFeedsTable.java</code></a> 演示了如何使用 MySQL 和 Java DB 处理 XML 数据。</p>
+<p>The Coffee Break 的所有者关注多个网站的 RSS 订阅源，这些网站涵盖餐饮和饮料行业的新闻。RSS（Really Simple Syndication 或 Rich Site Summary）订阅源是一种包含一系列文章及其相关元数据的 XML 文档，例如每篇文章的发布日期和作者。该所有者希望将这些 RSS 订阅源存储到数据库表中，包括 The Coffee Break 博客的 RSS 订阅源。</p>
+<p>文件
+<a class="SourceLink" href="examples/JDBCTutorial/xml/rss-the-coffee-break-blog.xml" onclick="showCode('../../displayCode.html', 'examples/JDBCTutorial/xml/rss-the-coffee-break-blog.xml'); return false;" target="_blank"><code>rss-the-coffee-break-blog.xml</code></a> 是 The Coffee Break 博客的一个 RSS 源示例。文件
+<a class="SourceLink" href="examples/JDBCTutorial/xml/rss-coffee-industry-news.xml" onclick="showCode('../../displayCode.html', 'examples/JDBCTutorial/xml/rss-coffee-industry-news.xml'); return false;" target="_blank"><code>rss-coffee-industry-news.xml</code></a> 是（虚构的）Coffee Industry News 的一个 RSS 源示例。</p>
+<!-- ******************************** -->
+<h3><a id="working-with-xml-data-in-mysql" name="working-with-xml-data-in-mysql">在 MySQL 中处理 XML 数据</a></h3>
+<p>示例 <code>RSSFeedsTable</code> 将 RSS 源存储在表 <code>RSS_FEEDS</code> 中，该表通过以下命令创建：</p>
+<div class="codeblock"><pre>create table RSS_FEEDS
+    (RSS_NAME varchar(32) NOT NULL,
+    RSS_FEED_XML longtext NOT NULL,
+    PRIMARY KEY (RSS_NAME));
+</pre></div>
+<p>MySQL 不支持 XML 数据类型。相反，此示例将 XML 数据存储在类型为 <code>LONGTEXT</code> 的列中，这是一种 <code>CLOB</code> SQL 数据类型。MySQL 有四种 <code>CLOB</code> 数据类型；其中 <code>LONGTEXT</code> 数据类型可容纳四者中最多的字符数。</p>
+<p>该方法
+<a class="SourceLink" href="examples/JDBCTutorial/src/com/oracle/tutorial/jdbc/RSSFeedsTable.java" onclick="showCode('../../displayCode.html', 'examples/JDBCTutorial/src/com/oracle/tutorial/jdbc/RSSFeedsTable.java'); return false;" target="_blank"><code>RSSFeedsTable.addRSSFeed</code></a> 将一个 RSS 源添加到 <code>RSS_FEEDS</code> 表中。该方法的前几条语句将 RSS 源（在此示例中以 XML 文件表示）转换为 <code>org.w3c.dom.Document</code> 类型的对象，该对象表示一个 DOM（文档对象模型）文档。此类以及 <code>javax.xml</code> 包中包含的类和接口提供了用于操作 XML 数据内容的方法。例如，以下语句使用 XPath 表达式从 <code>Document</code> 对象中检索 RSS 源的标题：</p>
+<div class="codeblock"><pre>Node titleElement =
+    (Node)xPath.evaluate("/rss/channel/title[1]",
+        doc, XPathConstants.NODE);
+</pre></div>
+<p>XPath 表达式 <code>/rss/channel/title[1]</code> 会获取第一个 <code>&lt;title&gt;</code> 元素的内容。对于文件 <code>rss-the-coffee-break-blog.xml</code>，其结果为字符串 <code>The Coffee Break Blog</code>。</p>
+<p>以下语句将 RSS 源添加到表 <code>RSS_FEEDS</code>：</p>
+<div class="codeblock"><pre>// For databases that support the SQLXML
+// data type, this creates a
+// SQLXML object from
+// org.w3c.dom.Document.
+
+System.out.println("Adding XML file " + fileName);
+String insertRowQuery =
+    "insert into RSS_FEEDS " +
+    "(RSS_NAME, RSS_FEED_XML) values " +
+    "(?, ?)";
+insertRow = con.prepareStatement(insertRowQuery);
+insertRow.setString(1, titleString);
+
+System.out.println("Creating SQLXML object with MySQL");
+rssData = con.createSQLXML();
+System.out.println("Creating DOMResult object");
+DOMResult dom = (DOMResult)rssData.setResult(DOMResult.class);
+dom.setNode(doc);
+
+insertRow.setSQLXML(2, rssData);
+System.out.println("Running executeUpdate()");
+insertRow.executeUpdate();
+</pre></div>
+<p><a class="SourceLink" href="examples/JDBCTutorial/src/com/oracle/tutorial/jdbc/RSSFeedsTable.java" onclick="showCode('../../displayCode.html', 'examples/JDBCTutorial/src/com/oracle/tutorial/jdbc/RSSFeedsTable.java'); return false;" target="_blank"><code>RSSFeedsTable.viewTable</code></a> 方法检索 <code>RSS_FEEDS</code> 的内容。对于每一行，该方法创建一个类型为 <code>org.w3c.dom.Document</code> 的对象 <code>doc</code>，用于存储列 <code>RSS_FEED_XML</code> 中的 XML 内容。该方法检索 XML 内容并将其存储在类型为 <code>SQLXML</code> 的对象 <code>rssFeedXML</code> 中。<code>rssFeedXML</code> 的内容被解析并存储在 <code>doc</code> 对象中。</p>
+<!-- ************************************************* -->
+<h3><a id="working-with-xml-data-in-java-db" name="working-with-xml-data-in-java-db">在 Java DB 中处理 XML 数据</a></h3>
+<p><strong>注意</strong>：有关在 Java DB 中处理 XML 数据的更多信息，请参阅 <a href="https://docs.oracle.com/javadb/index_jdk8.html"><em>Java DB Developer's Guide</em></a> 中的“XML 数据类型和操作符”一节。</p>
+<p>示例 <code>RSSFeedsTable</code> 将 RSS 源存储在表 <code>RSS_FEEDS</code> 中，该表通过以下命令创建：</p>
+<div class="codeblock"><pre>create table RSS_FEEDS
+    (RSS_NAME varchar(32) NOT NULL,
+    RSS_FEED_XML xml NOT NULL,
+    PRIMARY KEY (RSS_NAME));
+</pre></div>
+<p>Java DB 支持 XML 数据类型，但不支持 <code>SQLXML</code> JDBC 数据类型。因此，您必须将任何 XML 数据转换为字符格式，然后使用 Java DB 操作符 <code>XMLPARSE</code> 将其转换为 XML 数据类型。</p>
+<p><a class="SourceLink" href="examples/JDBCTutorial/src/com/oracle/tutorial/jdbc/RSSFeedsTable.java" onclick="showCode('../../displayCode.html', 'examples/JDBCTutorial/src/com/oracle/tutorial/jdbc/RSSFeedsTable.java'); return false;" target="_blank"><code>RSSFeedsTable.addRSSFeed</code></a> 方法将一个 RSS 源添加到 <code>RSS_FEEDS</code> 表中。该方法的前几条语句将 RSS 源（在此示例中以 XML 文件表示）转换为 <code>org.w3c.dom.Document</code> 类型的对象。这在<a href="#working-with-xml-data-in-mysql">MySQL 中处理 XML 数据</a>一节中有描述。</p>
+<p><code>RSSFeedsTable.addRSSFeed</code> 方法使用方法 <a class="SourceLink" href="examples/JDBCTutorial/src/com/oracle/tutorial/jdbc/JDBCTutorialUtilities.java" onclick="showCode('../../displayCode.html', 'examples/JDBCTutorial/src/com/oracle/tutorial/jdbc/JDBCTutorialUtilities.java'); return false;" target="_blank"><code>JDBCTutorialUtilities.convertDocumentToString</code></a> 将 RSS feed 转换为 <code>String</code> 对象。</p>
+<p>Java DB 有一个名为 <code>XMLPARSE</code> 的运算符，该运算符将字符字符串表示解析为 Java DB XML 值，如下所示：</p>
+<div class="codeblock"><pre>String insertRowQuery =
+    "insert into RSS_FEEDS " +
+    "(RSS_NAME, RSS_FEED_XML) values " +
+    "(?, <strong>xmlparse(document cast " +
+    "(? as clob) preserve whitespace)</strong>)";
+</pre></div>
+<p><code>XMLPARSE</code> 运算符要求您将 XML 文档的字符表示形式转换为 Java DB 识别的字符串数据类型。在此示例中，它将其转换为 <code>CLOB</code> 数据类型。  
+有关 Apache Xalan 和 Java DB 要求的更多信息，请参阅 <a href="gettingstarted.html">入门指南</a> 和 Java DB 文档。</p>
+<p>该方法
+<a class="SourceLink" href="examples/JDBCTutorial/src/com/oracle/tutorial/jdbc/RSSFeedsTable.java" onclick="showCode('../../displayCode.html', 'examples/JDBCTutorial/src/com/oracle/tutorial/jdbc/RSSFeedsTable.java'); return false;" target="_blank"><code>RSSFeedsTable.viewTable</code></a> 检索 <code>RSS_FEEDS</code> 的内容。由于 Java DB 不支持 JDBC 数据类型 <code>SQLXML</code>，您必须将 XML 内容作为字符串检索。Java DB 有一个名为 <code>XMLSERIALIZE</code> 的运算符，可将 XML 类型转换为字符类型：</p>
+<div class="codeblock"><pre>String query =
+    "select RSS_NAME, " +
+    "xmlserialize " +
+    "(RSS_FEED_XML as clob) " +
+    "from RSS_FEEDS";
+</pre></div>
+<p>与 <code>XMLPARSE</code> 运算符一样，<code>XMLSERIALIZE</code> 运算符要求 Apache Xalan 被列在您的 Java 类路径中。</p>
+
+
+        </div>
+        <div class="NavBit">
+            <a href="blob.html" target="_top">« Previous</a>
+            •
+            <a href="../TOC.html" target="_top">Trail</a>
+            •
+            <a href="array.html" target="_top">Next »</a>
+        </div>
+    </div>
+    
+<hr class="clearfloat"/>
+
+<div id="Footer">
+
+<p class="footertext"><a href="https://www.oracle.com/corporate/">关于 Oracle</a> | 
+<a href="https://www.oracle.com/corporate/contact/">联系我们</a> | 
+<a href="https://www.oracle.com/legal/">法律声明</a> | 
+<a href="https://www.oracle.com/legal/terms.html">使用条款</a> | 
+<a href="https://www.oracle.com/legal/privacy/">您的隐私权</a></p>
+
+<p class="footertext"><a href="http://www.oracle.com/pls/topic/lookup?ctx=cpyr&amp;id=en-US">
+版权所有 © 1995, 2022  Oracle 和/或其附属公司。保留所有权利。</a></p>
+       
+</div>    
+    <div class="PrintHeaders"><b>上一页：</b>使用大对象
+        <br/><b>下一页：</b>使用数组对象</div>
+
+ 
+</body></html>

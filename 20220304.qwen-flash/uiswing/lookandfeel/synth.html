@@ -1,0 +1,1067 @@
+<!--?xml version="1.0" encoding="utf-8"?--><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en-US" xmlns="http://www.w3.org/1999/xhtml"><head>
+        <title>合成外观（Java™ 教程 &gt; 使用 Swing 创建 GUI &gt; 修改外观和感觉）</title>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+     <meta content="This Swing Java Tutorial describes developing graphical user interfaces (GUIs) for applications and applets using Swing components" name="description"/>
+     <meta content="java programming, learn java, java sample code, java swing, java ui, java user interface, swing components, swing events, swing layout, jfc, look and feel" name="keywords"/>
+        
+<style type="text/css">
+    body {
+        margin-left:10px;
+        margin-right:10px;
+        line-height: 1.5;
+        FONT-FAMILY: Arial, Helvetica, sans-serif; 
+        font-size: 0.8em;
+    }
+    
+    a:link{text-decoration:none; color:#09569d;}
+    a:visited{text-decoration:none; color: #3a87cf;}
+    a:hover{text-decoration:underline; }
+        
+    code{
+        font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .header-container {
+        background-color: #fff;
+        border-bottom: 1px solid #C1CFDA;
+        -webkit-box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+        box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+    }
+    
+    .bookwrapper {
+        width: auto;
+        margin: auto;
+    }
+    
+    .clearfix {
+    }
+    
+    .clearfloat {
+        clear: both;
+        overflow: auto;
+        height: 0px;
+        font-size: 1px;
+        line-height: 0px;
+    }
+    
+    #brandProdName {
+        width: auto;
+        height: auto;
+    }
+    
+    #logocover {
+        display: block;
+        background: transparent url(../../images/oracle-java-logo.png) 0px 0px no-repeat;
+        height: 50px;
+        width: 229px;
+        float: left;
+    }
+    
+    #productName {
+        font-size: 16px;
+        position: relative;
+        top: 19px;
+        padding-left: 3px;
+        color: #457798;
+        white-space: nowrap;
+        width: 340px;
+    }
+
+
+    .FigureCaption   { 
+        font-family: sans-serif; 
+        text-align: center;
+    }
+    
+    #TopBar_bl {        
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_br {
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_tl {
+        margin-left: -110px;
+        margin-right: -100px;       
+		align: left;
+        height: 60px;
+    }
+    #TopBar_tr {
+        width: 100%;
+        height: 60px;
+    }
+    
+    #TopBar {
+        min-width:700px;
+        padding:25px 100px 10px;
+        margin-bottom:25px;
+        clear:both;
+        
+        border-bottom:1px solid #d2dde5;
+        border-radius: 3px;
+    
+        background:#efefef; /* Old browsers */
+        /* IE9 SVG, needs conditional override of 'filter' to 'none' */
+        background: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiA/Pgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgdmlld0JveD0iMCAwIDEgMSIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJncmFkLXVjZ2ctZ2VuZXJhdGVkIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjAlIiB5MT0iMCUiIHgyPSIwJSIgeTI9IjEwMCUiPgogICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIgc3RvcC1vcGFjaXR5PSIxIi8+CiAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNlMmVmZjkiIHN0b3Atb3BhY2l0eT0iMSIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0idXJsKCNncmFkLXVjZ2ctZ2VuZXJhdGVkKSIgLz4KPC9zdmc+);
+        background: -moz-linear-gradient(top,  #ffffff 0%, #e2eff9 100%); /* FF3.6+ */
+        background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#ffffff), color-stop(100%,#e2eff9)); /* Chrome,Safari4+ */
+        background: -webkit-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Chrome10+,Safari5.1+ */
+        background: -o-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Opera 11.10+ */
+        background: -ms-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* IE10+ */
+        background: linear-gradient(to bottom,  #ffffff 0%,#e2eff9 100%); /* W3C */
+        filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ffffff', endColorstr='#e2eff9',GradientType=0 ); /* IE6-8 */
+        
+    }
+    
+    #TopBar_left {
+        line-height: 14px;
+        position: absolute;
+        padding-top: 30px;
+        padding-right: 30px;
+        padding-left: 30px;
+        text-align: left;
+        font: 13px/20px Arial, Helvetica, sans-serif;
+        font-weight: bold;
+        font-size: 20px;
+        color: #333;
+    }
+    
+    #TopBar_right {
+        line-height: 12px;
+        float: right;
+        padding-top: 10px;
+        padding-right: 30px;
+        text-align: left;
+    }
+    
+
+    @media print {
+        #BreadCrumbs, #Download {
+            display: none;
+        }
+    }
+    
+     
+    @media print {
+        #TopBar_right {
+            display: none;
+        }
+    }
+    #TopBar_right a {
+        font-size: 10px;
+        margin: 3px;
+        padding: 0;
+    }
+ 
+    #BreadCrumbs {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+        float: right;
+    }
+    
+    #BreadCrumbs a {
+        color:#09569d;
+    }
+    
+    #BreadCrumbs a:visited, #BreadCrumbs a:link {
+        text-decoration: none;
+    }
+    
+    #BreadCrumbs a:hover, #BreadCrumbs a:active {
+        text-decoration: underline;
+    }
+    
+    #PageTitle {
+        margin: 0 5px 0.5em 0;
+        color: #F90000;
+    }
+    
+    #PageContent{
+        margin: 0 5px 0 20px;
+    }
+    
+    .LeftBar_shown {
+        width: 13em;
+        float: left;
+    }
+    
+    @media print {
+        .LeftBar_shown {
+            display: none;
+        }
+    }
+    
+    .LeftBar_hidden {
+        display: none;
+    }
+    
+    #Footer {
+        padding-top: 10px;
+        padding-left: 10px;
+        margin-right: 10px;       
+    }
+    
+    .footertext {
+        font-size: 10px;
+        font-family: sans-serif; 
+        margin-top: 1px;
+    }
+
+    .NavBit  {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+    }
+    
+    @media print {
+        .NavBit {
+            display: none;
+        }
+    }
+    
+    #TagNotes {
+        text-align: right;        
+    }
+    
+    @media print {
+        #TagNotes a:visited, #TagNotes a:link {
+            color: #35556B;
+            text-decoration: none;
+        }
+    }
+    
+    #Contents a, .NavBit a, #TagNotes a {
+        color:#09569d;
+    }
+    
+    #TagNotes a:visited, #TagNotes a:link,
+    #Contents a:visited, #Contents a:link,
+    .NavBit a:visited, .NavBit a:link {
+        text-decoration: none;
+    }
+    
+    #TagNotes a:hover, #TagNotes a:active,   
+    #Contents a:hover, #Contents a:active,   
+    .NavBit a:hover, .NavBit a:active {  
+        text-decoration: underline;
+    }
+    
+    #Contents {
+        float: left;
+        font-family: sans-serif; 
+    }
+    @media print {
+        #Contents {
+            display: none;
+        }
+    }
+    @media screen {
+        div.PrintHeaders {
+            display: none;
+        }
+    }
+    .linkLESSON, .nolinkLESSON {
+        margin-left: 0.5em;
+        text-indent: -0.5em;
+    }
+    .linkAHEAD, .nolinkAHEAD, .linkQUESTIONS, .nolinkQUESTIONS   {
+        margin-left: 1.5em; 
+        text-indent: -0.5em
+    }
+    .linkBHEAD, .nolinkBHEAD   {
+        margin-left: 2.5em;
+        text-indent: -0.5em
+    }
+    .linkCHEAD, .nolinkCHEAD   {
+        margin-left: 3.5em;
+        text-indent: -0.5em
+    }
+    .nolinkLESSON, .nolinkAHEAD, .nolinkBHEAD, .nolinkCHEAD,
+    .nolinkQUESTIONS {
+        font-weight: bold;
+        color: #333;
+		
+		
+    }
+    .MainFlow_indented {
+        margin-right: 10px;
+        margin-left: 15em;
+        margin-bottom: 2em;
+
+    }
+    .MainFlow_wide {
+	
+        margin-right: 10px;
+        margin-left: 10px;
+        margin-bottom: 2em;
+
+    }
+    @media print {
+        .MainFlow_indented, .MainFlow_wide {
+            padding-top: 0;
+            margin-top: 10px;
+            margin-right: 10px;
+            margin-left: 0;
+        }
+    }
+    h1, h2, h3, h4, h5 {
+        color: #333;
+        
+    }
+
+    h1 {
+        font-weight: bold;
+        font-size: 20px;
+    }
+
+    h2 {
+        font-weight: bold;
+        font-size: 17px;
+    }
+
+    h3 {
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    h4 {
+        font-size: 15px;
+    }
+
+    h5 {
+        font-size: 12px;
+    }
+
+
+    #ToggleLeft {
+        display: none;
+    }
+    
+    .note {
+        margin: 0 30px 0px 30px;
+    }
+    
+    .codeblock {
+        margin: 0 30px 0px 30px;
+		font-size:12px;
+		font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .tocli {
+        list-style-type:none;
+    }
+
+    .betadraft {
+        color: red;
+    }
+
+</style>
+<script type="text/javascript">
+/* <![CDATA[ */
+    function leftBar() {
+        var nameq = 'tutorial_showLeftBar='
+        var cookies = document.cookie.split(';');
+        for (var i = 0; i < cookies.length; i++) {
+            var cookieString = cookies[i];
+            while (cookieString.charAt(0) == ' ') {
+                cookieString = cookieString.substring(1, cookieString.length);
+            }
+            if (cookieString.indexOf(nameq) == 0) {
+                cookieValue =  cookieString.substring(nameq.length,
+                        cookieString.length);
+                return cookieValue == 'yes';
+            }
+        }
+        return true;
+    }
+
+    function showLeft(b) {
+        var contents = document.getElementById("LeftBar");
+        var main = document.getElementById("MainFlow");
+        var toggle = document.getElementById("ToggleLeft");
+        if (b) {
+            contents.className = "LeftBar_shown";
+            main.className = "MainFlow_indented";
+            toggle.innerHTML = "Hide TOC";
+            document.cookie = 'tutorial_showLeftBar=yes; path=/';
+        } else {
+            contents.className = "LeftBar_hidden";
+            main.className = "MainFlow_wide";
+            toggle.innerHTML = "Show the TOC";
+            document.cookie = 'tutorial_showLeftBar=no; path=/';
+        }
+    }
+
+    function toggleLeft() {
+        showLeft(document.getElementById("LeftBar").className ==
+                "LeftBar_hidden");
+        document.getElementById("ToggleLeft").blur();
+    }
+
+    function load() {
+        showLeft(leftBar());
+        document.getElementById("ToggleLeft").style.display="inline";
+    }
+
+    function showCode(displayCodePage, codePath) {
+        var codePathEls = codePath.split("/");
+        var currDocPathEls = location.href.split("/");
+        //alert ("codePathEls = " + codePathEls + "\n" + "currDocPathEls = " + currDocPathEls);
+        currDocPathEls.pop(); // remove file name at the end
+        while (codePathEls.length > 0) {
+            if (codePathEls[0] == "..") {
+                codePathEls.shift();
+                currDocPathEls.pop();
+            } else {
+                break;
+            }
+        }
+        var fullCodePath = currDocPathEls.join("/") + "/" + codePathEls.join("/");
+        //alert ("fullCodePath = " + fullCodePath );
+        if (codePath.indexOf(".java") != -1 || codePath.indexOf(".jnlp") != -1) {
+            window.location.href = displayCodePage + "?code=" + encodeURI(fullCodePath);
+        } else {
+            window.location.href = fullCodePath;
+        }
+    }
+/* ]]> */    
+</script>
+
+
+    </head>
+<body onload="load()">
+    <noscript>
+        A browser with JavaScript enabled is required for this page to operate properly.
+    </noscript>
+        <!-- header -->
+    <div class="header-container">
+        <div class="bookwrapper clearfix">       
+            <div id="brandProdName">
+                <div id="logocover"></div>
+                <div id="productName">Documentation</div>
+            </div> 
+            <br class="clearfloat"/>
+        </div>
+    </div>
+    
+    <div id="TopBar">
+        <div id="TopBar_tr">
+            <div id="TopBar_tl">
+                <div id="TopBar_br"> <div id="TopBar_bl"> 
+                    <div id="TopBar_left">Java™ 教程</div>
+                        <div id="TopBar_right"><!--
+                            <a href="URL" target="_blank">外部链接</a><br/>
+                            -->
+<script type="text/javascript">function search() { var sform = document.getElementById("searchForm"); var srchelem = document.getElementById("searchField"); var srchelemreal = document.getElementById("keywordreal"); var srchval = srchelem.value; if (srchval.length == 0) { return false; } srchelemreal.value = srchval; sform.action = "http://docs.oracle.com/apps/search/search.jsp"; sform.method = "get"; sform.target = "_blank"; sform.submit(); }</script><form id="searchForm" onsubmit="return search()"><input name="category" type="hidden" value="java"/><input name="product" type="hidden" value="e25407-01"/><input id="keywordreal" name="q" type="hidden" value=""/><label for="searchField"><input id="searchField" onclick="this.value='';" size="30" type="text"/></label><input type="submit" value="搜索"/></form>
+<a href="javascript:toggleLeft()" id="ToggleLeft">隐藏目录</a></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="LeftBar_shown" id="LeftBar">
+        <div id="Contents">
+            <div class="linkLESSON"><a href="index.html">修改外观和感觉</a></div>
+<div class="linkAHEAD"><a href="plaf.html">如何设置外观</a></div>
+<div class="nolinkAHEAD">合成外观样式</div>
+<div class="linkBHEAD"><a href="synthExample.html">一个 Synth 示例</a></div>
+<div class="linkAHEAD"><a href="nimbus.html">Nimbus 外观</a></div>
+<div class="linkBHEAD"><a href="custom.html">更改 Nimbus 的外观</a></div>
+<div class="linkBHEAD"><a href="size.html">调整组件大小</a></div>
+<div class="linkBHEAD"><a href="color.html">更改颜色主题</a></div>
+</div>
+    </div>
+    <div class="MainFlow_indented" id="MainFlow">
+    <div class="PrintHeaders"><b>路径：</b>使用 Swing 创建 GUI  
+        <br/><b>课程：</b>修改外观和感觉</div>
+            <div id="BreadCrumbs"><a href="../../index.html" target="_top">首页</a>
+&gt;
+<a href="../index.html" target="_top">使用 Swing 创建 GUI</a>
+&gt;
+<a href="index.html" target="_top">修改外观和感觉</a></div>
+            <div class="NavBit">
+                <a href="plaf.html" target="_top">« Previous</a> • <a href="../TOC.html" target="_top">Trail</a> • <a href="synthExample.html" target="_top">Next »</a>
+            </div>
+            <div class="Banner"><p style="background-color: rgb(247, 248, 249); border-width: 1px; padding: 10px; font-style: italic; border-style: solid; border-color: rgb(64, 74, 91);">Java 教程是为 JDK 8 编写的。本页面中描述的示例和实践未利用后续版本引入的改进，可能使用了现已不可用的技术。<br/>有关 Java SE 9 及后续版本中更新的语言特性的摘要，请参见<a href="https://docs.oracle.com/pls/topic/lookup?ctx=en/java/javase&amp;id=java_language_changes">Java 语言变更</a>。<br/>有关所有 JDK 版本的新功能、改进以及已移除或已弃用选项的信息，请参见<a href="https://www.oracle.com/technetwork/java/javase/jdk-relnotes-index-2162236.html">JDK 版本说明</a>。</p></div>
+            <div id="PageTitle"><h1>合成外观</h1></div>
+            <div id="PageContent">
+
+<!--  Synth look and Feel -->
+<p>创建自定义外观或修改现有外观可能是一项艰巨的任务。使用<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/plaf/synth/package-summary.html" target="_blank"><code>javax.swing.plaf.synth</code></a>包可以大大减少工作量。您可以选择通过编程方式或使用外部 XML 文件来创建 Synth 外观。下面的讨论专注于使用外部 XML 文件创建 Synth 外观。通过编程方式创建 Synth 外观的详细信息请参阅 API 文档。</p>
+<p>使用 Synth 外观时，您提供“外观”。Synth 本身提供“感觉”。因此，您可以将 Synth 外观视为一种“皮肤”。</p>
+<h2>合成架构</h2>
+<p><!--回顾上一主题的内容，每个 L&amp;F 都有责任为 Swing 定义的众多 <code>ComponentUI</code> 子类提供具体的实现。相比之下，使用 Synth L&amp;F 时，你必须为每个组件创建一个 
+<a class="APILink" target="_blank" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/plaf/synth/SynthStyle.html"><code>SynthStyle</code></a>。
+<p>
+要使用 Synth，你需要提供一个 
+<a class="APILink" target="_blank" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/plaf/synth/SynthStyleFactory.html"><code>SynthStyleFactory</code></a> 和 <code>SynthStyles</code>，可以直接（即通过程序方式）或间接（从 XML 文件中）提供。Synth 本身会根据 <code>SynthStyles</code> 创建所需的 <code>ComponentUI</code> 实现。
+<p>
+Synth 中的每个 <code>ComponentUI</code> 实现都基于一个 <code>SynthStyle</code>，每个 <a class="APILink" target="_blank" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/plaf/synth/Region.html"><code>Region</code></a> 对应一个。大多数组件只有一个 <code>Region</code>，因此也只有一个 <code>SynthStyle</code>。<code>SynthStyle</code> 用于访问所有与样式相关的属性：字体、颜色及其他组件属性。
+此外，<code>SynthStyles</code> 还用于获取 
+<a class="APILink" target="_blank" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/plaf/synth/SynthPainter.html"><code>SynthPainters</code></a>，用于绘制组件的背景、边框、焦点等部分。
+<p>
+<code>ComponentUIs</code> 通过 <code>SynthStyleFactory</code> 的 <code>getStyle(JComponent c, Region id)</code> 方法获取 <code>SynthStyles</code>。<code>SynthStyleFactory</code> 可以直接（程序方式）提供：
+<div class="codeblock"><pre>
+SynthLookAndFeel.setStyleFactory(javax.swing.plaf.synth.SynthStyleFactory)
+</pre></div>
+ 或间接（外部文件）提供：
+<div class="codeblock"><pre>
+SynthLookAndFeel.load(java.io.InputStream, java.lang.Class)
+</pre></div>
+<p>当你使用外部 XML 文件时，你定义 &lt;style&gt; 元素，Synth 会将它们映射到 <code>SynthStyles</code>。
+<p>-->
+ 回顾上一主题的内容，每个 L&amp;F 都有责任为 Swing 定义的众多 <code>ComponentUI</code> 子类提供具体的实现。Synth L&amp;F 会为你处理这些实现。要使用 Synth，你无需创建任何 <code>ComponentUI</code>s——你只需指定每个组件如何绘制，以及影响布局和大小的各种属性即可。</p>
+<p>Synth 在比组件更细粒度的层级上运行——这个细粒度层级被称为“区域”。每个组件包含一个或多个区域。许多组件只有一个区域，例如 <code>JButton</code>。而其他组件则包含多个区域，例如 <code>JScrollBar</code>。Synth 提供的每个 <code>ComponentUI</code> 会将一个 <code>SynthStyle</code> 关联到 <code>ComponentUI</code> 定义的每个区域。例如，Synth 为 <code>JScrollBar</code> 定义了三个区域：轨道、滑块和滚动条本身。<code>ScrollBarUI</code>（为 <code>JScrollBar</code> 定义的 <code>ComponentUI</code> 子类）的 Synth 实现将一个 <code>SynthStyle</code> 关联到这些区域中的每一个。</p>
+<center><img align="bottom" alt="Synth Architecture Drawing." height="531" src="../../figures/uiswing/lookandfeel/synthArch.gif" width="672"/></center><p><code>SynthStyle</code> 提供 Synth <code>ComponentUI</code> 实现所使用的样式信息。例如，<code>SynthStyle</code> 定义了前景色和背景色、字体信息等。此外，每个 <code>SynthStyle</code> 都包含一个 <code>SynthPainter</code>，用于绘制区域。例如，<code>SynthPainter</code> 定义了两个方法 <code>paintScrollBarThumbBackground</code> 和 <code>paintScrollBarThumbBorder</code>，用于绘制滚动条滑块区域。</p>
+<p>Synth 中的每个 <code>ComponentUI</code> 都使用 <code>SynthStyleFactory</code> 获取 <code>SynthStyles</code>。定义 <code>SynthStyleFactory</code> 有两种方式：通过 Synth XML 文件或编程方式。下面的代码展示了如何加载一个指定 Synth 外观的 XML 文件——在底层，这会创建一个 <code>SynthStyleFactory</code> 实现，并用 XML 文件中的 <code>SynthStyles</code> 填充它：</p>
+<div class="codeblock"><pre>  SynthLookAndFeel laf = new SynthLookAndFeel();
+  laf.load(MyClass.class.getResourceAsStream("laf.xml"), MyClass.class);
+  UIManager.setLookAndFeel(laf);
+</pre></div>
+<p>程序化路由涉及创建一个 <code>SynthStyleFactory</code> 的实现，该实现返回 <code>SynthStyles</code>。以下代码创建了一个自定义的 <code>SynthStyleFactory</code>，它为按钮和树分别返回不同的 <code>SynthStyles</code>：</p>
+<div class="codeblock"><pre> class MyStyleFactory extends SynthStyleFactory {
+     public SynthStyle getStyle(JComponent c, Region id) {
+         if (id == Region.BUTTON) {
+             return buttonStyle;
+         }
+         else if (id == Region.TREE) {
+             return treeStyle;
+         }
+         return defaultStyle;
+     }
+ }
+ SynthLookAndFeel laf = new SynthLookAndFeel();
+ UIManager.setLookAndFeel(laf);
+ SynthLookAndFeel.setStyleFactory(new MyStyleFactory());
+</pre></div>
+<!--
+<h2>Using an External XML File</h2>
+<p>
+Choosing a Synth look and feel for your application is simple. This code loads the XML file into Synth from an input 
+stream and then sets the current look and feel to Synth:
+<div class="codeblock"><pre>
+SynthLookAndFeel laf = new SynthLookAndFeel();
+laf.load(MyApp.class.getResourceAsStream("synth_def.xml"), MyApp.class);
+UIManager.setLookAndFeel(laf);
+</pre></div>
+<p>
+The Synth feel (or, "skin"), is defined in the external file, <code>synth_def.xml</code>, which must be loaded 
+as shown. The second parameter in the <code>load()</code> method defines the path to the XML file and any images used, 
+indicating that they are 
+to be found with the same path as the <code>MyApp.class</code> file.
+<p>
+<div class="note"><hr /><strong>Note:</strong>&nbsp;It is also possible to load a Synth XML file from an arbitrary URL:
+<div class="codeblock"><pre>
+SynthLookAndFeel laf = new SynthLookAndFeel();
+laf.load(new URL("file:///C:/java/synth/laf/synth_def.xml"));
+UIManager.setLookAndFeel(laf);
+</pre></div>
+<hr /></div>
+
+<p>
+The <code>load()</code> method throws a checked exception, <code>ParseException</code>, so the 
+<code>laf.load(MyApp.class.getResourceAsStream("synth_def.xml"), MyApp.class);</code> 
+statement should be in a <code>try</code> block. A more robust example is this <code>initLookAndFeel()</code> 
+method in the <code>MyApp</code> class that will override the default look and feel to 
+create a Synth look and feel from the external XML file.:
+
+<div class="codeblock"><pre>
+private static void initLookAndFeel() {
+   SynthLookAndFeel laf = new SynthLookAndFeel();
+ 
+   try {
+      laf.load(MyApp.class.getResourceAsStream("synth_def.xml"), MyApp.class);
+      UIManager.setLookAndFeel(laf);
+   } 
+
+   catch (ParseException e) {
+      System.err.println("Couldn't get specified look and feel ("
+                                   + lookAndFeel + "), for some reason.");
+      System.err.println("Using the default look and feel.");
+      e.printStackTrace();
+   }
+
+}
+</pre></div>
+If the load method fails, or the XML file is not well formed, the Synth look and feel will not be installed and 
+you will get the default look and feel.
+-->
+<h2>XML 文件</h2>
+<p>有关 Synth XML 文件的 DTD 说明可在  
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/plaf/synth/doc-files/synthFileFormat.html" target="_blank"><code>javax.swing.plaf.synth/doc-files/synthFileFormat.html</code></a> 找到。</p>
+<p>加载 Synth 外观时，仅会渲染那些具有定义的 GUI 组件（或区域）（如下面讨论的，与区域关联的“样式”）。任何组件都没有默认行为——如果没有在 Synth XML 文件中定义样式，GUI 就是一张空白画布。</p>
+<p>要指定组件（或区域）的渲染方式，您的 XML 文件必须包含一个 <style> 元素，然后使用 <bind> 元素将其 <i>绑定</i> 到该区域。例如，我们定义一个包含字体、前景色和背景色的样式，然后将该样式绑定到所有组件。在开发过程中，将此类元素包含在您的 Synth XML 文件中是个好主意——这样，即使您尚未定义某些组件，它们至少也会有颜色和字体：</style></p>
+<div class="codeblock"><pre>&lt;synth&gt;
+  &lt;style id="basicStyle"&gt;
+    &lt;font name="Verdana" size="16"/&gt;
+    &lt;state&gt;
+      &lt;color value="WHITE" type="BACKGROUND"/&gt;
+      &lt;color value="BLACK" type="FOREGROUND"/&gt;
+    &lt;/state&gt;
+  &lt;/style&gt;
+  &lt;bind style="basicStyle" type="region" key=".*"/&gt;
+&lt;/synth&gt;
+</pre></div>
+<p>让我们来分析这个样式定义：</p>
+<ol>
+<li>
+<p>&lt;style&gt; 元素是 Synth XML 文件的基本构建块。它包含描述区域渲染所需的所有信息。此处，&lt;style&gt; 元素可以描述多个区域。不过一般来说，最好为每个组件或区域创建一个 &lt;style&gt; 元素。请注意，&lt;style&gt; 元素被赋予了一个标识符，即字符串 "basicStyle"。该标识符稍后将在 &lt;bind&gt; 元素中使用。</p>
+</li>
+<li>
+<p>&lt;font&gt; 元素的 &lt;style&gt; 元素将字体设置为 Verdana，大小为 16。</p>
+</li>
+<li>
+<p>&lt;style&gt; 元素的 &lt;state&gt; 元素将在下面讨论。区域的 &lt;state&gt; 元素可以具有七个可能值中的一个或多个组合。当未指定值时，定义适用于所有状态，这正是此处的意图。因此，此元素中定义了“所有状态”的背景色和前景色。</p>
+</li>
+<li>
+<p>最后，刚刚定义的标识符为 "basicStyle" 的 &lt;style&gt; 元素被<i>绑定</i>到所有区域。&lt;bind&gt; 元素将 "basicStyle" 绑定到 "region" 类型。该绑定适用的区域类型由 "key" 属性指定，此处为 ".*"，即表示“全部”的正则表达式。</p>
+</li>
+</ol>
+<p>让我们在创建一些实际示例之前，先看看 Synth XML 文件的各个组成部分。我们将从 `<bind>` 元素开始，展示如何将某个 `<style>` 应用于组件或区域。</style></bind></p>
+<h2>The &lt;bind&gt; Element</h2>
+<p>每当定义一个&lt;style&gt;元素时，必须将其绑定到一个或多个组件或区域后才能生效。为此使用&lt;bind&gt;元素。它需要三个属性：</p>
+<ol>
+<li>
+<p><code>style</code> 是一个先前定义的样式的唯一标识符。</p>
+</li>
+<li>
+<p><code>type</code> 为 "name" 或 "region"。如果 <code>type</code> 是名称，则使用 <code>component.getName()</code> 方法获取名称。如果 <code>type</code> 是区域，则使用 <code>javax.swing.plaf.synth</code> 包中 <code>Region</code> 类定义的相应常量。</p>
+</li>
+<li>
+<p><code>key</code> 是一个正则表达式，用于确定样式绑定到哪些组件或区域。</p>
+</li>
+</ol>
+<p><!--
+A "region" is a distinct rendering area of a Swing component. Some components have only one 
+region, such as a button. Other components have more than one region&mdash;for example, a scrollbar has three region 
+constants: SCROLL_BAR, SCROLL_BAR_THUMB, and SCROLL_BAR_TRACK.
+--></p>
+<p>区域是一种标识组件或组件某一部分的方式。区域基于 <a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/plaf/synth/Region.html" target="_blank"><code>Region</code></a> 类中的常量，通过去除下划线进行修改：</p>
+<p>例如，要识别 SPLIT_PANE 区域，可以使用 SPLITPANE、splitpane 或 SplitPane（不区分大小写）。</p>
+<p><!--
+Here is a table of a few of the region constants defined in the <code>Region</code> class.
+<p>
+
+<table width=60% border=1 cellpadding=4 cellspacing=3>
+<caption><b>Some Region Constants and Their Synth Format</b></caption>
+<tr>
+<th>
+Region Constant
+</th>
+<th width=50%>
+Synth File Format
+</th>
+</tr>
+<code>
+<tr>
+<td>
+ARROW_BUTTON 
+</td>
+<td>
+ArrowButton
+</td>
+</tr>
+<tr>
+<td>
+BUTTON 
+</td>
+<td>
+Button
+</td>
+</tr>
+<tr>
+<td>
+CHECK_BOX
+</td>
+<td>
+CheckBox
+</td>
+</tr>
+<tr>
+<td>
+CHECK_BOX_MENU_ITEM 
+</td>
+<td>
+CheckBoxMenuItem
+</td>
+</tr>
+<tr>
+<td>
+COLOR_CHOOSER
+</td>
+<td>
+ColorChooser
+</td>
+</tr>
+<tr>
+<td>
+COMBO_BOX
+</td>
+<td>
+ComboBox
+</td>
+</tr>
+<tr>
+<td>
+DESKTOP_ICON
+</td>
+<td>
+DesktopIcon
+</td>
+</tr>
+<tr>
+<td>
+DESKTOP_PANE 
+</td>
+<td>
+DesktopPane
+</td>
+</tr>
+<tr>
+<td>
+EDITOR_PANE
+</td>
+<td>
+EditorPane
+</td>
+</tr>
+<tr>
+<td>
+FILE_CHOOSER
+</td>
+<td>
+FileChooser
+</td>
+</tr>
+<tr>
+<td>
+FORMATTED_TEXT_FIELD
+</td>
+<td>
+FormattedTextField
+</td>
+</tr>
+</code>
+</table>
+--></p>
+<p>当你将样式绑定到一个区域时，该样式将应用于具有该区域的所有组件。你可以将样式绑定到多个区域，也可以将多个样式绑定到一个区域。例如，</p>
+<div class="codeblock"><pre>&lt;style id="styleOne"&gt;
+   &lt;!-- styleOne definition goes here --&gt;
+&lt;/style&gt;
+
+&lt;style id="styleTwo"&gt;
+   &lt;!-- styleTwo definition goes here --&gt;
+&lt;/style&gt;
+
+&lt;bind style="styleOne" type="region" key="Button"/&gt;
+&lt;bind style="styleOne" type="region" key="RadioButton"/&gt;
+&lt;bind style="styleOne" type="region" key="ArrowButton"/&gt;
+
+&lt;bind style="styleTwo" type="region" key="ArrowButton"/&gt;
+
+
+</pre></div>
+<p>您可以绑定到单独命名的组件，无论它们是否也被绑定为区域。例如，假设您希望 GUI 中的“OK”和“Cancel”按钮与其他所有按钮区别对待。首先，您将使用 <code>component.setName()</code> 方法为 OK 和 Cancel 按钮指定名称。然后，您将定义三种样式：一种用于一般按钮（region = "Button"），一种用于 OK 按钮（name = "OK"），一种用于 Cancel 按钮（name = "Cancel"）。最后，您将这样绑定这些样式：</p>
+<div class="codeblock"><pre>&lt;bind style="styleButton" type="region" key="Button"&gt;
+&lt;bind style="styleOK" type="name" key="OK"&gt;
+&lt;bind style="styleCancel" type="name" key="Cancel"&gt;
+</pre></div>
+<p>因此，“OK”按钮同时绑定到 <i>both</i> "styleButton" 和 "styleOK"，而“Cancel”按钮同时绑定到 <i>both</i> "styleButton" 和 "styleCancel"。</p>
+<p>当一个组件或区域绑定到多个样式时，这些样式将被合并</p>
+<div class="note"><hr/><strong>Note:</strong> <p>就像一个样式可以绑定到多个区域或名称一样，多个样式也可以绑定到一个区域或名称。这些多个样式将被合并到该区域或名称中。在文件中后定义的样式具有更高的优先级。</p>
+<hr/></div>
+<h2>The &lt;state&gt; Element</h2>
+<p>&lt;state&gt; 元素允许你定义一个依赖于区域“状态”的外观。例如，通常你会希望一个处于 <code>PRESSED</code> 状态的按钮看起来与处于 <code>ENABLED</code> 状态的按钮不同。&lt;state&gt; 有七个可能的取值，这些取值在 Synth XML DTD 中已定义。它们是：</p>
+<ol>
+<li>ENABLED</li>
+<li>MOUSE_OVER</li>
+<li>PRESSED</li>
+<li>DISABLED</li>
+<li>FOCUSED</li>
+<li>SELECTED</li>
+<li>DEFAULT</li>
+</ol>
+<p>你还可以使用由 'and' 分隔的复合状态——例如，ENABLED and FOCUSED。如果不指定值，则定义的外观将适用于所有状态。</p>
+<p>例如，以下是一种按状态指定绘制者（painter）的样式。所有按钮都以某种方式绘制，除非状态为“PRESSED”，此时它们将以不同的方式绘制：</p>
+<div class="codeblock"><pre>&lt;style id="buttonStyle"&gt;
+  &lt;property key="Button.textShiftOffset" type="integer" value="1"/&gt;
+  &lt;insets top="10" left="10" right="10" bottom="10"/&gt;
+
+  &lt;state&gt;
+    &lt;imagePainter method="buttonBackground" path="images/button.png"
+                         sourceInsets="10 10 10 10"/&gt;
+  &lt;/state&gt;
+  &lt;state value="PRESSED"&gt;
+    &lt;color value="#9BC3B1" type="BACKGROUND"/&gt;
+    &lt;imagePainter method="buttonBackground" path="images/button2.png"
+                        sourceInsets="10 10 10 10"/&gt;
+  &lt;/state&gt;
+&lt;/style&gt;
+&lt;bind style="buttonStyle" type="region" key="Button"/&gt;
+
+</pre></div>
+<p>暂时忽略 `<property>` 和 `<insets>` 元素，你可以看到，按下状态的按钮与未按下的按钮绘制方式不同。</insets></property></p>
+<p>使用的 <state> 值是与区域状态最接近的已定义状态。匹配度由与区域状态相匹配的值的数量决定。如果没有任何状态值匹配，则使用无值状态。如果有匹配项，则选择匹配项最多的那个状态。例如，以下代码定义了三个状态：</state></p>
+<div class="codeblock"><pre>&lt;state id="zero"&gt;
+  &lt;color value="RED" type="BACKGROUND"/&gt;
+&lt;/state&gt;
+&lt;state value="SELECTED and PRESSED" id="one"&gt;
+  &lt;color value="RED" type="BACKGROUND"/&gt;
+&lt;/state&gt;
+&lt;state value="SELECTED" id="two"&gt;
+  &lt;color value="BLUE" type="BACKGROUND"/&gt;
+&lt;/state&gt;
+</pre></div>
+<p>如果区域的状态包含至少 SELECTED 和 PRESSED，则选择状态一。如果状态包含 SELECTED 但不包含 PRESSED，则使用状态二。如果状态既不包含 SELECTED 也不包含 PRESSED，则使用状态零。</p>
+<p>当当前状态与两个状态定义的值数量相同时，所使用的状态是样式中首先定义的那个。例如，<code>MOUSE_OVER</code> 状态对于一个 <code>PRESSED</code> 按钮始终为真（你必须将鼠标悬停在按钮上才能按下它）。因此，如果 <code>MOUSE_OVER</code> 状态首先被声明，它将始终优先于 <code>PRESSED</code>，而为 <code>PRESSED</code> 定义的任何绘制操作将不会执行。</p>
+<div class="codeblock"><pre>&lt;state value="PRESSED"&gt; 
+   &lt;imagePainter method="buttonBackground" path="images/button_press.png"
+                          sourceInsets="9 10 9 10" /&gt;
+   &lt;color type="TEXT_FOREGROUND" value="#FFFFFF"/&gt;      
+&lt;/state&gt;
+      
+&lt;state value="MOUSE_OVER"&gt;    
+   &lt;imagePainter method="buttonBackground" path="images/button_on.png"
+                          sourceInsets="10 10 10 10" /&gt;
+   &lt;color type="TEXT_FOREGROUND" value="#FFFFFF"/&gt;
+&lt;/state&gt;
+</pre></div>
+<p>上面的代码将正常工作。然而，如果你在文件中颠倒 <code>MOUSE_OVER</code> 和 <code>PRESSED</code> 状态的顺序，<code>PRESSED</code> 状态将永远不会被使用。这是因为任何处于 <code>PRESSED</code> 状态的元素同时也是 <code>MOUSE_OVER</code> 状态。由于 <code>MOUSE_OVER</code> 状态被定义在前面，因此将优先使用该状态。</p>
+<h2>颜色和字体</h2>
+<p>&lt;color&gt; 元素需要两个属性：</p>
+<ol>
+<li>
+<p><code>value</code> 可以是 <code>java.awt.Color</code> 的任意常量，例如 RED、WHITE、BLACK、BLUE 等。也可以是 RGB 值的十六进制表示，例如 #FF00FF 或 #326A3B。</p>
+</li>
+<li>
+<p><code>type</code> 描述颜色应用的位置—它可以是 BACKGROUND、FOREGROUND、FOCUS、TEXT_BACKGROUND 或 TEXT_FOREGROUND。</p>
+</li>
+</ol>
+<p>例如：</p>
+<div class="codeblock"><pre>  &lt;style id="basicStyle"&gt;
+    &lt;state&gt;
+      &lt;color value="WHITE" type="BACKGROUND"/&gt;
+      &lt;color value="BLACK" type="FOREGROUND"/&gt;
+    &lt;/state&gt;
+  &lt;/style&gt;
+</pre></div>
+<p>&lt;font&gt; 元素有三个属性：</p>
+<ol>
+<li>
+<p><code>name</code>—字体的名称。例如 Arial 或 Verdana。</p>
+</li>
+<li>
+<p><code>size</code>—字体大小，单位为像素。</p>
+</li>
+<li>
+<p><code>style</code>（可选）—BOLD、ITALIC 或 BOLD ITALIC。如果省略，则使用正常字体。</p>
+</li>
+</ol>
+<p>例如：</p>
+<div class="codeblock"><pre>  &lt;style id="basicStyle"&gt;
+    &lt;font name="Verdana" size="16"/&gt;
+  &lt;/style&gt;
+</pre></div>
+<p>每个 &lt;color&gt; 元素和 &lt;font&gt; 元素都有一个替代用法。它们都可以具有 <code>id</code> 属性或 <code>idref</code> 属性。使用 <code>id</code> 属性，您可以定义一个稍后可以通过 <code>idref</code> 属性重复使用的颜色。例如</p>
+<div class="codeblock"><pre>&lt;color id="backColor" value="WHITE" type="BACKGROUND"/&gt;
+&lt;font id="textFont" name="Verdana" size="16"/&gt;
+...
+...
+...
+&lt;color idref="backColor"/&gt;
+&lt;font idref="textFont"/&gt;
+</pre></div>
+<h2>Insets</h2>
+<p><code>insets</code> 会增加组件绘制时的大小。例如，如果没有 insets，一个标题为 <code>Cancel</code> 的按钮将刚好足够容纳所选字体中的标题。如果使用如下 &lt;insets&gt; 元素</p>
+<div class="codeblock"><pre>&lt;insets top="15" left="20" right="20" bottom="15"/&gt;,
+</pre></div>
+<p>按钮将在标题上方和下方各增大 15 像素，在标题左右两侧各增大 20 像素。</p>
+<h2>使用图像绘画</h2>
+<p>Synth 的文件格式允许通过图像来定制绘制效果。Synth 的图像绘制器将图像划分为九个不同的区域：顶部、右上角、右侧、右下角、底部、左下角、左侧、左上角和中心。这些区域中的每一个都会被绘制到目标位置。上下左右边缘会进行平铺或拉伸，而四个角部分（<code>sourceInsets</code>）则保持固定。</p>
+<div class="note"><hr/><strong>Note:</strong> <p>&lt;insets&gt; 元素与 <code>sourceInsets</code> 属性之间没有关联。&lt;insets&gt; 元素定义了区域所占的空间，而 <code>sourceInsets</code> 属性定义了如何绘制图像。&lt;insets&gt; 和 <code>sourceInsets</code> 通常相似，但不必相同。</p>
+<hr/></div>
+<p>您可以指定是否使用 <code>paintCenter</code> 属性绘制中心区域。下图显示了九个区域：</p>
+<center><img align="bottom" alt="Nine Image Areas." height="222" src="../../figures/uiswing/lookandfeel/regions.gif" width="223"/></center><p>让我们以创建一个按钮为例。为此，我们可以使用以下图像（显示的尺寸大于其实际大小）：</p>
+<center><img align="bottom" alt="Button Image." height="200" src="../../figures/uiswing/lookandfeel/bigButton.png" width="500"/></center><p>左上角的红色方框是 10 像素见方（包含方框边框）——它显示了在绘制时不应拉伸的角落区域。为了实现这一点，顶部和左侧的 <code>sourceInsets</code> 应设置为 10。我们将使用以下样式和绑定：</p>
+<div class="codeblock"><pre>&lt;style id="buttonStyle"&gt;
+   &lt;insets top="15" left="20" right="20" bottom="15"/&gt;
+   &lt;state&gt;
+      &lt;imagePainter method="buttonBackground" path="images/button.png"
+        sourceInsets="10 10 10 10"/&gt;
+   &lt;/state&gt;
+&lt;/style&gt;
+&lt;bind style="buttonStyle" type="region" key="button"/&gt;
+</pre></div>
+<p>&lt;state&gt; 元素内的行指定按钮的背景应使用图像 <code>images/button.png</code> 绘制。该路径相对于传入 SynthLookAndFeel 的 load 方法的类而言。<code>sourceInsets</code> 属性指定了图像中不应拉伸的区域。在此情况下，上下左右的内边距均为 10。这将导致绘制器不会拉伸图像每个角落的 10 x 10 像素区域。</p>
+<p>&lt;bind&gt; 将 <code>buttonStyle</code> 绑定到所有按钮。</p>
+<p>&lt;imagePainter&gt; 元素提供了渲染区域一部分所需的所有信息。它只需要几个属性：</p>
+<ul>
+<li>
+<p>method—这指定了要用于绘制的 <code>javax.swing.plaf.synth.SynthPainter</code> 类中的哪个方法。<code>SynthPainter</code> 类包含大约 100 个以 <code>paint</code> 开头的方法。当你确定需要哪一个时，去掉 <code>paint</code> 前缀，将剩余部分的第一个字母改为小写，并将结果用作 <code>method</code> 属性。例如，<code>SynthPainter</code> 方法 <code>paintButtonBackground</code> 变成属性 <code>buttonBackground</code>。</p>
+</li>
+<li>
+<p>path——要使用的图像的路径，相对于传入 SynthLookAndFeel 的 load 方法的类而言。</p>
+</li>
+<li>
+<p>sourceInsets——以像素为单位的边距，表示不应拉伸的角落区域的宽度和高度。它们按顺序对应顶部、左侧、底部和右侧。</p>
+</li>
+<li>
+<p>paintCenter（可选）：此属性可让您保留图像的中心或将其移除（例如在文本字段中，以便绘制文本）。</p>
+</li>
+</ul>
+<p>下面的列表显示了根据按钮的&lt;state&gt;加载不同图像的 XML 代码</p>
+<div class="codeblock"><pre>  &lt;style id="buttonStyle"&gt;
+    &lt;property key="Button.textShiftOffset" type="integer" value="1"/&gt;
+    &lt;insets top="15" left="20" right="20" bottom="15"/&gt;
+    &lt;state&gt;
+      &lt;imagePainter method="buttonBackground" path="images/button.png"
+                    sourceInsets="10 10 10 10"/&gt;
+    &lt;/state&gt;
+    &lt;state value="PRESSED"&gt;
+      &lt;imagePainter method="buttonBackground" path="images/button2.png"
+                    sourceInsets="10 10 10 10"/&gt;
+    &lt;/state&gt;
+  &lt;/style&gt;
+  &lt;bind style="buttonStyle" type="region" key="button"/&gt;
+</pre></div>
+<p>button2.png 显示了 button.png 的按下状态，向右偏移了 1 像素。该行</p>
+<div class="codeblock"><pre>&lt;property key="Button.textShiftOffset" type="integer" value="1"/&gt;
+</pre></div>
+<p>如下一节所述，相应地移动按钮文本。</p>
+<h2>The &lt;property&gt; Element</h2>
+<p>&lt;property&gt; 元素用于向 &lt;style&gt; 元素添加键值对。许多组件使用这些键值对来配置其视觉外观。</p>
+<p>&lt;property&gt; 元素有三个属性：</p>
+<ul>
+<li>
+<p><code>key</code>—属性的名称。</p>
+</li>
+<li>
+<p><code>type</code>—属性的数据类型。</p>
+</li>
+<li>
+<p><code>value</code>—属性的值。</p>
+</li>
+</ul>
+<p>有一个属性表（<code>componentProperties.html</code>）列出了每个组件支持的属性：  
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/plaf/synth/doc-files/componentProperties.html" target="_blank"><code>javax/swing/plaf/synth/doc-files/componentProperties.html</code></a>。</p>
+<p>由于按钮按下时 button2.png 图像会使视觉按钮向右下方移动一个像素，我们也应相应地移动按钮文字。有一个按钮属性可以实现这一点：</p>
+<div class="codeblock"><pre>&lt;property key="Button.textShiftOffset" type="integer" value="1"/&gt;
+</pre></div>
+<h2>一个示例</h2>
+<p>以下是使用上述定义的按钮样式的一个示例。按钮样式与一个“背景样式”相结合，该背景样式定义了字体和颜色，这些属性绑定到所有区域（类似于上文“XML 文件”一节中所示的“basicStyle”），组合在  
+<a class="SourceLink" href="../examples/lookandfeel/SynthApplicationProject/src/lookandfeel/buttonSkin.xml" onclick="showCode('../../displayCode.html', '../examples/lookandfeel/SynthApplicationProject/src/lookandfeel/buttonSkin.xml'); return false;" target="_blank"><code><code>buttonSkin.xml</code></code></a> 中。以下是 <code>buttonSkin.xml</code> 的列表：</p>
+<div class="codeblock"><pre>&lt;!-- Synth skin that includes an image for buttons --&gt;
+&lt;synth&gt;
+  &lt;!-- Style that all regions will use --&gt;
+  &lt;style id="backingStyle"&gt;
+    &lt;!-- Make all the regions that use this skin opaque--&gt;
+    &lt;opaque value="TRUE"/&gt;
+    &lt;font name="Dialog" size="12"/&gt;
+    &lt;state&gt;
+      &lt;!-- Provide default colors --&gt;
+      &lt;color value="#9BC3B1" type="BACKGROUND"/&gt;
+      &lt;color value="RED" type="FOREGROUND"/&gt;
+    &lt;/state&gt;
+  &lt;/style&gt;
+  &lt;bind style="backingStyle" type="region" key=".*"/&gt;
+  &lt;style id="buttonStyle"&gt;
+    &lt;!-- Shift the text one pixel when pressed --&gt;
+    &lt;property key="Button.textShiftOffset" type="integer" value="1"/&gt;
+    &lt;insets top="15" left="20" right="20" bottom="15"/&gt;
+    &lt;state&gt;
+      &lt;imagePainter method="buttonBackground" path="images/button.png"
+                    sourceInsets="10 10 10 10"/&gt;
+    &lt;/state&gt;
+    &lt;state value="PRESSED"&gt;
+      &lt;imagePainter method="buttonBackground" path="images/button2.png"
+                    sourceInsets="10 10 10 10"/&gt;
+    &lt;/state&gt;
+  &lt;/style&gt;
+  &lt;!-- Bind buttonStyle to all JButtons --&gt;
+  &lt;bind style="buttonStyle" type="region" key="button"/&gt; 
+&lt;/synth&gt;
+</pre></div>
+<p>我们可以加载此 XML 文件，以在名为 <code>SynthApplication.java</code> 的简单应用程序中使用 Synth 外观。该应用程序的 GUI 包含一个按钮和一个标签。每次点击按钮时，标签的数值都会递增。</p>
+<div class="note"><hr/><strong>Note:</strong> <p>标签被绘制出来，即使 <code>buttonSkin.xml</code> 中没有为其定义样式。这是因为存在一个通用的 "backingStyle"，其中包含了字体和颜色。</p>
+<hr/></div>
+<p>以下是  
+<a class="SourceLink" href="../examples/lookandfeel/SynthApplicationProject/src/lookandfeel/SynthApplication.java" onclick="showCode('../../displayCode.html', '../examples/lookandfeel/SynthApplicationProject/src/lookandfeel/SynthApplication.java'); return false;" target="_blank"><code><code>SynthApplication.java</code></code></a>  
+文件的列表。</p>
+<div class="note"><hr/><strong>试试这个：</strong> <p>点击启动按钮，使用<a class="OutsideLink" href="http://www.oracle.com/technetwork/java/javase/javawebstart/index.html" target="_blank">Java™ Web Start</a>运行 SynthApplication 示例（<a href="http://www.oracle.com/technetwork/java/javase/downloads/index.html">下载 JDK 7 或更高版本</a>）。或者，若要自行编译和运行该示例，请参阅<a href="../examples/lookandfeel/index.html#SynthApplication">示例索引</a>。</p>
+<a href="https://docs.oracle.com/javase/tutorialJWS/samples/uiswing/SynthApplicationProject/SynthApplication.jnlp"><img align="bottom" alt="Launches the SynthApplication example" height="23" src="../../images/jws-launch-button.png" width="88"/></a><br/>
+<hr/></div>
+<h2>用图标作画</h2>
+<p>单选按钮和复选框通常通过固定大小的图标来呈现其状态。对于这些组件，您可以创建一个图标并将其绑定到相应的属性（参见属性表，<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/plaf/synth/doc-files/componentProperties.html" target="_blank"><code>javax/swing/plaf/synth/doc-files/componentProperties.html</code></a>）。例如，要绘制选中或未选中的单选按钮，请使用以下代码：</p>
+<div class="codeblock"><pre>&lt;style id="radioButton"&gt;
+   &lt;imageIcon id="radio_off" path="images/radio_button_off.png"/&gt;
+   &lt;imageIcon id="radio_on" path="images/radio_button_on.png"/&gt;
+   &lt;property key="RadioButton.icon" value="radio_off"/&gt;
+   &lt;state value="SELECTED"&gt;   
+      &lt;property key="RadioButton.icon" value="radio_on"/&gt;
+   &lt;/state&gt;
+&lt;/style&gt;
+&lt;bind style="radioButton" type="region" key="RadioButton"/&gt;        
+</pre></div>
+<h2>自定义绘制器</h2>
+<p>Synth 的文件格式通过以下方式允许嵌入任意对象：  
+<a class="SourceLink" href="http://www.oracle.com/technetwork/java/persistence3-139471.html" onclick="showCode('../../displayCode.html', 'http://www.oracle.com/technetwork/java/persistence3-139471.html'); return false;" target="_blank"><code>JavaBeans 组件的长期持久化</code></a>。  
+这种能力在提供自定义绘制器（超出 Synth 提供的基于图像的绘制器）时特别有用。例如，以下 XML 代码指定应在文本字段的背景中渲染渐变：</p>
+<div class="codeblock"><pre>&lt;synth&gt;
+  &lt;object id="gradient" class="GradientPainter"/&gt;
+  &lt;style id="textfield"&gt;
+    &lt;painter method="textFieldBackground" idref="gradient"/&gt;
+  &lt;/style&gt;
+  &lt;bind style="textfield" type="region" key="textfield"/&gt;
+&lt;/synth&gt;
+</pre></div>
+<p>GradientPainter 类看起来像这样：</p>
+<div class="codeblock"><pre>public class GradientPainter extends SynthPainter {
+   public void paintTextFieldBackground(SynthContext context,
+                                        Graphics g, int x, int y,
+                                        int w, int h) {
+      // For simplicity this always recreates the GradientPaint. In a
+      // real app you should cache this to avoid garbage.
+      Graphics2D g2 = (Graphics2D)g;
+      g2.setPaint(new GradientPaint((float)x, (float)y, Color.WHITE,
+                 (float)(x + w), (float)(y + h), Color.RED));
+      g2.fillRect(x, y, w, h);
+      g2.setPaint(null);
+   }
+}
+</pre></div>
+<h2>Conclusion</h2>
+<p>在本课中，我们介绍了如何使用 <code>javax.swing.plaf.synth</code> 包创建自定义外观。本课的重点是使用外部 XML 文件来定义外观。下一课将展示一个示例应用程序，该程序使用 XML 文件通过 Synth 框架创建搜索对话框。</p>
+
+
+        </div>
+        <div class="NavBit">
+            <a href="plaf.html" target="_top">« Previous</a>
+            •
+            <a href="../TOC.html" target="_top">Trail</a>
+            •
+            <a href="synthExample.html" target="_top">Next »</a>
+        </div>
+    </div>
+    
+<hr class="clearfloat"/>
+
+<div id="Footer">
+
+<p class="footertext"><a href="https://www.oracle.com/corporate/">关于 Oracle</a> | 
+<a href="https://www.oracle.com/corporate/contact/">联系我们</a> | 
+<a href="https://www.oracle.com/legal/">法律声明</a> | 
+<a href="https://www.oracle.com/legal/terms.html">使用条款</a> | 
+<a href="https://www.oracle.com/legal/privacy/">您的隐私权</a></p>
+
+<p class="footertext"><a href="http://www.oracle.com/pls/topic/lookup?ctx=cpyr&amp;id=en-US">
+版权所有 © 1995, 2022  Oracle 及其附属公司。保留所有权利。</a></p>
+       
+</div>    
+    <div class="PrintHeaders"><b>上一页：</b> 如何设置外观和感觉
+        <br/><b>下一页：</b> 一个 Synth 示例</div>
+
+ 
+</body></html>

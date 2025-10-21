@@ -1,0 +1,701 @@
+<!--?xml version="1.0" encoding="utf-8"?--><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en-US" xmlns="http://www.w3.org/1999/xhtml"><head>
+        <title>使用 XML Schema 进行验证（Java™ 教程 &gt; Java API for XML 处理 (JAXP) &gt; 文档对象模型）</title>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+     <meta content="This JAXP Java tutorial describes Java API for XML Processing (jaxp), XSLT, SAX, and related XML topics" name="description"/>
+     <meta content="java programming, learn java, java sample code, jaxp, xml, xslt, sax, stax, xpath" name="keywords"/>
+        
+<style type="text/css">
+    body {
+        margin-left:10px;
+        margin-right:10px;
+        line-height: 1.5;
+        FONT-FAMILY: Arial, Helvetica, sans-serif; 
+        font-size: 0.8em;
+    }
+    
+    a:link{text-decoration:none; color:#09569d;}
+    a:visited{text-decoration:none; color: #3a87cf;}
+    a:hover{text-decoration:underline; }
+        
+    code{
+        font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .header-container {
+        background-color: #fff;
+        border-bottom: 1px solid #C1CFDA;
+        -webkit-box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+        box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+    }
+    
+    .bookwrapper {
+        width: auto;
+        margin: auto;
+    }
+    
+    .clearfix {
+    }
+    
+    .clearfloat {
+        clear: both;
+        overflow: auto;
+        height: 0px;
+        font-size: 1px;
+        line-height: 0px;
+    }
+    
+    #brandProdName {
+        width: auto;
+        height: auto;
+    }
+    
+    #logocover {
+        display: block;
+        background: transparent url(../../images/oracle-java-logo.png) 0px 0px no-repeat;
+        height: 50px;
+        width: 229px;
+        float: left;
+    }
+    
+    #productName {
+        font-size: 16px;
+        position: relative;
+        top: 19px;
+        padding-left: 3px;
+        color: #457798;
+        white-space: nowrap;
+        width: 340px;
+    }
+
+
+    .FigureCaption   { 
+        font-family: sans-serif; 
+        text-align: center;
+    }
+    
+    #TopBar_bl {        
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_br {
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_tl {
+        margin-left: -110px;
+        margin-right: -100px;       
+		align: left;
+        height: 60px;
+    }
+    #TopBar_tr {
+        width: 100%;
+        height: 60px;
+    }
+    
+    #TopBar {
+        min-width:700px;
+        padding:25px 100px 10px;
+        margin-bottom:25px;
+        clear:both;
+        
+        border-bottom:1px solid #d2dde5;
+        border-radius: 3px;
+    
+        background:#efefef; /* Old browsers */
+        /* IE9 SVG, needs conditional override of 'filter' to 'none' */
+        background: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiA/Pgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgdmlld0JveD0iMCAwIDEgMSIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJncmFkLXVjZ2ctZ2VuZXJhdGVkIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjAlIiB5MT0iMCUiIHgyPSIwJSIgeTI9IjEwMCUiPgogICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIgc3RvcC1vcGFjaXR5PSIxIi8+CiAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNlMmVmZjkiIHN0b3Atb3BhY2l0eT0iMSIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0idXJsKCNncmFkLXVjZ2ctZ2VuZXJhdGVkKSIgLz4KPC9zdmc+);
+        background: -moz-linear-gradient(top,  #ffffff 0%, #e2eff9 100%); /* FF3.6+ */
+        background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#ffffff), color-stop(100%,#e2eff9)); /* Chrome,Safari4+ */
+        background: -webkit-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Chrome10+,Safari5.1+ */
+        background: -o-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Opera 11.10+ */
+        background: -ms-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* IE10+ */
+        background: linear-gradient(to bottom,  #ffffff 0%,#e2eff9 100%); /* W3C */
+        filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ffffff', endColorstr='#e2eff9',GradientType=0 ); /* IE6-8 */
+        
+    }
+    
+    #TopBar_left {
+        line-height: 14px;
+        position: absolute;
+        padding-top: 30px;
+        padding-right: 30px;
+        padding-left: 30px;
+        text-align: left;
+        font: 13px/20px Arial, Helvetica, sans-serif;
+        font-weight: bold;
+        font-size: 20px;
+        color: #333;
+    }
+    
+    #TopBar_right {
+        line-height: 12px;
+        float: right;
+        padding-top: 10px;
+        padding-right: 30px;
+        text-align: left;
+    }
+    
+
+    @media print {
+        #BreadCrumbs, #Download {
+            display: none;
+        }
+    }
+    
+     
+    @media print {
+        #TopBar_right {
+            display: none;
+        }
+    }
+    #TopBar_right a {
+        font-size: 10px;
+        margin: 3px;
+        padding: 0;
+    }
+ 
+    #BreadCrumbs {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+        float: right;
+    }
+    
+    #BreadCrumbs a {
+        color:#09569d;
+    }
+    
+    #BreadCrumbs a:visited, #BreadCrumbs a:link {
+        text-decoration: none;
+    }
+    
+    #BreadCrumbs a:hover, #BreadCrumbs a:active {
+        text-decoration: underline;
+    }
+    
+    #PageTitle {
+        margin: 0 5px 0.5em 0;
+        color: #F90000;
+    }
+    
+    #PageContent{
+        margin: 0 5px 0 20px;
+    }
+    
+    .LeftBar_shown {
+        width: 13em;
+        float: left;
+    }
+    
+    @media print {
+        .LeftBar_shown {
+            display: none;
+        }
+    }
+    
+    .LeftBar_hidden {
+        display: none;
+    }
+    
+    #Footer {
+        padding-top: 10px;
+        padding-left: 10px;
+        margin-right: 10px;       
+    }
+    
+    .footertext {
+        font-size: 10px;
+        font-family: sans-serif; 
+        margin-top: 1px;
+    }
+
+    .NavBit  {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+    }
+    
+    @media print {
+        .NavBit {
+            display: none;
+        }
+    }
+    
+    #TagNotes {
+        text-align: right;        
+    }
+    
+    @media print {
+        #TagNotes a:visited, #TagNotes a:link {
+            color: #35556B;
+            text-decoration: none;
+        }
+    }
+    
+    #Contents a, .NavBit a, #TagNotes a {
+        color:#09569d;
+    }
+    
+    #TagNotes a:visited, #TagNotes a:link,
+    #Contents a:visited, #Contents a:link,
+    .NavBit a:visited, .NavBit a:link {
+        text-decoration: none;
+    }
+    
+    #TagNotes a:hover, #TagNotes a:active,   
+    #Contents a:hover, #Contents a:active,   
+    .NavBit a:hover, .NavBit a:active {  
+        text-decoration: underline;
+    }
+    
+    #Contents {
+        float: left;
+        font-family: sans-serif; 
+    }
+    @media print {
+        #Contents {
+            display: none;
+        }
+    }
+    @media screen {
+        div.PrintHeaders {
+            display: none;
+        }
+    }
+    .linkLESSON, .nolinkLESSON {
+        margin-left: 0.5em;
+        text-indent: -0.5em;
+    }
+    .linkAHEAD, .nolinkAHEAD, .linkQUESTIONS, .nolinkQUESTIONS   {
+        margin-left: 1.5em; 
+        text-indent: -0.5em
+    }
+    .linkBHEAD, .nolinkBHEAD   {
+        margin-left: 2.5em;
+        text-indent: -0.5em
+    }
+    .linkCHEAD, .nolinkCHEAD   {
+        margin-left: 3.5em;
+        text-indent: -0.5em
+    }
+    .nolinkLESSON, .nolinkAHEAD, .nolinkBHEAD, .nolinkCHEAD,
+    .nolinkQUESTIONS {
+        font-weight: bold;
+        color: #333;
+		
+		
+    }
+    .MainFlow_indented {
+        margin-right: 10px;
+        margin-left: 15em;
+        margin-bottom: 2em;
+
+    }
+    .MainFlow_wide {
+	
+        margin-right: 10px;
+        margin-left: 10px;
+        margin-bottom: 2em;
+
+    }
+    @media print {
+        .MainFlow_indented, .MainFlow_wide {
+            padding-top: 0;
+            margin-top: 10px;
+            margin-right: 10px;
+            margin-left: 0;
+        }
+    }
+    h1, h2, h3, h4, h5 {
+        color: #333;
+        
+    }
+
+    h1 {
+        font-weight: bold;
+        font-size: 20px;
+    }
+
+    h2 {
+        font-weight: bold;
+        font-size: 17px;
+    }
+
+    h3 {
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    h4 {
+        font-size: 15px;
+    }
+
+    h5 {
+        font-size: 12px;
+    }
+
+
+    #ToggleLeft {
+        display: none;
+    }
+    
+    .note {
+        margin: 0 30px 0px 30px;
+    }
+    
+    .codeblock {
+        margin: 0 30px 0px 30px;
+		font-size:12px;
+		font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .tocli {
+        list-style-type:none;
+    }
+
+    .betadraft {
+        color: red;
+    }
+
+</style>
+<script type="text/javascript">
+/* <![CDATA[ */
+    function leftBar() {
+        var nameq = 'tutorial_showLeftBar='
+        var cookies = document.cookie.split(';');
+        for (var i = 0; i < cookies.length; i++) {
+            var cookieString = cookies[i];
+            while (cookieString.charAt(0) == ' ') {
+                cookieString = cookieString.substring(1, cookieString.length);
+            }
+            if (cookieString.indexOf(nameq) == 0) {
+                cookieValue =  cookieString.substring(nameq.length,
+                        cookieString.length);
+                return cookieValue == 'yes';
+            }
+        }
+        return true;
+    }
+
+    function showLeft(b) {
+        var contents = document.getElementById("LeftBar");
+        var main = document.getElementById("MainFlow");
+        var toggle = document.getElementById("ToggleLeft");
+        if (b) {
+            contents.className = "LeftBar_shown";
+            main.className = "MainFlow_indented";
+            toggle.innerHTML = "Hide TOC";
+            document.cookie = 'tutorial_showLeftBar=yes; path=/';
+        } else {
+            contents.className = "LeftBar_hidden";
+            main.className = "MainFlow_wide";
+            toggle.innerHTML = "Show the TOC";
+            document.cookie = 'tutorial_showLeftBar=no; path=/';
+        }
+    }
+
+    function toggleLeft() {
+        showLeft(document.getElementById("LeftBar").className ==
+                "LeftBar_hidden");
+        document.getElementById("ToggleLeft").blur();
+    }
+
+    function load() {
+        showLeft(leftBar());
+        document.getElementById("ToggleLeft").style.display="inline";
+    }
+
+    function showCode(displayCodePage, codePath) {
+        var codePathEls = codePath.split("/");
+        var currDocPathEls = location.href.split("/");
+        //alert ("codePathEls = " + codePathEls + "\n" + "currDocPathEls = " + currDocPathEls);
+        currDocPathEls.pop(); // remove file name at the end
+        while (codePathEls.length > 0) {
+            if (codePathEls[0] == "..") {
+                codePathEls.shift();
+                currDocPathEls.pop();
+            } else {
+                break;
+            }
+        }
+        var fullCodePath = currDocPathEls.join("/") + "/" + codePathEls.join("/");
+        //alert ("fullCodePath = " + fullCodePath );
+        if (codePath.indexOf(".java") != -1 || codePath.indexOf(".jnlp") != -1) {
+            window.location.href = displayCodePage + "?code=" + encodeURI(fullCodePath);
+        } else {
+            window.location.href = fullCodePath;
+        }
+    }
+/* ]]> */    
+</script>
+
+
+    </head>
+<body onload="load()">
+    <noscript>
+        A browser with JavaScript enabled is required for this page to operate properly.
+    </noscript>
+        <!-- header -->
+    <div class="header-container">
+        <div class="bookwrapper clearfix">       
+            <div id="brandProdName">
+                <div id="logocover"></div>
+                <div id="productName">Documentation</div>
+            </div> 
+            <br class="clearfloat"/>
+        </div>
+    </div>
+    
+    <div id="TopBar">
+        <div id="TopBar_tr">
+            <div id="TopBar_tl">
+                <div id="TopBar_br"> <div id="TopBar_bl"> 
+                    <div id="TopBar_left">Java™ 教程</div>
+                        <div id="TopBar_right"><!--
+                            <a href="URL" target="_blank">外部链接</a><br/>
+                            -->
+<script type="text/javascript">function search() { var sform = document.getElementById("searchForm"); var srchelem = document.getElementById("searchField"); var srchelemreal = document.getElementById("keywordreal"); var srchval = srchelem.value; if (srchval.length == 0) { return false; } srchelemreal.value = srchval; sform.action = "http://docs.oracle.com/apps/search/search.jsp"; sform.method = "get"; sform.target = "_blank"; sform.submit(); }</script><form id="searchForm" onsubmit="return search()"><input name="category" type="hidden" value="java"/><input name="product" type="hidden" value="e25407-01"/><input id="keywordreal" name="q" type="hidden" value=""/><label for="searchField"><input id="searchField" onclick="this.value='';" size="30" type="text"/></label><input type="submit" value="搜索"/></form>
+<a href="javascript:toggleLeft()" id="ToggleLeft">隐藏目录</a></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="LeftBar_shown" id="LeftBar">
+        <div id="Contents">
+            <div class="linkLESSON"><a href="index.html">文档对象模型</a></div>
+<div class="linkAHEAD"><a href="when.html">何时使用 DOM</a></div>
+<div class="linkAHEAD"><a href="readingXML.html">将 XML 数据读入 DOM</a></div>
+<div class="nolinkAHEAD">使用 XML Schema 进行验证</div>
+<div class="linkAHEAD"><a href="info.html">更多信息</a></div>
+</div>
+    </div>
+    <div class="MainFlow_indented" id="MainFlow">
+    <div class="PrintHeaders"><b>路径：</b> Java API for XML Processing (JAXP)  
+<br/><b>课程：</b> Document Object Model</div>
+            <div id="BreadCrumbs"><a href="../../index.html" target="_top">首页</a>
+                &gt;
+                <a href="../index.html" target="_top">XML 处理的 Java API (JAXP)</a>
+                &gt;
+                <a href="index.html" target="_top">文档对象模型</a></div>
+            <div class="NavBit">
+                <a href="readingXML.html" target="_top">« Previous</a> • <a href="../TOC.html" target="_top">Trail</a> • <a href="info.html" target="_top">Next »</a>
+            </div>
+            <div class="Banner"><p style="background-color: rgb(247, 248, 249); border-width: 1px; padding: 10px; font-style: italic; border-style: solid; border-color: rgb(64, 74, 91);">Java 教程是为 JDK 8 编写的。本页面中描述的示例和实践未利用后续版本引入的改进，可能使用了现已不可用的技术。<br/>有关 Java SE 9 及后续版本中更新的语言特性的概要，请参阅<a href="https://docs.oracle.com/pls/topic/lookup?ctx=en/java/javase&amp;id=java_language_changes">Java 语言变更</a>。<br/>有关所有 JDK 版本的新功能、改进以及已移除或已弃用选项的信息，请参阅<a href="https://www.oracle.com/technetwork/java/javase/jdk-relnotes-index-2162236.html">JDK 版本说明</a>。</p></div>
+            <div id="PageTitle"><h1>使用 XML Schema 验证</h1></div>
+            <div id="PageContent">
+
+<!-- Validating With XML Schema -->
+<p>本节将介绍 XML Schema 验证的过程。尽管对 XML Schema 的完整讲解超出了本教程的范围，但本节将展示使用 XML Schema 定义验证 XML 文档的步骤。（如需了解更多关于 XML Schema 的信息，可以查阅在线教程<a class="OutsideLink" href="http://www.w3.org/TR/xmlschema-0/" target="_blank">XML Schema Part 0: Primer</a>。在本节末尾，您还将学习如何使用 XML Schema 定义来验证包含多个命名空间元素的文档。）</p>
+<p><a id="ggegv" name="ggegv"></a></p>
+<h2>验证过程概述</h2>
+<p>要接收 XML 文档中验证错误的通知，必须满足以下条件：</p>
+<ul>
+<li>必须配置工厂，并设置适当的错误处理程序。</li>
+<li>文档必须与至少一个架构相关联，也可能更多。</li>
+</ul>
+<p><a id="ggehg" name="ggehg"></a></p>
+<h2>配置<tt>DocumentBuilder</tt> Factory</h2>
+<p>开始时定义配置工厂时将使用的常量会很有帮助。这些常量与使用 XML Schema 进行 SAX 解析时定义的常量相同，它们在 <tt>DOMEcho</tt> 示例程序的开头声明。</p>
+<div class="codeblock"><pre>static final String JAXP_SCHEMA_LANGUAGE =
+    "http://java.sun.com/xml/jaxp/properties/schemaLanguage";
+static final String W3C_XML_SCHEMA =
+    "http://www.w3.org/2001/XMLSchema";
+</pre></div>
+<p>接下来，您配置 <tt>DocumentBuilderFactory</tt> 以生成一个支持命名空间且使用 XML Schema 进行验证的解析器。这是通过在之前创建的 <tt>DocumentBuilderFactory</tt> 实例 <tt>dbf</tt> 上调用 <tt>setValidating</tt> 方法来完成的，该实例是在 
+<a class="TutorialLink" href="readingXML.html" target="_top">实例化工厂</a> 中创建的。</p>
+<div class="codeblock"><pre>// ...
+
+dbf.setNamespaceAware(true);
+dbf.setValidating(dtdValidate || xsdValidate);
+
+if (xsdValidate) {
+    try {
+        dbf.setAttribute(JAXP_SCHEMA_LANGUAGE, W3C_XML_SCHEMA);
+    }
+    catch (IllegalArgumentException x) {
+        System.err.println("Error: JAXP DocumentBuilderFactory attribute " 
+                           + "not recognized: " + JAXP_SCHEMA_LANGUAGE);
+        System.err.println("Check to see if parser conforms to JAXP spec.");
+        System.exit(1);
+    }
+}
+
+// ...
+</pre></div>
+<p>由于 JAXP 兼容的解析器默认不是命名空间感知的，因此必须设置该属性才能使模式验证正常工作。您还设置了一个工厂属性来指定要使用的解析器语言。（对于 SAX 解析，另一方面，您在工厂生成的解析器上设置一个属性）。</p>
+<p><a id="ggegr" name="ggegr"></a></p>
+<h2>将文档与架构关联</h2>
+<p>现在程序已准备好使用 XML Schema 定义进行验证，只需确保 XML 文档与（至少）一个模式相关联即可。有两种方法可以实现这一点：</p>
+<ul>
+<li>在XML文档中包含模式声明</li>
+<li>通过在应用程序中指定要使用的模式</li>
+</ul>
+<hr/>
+<p><b>注意 -</b> 当应用程序指定了要使用的架构时，它会覆盖文档中的任何架构声明。</p>
+<hr/>
+<p>要在文档中指定架构定义，可以创建如下 XML：</p>
+<p><code>&lt;<i>documentRoot</i> xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation='<i>YourSchemaDefinition.xsd</i>'&gt; [...]</code></p>
+<p>第一个属性定义了 XML 命名空间（<tt>xmlns</tt>）前缀 <tt>xsi</tt>，它代表“XML Schema 实例”。第二行指定了用于文档中没有命名空间前缀的元素的模式——也就是你在任何简单、不复杂的 XML 文档中通常定义的元素。（你将在下一节看到如何处理多个命名空间。）</p>
+<p>您还可以在应用程序中指定模式文件，<tt>DOMEcho</tt> 就是这种情况。</p>
+<div class="codeblock"><pre>static final String JAXP_SCHEMA_SOURCE =
+    "http://java.sun.com/xml/jaxp/properties/schemaSource";
+        
+// ...
+
+dbf.setValidating(dtdValidate || xsdValidate);
+if (xsdValidate) {
+    // ...    
+}
+
+if (schemaSource != null) {
+    dbf.setAttribute(JAXP_SCHEMA_SOURCE, new File(schemaSource));
+}
+</pre></div>
+<p>在这里，同样有可用的机制，可让您指定多个模式。接下来我们来看看这些机制。</p>
+<p><a id="ggeht" name="ggeht"></a></p>
+<h2>使用多个命名空间进行验证</h2>
+<p>命名空间让您可以在同一文档中组合服务于不同目的的元素而无需担心名称重叠。</p>
+<hr/>
+<p><b>注意 -</b> 本节讨论的内容同样适用于使用 SAX 解析器时的验证。您在这里看到这些内容，是因为此时您已经掌握了足够的命名空间知识，使得这一讨论能够被理解。</p>
+<hr/>
+<p>为了构造一个示例，考虑一个用于跟踪人员数据的 XML 数据集。该数据集可能包含纳税申报表的信息以及员工聘用表的信息，且这两个元素在其各自的模式中均命名为 <tt>form</tt>。</p>
+<p>如果为税务命名空间定义了前缀，又为雇佣命名空间定义了另一个前缀，那么人员数据可能包含如下段落。</p>
+<div class="codeblock"><pre>&lt;employee id="..."&gt;
+  &lt;name&gt;....&lt;/name&gt;
+  &lt;tax:form&gt;
+     ...w2 tax form data...
+  &lt;/tax:form&gt;
+  &lt;hiring:form&gt;
+     ...employment history, etc....
+  &lt;/hiring:form&gt;
+&lt;/employee&gt;
+</pre></div>
+<p><tt>tax:form</tt> 元素的内容显然会与 <tt>hiring:form</tt> 元素的内容不同，并且需要以不同的方式验证。</p>
+<p>请注意，此示例中有一个默认命名空间，未限定的元素名称 <tt>employee</tt> 和 <tt>name</tt> 属于该命名空间。为了使文档能够正确验证，必须声明该命名空间的模式，以及 <tt>tax</tt> 和 <tt>hiring</tt> 命名空间的模式。</p>
+<hr/>
+<p><b>注意 -</b> 默认命名空间实际上是一个特定的命名空间。它被定义为“没有名称的命名空间”。因此，你本周不能简单地将一个命名空间设为默认，下周又将另一个命名空间设为默认。这个“无名命名空间”（或“空命名空间”）就像数字零一样，虽然没有什么可说的值（没有名称），但仍然是明确定义的。因此，一个具有名称的命名空间永远不能用作默认命名空间。</p>
+<hr/>
+<p>解析时，只要已声明，数据集中的每个元素都将根据相应的模式进行验证。同样，这些模式可以作为 XML 数据集的一部分或在程序中声明。（也可以混合声明。不过一般来说，最好将所有声明集中放在一处。）</p>
+<p><a id="ggegq" name="ggegq"></a></p>
+<h2>在 XML 数据集中声明架构</h2>
+<p>要声明前例数据集中使用的架构，XML 代码大致如下所示。</p>
+<div class="codeblock"><pre>&lt;documentRoot
+  xmlns:xsi=
+  "http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation=
+    "employeeDatabase.xsd"
+  xsi:schemaLocation=
+  "http://www.irs.gov.example.com/ 
+   fullpath/w2TaxForm.xsd
+   http://www.ourcompany.example.com/ 
+   relpath/hiringForm.xsd"
+  xmlns:tax=
+    "http://www.irs.gov.example.com/"
+  xmlns:hiring=
+    "http://www.ourcompany.example.com/"
+&gt;
+</pre></div>
+<p><tt>noNamespaceSchemaLocation</tt> 声明你之前已经见过，最后两个条目也是如此，它们定义了命名空间前缀 <tt>tax</tt> 和 <tt>hiring</tt>。新出现的是中间的条目，它定义了文档中引用的每个命名空间所使用的模式的位置。</p>
+<p><tt>xsi:schemaLocation</tt> 声明由条目对组成，其中每对中的第一个条目是指定命名空间的完全限定 URI，第二个条目包含到模式定义的完整路径或相对路径。通常建议使用完全限定路径，这样通常只会存在一个模式副本。</p>
+<p>请注意，定义模式位置时不能使用命名空间前缀。`xsi:schemaLocation` 声明仅识别命名空间名称，而不识别前缀。</p>
+<p><a id="ggehq" name="ggehq"></a></p>
+<h2>在应用程序中声明架构</h2>
+<p>要在应用程序中声明等效的架构，代码看起来可能类似于以下内容。</p>
+<div class="codeblock"><pre>static final String employeeSchema = "employeeDatabase.xsd";
+static final String taxSchema = "w2TaxForm.xsd";
+static final String hiringSchema = "hiringForm.xsd";
+
+static final String[] schemas = {
+    employeeSchema,
+    taxSchema, 
+    hiringSchema,
+};
+
+static final String JAXP_SCHEMA_SOURCE =
+    "http://java.sun.com/xml/jaxp/properties/schemaSource";
+
+// ...
+
+DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance()
+    
+// ...
+
+factory.setAttribute(JAXP_SCHEMA_SOURCE, schemas);
+</pre></div>
+<p>此处，指向模式定义（<tt>.xsd</tt> 文件）的字符串数组作为参数传递给 <tt>factory.setAttribute</tt> 方法。请注意这与您将模式声明为 XML 数据集一部分时的不同之处。</p>
+<ul>
+<li>默认（无名）模式无需特殊声明。</li>
+<li>您未指定命名空间名称。相反，您仅提供指向<tt>.xsd</tt> files.
+</li>
+</ul>
+<p>为了进行命名空间的分配，解析器会读取 <tt>.xsd</tt> 文件，并从中找到它们所适用的目标命名空间名称。由于这些文件是通过 URI 指定的，因此如果已定义 <tt>EntityResolver</tt>，解析器可以使用它来查找模式的本地副本。</p>
+<p>如果架构定义未指定目标命名空间，则它适用于默认（未命名或 null）命名空间。因此，在我们的示例中，您会期望在架构中看到以下目标命名空间声明：</p>
+<ul>
+<li>指向模式的 URI 的字符串</li>
+<li>
+An <tt>InputStream</tt>包含架构内容</li>
+<li>SAX<tt>InputSource</tt>
+</li>
+<li>一个文件</li>
+<li>一个对象数组，其中每个对象都是此处定义的类型之一</li>
+</ul>
+<p>当模式语言具备在运行时组装模式的能力时，才能使用对象数组。此外，传递对象数组时，禁止存在两个共享相同命名空间的模式。</p>
+<p><a id="ggege" name="ggege"></a></p>
+<h2>运行<tt>DOMEcho</tt>带模式验证的示例</h2>
+<p>要使用模式验证运行 <tt>DOMEcho</tt> 示例，请按照以下步骤操作。</p>
+<ol>
+<li><b>转到<tt>samples</tt> directory.</b><code>% cd <i>install-dir</i><tt>/jaxp-1_4_2-</tt><i>release-date</i><tt>/samples</tt>.</code></li>
+<li><b>使用您刚刚设置的类路径编译示例类。</b><code>% javac dom/*</code></li>
+<li><b>运行<tt>DOMEcho</tt>在 XML 文件上运行程序，指定模式验证。</b>
+<p>从 <tt>data</tt> 目录中选择一个 XML 文件，并使用指定的 <tt>-xsd</tt> 选项在该文件上运行 <tt>DOMEcho</tt> 程序。此处我们选择在文件 <tt>personal-schema.xml</tt> 上运行该程序。</p>
+<code>% java dom/DOMEcho -xsd data/personal-schema.xml</code>
+<p>正如你在<a class="TutorialLink" href="readingXML.html#geswk" target="_top">配置工厂</a>中看到的，<tt>-xsd</tt> 选项指示 <tt>DOMEcho</tt> 根据 <tt>personal-schema.xml</tt> 文件中定义的 XML 模式执行验证。在此情况下，该模式是位于 <tt>sample/data</tt> 目录中的文件 <tt>personal.xsd</tt>。</p>
+</li>
+<li><b>Open <tt>personal-schema.xml</tt>在文本编辑器中删除模式声明。</b>
+<p>从开头的 <tt>&lt;personnel&gt;</tt> 标签中移除以下内容。</p>
+<code>xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation='personal.xsd'</code>
+<p>不要忘记保存文件。</p>
+</li>
+<li><b>Run <tt>DOMEcho</tt>再次，指定<tt>-xsd</tt>再次选择一次。</b><code>% java dom/DOMEcho -xsd data/personal-schema.xml</code>
+<p>这次，您将看到一系列错误。</p>
+</li>
+<li><b>Run <tt>DOMEcho</tt>再试一次，这次指定一下<tt>-xsdss</tt>选项并指定架构定义文件。</b>
+<p>正如你在 
+<a class="TutorialLink" href="readingXML.html#geswk" target="_top">配置工厂</a> 中看到的，<tt>-xsdss</tt> 选项指示 <tt>DOMEcho</tt> 在程序运行时针对指定的 XML 模式定义执行验证。再次使用文件 <tt>personal.xsd</tt>。</p>
+<code>% java dom/DOMEcho -xsdss data/personal.xsd data/personal-schema.xml</code>
+<p>您将看到与之前相同的输出，这意味着 XML 文件已成功通过模式验证。</p>
+</li>
+</ol>
+
+
+        </div>
+        <div class="NavBit">
+            <a href="readingXML.html" target="_top">« Previous</a>
+            •
+            <a href="../TOC.html" target="_top">Trail</a>
+            •
+            <a href="info.html" target="_top">Next »</a>
+        </div>
+    </div>
+    
+<hr class="clearfloat"/>
+
+<div id="Footer">
+
+<p class="footertext"><a href="https://www.oracle.com/corporate/">关于 Oracle</a> | 
+<a href="https://www.oracle.com/corporate/contact/">联系我们</a> | 
+<a href="https://www.oracle.com/legal/">法律声明</a> | 
+<a href="https://www.oracle.com/legal/terms.html">使用条款</a> | 
+<a href="https://www.oracle.com/legal/privacy/">您的隐私权利</a></p>
+
+<p class="footertext"><a href="http://www.oracle.com/pls/topic/lookup?ctx=cpyr&amp;id=en-US">
+版权所有 © 1995, 2022  Oracle 及其附属公司。保留所有权利。</a></p>
+       
+</div>    
+    <div class="PrintHeaders"><b>上一页：</b>将 XML 数据读入 DOM
+        <br/><b>下一页：</b>更多信息</div>
+
+ 
+</body></html>

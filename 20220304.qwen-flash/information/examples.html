@@ -1,0 +1,50 @@
+<html><head></head><body><h1>在 NetBeans IDE 中运行教程示例</h1>
+
+<p>Swing 教程和部署教程中的示例也以 NetBeans 项目的形式提供，这些项目可直接在 NetBeans IDE 中打开并运行，NetBeans IDE 是一个免费的集成开发环境，可用于简化应用程序开发。</p>
+<p>此页面提供以下任务的信息：</p>
+<ul>
+<li><a href="#download">下载、安装和启动 NetBeans IDE</a></li>
+<li><a href="#opening">打开一个示例项目</a></li>
+<li><a href="#compiling">编译和运行一个项目</a></li>
+</ul>
+<h2><a id="download" name="download">下载、安装和启动 NetBeans IDE</a></h2>
+<p>获取 NetBeans IDE 最简单的方法是，从 <a href="http://netbeans.org/downloads/index.html">NetBeans 下载页面</a> 下载适用于您操作系统的 NetBeans IDE 安装程序。</p>
+<p>然后你可以运行安装程序，并在安装向导中完成一系列简短步骤来设置 IDE。有关安装过程的更多详细信息，请参阅下载页面上链接的安装说明。</p>
+<p>然后你可以通过以下方式之一启动 IDE：</p>
+<ul>
+<li>在 Microsoft Windows 系统上，您可以使用开始菜单中的 NetBeans IDE 项目。</li>
+<li>在 Solaris OS 和 Linux 系统上，通过导航到 IDE 的 bin 目录并输入 ./netbeans 来执行 IDE 启动脚本。</li>
+<li>在 Mac OS X 系统上，点击 NetBeans IDE 应用程序图标。</li>
+</ul>
+<h2><a id="opening" name="opening">打开一个示例项目</a></h2>
+<p>在 NetBeans IDE 中打开项目包括以下步骤：</p>
+<ul>
+<li>下载一个教程示例或全部示例。单个示例可在各个示例索引页面（如）的“示例作为 NetBeans IDE 项目”列中获取。<a class="TutorialLink" href="../uiswing/examples/components/index.html" target="_top">使用 Swing 组件：示例</a>首页。您可以将所有示例作为 Java 教程包的一部分下载。请参阅“下载最新的 Java SE 教程”链接<a class="TutorialLink" href="../ext/../index.html" target="_top">首页</a>教程中的内容。</li>
+<li>如果已下载单个项目，请将该项目解压到您的系统中。如果已下载整个教程的压缩文件或所有示例的压缩文件，请解压该文件。</li>
+<li>在 NetBeans IDE 中，选择 文件 &gt; 打开项目。在文件选择器中，选择该项目，然后点击 打开项目。</li>
+</ul>
+<img alt="ButtonDemoProject" src="../figures/information/ButtonDemoProject.png"/><br/>
+<p>打开后，项目会显示在 IDE 的 Projects 窗口中。展开项目的节点以显示项目的结构。该项目包含以下主要子节点：</p>
+<ul>
+<li><em>源码包</em>. 包含表示源文件中 Java 包的节点。展开这些节点以访问<tt>.java</tt>项目的源文件。</li>
+<li><em>Libraries</em>. 包含表示应用程序依赖库的节点。在 Swing 教程中的示例里，此处仅列出了 JDK。</li>
+</ul>
+<p>要打开文件，请在项目窗口中双击文件节点。打开后，文件将显示在项目窗口右侧的源代码编辑器中。</p>
+<p>项目窗口表示项目的“逻辑”结构，这与系统中文件的实际布局并不对应。此逻辑结构突出了您最常访问的项目部分。项目窗口不会显示已编译的 <tt>.class</tt> 文件。如果您想查看项目在磁盘上的完整物理表示，请点击 文件 选项卡。</p>
+<h2><a id="compiling" name="compiling">编译和运行一个项目</a></h2>
+<p>对于通过浏览器访问的应用程序，在编译项目之前，请在 JAR 文件的清单中添加 <tt>Codebase</tt> 和 <tt>Permissions</tt> 属性。在文件选项卡中展开项目文件夹以查看子文件夹和文件。双击 <tt>manifest.mf</tt> 打开清单文件，并将 <tt>Codebase</tt> 属性设置为应用程序加载的位置。将 <tt>Permissions</tt> 属性设置为应用程序所需的权限级别。有关更多信息，请参阅
+
+<a class="OutsideLink" href="https://docs.oracle.com/javase/8/docs/technotes/guides/deploy/manifest.html" target="_blank">JAR 文件清单属性（安全性）</a>
+ 在 Java 平台，标准版部署指南中。</p>
+<p>要编译整个项目，请在“项目”窗口中右键单击项目的节点，然后选择“构建项目”。</p>
+<p>输出窗口打开并显示编译进度的输出。</p>
+<p>如果构建输出以 <code>BUILD FAILED</code> 结束，则您的代码中可能有语法错误。错误会在“输出”窗口中以超链接文本的形式报告。您只需双击该超链接即可导航到错误源位置。然后您可以修复错误，再次选择“构建项目”。</p>
+<p>构建项目时，会生成字节码 <tt>.class</tt> 文件。您可以通过打开 Files 窗口并展开项目的文件夹来查看新文件的生成位置。</p>
+<p>要运行您的项目，请在“项目”窗口中右键单击项目的节点，然后选择“运行项目”。</p>
+<div class="note"><hr/><strong>注意：</strong> 您也可以使用主菜单中的“构建主项目”和“运行主项目”命令。但是，这些命令仅对当前指定为“主项目”的项目有效。您可以通过右键单击“项目”窗口中该项目的节点并选择“设为主项目”来将其设为主项目。
+<hr/></div>
+<p>有关在 NetBeans IDE 中使用 Java 教程的更多技巧，请参阅  
+<a class="TutorialLink" href="../getStarted/cupojava/netbeans.html" target="_top">"HelloWorld!" for the NetBeans IDE</a>。</p>
+
+
+</body></html>

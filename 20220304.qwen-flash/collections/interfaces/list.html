@@ -1,0 +1,812 @@
+<!--?xml version="1.0" encoding="utf-8"?--><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en-US" xmlns="http://www.w3.org/1999/xhtml"><head>
+        <title>列表接口（Java™ 教程 &gt; 集合 &gt; 接口）</title>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+     <meta content="This collections Java tutorial describes interfaces, implementations, and algorithms in the Java Collections framework" name="description"/>
+     <meta content="java programming, learn java, java sample code, java collections, set, list, queue, map, array, arraylist, sortedset, sortedmap, deque" name="keywords"/>
+        
+<style type="text/css">
+    body {
+        margin-left:10px;
+        margin-right:10px;
+        line-height: 1.5;
+        FONT-FAMILY: Arial, Helvetica, sans-serif; 
+        font-size: 0.8em;
+    }
+    
+    a:link{text-decoration:none; color:#09569d;}
+    a:visited{text-decoration:none; color: #3a87cf;}
+    a:hover{text-decoration:underline; }
+        
+    code{
+        font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .header-container {
+        background-color: #fff;
+        border-bottom: 1px solid #C1CFDA;
+        -webkit-box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+        box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+    }
+    
+    .bookwrapper {
+        width: auto;
+        margin: auto;
+    }
+    
+    .clearfix {
+    }
+    
+    .clearfloat {
+        clear: both;
+        overflow: auto;
+        height: 0px;
+        font-size: 1px;
+        line-height: 0px;
+    }
+    
+    #brandProdName {
+        width: auto;
+        height: auto;
+    }
+    
+    #logocover {
+        display: block;
+        background: transparent url(../../images/oracle-java-logo.png) 0px 0px no-repeat;
+        height: 50px;
+        width: 229px;
+        float: left;
+    }
+    
+    #productName {
+        font-size: 16px;
+        position: relative;
+        top: 19px;
+        padding-left: 3px;
+        color: #457798;
+        white-space: nowrap;
+        width: 340px;
+    }
+
+
+    .FigureCaption   { 
+        font-family: sans-serif; 
+        text-align: center;
+    }
+    
+    #TopBar_bl {        
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_br {
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_tl {
+        margin-left: -110px;
+        margin-right: -100px;       
+		align: left;
+        height: 60px;
+    }
+    #TopBar_tr {
+        width: 100%;
+        height: 60px;
+    }
+    
+    #TopBar {
+        min-width:700px;
+        padding:25px 100px 10px;
+        margin-bottom:25px;
+        clear:both;
+        
+        border-bottom:1px solid #d2dde5;
+        border-radius: 3px;
+    
+        background:#efefef; /* Old browsers */
+        /* IE9 SVG, needs conditional override of 'filter' to 'none' */
+        background: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiA/Pgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgdmlld0JveD0iMCAwIDEgMSIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJncmFkLXVjZ2ctZ2VuZXJhdGVkIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjAlIiB5MT0iMCUiIHgyPSIwJSIgeTI9IjEwMCUiPgogICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIgc3RvcC1vcGFjaXR5PSIxIi8+CiAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNlMmVmZjkiIHN0b3Atb3BhY2l0eT0iMSIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0idXJsKCNncmFkLXVjZ2ctZ2VuZXJhdGVkKSIgLz4KPC9zdmc+);
+        background: -moz-linear-gradient(top,  #ffffff 0%, #e2eff9 100%); /* FF3.6+ */
+        background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#ffffff), color-stop(100%,#e2eff9)); /* Chrome,Safari4+ */
+        background: -webkit-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Chrome10+,Safari5.1+ */
+        background: -o-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Opera 11.10+ */
+        background: -ms-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* IE10+ */
+        background: linear-gradient(to bottom,  #ffffff 0%,#e2eff9 100%); /* W3C */
+        filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ffffff', endColorstr='#e2eff9',GradientType=0 ); /* IE6-8 */
+        
+    }
+    
+    #TopBar_left {
+        line-height: 14px;
+        position: absolute;
+        padding-top: 30px;
+        padding-right: 30px;
+        padding-left: 30px;
+        text-align: left;
+        font: 13px/20px Arial, Helvetica, sans-serif;
+        font-weight: bold;
+        font-size: 20px;
+        color: #333;
+    }
+    
+    #TopBar_right {
+        line-height: 12px;
+        float: right;
+        padding-top: 10px;
+        padding-right: 30px;
+        text-align: left;
+    }
+    
+
+    @media print {
+        #BreadCrumbs, #Download {
+            display: none;
+        }
+    }
+    
+     
+    @media print {
+        #TopBar_right {
+            display: none;
+        }
+    }
+    #TopBar_right a {
+        font-size: 10px;
+        margin: 3px;
+        padding: 0;
+    }
+ 
+    #BreadCrumbs {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+        float: right;
+    }
+    
+    #BreadCrumbs a {
+        color:#09569d;
+    }
+    
+    #BreadCrumbs a:visited, #BreadCrumbs a:link {
+        text-decoration: none;
+    }
+    
+    #BreadCrumbs a:hover, #BreadCrumbs a:active {
+        text-decoration: underline;
+    }
+    
+    #PageTitle {
+        margin: 0 5px 0.5em 0;
+        color: #F90000;
+    }
+    
+    #PageContent{
+        margin: 0 5px 0 20px;
+    }
+    
+    .LeftBar_shown {
+        width: 13em;
+        float: left;
+    }
+    
+    @media print {
+        .LeftBar_shown {
+            display: none;
+        }
+    }
+    
+    .LeftBar_hidden {
+        display: none;
+    }
+    
+    #Footer {
+        padding-top: 10px;
+        padding-left: 10px;
+        margin-right: 10px;       
+    }
+    
+    .footertext {
+        font-size: 10px;
+        font-family: sans-serif; 
+        margin-top: 1px;
+    }
+
+    .NavBit  {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+    }
+    
+    @media print {
+        .NavBit {
+            display: none;
+        }
+    }
+    
+    #TagNotes {
+        text-align: right;        
+    }
+    
+    @media print {
+        #TagNotes a:visited, #TagNotes a:link {
+            color: #35556B;
+            text-decoration: none;
+        }
+    }
+    
+    #Contents a, .NavBit a, #TagNotes a {
+        color:#09569d;
+    }
+    
+    #TagNotes a:visited, #TagNotes a:link,
+    #Contents a:visited, #Contents a:link,
+    .NavBit a:visited, .NavBit a:link {
+        text-decoration: none;
+    }
+    
+    #TagNotes a:hover, #TagNotes a:active,   
+    #Contents a:hover, #Contents a:active,   
+    .NavBit a:hover, .NavBit a:active {  
+        text-decoration: underline;
+    }
+    
+    #Contents {
+        float: left;
+        font-family: sans-serif; 
+    }
+    @media print {
+        #Contents {
+            display: none;
+        }
+    }
+    @media screen {
+        div.PrintHeaders {
+            display: none;
+        }
+    }
+    .linkLESSON, .nolinkLESSON {
+        margin-left: 0.5em;
+        text-indent: -0.5em;
+    }
+    .linkAHEAD, .nolinkAHEAD, .linkQUESTIONS, .nolinkQUESTIONS   {
+        margin-left: 1.5em; 
+        text-indent: -0.5em
+    }
+    .linkBHEAD, .nolinkBHEAD   {
+        margin-left: 2.5em;
+        text-indent: -0.5em
+    }
+    .linkCHEAD, .nolinkCHEAD   {
+        margin-left: 3.5em;
+        text-indent: -0.5em
+    }
+    .nolinkLESSON, .nolinkAHEAD, .nolinkBHEAD, .nolinkCHEAD,
+    .nolinkQUESTIONS {
+        font-weight: bold;
+        color: #333;
+		
+		
+    }
+    .MainFlow_indented {
+        margin-right: 10px;
+        margin-left: 15em;
+        margin-bottom: 2em;
+
+    }
+    .MainFlow_wide {
+	
+        margin-right: 10px;
+        margin-left: 10px;
+        margin-bottom: 2em;
+
+    }
+    @media print {
+        .MainFlow_indented, .MainFlow_wide {
+            padding-top: 0;
+            margin-top: 10px;
+            margin-right: 10px;
+            margin-left: 0;
+        }
+    }
+    h1, h2, h3, h4, h5 {
+        color: #333;
+        
+    }
+
+    h1 {
+        font-weight: bold;
+        font-size: 20px;
+    }
+
+    h2 {
+        font-weight: bold;
+        font-size: 17px;
+    }
+
+    h3 {
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    h4 {
+        font-size: 15px;
+    }
+
+    h5 {
+        font-size: 12px;
+    }
+
+
+    #ToggleLeft {
+        display: none;
+    }
+    
+    .note {
+        margin: 0 30px 0px 30px;
+    }
+    
+    .codeblock {
+        margin: 0 30px 0px 30px;
+		font-size:12px;
+		font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .tocli {
+        list-style-type:none;
+    }
+
+    .betadraft {
+        color: red;
+    }
+
+</style>
+<script type="text/javascript">
+/* <![CDATA[ */
+    function leftBar() {
+        var nameq = 'tutorial_showLeftBar='
+        var cookies = document.cookie.split(';');
+        for (var i = 0; i < cookies.length; i++) {
+            var cookieString = cookies[i];
+            while (cookieString.charAt(0) == ' ') {
+                cookieString = cookieString.substring(1, cookieString.length);
+            }
+            if (cookieString.indexOf(nameq) == 0) {
+                cookieValue =  cookieString.substring(nameq.length,
+                        cookieString.length);
+                return cookieValue == 'yes';
+            }
+        }
+        return true;
+    }
+
+    function showLeft(b) {
+        var contents = document.getElementById("LeftBar");
+        var main = document.getElementById("MainFlow");
+        var toggle = document.getElementById("ToggleLeft");
+        if (b) {
+            contents.className = "LeftBar_shown";
+            main.className = "MainFlow_indented";
+            toggle.innerHTML = "Hide TOC";
+            document.cookie = 'tutorial_showLeftBar=yes; path=/';
+        } else {
+            contents.className = "LeftBar_hidden";
+            main.className = "MainFlow_wide";
+            toggle.innerHTML = "Show the TOC";
+            document.cookie = 'tutorial_showLeftBar=no; path=/';
+        }
+    }
+
+    function toggleLeft() {
+        showLeft(document.getElementById("LeftBar").className ==
+                "LeftBar_hidden");
+        document.getElementById("ToggleLeft").blur();
+    }
+
+    function load() {
+        showLeft(leftBar());
+        document.getElementById("ToggleLeft").style.display="inline";
+    }
+
+    function showCode(displayCodePage, codePath) {
+        var codePathEls = codePath.split("/");
+        var currDocPathEls = location.href.split("/");
+        //alert ("codePathEls = " + codePathEls + "\n" + "currDocPathEls = " + currDocPathEls);
+        currDocPathEls.pop(); // remove file name at the end
+        while (codePathEls.length > 0) {
+            if (codePathEls[0] == "..") {
+                codePathEls.shift();
+                currDocPathEls.pop();
+            } else {
+                break;
+            }
+        }
+        var fullCodePath = currDocPathEls.join("/") + "/" + codePathEls.join("/");
+        //alert ("fullCodePath = " + fullCodePath );
+        if (codePath.indexOf(".java") != -1 || codePath.indexOf(".jnlp") != -1) {
+            window.location.href = displayCodePage + "?code=" + encodeURI(fullCodePath);
+        } else {
+            window.location.href = fullCodePath;
+        }
+    }
+/* ]]> */    
+</script>
+
+
+    </head>
+<body onload="load()">
+    <noscript>
+        A browser with JavaScript enabled is required for this page to operate properly.
+    </noscript>
+        <!-- header -->
+    <div class="header-container">
+        <div class="bookwrapper clearfix">       
+            <div id="brandProdName">
+                <div id="logocover"></div>
+                <div id="productName">Documentation</div>
+            </div> 
+            <br class="clearfloat"/>
+        </div>
+    </div>
+    
+    <div id="TopBar">
+        <div id="TopBar_tr">
+            <div id="TopBar_tl">
+                <div id="TopBar_br"> <div id="TopBar_bl"> 
+                    <div id="TopBar_left">Java™ 教程</div>
+                        <div id="TopBar_right"><!--
+                            <a href="URL" target="_blank">外部链接</a><br/>
+                            -->
+<script type="text/javascript">function search() { var sform = document.getElementById("searchForm"); var srchelem = document.getElementById("searchField"); var srchelemreal = document.getElementById("keywordreal"); var srchval = srchelem.value; if (srchval.length == 0) { return false; } srchelemreal.value = srchval; sform.action = "http://docs.oracle.com/apps/search/search.jsp"; sform.method = "get"; sform.target = "_blank"; sform.submit(); }</script><form id="searchForm" onsubmit="return search()"><input name="category" type="hidden" value="java"/><input name="product" type="hidden" value="e25407-01"/><input id="keywordreal" name="q" type="hidden" value=""/><label for="searchField"><input id="searchField" onclick="this.value='';" size="30" type="text"/></label><input type="submit" value="搜索"/></form>
+<a href="javascript:toggleLeft()" id="ToggleLeft">隐藏目录</a></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="LeftBar_shown" id="LeftBar">
+        <div id="Contents">
+            <div class="linkLESSON"><a href="index.html">Interfaces</a></div>
+<div class="linkAHEAD"><a href="collection.html">Collection 接口</a></div>
+<div class="linkAHEAD"><a href="set.html">Set 接口</a></div>
+<div class="nolinkAHEAD">List 接口</div>
+<div class="linkAHEAD"><a href="queue.html">队列接口</a></div>
+<div class="linkAHEAD"><a href="deque.html">Deque 接口</a></div>
+<div class="linkAHEAD"><a href="map.html">Map 接口</a></div>
+<div class="linkAHEAD"><a href="order.html">对象排序</a></div>
+<div class="linkAHEAD"><a href="sorted-set.html">SortedSet 接口</a></div>
+<div class="linkAHEAD"><a href="sorted-map.html">SortedMap 接口</a></div>
+<div class="linkAHEAD"><a href="summary.html">接口概览</a></div>
+<div class="linkQUESTIONS"><a href="QandE/questions.html">问题与练习</a></div>
+</div>
+    </div>
+    <div class="MainFlow_indented" id="MainFlow">
+    <div class="PrintHeaders">
+        <b>Trail:</b> Collections
+        <br/><b>Lesson:</b> Interfaces
+    </div>
+            <div id="BreadCrumbs"><a href="../../index.html" target="_top">首页</a>
+                &gt;
+                <a href="../index.html" target="_top">集合</a>
+                &gt;
+                <a href="index.html" target="_top">接口</a></div>
+            <div class="NavBit">
+                <a href="set.html" target="_top">« Previous</a> • <a href="../TOC.html" target="_top">Trail</a> • <a href="queue.html" target="_top">Next »</a>
+            </div>
+            <div class="Banner"><p style="background-color: rgb(247, 248, 249); border-width: 1px; padding: 10px; font-style: italic; border-style: solid; border-color: rgb(64, 74, 91);">Java 教程是为 JDK 8 编写的。本页面中描述的示例和实践未利用后续版本引入的改进，可能使用了现已不可用的技术。<br/>有关 Java SE 9 及后续版本中更新的语言特性的概要，请参见<a href="https://docs.oracle.com/pls/topic/lookup?ctx=en/java/javase&amp;id=java_language_changes">Java 语言变更</a>。<br/>有关所有 JDK 版本的新功能、改进以及已移除或已弃用选项的信息，请参见<a href="https://www.oracle.com/technetwork/java/javase/jdk-relnotes-index-2162236.html">JDK 版本说明</a>。</p></div>
+            <div id="PageTitle"><h1>列表接口</h1></div>
+            <div id="PageContent">
+
+
+<p><a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/util/List.html" target="_blank"><code>List</code></a> 是一个有序的 
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/util/Collection.html" target="_blank"><code>Collection</code></a>（有时称为 <i>序列</i>）。列表可能包含重复元素。除了从 <code>Collection</code> 继承的操作外，<code>List</code> 接口还包含以下操作：</p>
+<ul>
+<li><code>Positional access</code>— 根据列表中元素的数值位置进行操作。这包括诸如<code>get</code>, 
+<code>set</code>, <code>add</code>, <code>addAll</code>, and <code>remove</code>.</li>
+<li><code>Search</code>— 在列表中搜索指定对象并返回其数值位置。搜索方法包括<code>indexOf</code> and <code>lastIndexOf</code>.</li>
+<li><code>Iteration</code> — extends <code>Iterator</code>语义以利用列表的顺序特性。该<code>listIterator</code>方法提供此行为。</li>
+<li><code>Range-view</code> — The <code>sublist</code>方法执行任意<i>范围操作</i>在列表中。</li>
+</ul>
+
+
+
+<!--
+
+<p>The <code>List</code> interface follows.</p>
+<div class="codeblock"><pre>
+public interface List&lt;E&gt; extends Collection&lt;E&gt; {
+    // Positional access
+    E get(int index);
+    // optional
+    E set(int index, E element);
+    // optional
+    boolean add(E element); 
+    // optional
+    void add(int index, E element);
+    // optional
+    E remove(int index);
+    // optional
+    boolean addAll(int index, Collection&lt;? extends E&gt; c);
+
+    // Search
+    int indexOf(Object o);
+    int lastIndexOf(Object o);
+
+    // Iteration
+    ListIterator&lt;E&gt; listIterator();
+    ListIterator&lt;E&gt; listIterator(int index);
+
+    // Range-view
+    List&lt;E&gt; subList(int from, int to);
+}
+</pre></div>
+
+--> 
+
+
+<p>Java 平台包含两种通用的 <code>List</code> 实现。  
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/util/ArrayList.html" target="_blank"><code>ArrayList</code></a>，通常是性能更优的实现，以及  
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/util/LinkedList.html" target="_blank"><code>LinkedList</code></a>，在某些情况下能提供更好的性能。</p>
+
+
+
+<h2>集合操作</h2>
+<p>从 <code>Collection</code> 继承的操作都按你预期的方式工作，假设你已经熟悉它们。如果你还不熟悉 <code>Collection</code> 中的操作，现在正是阅读 
+<a class="TutorialLink" href="collection.html" target="_top">集合接口</a> 部分的好时机。 <code>remove</code> 操作总是移除列表中指定元素的 <i>第一个</i> 出现位置。 <code>add</code> 和 <code>addAll</code> 操作总是将新元素添加到列表的 <i>末尾</i>。因此，以下惯用法用于将一个列表连接到另一个列表。</p>
+<div class="codeblock"><pre>list1.addAll(list2);
+</pre></div>
+<p>这是一种非破坏性的写法，它生成一个第三個 <code>List</code>，其中包含將第二個列表附加到第一個列表後的結果。</p>
+<div class="codeblock"><pre>List&lt;Type&gt; list3 = new ArrayList&lt;Type&gt;(list1);
+list3.addAll(list2);
+</pre></div>
+<p>请注意，这个惯用法在非破坏性形式下利用了 <code>ArrayList</code> 的标准转换构造函数。</p>
+
+<p>下面是一个示例（JDK 8 及更高版本），将一些名称聚合为一个 <code>List</code>：</p>
+<div class="codeblock"><pre>List&lt;String&gt; list = people.stream()
+.map(Person::getName)
+.collect(Collectors.toList());
+</pre></div>
+
+
+<p>与 
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/util/Set.html" target="_blank"><code>Set</code></a> 接口一样，<code>List</code> 接口强化了 <code>equals</code> 和 <code>hashCode</code> 方法的要求，使得两个 <code>List</code> 对象可以不考虑其实现类而进行逻辑相等性比较。如果两个 <code>List</code> 对象包含相同顺序的相同元素，则它们相等。</p>
+<h2>位置访问和搜索操作</h2>
+<p>基本的<code>位置访问</code>操作包括<code>get</code>、<code>set</code>、<code>add</code>和<code>remove</code>。（<code>set</code>和<code>remove</code>操作返回被覆盖或移除的旧值。）其他操作（<code>indexOf</code>和<code>lastIndexOf</code>）返回列表中指定元素的第一个或最后一个索引。
+<!--
+ 这些操作的行为与<code>Vector</code>中的长名称对应操作（<code>elementAt</code>、<code>setElementAt</code>、<code>insertElementAt</code>和<code>removeElementAt</code>）完全相同，但有一个值得注意的区别：<code>set</code>和<code>remove</code>操作返回被覆盖或移除的旧值；而<code>Vector</code>的对应操作（<code>setElementAt</code>和<code>removeElementAt</code>）不返回任何值（<code>void</code>）。<code>搜索</code>操作<code>indexOf</code>和<code>lastIndexOf</code>的行为与<code>Vector</code>中同名操作完全一致。
+--></p>
+<p><code>addAll</code> 操作从指定位置开始插入指定 <code>Collection</code> 的所有元素。这些元素按照指定 <code>Collection</code> 迭代器返回的顺序插入。此调用是 <code>Collection</code> 的 <code>addAll</code> 操作的位置访问对应操作。</p>
+<p>这是一个小方法，用于交换 <code>List</code> 中两个索引位置的值。</p>
+<div class="codeblock"><pre>public static &lt;E&gt; void swap(List&lt;E&gt; a, int i, int j) {
+    E tmp = a.get(i);
+    a.set(i, a.get(j));
+    a.set(j, tmp);
+}
+</pre></div>
+<p><a id="shuffle" name="shuffle">当然，有一个很大的不同。</a> 这是一个多态算法：它可以在任何 <code>List</code> 中交换两个元素，而不管其具体实现类型。以下是另一个使用前面所述 <code>swap</code> 方法的多态算法。</p>
+<div class="codeblock"><pre>public static void shuffle(List&lt;?&gt; list, Random rnd) {
+    for (int i = list.size(); i &gt; 1; i--)
+        swap(list, i - 1, rnd.nextInt(i));
+}
+</pre></div>
+<p>此算法包含在 Java 平台的<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/util/Collections.html" target="_blank"><code>Collections</code></a>类中，使用指定的随机源对指定列表进行随机排列。它有些微妙：从列表底部开始遍历，反复将一个随机选择的元素交换到当前位置。与大多数简单的洗牌尝试不同，它具有<i>公平性</i>（在假设随机源无偏的情况下，所有排列出现的概率相等）和<i>高效性</i>（恰好需要<code>list.size()-1</code>次交换）。以下程序使用该算法以随机顺序打印其参数列表中的单词。</p>
+<div class="codeblock"><pre>import java.util.*;
+
+public class Shuffle {
+    public static void main(String[] args) {
+        List&lt;String&gt; list = new ArrayList&lt;String&gt;();
+        for (String a : args)
+            list.add(a);
+        Collections.shuffle(list, new Random());
+        System.out.println(list);
+    }
+}
+</pre></div>
+<p>事实上，这个程序还可以变得更短更快。  
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/util/Arrays.html" target="_blank"><code>Arrays</code></a> 类有一个静态工厂方法叫做 <code>asList</code>，它允许将数组视为一个 <code>List</code>。此方法不会复制数组。对 <code>List</code> 的更改会反映到数组中，反之亦然。生成的 List 并不是通用的 <code>List</code> 实现，因为它不支持（可选的）<code>add</code> 和 <code>remove</code> 操作：数组无法调整大小。利用 <code>Arrays.asList</code> 并调用库版本的 <code>shuffle</code> 方法（使用默认的随机源），你就能得到以下  
+<a class="SourceLink" href="examples/Shuffle.java" onclick="showCode('../../displayCode.html', 'examples/Shuffle.java'); return false;" target="_blank"><code>小程序</code></a>，其行为与之前的程序完全相同。</p>
+<div class="codeblock"><pre>import java.util.*;
+
+public class Shuffle {
+    public static void main(String[] args) {
+        List&lt;String&gt; list = Arrays.asList(args);
+        Collections.shuffle(list);
+        System.out.println(list);
+    }
+}
+</pre></div>
+<h2><a id="Iterator" name="Iterator">Iterators</a></h2>
+<p>正如你所预期的，<code>List</code> 的 <code>iterator</code> 操作返回的 <code>Iterator</code> 按照正确的顺序返回列表中的元素。<code>List</code> 还提供了一个功能更丰富的迭代器，称为 <code>ListIterator</code>，它允许你双向遍历列表，在迭代过程中修改列表，并获取迭代器的当前位置。</p>
+
+<!--
+<p>The <code>ListIterator</code> interface follows.</p>
+
+<div class="codeblock"><pre>
+public interface ListIterator&lt;E&gt; extends Iterator&lt;E&gt; {
+    boolean hasNext();
+    E next();
+    boolean hasPrevious();
+    E previous();
+    int nextIndex();
+    int previousIndex();
+    void remove(); //optional
+    void set(E e); //optional
+    void add(E e); //optional
+}
+</pre></div>
+-->
+
+<p><code>ListIterator</code> 从 <code>Iterator</code> 继承的三个方法（<code>hasNext</code>、<code>next</code> 和 <code>remove</code>）在两个接口中作用完全相同。<code>hasPrevious</code> 和 <code>previous</code> 操作是 <code>hasNext</code> 和 <code>next</code> 的精确对应。前者指代（隐式）光标之前的元素，而后者指代光标之后的元素。<code>previous</code> 操作使光标向后移动，而 <code>next</code> 操作使光标向前移动。</p>
+<p>这是遍历列表的反向迭代的标准写法。</p>
+<div class="codeblock"><pre>for (ListIterator&lt;Type&gt; it = list.listIterator(list.size()); it.hasPrevious(); ) {
+    Type t = it.previous();
+    ...
+}
+</pre></div>
+<p>注意前面惯用法中 <code>listIterator</code> 的参数。<code>List</code> 接口有两种形式的 <code>listIterator</code> 方法。无参数的形式返回一个位于列表开头的 <code>ListIterator</code>；带 <code>int</code> 参数的形式返回一个位于指定索引处的 <code>ListIterator</code>。该索引指的是通过首次调用 <code>next</code> 将返回的元素。首次调用 <code>previous</code> 将返回索引为 <code>index-1</code> 的元素。在长度为 <code>n</code> 的列表中，<code>index</code> 有 <code>n+1</code> 个有效值，从 <code>0</code> 到 <code>n</code>（含）。</p>
+<p>直观地说，光标始终位于两个元素之间——一个将是调用 <code>previous</code> 时返回的元素，另一个将是调用 <code>next</code> 时返回的元素。<code>n+1</code> 个有效的 <code>index</code> 值对应于元素之间的 <code>n+1</code> 个间隙，从第一个元素之前的间隙到最后一个元素之后的间隙。  
+<span id="figure:colls-fivePossibleCursor.gif">下图</span> 显示了包含四个元素的列表中五个可能的光标位置。</p>
+<center><img align="bottom" alt="Five arrows representing five cursor positions, from 0 to 4, with four elements, one between each arrow." height="98" src="../../figures/collections/colls-fivePossibleCursor.gif" width="370"/><p></p><p class="FigureCaption">五个可能的光标位置。</p></center><p>对 <code>next</code> 和 <code>previous</code> 的调用可以交错进行，但需要稍加注意。第一次调用 <code>previous</code> 返回与最后一次调用 <code>next</code> 相同的元素。同样地，在一系列 <code>previous</code> 调用之后，第一次调用 <code>next</code> 返回与最后一次调用 <code>previous</code> 相同的元素。</p>
+<p>这并不令人意外，<code>nextIndex</code> 方法返回的是后续调用 <code>next</code> 时将返回的元素的索引，而 <code>previousIndex</code> 返回的是后续调用 <code>previous</code> 时将返回的元素的索引。这些调用通常用于报告找到某物的位置，或记录 <code>ListIterator</code> 的位置，以便创建另一个具有相同位置的 <code>ListIterator</code>。</p>
+<p>这也不足为奇，因为 <code>nextIndex</code> 返回的数字总是比 <code>previousIndex</code> 返回的数字大 1。这意味着两种边界情况的行为：(1) 当光标位于初始元素之前时调用 <code>previousIndex</code> 返回 <code>-1</code>，以及 (2) 当光标位于最后一个元素之后时调用 <code>nextIndex</code> 返回 <code>list.size()</code>。为了使这些内容更加具体，以下是 <code>List.indexOf</code> 的一种可能实现。</p>
+<div class="codeblock"><pre>public int indexOf(E e) {
+    for (ListIterator&lt;E&gt; it = listIterator(); it.hasNext(); )
+        if (e == null ? it.next() == null : e.equals(it.next()))
+            return it.previousIndex();
+    // Element not found
+    return -1;
+}
+</pre></div>
+<p>请注意，尽管是正向遍历列表，<code>indexOf</code> 方法仍返回 <code>it.previousIndex()</code>。原因是 <code>it.nextIndex()</code> 会返回即将检查的元素的索引，而我们希望返回的是刚刚检查过的元素的索引。</p>
+<p><code>Iterator</code> 接口提供了 <code>remove</code> 操作，用于从 <code>Collection</code> 中移除由 <code>next</code> 最后返回的元素。对于 <code>ListIterator</code>，此操作会移除由 <code>next</code> 或 <code>previous</code> 最后返回的元素。<code>ListIterator</code> 接口提供了两个额外的操作来修改列表 —— <code>set</code> 和 <code>add</code>。<code>set</code> 方法会用指定的元素覆盖由 <code>next</code> 或 <code>previous</code> 最后返回的元素。下面的多态算法使用 <code>set</code> 将指定值的所有出现替换为另一个值。</p>
+<div class="codeblock"><pre>public static &lt;E&gt; void replace(List&lt;E&gt; list, E val, E newVal) {
+    for (ListIterator&lt;E&gt; it = list.listIterator(); it.hasNext(); )
+        if (val == null ? it.next() == null : val.equals(it.next()))
+            it.set(newVal);
+}
+</pre></div>
+<p>此示例中唯一需要注意的地方是 <code>val</code> 和 <code>it.next</code> 之间的相等性测试。你需要对 <code>val</code> 值为 <code>null</code> 的情况做特殊处理以避免出现 <code>NullPointerException</code>。</p>
+<p><code>add</code> 方法将新元素插入到列表中当前光标位置的前面。此方法在以下多态算法中有所体现，用于将指定值的所有出现替换为指定列表中包含的值序列。</p>
+<div class="codeblock"><pre>public static &lt;E&gt; 
+    void replace(List&lt;E&gt; list, E val, List&lt;? extends E&gt; newVals) {
+    for (ListIterator&lt;E&gt; it = list.listIterator(); it.hasNext(); ){
+        if (val == null ? it.next() == null : val.equals(it.next())) {
+            it.remove();
+            for (E e : newVals)
+                it.add(e);
+        }
+    }
+}
+</pre></div>
+<h2>范围视图操作</h2>
+<p><code>range-view</code> 操作，<code>subList(int fromIndex, int toIndex)</code>，返回此列表中索引范围从 <code>fromIndex</code>（包含）到 <code>toIndex</code>（不包含）的部分的 <code>List</code> 视图。这种<i>半开区间</i>与典型的 <code>for</code> 循环相匹配。</p>
+<div class="codeblock"><pre>for (int i = fromIndex; i &lt; toIndex; i++) {
+    ...
+}
+</pre></div>
+<p>正如术语 <i>view</i> 所暗示的，返回的 <code>List</code> 由调用 <code>subList</code> 的 <code>List</code> 支持，因此前者中的更改会反映在后者中。</p>
+<p>该方法消除了对显式范围操作（常见于数组的操作）的需求。任何期望接收 <code>List</code> 的操作都可以通过传递一个 <code>subList</code> 视图而非整个 <code>List</code> 来作为范围操作使用。例如，以下惯用法可从 <code>List</code> 中移除一段元素。</p>
+<div class="codeblock"><pre>list.subList(fromIndex, toIndex).clear();
+</pre></div>
+<p>可以构造类似的惯用法来搜索范围内的元素。</p>
+<div class="codeblock"><pre>int i = list.subList(fromIndex, toIndex).indexOf(o);
+int j = list.subList(fromIndex, toIndex).lastIndexOf(o);
+</pre></div>
+<p>请注意，前面的惯用法返回的是找到元素在 <code>subList</code> 中的索引，而不是在基础 <code>List</code> 中的索引。</p>
+<p>任何作用于 <code>List</code> 的多态算法，例如 <code>replace</code> 和 <code>shuffle</code> 示例，都可以与 <code>subList</code> 返回的 <code>List</code> 一起使用。</p>
+<p>这是一个多态算法，其实现使用 <code>subList</code> 从一副牌中发牌。也就是说，它返回一个新的 <code>List</code>（“手牌”），其中包含从指定的 <code>List</code>（“牌堆”）末尾取出的指定数量的元素。返回的手牌中的元素将从牌堆中移除。</p>
+<div class="codeblock"><pre>public static &lt;E&gt; List&lt;E&gt; dealHand(List&lt;E&gt; deck, int n) {
+    int deckSize = deck.size();
+    List&lt;E&gt; handView = deck.subList(deckSize - n, deckSize);
+    List&lt;E&gt; hand = new ArrayList&lt;E&gt;(handView);
+    handView.clear();
+    return hand;
+}
+</pre></div>
+<p>请注意，此算法会从牌组的<i>末尾</i>移除一张牌。对于许多常见的<code>List</code>实现，例如<code>ArrayList</code>，从列表末尾移除元素的性能远优于从开头移除元素。</p>
+<p>以下是<a class="SourceLink" href="examples/Deal.java" onclick="showCode('../../displayCode.html', 'examples/Deal.java'); return false;" target="_blank"><code>一个程序</code></a>，它结合使用 <code>dealHand</code> 方法和 <code>Collections.shuffle</code> 从一副标准的52张牌中生成牌手。该程序接受两个命令行参数：(1) 发牌的数量和 (2) 每个牌手的牌数。</p>
+<div class="codeblock"><pre>import java.util.*;
+
+public class Deal {
+    public static void main(String[] args) {
+        if (args.length &lt; 2) {
+            System.out.println("Usage: Deal hands cards");
+            return;
+        }
+        int numHands = Integer.parseInt(args[0]);
+        int cardsPerHand = Integer.parseInt(args[1]);
+    
+        // Make a normal 52-card deck.
+        String[] suit = new String[] {
+            "spades", "hearts", 
+            "diamonds", "clubs" 
+        };
+        String[] rank = new String[] {
+            "ace", "2", "3", "4",
+            "5", "6", "7", "8", "9", "10", 
+            "jack", "queen", "king" 
+        };
+
+        List&lt;String&gt; deck = new ArrayList&lt;String&gt;();
+        for (int i = 0; i &lt; suit.length; i++)
+            for (int j = 0; j &lt; rank.length; j++)
+                deck.add(rank[j] + " of " + suit[i]);
+    
+        // Shuffle the deck.
+        Collections.shuffle(deck);
+    
+        if (numHands * cardsPerHand &gt; deck.size()) {
+            System.out.println("Not enough cards.");
+            return;
+        }
+    
+        for (int i = 0; i &lt; numHands; i++)
+            System.out.println(dealHand(deck, cardsPerHand));
+    }
+  
+    public static &lt;E&gt; List&lt;E&gt; dealHand(List&lt;E&gt; deck, int n) {
+        int deckSize = deck.size();
+        List&lt;E&gt; handView = deck.subList(deckSize - n, deckSize);
+        List&lt;E&gt; hand = new ArrayList&lt;E&gt;(handView);
+        handView.clear();
+        return hand;
+    }
+}
+</pre></div>
+<p>运行程序会产生如下输出。</p>
+<div class="codeblock"><pre>% java Deal 4 5
+
+[8 of hearts, jack of spades, 3 of spades, 4 of spades,
+    king of diamonds]
+[4 of diamonds, ace of clubs, 6 of clubs, jack of hearts,
+    queen of hearts]
+[7 of spades, 5 of spades, 2 of diamonds, queen of diamonds,
+    9 of clubs]
+[8 of spades, 6 of diamonds, ace of spades, 3 of hearts,
+    ace of hearts]
+</pre></div>
+<p>尽管 <code>subList</code> 操作功能非常强大，但在使用时仍需谨慎。如果以任何其他方式向基础 <code>List</code> 添加或删除元素（即不通过返回的 <code>List</code>），那么 <code>subList</code> 返回的 <code>List</code> 的语义将变得未定义。因此，强烈建议您仅将 <code>subList</code> 返回的 <code>List</code> 作为临时对象使用——用于对基础 <code>List</code> 执行一次或一系列范围操作。您使用的 <code>subList</code> 实例时间越长，就越有可能因直接修改基础 <code>List</code> 或通过另一个 <code>subList</code> 对象修改而破坏它。请注意，修改子列表的子列表是合法的，并且可以继续使用原始子列表（但不能并发使用）。</p>
+<h2>列表算法</h2>
+<p><code>Collections</code> 类中大多数多态算法专门针对 <code>List</code>。拥有这些算法使操作列表变得非常容易。以下是这些算法的概要，它们在<a class="TutorialLink" href="../algorithms/index.html" target="_top">算法</a>部分有更详细的描述。</p>
+<ul>
+<li><code>sort</code>— 对其进行排序<code>List</code>使用归并排序算法，该算法提供快速且稳定的排序。（A<i>稳定排序</i>是那种不会重新排列相等元素的。</li>
+<li><code>shuffle</code>— 随机打乱列表中元素的顺序<code>List</code>.</li>
+<li><code>reverse</code>— 将元素的顺序反转<code>List</code>.</li>
+<li><code>rotate</code>— 旋转 `StringBuilder` 中的所有元素<code>List</code>指定的距离。</li>
+<li><code>swap</code>— 交换指定位置处的元素<code>List</code>.</li>
+<li><code>replaceAll</code>— 将指定值的所有出现位置替换为另一个值。</li>
+<li><code>fill</code>— 重写数组中的每个元素<code>List</code>指定的值。</li>
+<li><code>copy</code>— 复制源<code>List</code>进入目标位置<code>List</code>.</li>
+<li><code>binarySearch</code>— 在有序列表中搜索一个元素<code>List</code>使用二分查找算法。</li>
+<li><code>indexOfSubList</code>— 返回第一个子列表的索引<code>List</code>等于另一个。</li>
+<li><code>lastIndexOfSubList</code>— 返回最后一个子列表的索引<code>List</code>等于另一个。</li>
+</ul>
+
+
+        </div>
+        <div class="NavBit">
+            <a href="set.html" target="_top">« Previous</a>
+            •
+            <a href="../TOC.html" target="_top">Trail</a>
+            •
+            <a href="queue.html" target="_top">Next »</a>
+        </div>
+    </div>
+    
+<hr class="clearfloat"/>
+
+<div id="Footer">
+
+<p class="footertext"><a href="https://www.oracle.com/corporate/">关于 Oracle</a> | 
+<a href="https://www.oracle.com/corporate/contact/">联系我们</a> | 
+<a href="https://www.oracle.com/legal/">法律声明</a> | 
+<a href="https://www.oracle.com/legal/terms.html">使用条款</a> | 
+<a href="https://www.oracle.com/legal/privacy/">您的隐私权</a></p>
+
+<p class="footertext"><a href="http://www.oracle.com/pls/topic/lookup?ctx=cpyr&amp;id=en-US">
+版权所有 © 1995, 2022  Oracle 及其附属公司。保留所有权利。</a></p>
+       
+</div>    
+    <div class="PrintHeaders"><b>上一页：</b> Set 接口
+        <br/><b>下一页：</b> Queue 接口</div>
+
+ 
+</body></html>

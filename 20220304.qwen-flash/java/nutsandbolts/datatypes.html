@@ -1,0 +1,707 @@
+<!--?xml version="1.0" encoding="utf-8"?--><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en-US" xmlns="http://www.w3.org/1999/xhtml"><head>
+        <title>基本数据类型（Java™ 教程 &gt; 学习 Java 语言 &gt; 语言基础）</title>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+     <meta content="This beginner Java tutorial describes fundamentals of programming in the Java programming language" name="description"/>
+     <meta content="java programming, learn java, java sample code, java objects, java classes, java inheritance, interfaces, variables, arrays, data types, operators, control flow, number, string, package, expression, statement, block, enum, annotation, character, generics" name="keywords"/>
+        
+<style type="text/css">
+    body {
+        margin-left:10px;
+        margin-right:10px;
+        line-height: 1.5;
+        FONT-FAMILY: Arial, Helvetica, sans-serif; 
+        font-size: 0.8em;
+    }
+    
+    a:link{text-decoration:none; color:#09569d;}
+    a:visited{text-decoration:none; color: #3a87cf;}
+    a:hover{text-decoration:underline; }
+        
+    code{
+        font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .header-container {
+        background-color: #fff;
+        border-bottom: 1px solid #C1CFDA;
+        -webkit-box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+        box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+    }
+    
+    .bookwrapper {
+        width: auto;
+        margin: auto;
+    }
+    
+    .clearfix {
+    }
+    
+    .clearfloat {
+        clear: both;
+        overflow: auto;
+        height: 0px;
+        font-size: 1px;
+        line-height: 0px;
+    }
+    
+    #brandProdName {
+        width: auto;
+        height: auto;
+    }
+    
+    #logocover {
+        display: block;
+        background: transparent url(../../images/oracle-java-logo.png) 0px 0px no-repeat;
+        height: 50px;
+        width: 229px;
+        float: left;
+    }
+    
+    #productName {
+        font-size: 16px;
+        position: relative;
+        top: 19px;
+        padding-left: 3px;
+        color: #457798;
+        white-space: nowrap;
+        width: 340px;
+    }
+
+
+    .FigureCaption   { 
+        font-family: sans-serif; 
+        text-align: center;
+    }
+    
+    #TopBar_bl {        
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_br {
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_tl {
+        margin-left: -110px;
+        margin-right: -100px;       
+		align: left;
+        height: 60px;
+    }
+    #TopBar_tr {
+        width: 100%;
+        height: 60px;
+    }
+    
+    #TopBar {
+        min-width:700px;
+        padding:25px 100px 10px;
+        margin-bottom:25px;
+        clear:both;
+        
+        border-bottom:1px solid #d2dde5;
+        border-radius: 3px;
+    
+        background:#efefef; /* Old browsers */
+        /* IE9 SVG, needs conditional override of 'filter' to 'none' */
+        background: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiA/Pgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgdmlld0JveD0iMCAwIDEgMSIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJncmFkLXVjZ2ctZ2VuZXJhdGVkIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjAlIiB5MT0iMCUiIHgyPSIwJSIgeTI9IjEwMCUiPgogICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIgc3RvcC1vcGFjaXR5PSIxIi8+CiAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNlMmVmZjkiIHN0b3Atb3BhY2l0eT0iMSIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0idXJsKCNncmFkLXVjZ2ctZ2VuZXJhdGVkKSIgLz4KPC9zdmc+);
+        background: -moz-linear-gradient(top,  #ffffff 0%, #e2eff9 100%); /* FF3.6+ */
+        background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#ffffff), color-stop(100%,#e2eff9)); /* Chrome,Safari4+ */
+        background: -webkit-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Chrome10+,Safari5.1+ */
+        background: -o-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Opera 11.10+ */
+        background: -ms-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* IE10+ */
+        background: linear-gradient(to bottom,  #ffffff 0%,#e2eff9 100%); /* W3C */
+        filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ffffff', endColorstr='#e2eff9',GradientType=0 ); /* IE6-8 */
+        
+    }
+    
+    #TopBar_left {
+        line-height: 14px;
+        position: absolute;
+        padding-top: 30px;
+        padding-right: 30px;
+        padding-left: 30px;
+        text-align: left;
+        font: 13px/20px Arial, Helvetica, sans-serif;
+        font-weight: bold;
+        font-size: 20px;
+        color: #333;
+    }
+    
+    #TopBar_right {
+        line-height: 12px;
+        float: right;
+        padding-top: 10px;
+        padding-right: 30px;
+        text-align: left;
+    }
+    
+
+    @media print {
+        #BreadCrumbs, #Download {
+            display: none;
+        }
+    }
+    
+     
+    @media print {
+        #TopBar_right {
+            display: none;
+        }
+    }
+    #TopBar_right a {
+        font-size: 10px;
+        margin: 3px;
+        padding: 0;
+    }
+ 
+    #BreadCrumbs {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+        float: right;
+    }
+    
+    #BreadCrumbs a {
+        color:#09569d;
+    }
+    
+    #BreadCrumbs a:visited, #BreadCrumbs a:link {
+        text-decoration: none;
+    }
+    
+    #BreadCrumbs a:hover, #BreadCrumbs a:active {
+        text-decoration: underline;
+    }
+    
+    #PageTitle {
+        margin: 0 5px 0.5em 0;
+        color: #F90000;
+    }
+    
+    #PageContent{
+        margin: 0 5px 0 20px;
+    }
+    
+    .LeftBar_shown {
+        width: 13em;
+        float: left;
+    }
+    
+    @media print {
+        .LeftBar_shown {
+            display: none;
+        }
+    }
+    
+    .LeftBar_hidden {
+        display: none;
+    }
+    
+    #Footer {
+        padding-top: 10px;
+        padding-left: 10px;
+        margin-right: 10px;       
+    }
+    
+    .footertext {
+        font-size: 10px;
+        font-family: sans-serif; 
+        margin-top: 1px;
+    }
+
+    .NavBit  {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+    }
+    
+    @media print {
+        .NavBit {
+            display: none;
+        }
+    }
+    
+    #TagNotes {
+        text-align: right;        
+    }
+    
+    @media print {
+        #TagNotes a:visited, #TagNotes a:link {
+            color: #35556B;
+            text-decoration: none;
+        }
+    }
+    
+    #Contents a, .NavBit a, #TagNotes a {
+        color:#09569d;
+    }
+    
+    #TagNotes a:visited, #TagNotes a:link,
+    #Contents a:visited, #Contents a:link,
+    .NavBit a:visited, .NavBit a:link {
+        text-decoration: none;
+    }
+    
+    #TagNotes a:hover, #TagNotes a:active,   
+    #Contents a:hover, #Contents a:active,   
+    .NavBit a:hover, .NavBit a:active {  
+        text-decoration: underline;
+    }
+    
+    #Contents {
+        float: left;
+        font-family: sans-serif; 
+    }
+    @media print {
+        #Contents {
+            display: none;
+        }
+    }
+    @media screen {
+        div.PrintHeaders {
+            display: none;
+        }
+    }
+    .linkLESSON, .nolinkLESSON {
+        margin-left: 0.5em;
+        text-indent: -0.5em;
+    }
+    .linkAHEAD, .nolinkAHEAD, .linkQUESTIONS, .nolinkQUESTIONS   {
+        margin-left: 1.5em; 
+        text-indent: -0.5em
+    }
+    .linkBHEAD, .nolinkBHEAD   {
+        margin-left: 2.5em;
+        text-indent: -0.5em
+    }
+    .linkCHEAD, .nolinkCHEAD   {
+        margin-left: 3.5em;
+        text-indent: -0.5em
+    }
+    .nolinkLESSON, .nolinkAHEAD, .nolinkBHEAD, .nolinkCHEAD,
+    .nolinkQUESTIONS {
+        font-weight: bold;
+        color: #333;
+		
+		
+    }
+    .MainFlow_indented {
+        margin-right: 10px;
+        margin-left: 15em;
+        margin-bottom: 2em;
+
+    }
+    .MainFlow_wide {
+	
+        margin-right: 10px;
+        margin-left: 10px;
+        margin-bottom: 2em;
+
+    }
+    @media print {
+        .MainFlow_indented, .MainFlow_wide {
+            padding-top: 0;
+            margin-top: 10px;
+            margin-right: 10px;
+            margin-left: 0;
+        }
+    }
+    h1, h2, h3, h4, h5 {
+        color: #333;
+        
+    }
+
+    h1 {
+        font-weight: bold;
+        font-size: 20px;
+    }
+
+    h2 {
+        font-weight: bold;
+        font-size: 17px;
+    }
+
+    h3 {
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    h4 {
+        font-size: 15px;
+    }
+
+    h5 {
+        font-size: 12px;
+    }
+
+
+    #ToggleLeft {
+        display: none;
+    }
+    
+    .note {
+        margin: 0 30px 0px 30px;
+    }
+    
+    .codeblock {
+        margin: 0 30px 0px 30px;
+		font-size:12px;
+		font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .tocli {
+        list-style-type:none;
+    }
+
+    .betadraft {
+        color: red;
+    }
+
+</style>
+<script type="text/javascript">
+/* <![CDATA[ */
+    function leftBar() {
+        var nameq = 'tutorial_showLeftBar='
+        var cookies = document.cookie.split(';');
+        for (var i = 0; i < cookies.length; i++) {
+            var cookieString = cookies[i];
+            while (cookieString.charAt(0) == ' ') {
+                cookieString = cookieString.substring(1, cookieString.length);
+            }
+            if (cookieString.indexOf(nameq) == 0) {
+                cookieValue =  cookieString.substring(nameq.length,
+                        cookieString.length);
+                return cookieValue == 'yes';
+            }
+        }
+        return true;
+    }
+
+    function showLeft(b) {
+        var contents = document.getElementById("LeftBar");
+        var main = document.getElementById("MainFlow");
+        var toggle = document.getElementById("ToggleLeft");
+        if (b) {
+            contents.className = "LeftBar_shown";
+            main.className = "MainFlow_indented";
+            toggle.innerHTML = "Hide TOC";
+            document.cookie = 'tutorial_showLeftBar=yes; path=/';
+        } else {
+            contents.className = "LeftBar_hidden";
+            main.className = "MainFlow_wide";
+            toggle.innerHTML = "Show the TOC";
+            document.cookie = 'tutorial_showLeftBar=no; path=/';
+        }
+    }
+
+    function toggleLeft() {
+        showLeft(document.getElementById("LeftBar").className ==
+                "LeftBar_hidden");
+        document.getElementById("ToggleLeft").blur();
+    }
+
+    function load() {
+        showLeft(leftBar());
+        document.getElementById("ToggleLeft").style.display="inline";
+    }
+
+    function showCode(displayCodePage, codePath) {
+        var codePathEls = codePath.split("/");
+        var currDocPathEls = location.href.split("/");
+        //alert ("codePathEls = " + codePathEls + "\n" + "currDocPathEls = " + currDocPathEls);
+        currDocPathEls.pop(); // remove file name at the end
+        while (codePathEls.length > 0) {
+            if (codePathEls[0] == "..") {
+                codePathEls.shift();
+                currDocPathEls.pop();
+            } else {
+                break;
+            }
+        }
+        var fullCodePath = currDocPathEls.join("/") + "/" + codePathEls.join("/");
+        //alert ("fullCodePath = " + fullCodePath );
+        if (codePath.indexOf(".java") != -1 || codePath.indexOf(".jnlp") != -1) {
+            window.location.href = displayCodePage + "?code=" + encodeURI(fullCodePath);
+        } else {
+            window.location.href = fullCodePath;
+        }
+    }
+/* ]]> */    
+</script>
+
+
+    </head>
+<body onload="load()">
+    <noscript>
+        A browser with JavaScript enabled is required for this page to operate properly.
+    </noscript>
+        <!-- header -->
+    <div class="header-container">
+        <div class="bookwrapper clearfix">       
+            <div id="brandProdName">
+                <div id="logocover"></div>
+                <div id="productName">Documentation</div>
+            </div> 
+            <br class="clearfloat"/>
+        </div>
+    </div>
+    
+    <div id="TopBar">
+        <div id="TopBar_tr">
+            <div id="TopBar_tl">
+                <div id="TopBar_br"> <div id="TopBar_bl"> 
+                    <div id="TopBar_left">Java™ 教程</div>
+                        <div id="TopBar_right"><!--
+                            <a href="URL" target="_blank">外部链接</a><br/>
+                            -->
+<script type="text/javascript">function search() { var sform = document.getElementById("searchForm"); var srchelem = document.getElementById("searchField"); var srchelemreal = document.getElementById("keywordreal"); var srchval = srchelem.value; if (srchval.length == 0) { return false; } srchelemreal.value = srchval; sform.action = "http://docs.oracle.com/apps/search/search.jsp"; sform.method = "get"; sform.target = "_blank"; sform.submit(); }</script><form id="searchForm" onsubmit="return search()"><input name="category" type="hidden" value="java"/><input name="product" type="hidden" value="e25407-01"/><input id="keywordreal" name="q" type="hidden" value=""/><label for="searchField"><input id="searchField" onclick="this.value='';" size="30" type="text"/></label><input type="submit" value="搜索"/></form>
+<a href="javascript:toggleLeft()" id="ToggleLeft">隐藏目录</a></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="LeftBar_shown" id="LeftBar">
+        <div id="Contents">
+            <div class="linkLESSON"><a href="index.html">语言基础</a></div>
+<div class="linkAHEAD"><a href="variables.html">Variables</a></div>
+<div class="nolinkBHEAD">基本数据类型</div>
+<div class="linkBHEAD"><a href="arrays.html">Arrays</a></div>
+<div class="linkBHEAD"><a href="variablesummary.html">变量汇总</a></div>
+<div class="linkQUESTIONS"><a href="QandE/questions_variables.html">问题与练习</a></div>
+<div class="linkAHEAD"><a href="operators.html">Operators</a></div>
+<div class="linkBHEAD"><a href="op1.html">赋值、算术和一元运算符</a></div>
+<div class="linkBHEAD"><a href="op2.html">相等、关系和条件运算符</a></div>
+<div class="linkBHEAD"><a href="op3.html">位运算和移位运算符</a></div>
+<div class="linkBHEAD"><a href="opsummary.html">运算符摘要</a></div>
+<div class="linkQUESTIONS"><a href="QandE/questions_operators.html">问题与练习</a></div>
+<div class="linkAHEAD"><a href="expressions.html">表达式、语句和代码块</a></div>
+<div class="linkQUESTIONS"><a href="QandE/questions_expressions.html">问题与练习</a></div>
+<div class="linkAHEAD"><a href="flow.html">控制流语句</a></div>
+<div class="linkBHEAD"><a href="if.html">if-then 和 if-then-else 语句</a></div>
+<div class="linkBHEAD"><a href="switch.html">switch 语句</a></div>
+<div class="linkBHEAD"><a href="while.html">while 和 do-while 语句</a></div>
+<div class="linkBHEAD"><a href="for.html">for 语句</a></div>
+<div class="linkBHEAD"><a href="branch.html">分支语句</a></div>
+<div class="linkBHEAD"><a href="flowsummary.html">控制流语句概要</a></div>
+<div class="linkQUESTIONS"><a href="QandE/questions_flow.html">问题与练习</a></div>
+</div>
+    </div>
+    <div class="MainFlow_indented" id="MainFlow">
+    <div class="PrintHeaders"><b>路径：</b> 学习 Java 语言  
+        <br/><b>课程：</b> 语言基础  
+        <br/><b>小节：</b> 变量</div>
+            <div id="BreadCrumbs"><a href="../../index.html" target="_top">主页</a>
+                &gt;
+                <a href="../index.html" target="_top">学习 Java 语言</a>
+                &gt;
+                <a href="index.html" target="_top">语言基础</a></div>
+            <div class="NavBit">
+                <a href="variables.html" target="_top">« Previous</a> • <a href="../TOC.html" target="_top">Trail</a> • <a href="arrays.html" target="_top">Next »</a>
+            </div>
+            <div class="Banner"><p style="background-color: rgb(247, 248, 249); border-width: 1px; padding: 10px; font-style: italic; border-style: solid; border-color: rgb(64, 74, 91);">Java 教程是为 JDK 8 编写的。本页面中描述的示例和实践未利用后续版本引入的改进，可能使用了现已不可用的技术。<br/>有关 Java SE 9 及后续版本中更新的语言特性的概要，请参见<a href="https://docs.oracle.com/pls/topic/lookup?ctx=en/java/javase&amp;id=java_language_changes">Java 语言变更</a>。<br/>有关所有 JDK 版本的新功能、改进以及已移除或已弃用选项的信息，请参见<a href="https://www.oracle.com/technetwork/java/javase/jdk-relnotes-index-2162236.html">JDK 版本说明</a>。</p></div>
+            <div id="PageTitle"><h1>基本数据类型</h1></div>
+            <div id="PageContent">
+
+<p>Java 编程语言是静态类型的这意味着在使用变量之前必须先声明它们。这包括说明变量的类型和名称正如你已经看到的那样：</p>
+<div class="codeblock"><pre>int gear = 1;
+</pre></div>
+<p>这样做告诉你的程序存在一个名为 "gear" 的字段，它存储数值数据，并且初始值为 "1"。变量的数据类型决定了它可以包含的值以及可以对其执行的操作。除了 <code>int</code> 之外，Java 编程语言还支持另外七种 <i>基本数据类型</i>。基本类型由语言预先定义，并通过保留关键字命名。基本值不会与其他基本值共享状态。Java 编程语言支持的八种基本数据类型是：</p>
+<ul>
+<li>
+<p><strong>byte</strong>： <code>byte</code> 数据类型是一个 8 位有符号的二进制补码整数。它的最小值为 -128，最大值为 127（包含）。在大型 <a class="TutorialLink" href="arrays.html" target="_top">数组</a> 中，<code>byte</code> 数据类型有助于节省内存，而这种内存节省实际上是有意义的。此外，当它们的取值范围有助于明确代码意图时，也可以用作 <code>int</code> 的替代；变量取值范围受限这一事实可以作为一种文档说明。</p>
+</li>
+<li>
+<p><strong>short</strong>：`short` 数据类型是一个 16 位有符号的二进制补码整数。它的最小值为 -32,768，最大值为 32,767（包含）。与 `byte` 类似，同样适用以下规则：在大型数组中，当内存节省确实有意义时，可以使用 `short` 来节省内存。</p>
+</li>
+<li>
+<p><strong>int</strong>：默认情况下，<code>int</code> 数据类型是一个 32 位有符号的二进制补码整数，其最小值为 -2<sup>31</sup>，最大值为 2<sup>31</sup>-1。在 Java SE 8 及更高版本中，您可以使用 <code>int</code> 数据类型来表示一个无符号的 32 位整数，其最小值为 0，最大值为 2<sup>32</sup>-1。请使用 <code>Integer</code> 类将 <code>int</code> 数据类型用作无符号整数。有关更多信息，请参阅“数字类”部分。已向 
+<a class="OutsideLink" href="https://docs.oracle.com/javase/8/docs/api/java/lang/Integer.html" target="_blank"><code>Integer</code></a> 类添加了诸如 <code>compareUnsigned</code>、<code>divideUnsigned</code> 等静态方法，以支持无符号整数的算术运算。</p>
+</li>
+<li>
+<p><strong>long</strong>：`long` 数据类型是一个 64 位的补码整数。有符号的 `long` 类型最小值为 -2<sup>63</sup>，最大值为 2<sup>63</sup>-1。在 Java SE 8 及更高版本中，您可以使用 `long` 数据类型来表示无符号的 64 位长整数，其最小值为 0，最大值为 2<sup>64</sup>-1。当您需要的数值范围超过 `int` 提供的范围时，请使用此数据类型。`<a class="OutsideLink" href="https://docs.oracle.com/javase/8/docs/api/java/lang/Long.html" target="_blank"><code>Long</code></a>` 类还包含诸如 <code>compareUnsigned</code>、<code>divideUnsigned</code> 等方法，以支持无符号 `long` 的算术运算。</p>
+</li>
+<li>
+<p><strong>float</strong>：`float` 数据类型是单精度 32 位 IEEE 754 浮点数。其取值范围超出了本讨论的范畴，但具体定义见 Java 语言规范中的
+<a class="OutsideLink" href="https://docs.oracle.com/javase/specs/jls/se7/html/jls-4.html#jls-4.2.3" target="_blank">浮点类型、格式和值</a> 章节。与建议使用 `byte` 和 `short` 的情况类似，如果你需要在大量浮点数数组中节省内存，可以使用 `float`（而不是 `double`）。但此数据类型绝不应用于需要精确值的场合，例如货币计算。对于这类需求，你需要使用
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/math/BigDecimal.html" target="_blank">java.math.BigDecimal</a> 类。 
+<a class="TutorialLink" href="../data/index.html" target="_top">数字和字符串</a> 一节介绍了 `BigDecimal` 及其他由 Java 平台提供的有用类。</p>
+</li>
+<li>
+<p><strong>double</strong>：`double` 数据类型是双精度 64 位 IEEE 754 浮点数。其取值范围超出了本讨论的范畴，但具体说明请参见 Java 语言规范中的
+<a class="OutsideLink" href="https://docs.oracle.com/javase/specs/jls/se7/html/jls-4.html#jls-4.2.3" target="_blank">浮点类型、格式和值</a> 章节。对于十进制数值，通常应选择此数据类型。如上所述，此数据类型绝不应用于需要精确值的情况，例如货币计算。</p>
+</li>
+<li>
+<p><strong>boolean</strong>：`boolean` 数据类型只有两个可能的值：<code>true</code> 和 <code>false</code>。请使用此数据类型来跟踪布尔条件的简单标志。该数据类型表示一位信息，但其“大小”并未被精确定义。</p>
+</li>
+<li>
+<p><strong>char</strong>： <code>char</code> 数据类型是一个单一的 16 位 Unicode 字符。它的最小值为 <code>'\u0000'</code>（或 0），最大值为 <code>'\uffff'</code>（或 65,535，包含在内）。</p>
+</li>
+</ul>
+<p>除了上述八种基本数据类型之外，Java 编程语言还通过 <a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/lang/String.html" target="_blank">java.lang.String</a> 类为字符字符串提供了特殊支持。将字符字符串用双引号括起来会自动创建一个新的 <code>String</code> 对象；例如，<code>String s = "this is a string";</code>。<code>String</code> 对象是 <i>不可变的</i>，这意味着一旦创建，其值便无法更改。<code>String</code> 类在技术上并不是基本数据类型，但由于语言对其提供了特殊支持，你很可能倾向于将其视为基本数据类型。你将在 <a class="TutorialLink" href="../data/index.html" target="_top">简单数据对象</a> 中了解更多关于 <code>String</code> 类的内容</p>
+<h2>默认值</h2>
+<p>声明字段时并不总是需要赋值。声明但未初始化的字段将由编译器设置为合理的默认值。一般来说，这个默认值将是零或<code>null</code>，具体取决于数据类型。然而，依赖这些默认值通常被认为是不良的编程风格。</p>
+<p>下图总结了上述数据类型的默认值。</p>
+<table border="1" summary="Default values for primitive types">
+<tbody><tr>
+<th align="left" id="h1"><strong>数据类型</strong></th>
+<th align="left" id="h2"><strong>默认值（针对字段）</strong></th>
+</tr>
+<tr>
+<td headers="h1">byte</td>
+<td headers="h2">0</td>
+</tr>
+<tr>
+<td headers="h1">short</td>
+<td headers="h2">0</td>
+</tr>
+<tr>
+<td headers="h1">int</td>
+<td headers="h2">0</td>
+</tr>
+<tr>
+<td headers="h1">long</td>
+<td headers="h2">0L</td>
+</tr>
+<tr>
+<td headers="h1">float</td>
+<td headers="h2">0.0f</td>
+</tr>
+<tr>
+<td headers="h1">double</td>
+<td headers="h2">0.0d</td>
+</tr>
+<tr>
+<td headers="h1">char</td>
+<td headers="h2">'\u0000'</td>
+</tr>
+<tr>
+<td headers="h1">String（或任何对象）</td>
+<td headers="h2">null</td>
+</tr>
+<tr>
+<td headers="h1">boolean</td>
+<td headers="h2">false</td>
+</tr>
+</tbody></table>
+<br/>
+<p>局部变量略有不同；编译器永远不会为未初始化的局部变量分配默认值。如果您无法在声明时初始化局部变量，请确保在使用它之前为其赋值。访问未初始化的局部变量会导致编译时错误。</p>
+<h3>Literals</h3>
+<p>您可能已经注意到，在初始化基本数据类型变量时并未使用 <code>new</code> 关键字。基本数据类型是语言内置的特殊数据类型；它们不是从类创建的对象。一个 <em>字面量</em> 是固定值的源代码表示形式；字面量在您的代码中直接表示，无需计算。如下所示，可以将字面量赋给基本数据类型的变量：</p>
+<div class="codeblock"><pre>boolean result = true;
+char capitalC = 'C';
+byte b = 100;
+short s = 10000;
+int i = 100000;
+</pre></div>
+<h4>整数字面量</h4>
+<p>整数字面量如果以字母 <code>L</code> 或 <code>l</code> 结尾，则其类型为 <code>long</code>；否则其类型为 <code>int</code>。建议您使用大写字母 <code>L</code>，因为小写字母 <code>l</code> 很难与数字 <code>1</code> 区分。</p>
+<p>整型类型 <code>byte</code>、<code>short</code>、<code>int</code> 和 <code>long</code> 的值可以从 <code>int</code> 字面量创建。超出 <code>int</code> 范围的 <code>long</code> 类型值可以从 <code>long</code> 字面量创建。整数字面量可以用以下数制表示：</p>
+<ul>
+<li>十进制：以 10 为基数，其数字由 0 到 9 组成；这就是你每天使用的数制</li>
+<li>十六进制：基数为 16，其数字由 0 到 9 的数字以及 A 到 F 的字母组成</li>
+<li>二进制：以 2 为基数，其数字由 0 和 1 组成（您可以在 Java SE 7 及更高版本中创建二进制字面量）</li>
+</ul>
+<p>对于通用编程来说，十进制系统很可能是你唯一会用到的数制。然而，如果你需要使用其他数制，下面的例子展示了正确的语法。前缀 <code>0x</code> 表示十六进制，<code>0b</code> 表示二进制：</p>
+<div class="codeblock"><pre>// The number 26, in decimal
+int decVal = 26;
+//  The number 26, in hexadecimal
+int hexVal = 0x1a;
+// The number 26, in binary
+int binVal = 0b11010;
+</pre></div>
+<h4>浮点数字面量</h4>
+<p>如果浮点字面量以字母 <code>F</code> 或 <code>f</code> 结尾，则其类型为 <code>float</code>；否则其类型为 <code>double</code>，且可选地以字母 <code>D</code> 或 <code>d</code> 结尾。</p>
+<p>浮点类型（<code>float</code> 和 <code>double</code>）也可以使用 E 或 e（科学计数法）、F 或 f（32 位浮点字面量）以及 D 或 d（64 位双精度浮点字面量；这是默认值，按惯例可省略）。</p>
+<div class="codeblock"><pre>double d1 = 123.4;
+// same value as d1, but in scientific notation
+double d2 = 1.234e2;
+float f1  = 123.4f;
+</pre></div>
+<h4>字符和字符串字面量</h4>
+<p>类型为 <code>char</code> 和 <code>String</code> 的字面量可以包含任意 Unicode（UTF-16）字符。如果您的编辑器和文件系统支持，您可以在代码中直接使用这些字符。如果不支持，可以使用“Unicode 转义”形式，例如 <code>'\u0108'</code>（带 circumflex 的大写 C），或 <code>"S\u00ED Se\u00F1or"</code>（西班牙语中的 Sí Señor）。始终对 <code>char</code> 字面量使用 '单引号'，对 <code>String</code> 字面量使用 "双引号"。Unicode 转义序列不仅可用于 <code>char</code> 或 <code>String</code> 字面量，也可用于程序的其他位置（例如字段名中）。</p>
+<p>Java 编程语言还支持一些特殊的转义序列，用于 <code>char</code> 和 <code>String</code> 字面量：`<code>\b</code>`（退格）、`<code>\t</code>`（制表符）、`<code>\n</code>`（换行符）、`<code>\f</code>`（换页符）、`<code>\r</code>`（回车符）、`<code>\"</code>`（双引号）、`<code>\'</code>`（单引号）和 `<code>\\</code>`（反斜杠）。</p>
+<p>还有一种特殊的 <code>null</code> 字面量，可以作为任何引用类型的值。<code>null</code> 可以赋给任何变量，但不能赋给基本类型变量。除了检测其存在性之外，对 <code>null</code> 值几乎无法执行其他操作。因此，<code>null</code> 在程序中常被用作标记，表示某个对象不可用。</p>
+<p>最后，还有一种特殊的字面量称为 <em>类字面量</em>，通过在类型名称后附加 "<code>.class</code>" 形成；例如，<code>String.class</code>。它指的是表示该类型本身的对象（类型为 <code>Class</code>）。</p>
+<h2>在数值字面量中使用下划线字符</h2>
+<p>在 Java SE 7 及更高版本中，数值字面量中的数字之间可以任意位置插入任意数量的下划线字符（<code>_</code>）。此功能使您能够分隔数值字面量中的数字组，从而提高代码的可读性。</p>
+<p>例如，如果您的代码包含多位数字，可以使用下划线字符将数字分组为每三位一组，这类似于使用逗号或空格等标点符号作为分隔符。</p>
+<p>以下示例展示了在数值字面量中使用下划线的其他方式：</p>
+<div class="codeblock"><pre>long creditCardNumber = 1234_5678_9012_3456L;
+long socialSecurityNumber = 999_99_9999L;
+float pi =  3.14_15F;
+long hexBytes = 0xFF_EC_DE_5E;
+long hexWords = 0xCAFE_BABE;
+long maxLong = 0x7fff_ffff_ffff_ffffL;
+byte nybbles = 0b0010_0101;
+long bytes = 0b11010010_01101001_10010100_10010010;
+</pre></div>
+<p>您只能在数字之间放置下划线；您不能在以下位置放置下划线：</p>
+<ul>
+<li>在数字的开头或结尾</li>
+<li>浮点字面量中小数点相邻的位置</li>
+<li>在……之前<code>F</code> or <code>L</code> suffix</li>
+<li>在需要数字字符串的位置</li>
+</ul>
+<p>以下示例展示了数值字面量中下划线放置的正确与错误用法（已高亮显示）：</p>
+<div class="codeblock"><pre>// <strong>Invalid: cannot put underscores</strong>
+// <strong>adjacent to a decimal point</strong>
+float pi1 = 3_.1415F;
+// <strong>Invalid: cannot put underscores</strong> 
+// <strong>adjacent to a decimal point</strong>
+float pi2 = 3._1415F;
+// <strong>Invalid: cannot put underscores</strong> 
+// <strong>prior to an L suffix</strong>
+long socialSecurityNumber1 = 999_99_9999_L;
+
+// OK (decimal literal)
+int x1 = 5_2;
+// <strong>Invalid: cannot put underscores</strong>
+// <strong>At the end of a literal</strong>
+int x2 = 52_;
+// OK (decimal literal)
+int x3 = 5_______2;
+
+// <strong>Invalid: cannot put underscores</strong>
+// <strong>in the 0x radix prefix</strong>
+int x4 = 0_x52;
+// <strong>Invalid: cannot put underscores</strong>
+// <strong>at the beginning of a number</strong>
+int x5 = 0x_52;
+// OK (hexadecimal literal)
+int x6 = 0x5_2; 
+// <strong>Invalid: cannot put underscores</strong>
+// <strong>at the end of a number</strong>
+int x7 = 0x52_;
+</pre></div>
+
+        </div>
+        <div class="NavBit">
+            <a href="variables.html" target="_top">« Previous</a>
+            •
+            <a href="../TOC.html" target="_top">Trail</a>
+            •
+            <a href="arrays.html" target="_top">Next »</a>
+        </div>
+    </div>
+    
+<hr class="clearfloat"/>
+
+<div id="Footer">
+
+<p class="footertext"><a href="https://www.oracle.com/corporate/">关于 Oracle</a> | 
+<a href="https://www.oracle.com/corporate/contact/">联系我们</a> | 
+<a href="https://www.oracle.com/legal/">法律声明</a> | 
+<a href="https://www.oracle.com/legal/terms.html">使用条款</a> | 
+<a href="https://www.oracle.com/legal/privacy/">您的隐私权</a></p>
+
+<p class="footertext"><a href="http://www.oracle.com/pls/topic/lookup?ctx=cpyr&amp;id=en-US">
+版权所有 © 1995, 2022  Oracle 和/或其附属公司。保留所有权利。</a></p>
+       
+</div>    
+    <div class="PrintHeaders"><b>上一页：</b> 变量
+        <br/><b>下一页：</b> 数组</div>
+
+ 
+</body></html>

@@ -1,0 +1,88 @@
+<html><head></head><body><h2>首次印刷</h2>
+<p>这些错误已在第四次印刷中更正。</p>
+<ul>
+<li>Linux 上的 CD 问题：<p>某些 Linux 系统会自动挂载 CD，其文件系统会强制所有文件名转为小写。这将导致浏览器链接到大小写混合的 HTML 文件时失效，也会阻止示例代码编译。</p>
+<p>如果遇到此问题，请尝试手动使用 UDF 文件系统挂载光盘。操作方法如下：</p>
+<ul>
+<li>成为超级用户。</li>
+<li>卸载光盘：<div class="codeblock"><pre>umount <i>cd_device_path</i>
+</pre></div>
+</li>
+<li>使用 UDF 文件系统重新挂载光盘：<div class="codeblock"><pre>mount -t udf <i>cd_device_path cd_mount_point</i>
+</pre></div>
+</li>
+</ul>
+<hr/></li>
+<li>第 1 章：入门，第 3 页：<p>图 1.2 中的源代码缺少一个右括号来结束类定义。</p>
+<p>下面的缺失括号以粗体显示：</p>
+<div class="codeblock"><pre>class HelloWorldApp {
+    public static void main(String[] args) {
+        System.out.println("Hello World!");
+    }
+<strong>}</strong>
+</pre></div>
+<p>感谢那位报告此问题的匿名读者！</p>
+<hr/></li>
+<li>第3章：语言基础，第59页：<p>拼写修正：在下面这句话中，粗体显示的单词 "operand"（操作数）被错误地打印为 "operator"（运算符）：</p>
+<p>“相等和关系运算符用于确定一个<strong>操作数</strong>是否大于、小于、等于或不等于另一个操作数。”</p>
+<p>感谢 Dirk Henrici 报告此问题！</p>
+<hr/></li>
+<li>第4章：类与对象，第89页和第116页：<p>在 <code>Bicycle</code> 类中，<code>getspeed()</code> 方法应命名为 <code>getSpeed()</code>。</p>
+</li>
+<li style="list-style: none; display: inline">
+<hr/></li>
+<li>第4章：类与对象，第97页：<p>在第二段中的示例里，getX 和 getY 应改为 getX() 和 getY()，以便示例的第3行和第4行变为：</p>
+<div class="codeblock"><pre>circle.setX(circle.getX() + deltaX);
+circle.setY(circle.getY() + deltaY);
+</pre></div>感谢 Laslo Vukovitch 报告此问题。</li>
+<li style="list-style: none; display: inline">
+<hr/></li>
+<li>第4章：类与对象，第107页：<p>在 <code>SeeWhosFastest()</code> 方法中，该方法应被调用为 <code>seeWhosFastest()</code>。</p>
+</li>
+<li style="list-style: none; display: inline">
+<hr/></li>
+<li>第 4 章：类与对象，第 114 页：<p>注意中的最后一个词应从“variables”改为“methods”，使句子变为：“你也可以使用对象引用像 instanceName.methodName(args) 这样来调用静态方法，但这不推荐，因为它不能清楚地表明它们是类方法。”</p>
+</li>
+<li style="list-style: none; display: inline">
+<hr/></li>
+<li>第5章：接口与继承，第145页：<p>代码 "if ( (obj1)isLargerThan(obj2)) ..." 应在三处修改为 "if ( (obj1)isLargerThan(obj2) ..."，移除多余的括号 )。这三行应改为：</p>
+<div class="codeblock"><pre>if ( (obj1)isLargerThan(obj2) &gt; 0);
+if ( (obj1)isLargerThan(obj2) &lt; 0);
+if ( (obj1)isLargerThan(obj2) == 0);
+</pre></div>感谢 Clare Murnaghan 发现这个问题。</li>
+<li style="list-style: none; display: inline">
+<hr/></li>
+<li>第8章：数字与字符串，第200页：<p>在表 8.3 的标题中，文件名应为 <code>TestFormat.java</code>。</p>
+</li>
+<li style="list-style: none; display: inline">
+<hr/></li>
+<li>第8章：数字与字符串，第208页：<p>在随机数部分：</p>
+<ol>
+<li>在第4行，将句子更改为：“例如，生成0到9之间的整数。”</li>
+<li>将第 6 行的代码更改为读取<code>int number = (int)(Math.random() * 10);</code></li>
+<li>第 8 行中，删除以“编译器装箱……”开头的整个句子</li>
+</ol>
+<p>感谢 Serge Abrashevich 指出这一点。</p>
+</li>
+<li style="list-style: none; display: inline">
+<hr/></li>
+<li>第8章：数字与字符串，第223页：<p>在图片中，将 substring(sep, dot) 改为 substring(sep + 1, dot)</p>
+<p>感谢 Tomec Czechowski 指出这一点。</p>
+</li>
+<li style="list-style: none; display: inline">
+<hr/></li>
+<li>第3章：语言基础，第80页：<p>倒数第二段写道：为了更清楚地看到这一效果，尝试移除 <code>continue</code> 语句并重新编译。当你再次运行程序时，计数将出错，显示找到了 <b>44</b> 个 p 而不是 9 个。事实上，当你再次运行程序时，计数是 <b>35</b>。</p>
+<p>感谢 Cesar Siqueira 首次报告此错误！</p>
+<hr/></li>
+<li>第 17 章：Java Web Start，第 525 页：<p>脚注指向了错误的URL。正确的URL是：</p>
+<div class="codeblock"><pre>docs/books/tutorialJWS/deployment/webstart/examples/Notepad.jnlp
+</pre></div>
+<hr/></li>
+<li>附录 A<p>在关键字列表上方的描述性文字中有一项澄清。</p>
+<p>以下是 Java 语言中的关键字列表。这些单词是保留的——你不能在程序中使用这些单词作为名称。<code>true</code>、<code>false</code> 和 <code>null</code> 不是关键字，但它们是保留字，因此你也不能在程序中将它们用作名称。</p>
+<p>这里列出了 Java 编程语言中的关键字。您不能在程序中使用以下任何名称作为标识符。关键字 <code>const</code> 和 <code>goto</code> 被保留，即使它们目前未被使用。<code>true</code>、<code>false</code> 和 <code>null</code> 看起来像关键字，但实际上它们是字面量；您不能在程序中将它们用作标识符。</p>
+</li>
+</ul>
+
+
+</body></html>

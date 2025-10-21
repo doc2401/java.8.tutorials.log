@@ -1,0 +1,486 @@
+<!--?xml version="1.0" encoding="utf-8"?--><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en-US" xmlns="http://www.w3.org/1999/xhtml"><head>
+        <title>路径：声音（Java™ 教程）</title>
+        <meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+        <meta content="This Java tutorial describes the sampled-audio system, the MIDI system, and the Java Sound API packages." name="description"/>
+        <meta content="java programming, learn java, java sample code, java sound API, sampled audio, MIDI, sequencer, audio" name="keywords"/>
+<style type="text/css">
+    body {
+        margin-left:10px;
+        margin-right:10px;
+        line-height: 1.5;
+        FONT-FAMILY: Arial, Helvetica, sans-serif; 
+        font-size: 0.8em;
+    }
+    
+    a:link{text-decoration:none; color:#09569d;}
+    a:visited{text-decoration:none; color: #3a87cf;}
+    a:hover{text-decoration:underline; }
+        
+    code{
+        font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .header-container {
+        background-color: #fff;
+        border-bottom: 1px solid #C1CFDA;
+        -webkit-box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+        box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+    }
+    
+    .bookwrapper {
+        width: auto;
+        margin: auto;
+    }
+    
+    .clearfix {
+    }
+    
+    .clearfloat {
+        clear: both;
+        overflow: auto;
+        height: 0px;
+        font-size: 1px;
+        line-height: 0px;
+    }
+    
+    #brandProdName {
+        width: auto;
+        height: auto;
+    }
+    
+    #logocover {
+        display: block;
+        background: transparent url(../images/oracle-java-logo.png) 0px 0px no-repeat;
+        height: 50px;
+        width: 229px;
+        float: left;
+    }
+    
+    #productName {
+        font-size: 16px;
+        position: relative;
+        top: 19px;
+        padding-left: 3px;
+        color: #457798;
+        white-space: nowrap;
+        width: 340px;
+    }
+
+
+    .FigureCaption   { 
+        font-family: sans-serif; 
+        text-align: center;
+    }
+    
+    #TopBar_bl {        
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_br {
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_tl {
+        margin-left: -110px;
+        margin-right: -100px;       
+		align: left;
+        height: 60px;
+    }
+    #TopBar_tr {
+        width: 100%;
+        height: 60px;
+    }
+    
+    #TopBar {
+        min-width:700px;
+        padding:25px 100px 10px;
+        margin-bottom:25px;
+        clear:both;
+        
+        border-bottom:1px solid #d2dde5;
+        border-radius: 3px;
+    
+        background:#efefef; /* Old browsers */
+        /* IE9 SVG, needs conditional override of 'filter' to 'none' */
+        background: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiA/Pgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgdmlld0JveD0iMCAwIDEgMSIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJncmFkLXVjZ2ctZ2VuZXJhdGVkIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjAlIiB5MT0iMCUiIHgyPSIwJSIgeTI9IjEwMCUiPgogICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIgc3RvcC1vcGFjaXR5PSIxIi8+CiAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNlMmVmZjkiIHN0b3Atb3BhY2l0eT0iMSIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0idXJsKCNncmFkLXVjZ2ctZ2VuZXJhdGVkKSIgLz4KPC9zdmc+);
+        background: -moz-linear-gradient(top,  #ffffff 0%, #e2eff9 100%); /* FF3.6+ */
+        background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#ffffff), color-stop(100%,#e2eff9)); /* Chrome,Safari4+ */
+        background: -webkit-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Chrome10+,Safari5.1+ */
+        background: -o-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Opera 11.10+ */
+        background: -ms-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* IE10+ */
+        background: linear-gradient(to bottom,  #ffffff 0%,#e2eff9 100%); /* W3C */
+        filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ffffff', endColorstr='#e2eff9',GradientType=0 ); /* IE6-8 */
+        
+    }
+    
+    #TopBar_left {
+        line-height: 14px;
+        position: absolute;
+        padding-top: 30px;
+        padding-right: 30px;
+        padding-left: 30px;
+        text-align: left;
+        font: 13px/20px Arial, Helvetica, sans-serif;
+        font-weight: bold;
+        font-size: 20px;
+        color: #333;
+    }
+    
+    #TopBar_right {
+        line-height: 12px;
+        float: right;
+        padding-top: 10px;
+        padding-right: 30px;
+        text-align: left;
+    }
+    
+
+    @media print {
+        #BreadCrumbs, #Download {
+            display: none;
+        }
+    }
+    
+     
+    @media print {
+        #TopBar_right {
+            display: none;
+        }
+    }
+    #TopBar_right a {
+        font-size: 10px;
+        margin: 3px;
+        padding: 0;
+    }
+ 
+    #BreadCrumbs {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+        float: right;
+    }
+    
+    #BreadCrumbs a {
+        color:#09569d;
+    }
+    
+    #BreadCrumbs a:visited, #BreadCrumbs a:link {
+        text-decoration: none;
+    }
+    
+    #BreadCrumbs a:hover, #BreadCrumbs a:active {
+        text-decoration: underline;
+    }
+    
+    #PageTitle {
+        margin: 0 5px 0.5em 0;
+        color: #F90000;
+    }
+    
+    #PageContent{
+        margin: 0 5px 0 20px;
+    }
+    
+    .LeftBar_shown {
+        width: 13em;
+        float: left;
+    }
+    
+    @media print {
+        .LeftBar_shown {
+            display: none;
+        }
+    }
+    
+    .LeftBar_hidden {
+        display: none;
+    }
+    
+    #Footer {
+        padding-top: 10px;
+        padding-left: 10px;
+        margin-right: 10px;       
+    }
+    
+    .footertext {
+        font-size: 10px;
+        font-family: sans-serif; 
+        margin-top: 1px;
+    }
+
+    .NavBit  {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+    }
+    
+    @media print {
+        .NavBit {
+            display: none;
+        }
+    }
+    
+    #TagNotes {
+        text-align: right;        
+    }
+    
+    @media print {
+        #TagNotes a:visited, #TagNotes a:link {
+            color: #35556B;
+            text-decoration: none;
+        }
+    }
+    
+    #Contents a, .NavBit a, #TagNotes a {
+        color:#09569d;
+    }
+    
+    #TagNotes a:visited, #TagNotes a:link,
+    #Contents a:visited, #Contents a:link,
+    .NavBit a:visited, .NavBit a:link {
+        text-decoration: none;
+    }
+    
+    #TagNotes a:hover, #TagNotes a:active,   
+    #Contents a:hover, #Contents a:active,   
+    .NavBit a:hover, .NavBit a:active {  
+        text-decoration: underline;
+    }
+    
+    #Contents {
+        float: left;
+        font-family: sans-serif; 
+    }
+    @media print {
+        #Contents {
+            display: none;
+        }
+    }
+    @media screen {
+        div.PrintHeaders {
+            display: none;
+        }
+    }
+    .linkLESSON, .nolinkLESSON {
+        margin-left: 0.5em;
+        text-indent: -0.5em;
+    }
+    .linkAHEAD, .nolinkAHEAD, .linkQUESTIONS, .nolinkQUESTIONS   {
+        margin-left: 1.5em; 
+        text-indent: -0.5em
+    }
+    .linkBHEAD, .nolinkBHEAD   {
+        margin-left: 2.5em;
+        text-indent: -0.5em
+    }
+    .linkCHEAD, .nolinkCHEAD   {
+        margin-left: 3.5em;
+        text-indent: -0.5em
+    }
+    .nolinkLESSON, .nolinkAHEAD, .nolinkBHEAD, .nolinkCHEAD,
+    .nolinkQUESTIONS {
+        font-weight: bold;
+        color: #333;
+		
+		
+    }
+    .MainFlow_indented {
+        margin-right: 10px;
+        margin-left: 15em;
+        margin-bottom: 2em;
+
+    }
+    .MainFlow_wide {
+	
+        margin-right: 10px;
+        margin-left: 10px;
+        margin-bottom: 2em;
+
+    }
+    @media print {
+        .MainFlow_indented, .MainFlow_wide {
+            padding-top: 0;
+            margin-top: 10px;
+            margin-right: 10px;
+            margin-left: 0;
+        }
+    }
+    h1, h2, h3, h4, h5 {
+        color: #333;
+        
+    }
+
+    h1 {
+        font-weight: bold;
+        font-size: 20px;
+    }
+
+    h2 {
+        font-weight: bold;
+        font-size: 17px;
+    }
+
+    h3 {
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    h4 {
+        font-size: 15px;
+    }
+
+    h5 {
+        font-size: 12px;
+    }
+
+
+    #ToggleLeft {
+        display: none;
+    }
+    
+    .note {
+        margin: 0 30px 0px 30px;
+    }
+    
+    .codeblock {
+        margin: 0 30px 0px 30px;
+		font-size:12px;
+		font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .tocli {
+        list-style-type:none;
+    }
+
+    .betadraft {
+        color: red;
+    }
+
+</style>
+    </head>
+<body>
+    <noscript>
+        A browser with JavaScript enabled is required for this page to operate properly.
+    </noscript>
+        <!-- trailheader -->
+     <div class="header-container">
+        <div class="bookwrapper clearfix">       
+            <div id="brandProdName">
+                <div id="logocover"></div>
+                <div id="productName">Documentation</div>
+            </div> 
+            <br class="clearfloat"/>
+        </div>
+    </div>
+    
+    <div id="TopBar">
+     <div id="TopBar_tr"> <div id="TopBar_tl"> <div id="TopBar_br"> <div id="TopBar_bl"> 
+                    <div id="TopBar_left">Java™ 教程</div>
+                    <div id="TopBar_right">
+<script type="text/javascript">function search() { var sform = document.getElementById("searchForm"); var srchelem = document.getElementById("searchField"); var srchelemreal = document.getElementById("keywordreal"); var srchval = srchelem.value; if (srchval.length == 0) { return false; } srchelemreal.value = srchval; sform.action = "http://docs.oracle.com/apps/search/search.jsp"; sform.method = "get"; sform.target = "_blank"; sform.submit(); }</script><form id="searchForm" onsubmit="return search()"><input name="category" type="hidden" value="java"/><input name="product" type="hidden" value="e25407-01"/><input id="keywordreal" name="q" type="hidden" value=""/><label for="searchField"><input id="searchField" onclick="this.value='';" size="30" type="text"/></label><input type="submit" value="Search"/></form>                    
+                    </div> 
+                </div> </div> </div> </div> </div>
+
+    <div class="MainFlow_wide">
+        <div id="BreadCrumbs"><a href="../index.html" target="_top">首页</a></div>
+        <div class="NavBit">
+            <a href="../index.html">« Previous</a>
+            •
+            <a href="./TOC.html">Trail</a>
+            •
+            <a href="sampled-overview.html">Next »</a>
+        </div>
+        <div class="Banner"><p style="background-color: rgb(247, 248, 249); border-width: 1px; padding: 10px; font-style: italic; border-style: solid; border-color: rgb(64, 74, 91);">Java 教程是为 JDK 8 编写的。本页面中描述的示例和实践未利用后续版本引入的改进，可能使用了现已不可用的技术。<br/>有关 Java SE 9 及后续版本中更新的语言特性的摘要，请参见<a href="https://docs.oracle.com/pls/topic/lookup?ctx=en/java/javase&amp;id=java_language_changes">Java 语言变更</a>。<br/>有关所有 JDK 版本的新功能、改进以及已移除或已弃用选项的信息，请参见<a href="https://www.oracle.com/technetwork/java/javase/jdk-relnotes-index-2162236.html">JDK 版本说明</a>。</p></div>
+        <div id="PageTitle"><h1>Trail: Sound</h1></div>
+        <div id="PageContent">
+
+<p>Java Sound API 是一个低级 API，用于处理和控制声音媒体的输入与输出，包括音频和音乐设备数字接口（MIDI）数据。Java Sound API 提供了对声音输入与输出所需功能的显式控制，并在一种促进可扩展性和灵活性的框架中实现。<a name="111814"></a></p>
+<p><a name="111816"></a> Java Sound API 满足了广大应用开发人员的需求。潜在的应用领域包括：</p>
+<ul>
+<li><a name="111817"></a>通信框架，例如会议和电话通话</li>
+<li><a name="111818"></a>终端用户内容分发系统，例如使用流式内容的媒体播放器和音乐应用</li>
+<li><a name="111819"></a>交互式应用程序，例如使用动态内容的网页游戏和网站</li>
+<li><a name="111820"></a>内容创建和编辑</li>
+<li><a name="111821"></a>工具、工具包和实用程序</li>
+</ul>
+<p><a name="111823"></a> <!--
+<h2> How Does the Java Sound API Relate to Other Interfaces? </h2>
+--></p>
+<p><a name="111825"></a> Java Sound API 在 Java 平台上提供了最低级别的声音支持。它为应用程序提供了对声音操作的极大控制能力，并且具有可扩展性。例如，Java Sound API 提供了安装、访问和操作系统资源的机制，如音频混音器、MIDI 合成器、其他音频或 MIDI 设备、文件读写器以及声音格式转换器。Java Sound API 不包含复杂的音频编辑器或图形化工具，但它提供了构建此类程序所需的功能。它强调的是超出普通用户预期的底层控制能力。</p>
+<p><a name="111827"></a></p>
+<p>Java Sound API 支持数字音频和 MIDI 数据。这两个主要功能模块分别位于不同的包中：</p>
+<ul>
+<li><a name="111834"></a> 
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/sound/sampled/package-summary.html" target="_blank"><code>javax.sound.sampled</code></a>– 该包指定了数字（采样）音频的捕获、混合和播放的接口。</li>
+<li><a name="111837"></a> 
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/sound/midi/package-summary.html" target="_blank"><code>javax.sound.midi</code></a>– 该包提供了 MIDI 合成、排序和事件传输的接口。</li>
+</ul>
+<p>另外两个软件包允许服务提供商（而非应用程序开发者）创建自定义软件组件，以扩展 Java Sound API 实现的功能：<a name="111842"></a></p>
+<ul>
+<li>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/sound/sampled/spi/package-summary.html" target="_blank"><code>javax.sound.sampled.spi</code></a></li>
+<li><a name="111843"></a> 
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/sound/midi/spi/package-summary.html" target="_blank"><code>javax.sound.midi.spi</code></a><p><a name="111845"></a></p>
+</li>
+</ul>
+<p>本页面介绍了采样音频系统、MIDI 系统和 SPI 包。这些包将在教程的后续部分进行更详细的讨论。<a name="111847"></a></p>
+<div class="note"><hr/><strong>Note:</strong> <p>还有其他 Java 平台 API 也包含与声音相关的元素。  
+<a class="OutsideLink" href="http://www.oracle.com/technetwork/java/javase/tech/index-jsp-140239.html" target="_blank">Java 媒体框架 API (JMF)</a> 是一个目前作为 Java 平台标准扩展提供的高级 API。JMF 定义了统一的架构、消息协议和编程接口，用于捕获和播放时间性媒体。JMF 为基本的媒体播放器应用程序提供了更简单的解决方案，并支持不同媒体类型（如音频和视频）之间的同步。另一方面，专注于声音的程序可以受益于 Java Sound API，特别是当它们需要更高级的功能时，例如精确控制缓冲音频播放或直接操作 MIDI 合成器。其他具有声音方面的 Java API 还包括 Java 3D 以及电话和语音相关的 API。这些 API 中的任何一种实现都可能在内部使用 Java Sound API 的实现，但并非必须如此。</p>
+<hr/></div>
+<h2>什么是采样音频？</h2>
+<p><a name="112308"></a> <a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/sound/sampled/package-summary.html" target="_blank"><code>javax.sound.sampled</code></a> 包处理数字音频数据，Java Sound API 将其称为采样音频。<em>样本</em> 是信号的连续快照。在音频情况下，信号是声波。麦克风将声学信号转换为相应的模拟电信号，而模数转换器则将该模拟信号转换为采样的数字形式。下图显示了音频录制中的一个短暂时刻。</p>
+<center><img align="bottom" alt="A Sampled Sound Wave" height="239" src="../figures/sound/chapter1.anc.gif" width="268"/><p></p><p class="FigureCaption">采样的声音波形</p></center><p>该图在纵轴上绘制声压（振幅），在横轴上绘制时间。模拟声音波的振幅以某一固定速率周期性地进行测量，从而得到构成数字音频信号的离散样本（图中的红色数据点）。中间的水平线表示零振幅；位于该线之上的点为正值样本，位于该线之下的点为负值样本。数字信号对模拟信号的近似精度取决于其在时间上的分辨率（<em>采样率</em>）以及其<em>量化</em>，即振幅分辨率（用于表示每个样本的位数）。作为参考，存储在光盘上的音频每秒采样 44,100 次，每个样本用 16 位表示。</p>
+<p><a name="115938"></a> 这里使用的“采样音频”一词略有宽泛。声波可以在离散间隔处被采样，同时保持模拟形式。然而，对于 Java Sound API 而言，“采样音频”等同于“数字音频”。</p>
+<p><a name="115936"></a> 通常情况下，计算机上的采样音频来自声音录制，但声音也可以是合成生成的（例如，用于创建按键电话的声音）。术语“采样音频”指的是数据的类型，而不是其来源。</p>
+<p><a name="111869"></a> Java Sound API 不假设特定的音频硬件配置；它旨在允许在系统上安装不同类型的音频组件并通过 API 访问。Java Sound API 支持常见功能，例如从声卡输入和输出（例如用于录制和播放音频文件）以及多个音频流的混合。以下是一个典型的音频架构示例：</p>
+<center><img align="bottom" alt="The following context describes this figure" height="251" src="../figures/sound/chapter1.anc1.gif" width="413"/><p></p><p class="FigureCaption">一个典型的音频架构</p></center><p>在此示例中，设备（如声卡）具有多个输入和输出端口，混音功能由软件提供。混音器可能接收来自文件读取的数据、网络流数据、应用程序实时生成的数据或 MIDI 合成器产生的数据。混音器将所有音频输入合并为一个单一的音频流，该流可发送至输出设备进行播放。</p>
+<h2>MIDI 是一种用于电子乐器、计算机和其他设备之间通信的协议。它允许这些设备交换音乐信息，如音符、节奏和音量控制等。</h2>
+<p><a name="111878"></a> <a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/sound/midi/package-summary.html" target="_blank">javax.sound.midi</a> 包包含用于传输和排序 MIDI 事件的 API 以及从这些事件合成声音的 API。</p>
+<p><a name="111880"></a> 与采样音频直接表示声音本身不同，<i>MIDI 数据</i> 可以看作是生成声音（尤其是音乐声音）的配方。MIDI 数据不像音频数据那样直接描述声音，而是描述影响 MIDI 设备或乐器（如合成器）所执行的声音（或动作）的事件。MIDI 数据类似于图形用户界面中的键盘和鼠标事件。在 MIDI 的情况下，这些事件可以被看作是对音乐键盘的操作，以及对乐器上各种踏板、滑块、开关和旋钮的操作。这些事件并不一定必须来自硬件音乐仪器；它们可以在软件中模拟，并存储在 MIDI 文件中。能够创建、编辑和播放这些文件的程序称为序列器。许多计算机声卡都包含可由序列器发送 MIDI 事件的 MIDI 控制音乐合成芯片。合成器也可以完全通过软件实现。合成器解释接收到的 MIDI 事件并产生音频输出。通常，从 MIDI 数据合成的声音是音乐声音（而非语音等）。MIDI 合成器还能够生成各种类型的音效。</p>
+<p><a name="111884"></a> 某些声卡包含 MIDI 输入和输出端口，可用于连接外部 MIDI 硬件设备（如键盘合成器或其他乐器）。通过 MIDI 输入端口，应用程序可以接收由外部 MIDI 设备演奏的音乐仪器生成的事件。该程序可以使用计算机内部的合成器播放音乐表演，将其保存为 MIDI 文件，或转换为乐谱。程序也可以使用 MIDI 输出端口来播放外部乐器，或控制其他外部设备，例如录音设备。</p>
+<p>下图说明了基于 Java Sound API 的可能 MIDI 配置中各个主要组件之间的功能关系。（与音频类似，Java Sound API 允许安装和连接多种 MIDI 软件设备。此处显示的系统仅是其中一种可能的情形。）组件之间数据的流动由箭头表示。数据可以采用标准文件格式，或者（如图右下角的图例所示）可以是音频、原始 MIDI 字节或带时间标记的 MIDI 消息。</p>
+<center><img align="bottom" alt="The following context describes this figure. " height="360" src="../figures/sound/chapter1.anc2.gif" width="520"/><p></p><p class="FigureCaption">一种可能的 MIDI 配置</p></center><p>在此示例中，应用程序通过加载存储在磁盘上的标准 MIDI 文件中的乐谱（图表左侧）来准备一场音乐演出。标准 MIDI 文件包含音轨，每条音轨都是时间标记的 MIDI 事件列表。大多数事件表示音乐音符（音高和节奏）。该 MIDI 文件被读取后，由软件 sequencer（顺序控制器）进行“演奏”。sequencer 通过向其他设备（如内部或外部合成器）发送 MIDI 消息来演奏音乐。合成器本身可能读取一个音色库文件，其中包含模拟特定乐器声音的指令。如果没有，则合成器将使用其已加载的任何乐器音色来播放 MIDI 文件中存储的音符。</p>
+<p>如图所示，MIDI 事件必须转换为原始（非时间标记）MIDI，然后通过 MIDI 输出端口发送到外部 MIDI 设备。同样，从外部 MIDI 源（图中为键盘乐器）进入计算机的原始 MIDI 数据会被转换为带时间标记的 MIDI 消息，这些消息可用于控制合成器，或由音序器存储以供以后使用。</p>
+<h2>服务提供者接口</h2>
+<p><a name="111902"></a> <a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/sound/sampled/spi/package-summary.html" target="_blank"><code>javax.sound.sampled.spi</code></a> 和 <a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/sound/midi/spi/package-summary.html" target="_blank"><code>javax.sound.midi.spi</code></a> 包包含 API，使软件开发人员能够创建新的音频或 MIDI 资源这些资源可以独立于用户并“插入”到现有的 Java Sound API 实现中。以下是一些可以通过这种方式添加的服务（资源）示例：</p>
+<ul>
+<li><a name="111903"></a>一个音频混音器</li>
+<li><a name="112110"></a>一个 MIDI 合成器</li>
+<li><a name="111906"></a>一个可以读取或写入新型音频或MIDI文件的文件解析器</li>
+<li><a name="111907"></a>一种在不同声音数据格式之间进行转换的转换器</li>
+</ul>
+<p><a name="111910"></a> 在某些情况下，服务是硬件设备功能的软件接口，例如声卡，此时服务提供者可能与硬件供应商相同。在其他情况下，服务纯粹存在于软件中。例如，合成器或混音器可以是声卡芯片的接口，也可以完全不依赖任何硬件支持而实现。</p>
+<p><a name="111912"></a> Java Sound API 的实现包含一组基本服务，但服务提供者接口（SPI）包允许第三方创建新的服务。这些第三方服务以与内置服务相同的方式集成到系统中。  
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/sound/sampled/AudioSystem.html" target="_blank"><code>AudioSystem</code></a> 类和  
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/sound/midi/MidiSystem.html" target="_blank"><code>MidiSystem</code></a> 类充当协调器，使应用程序能够显式或隐式地访问这些服务。通常，应用程序使用某个服务时完全感知不到该服务的存在。服务提供者机制为基于 Java Sound API 的应用程序用户带来了好处，因为可以在不需发布新版本 JDK 或运行时环境的情况下向程序添加新的声音功能，而且在许多情况下甚至无需发布应用程序的新版本。</p>
+
+
+        </div>
+    <div class="NavBit">
+        <a href="../index.html">« Previous</a>
+        •
+        <a href="./TOC.html">TOC</a>
+        •
+        <a href="sampled-overview.html">Next »</a>
+
+    </div>
+    </div>
+    
+<hr class="clearfloat"/>
+
+<div id="Footer">
+
+<p class="footertext"><a href="https://www.oracle.com/corporate/">关于 Oracle</a> | 
+<a href="https://www.oracle.com/corporate/contact/">联系我们</a> | 
+<a href="https://www.oracle.com/legal/">法律声明</a> | 
+<a href="https://www.oracle.com/legal/terms.html">使用条款</a> | 
+<a href="https://www.oracle.com/legal/privacy/">您的隐私权</a></p>
+
+<p class="footertext"><a href="http://www.oracle.com/pls/topic/lookup?ctx=cpyr&amp;id=en-US">
+版权所有 © 1995, 2022  Oracle 和/或其附属公司。保留所有权利。</a></p>
+       
+</div>    
+    <div class="PrintHeaders"><b>上一页：</b> 教程开始
+        <br/><b>下一页：</b> Sampled 包概述</div>
+
+ 
+</body></html>

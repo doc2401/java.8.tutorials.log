@@ -1,0 +1,668 @@
+<!--?xml version="1.0" encoding="utf-8"?--><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en-US" xmlns="http://www.w3.org/1999/xhtml"><head>
+        <title>文件操作（Java™ 教程 &gt; 核心 Java 类 &gt; 基本 I/O）</title>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+     <meta content="This Java tutorial describes exceptions, basic input/output, concurrency, regular expressions, and the platform environment" name="description"/>
+     <meta content="java programming, learn java, java sample code, java exception, java input output, java threads, java regex, regular expressions, path, classpath, environment variable, try catch, stream, path, file, directory, concurrency, pattern, regular expression" name="keywords"/>
+        
+<style type="text/css">
+    body {
+        margin-left:10px;
+        margin-right:10px;
+        line-height: 1.5;
+        FONT-FAMILY: Arial, Helvetica, sans-serif; 
+        font-size: 0.8em;
+    }
+    
+    a:link{text-decoration:none; color:#09569d;}
+    a:visited{text-decoration:none; color: #3a87cf;}
+    a:hover{text-decoration:underline; }
+        
+    code{
+        font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .header-container {
+        background-color: #fff;
+        border-bottom: 1px solid #C1CFDA;
+        -webkit-box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+        box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+    }
+    
+    .bookwrapper {
+        width: auto;
+        margin: auto;
+    }
+    
+    .clearfix {
+    }
+    
+    .clearfloat {
+        clear: both;
+        overflow: auto;
+        height: 0px;
+        font-size: 1px;
+        line-height: 0px;
+    }
+    
+    #brandProdName {
+        width: auto;
+        height: auto;
+    }
+    
+    #logocover {
+        display: block;
+        background: transparent url(../../images/oracle-java-logo.png) 0px 0px no-repeat;
+        height: 50px;
+        width: 229px;
+        float: left;
+    }
+    
+    #productName {
+        font-size: 16px;
+        position: relative;
+        top: 19px;
+        padding-left: 3px;
+        color: #457798;
+        white-space: nowrap;
+        width: 340px;
+    }
+
+
+    .FigureCaption   { 
+        font-family: sans-serif; 
+        text-align: center;
+    }
+    
+    #TopBar_bl {        
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_br {
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_tl {
+        margin-left: -110px;
+        margin-right: -100px;       
+		align: left;
+        height: 60px;
+    }
+    #TopBar_tr {
+        width: 100%;
+        height: 60px;
+    }
+    
+    #TopBar {
+        min-width:700px;
+        padding:25px 100px 10px;
+        margin-bottom:25px;
+        clear:both;
+        
+        border-bottom:1px solid #d2dde5;
+        border-radius: 3px;
+    
+        background:#efefef; /* Old browsers */
+        /* IE9 SVG, needs conditional override of 'filter' to 'none' */
+        background: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiA/Pgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgdmlld0JveD0iMCAwIDEgMSIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJncmFkLXVjZ2ctZ2VuZXJhdGVkIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjAlIiB5MT0iMCUiIHgyPSIwJSIgeTI9IjEwMCUiPgogICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIgc3RvcC1vcGFjaXR5PSIxIi8+CiAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNlMmVmZjkiIHN0b3Atb3BhY2l0eT0iMSIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0idXJsKCNncmFkLXVjZ2ctZ2VuZXJhdGVkKSIgLz4KPC9zdmc+);
+        background: -moz-linear-gradient(top,  #ffffff 0%, #e2eff9 100%); /* FF3.6+ */
+        background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#ffffff), color-stop(100%,#e2eff9)); /* Chrome,Safari4+ */
+        background: -webkit-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Chrome10+,Safari5.1+ */
+        background: -o-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Opera 11.10+ */
+        background: -ms-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* IE10+ */
+        background: linear-gradient(to bottom,  #ffffff 0%,#e2eff9 100%); /* W3C */
+        filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ffffff', endColorstr='#e2eff9',GradientType=0 ); /* IE6-8 */
+        
+    }
+    
+    #TopBar_left {
+        line-height: 14px;
+        position: absolute;
+        padding-top: 30px;
+        padding-right: 30px;
+        padding-left: 30px;
+        text-align: left;
+        font: 13px/20px Arial, Helvetica, sans-serif;
+        font-weight: bold;
+        font-size: 20px;
+        color: #333;
+    }
+    
+    #TopBar_right {
+        line-height: 12px;
+        float: right;
+        padding-top: 10px;
+        padding-right: 30px;
+        text-align: left;
+    }
+    
+
+    @media print {
+        #BreadCrumbs, #Download {
+            display: none;
+        }
+    }
+    
+     
+    @media print {
+        #TopBar_right {
+            display: none;
+        }
+    }
+    #TopBar_right a {
+        font-size: 10px;
+        margin: 3px;
+        padding: 0;
+    }
+ 
+    #BreadCrumbs {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+        float: right;
+    }
+    
+    #BreadCrumbs a {
+        color:#09569d;
+    }
+    
+    #BreadCrumbs a:visited, #BreadCrumbs a:link {
+        text-decoration: none;
+    }
+    
+    #BreadCrumbs a:hover, #BreadCrumbs a:active {
+        text-decoration: underline;
+    }
+    
+    #PageTitle {
+        margin: 0 5px 0.5em 0;
+        color: #F90000;
+    }
+    
+    #PageContent{
+        margin: 0 5px 0 20px;
+    }
+    
+    .LeftBar_shown {
+        width: 13em;
+        float: left;
+    }
+    
+    @media print {
+        .LeftBar_shown {
+            display: none;
+        }
+    }
+    
+    .LeftBar_hidden {
+        display: none;
+    }
+    
+    #Footer {
+        padding-top: 10px;
+        padding-left: 10px;
+        margin-right: 10px;       
+    }
+    
+    .footertext {
+        font-size: 10px;
+        font-family: sans-serif; 
+        margin-top: 1px;
+    }
+
+    .NavBit  {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+    }
+    
+    @media print {
+        .NavBit {
+            display: none;
+        }
+    }
+    
+    #TagNotes {
+        text-align: right;        
+    }
+    
+    @media print {
+        #TagNotes a:visited, #TagNotes a:link {
+            color: #35556B;
+            text-decoration: none;
+        }
+    }
+    
+    #Contents a, .NavBit a, #TagNotes a {
+        color:#09569d;
+    }
+    
+    #TagNotes a:visited, #TagNotes a:link,
+    #Contents a:visited, #Contents a:link,
+    .NavBit a:visited, .NavBit a:link {
+        text-decoration: none;
+    }
+    
+    #TagNotes a:hover, #TagNotes a:active,   
+    #Contents a:hover, #Contents a:active,   
+    .NavBit a:hover, .NavBit a:active {  
+        text-decoration: underline;
+    }
+    
+    #Contents {
+        float: left;
+        font-family: sans-serif; 
+    }
+    @media print {
+        #Contents {
+            display: none;
+        }
+    }
+    @media screen {
+        div.PrintHeaders {
+            display: none;
+        }
+    }
+    .linkLESSON, .nolinkLESSON {
+        margin-left: 0.5em;
+        text-indent: -0.5em;
+    }
+    .linkAHEAD, .nolinkAHEAD, .linkQUESTIONS, .nolinkQUESTIONS   {
+        margin-left: 1.5em; 
+        text-indent: -0.5em
+    }
+    .linkBHEAD, .nolinkBHEAD   {
+        margin-left: 2.5em;
+        text-indent: -0.5em
+    }
+    .linkCHEAD, .nolinkCHEAD   {
+        margin-left: 3.5em;
+        text-indent: -0.5em
+    }
+    .nolinkLESSON, .nolinkAHEAD, .nolinkBHEAD, .nolinkCHEAD,
+    .nolinkQUESTIONS {
+        font-weight: bold;
+        color: #333;
+		
+		
+    }
+    .MainFlow_indented {
+        margin-right: 10px;
+        margin-left: 15em;
+        margin-bottom: 2em;
+
+    }
+    .MainFlow_wide {
+	
+        margin-right: 10px;
+        margin-left: 10px;
+        margin-bottom: 2em;
+
+    }
+    @media print {
+        .MainFlow_indented, .MainFlow_wide {
+            padding-top: 0;
+            margin-top: 10px;
+            margin-right: 10px;
+            margin-left: 0;
+        }
+    }
+    h1, h2, h3, h4, h5 {
+        color: #333;
+        
+    }
+
+    h1 {
+        font-weight: bold;
+        font-size: 20px;
+    }
+
+    h2 {
+        font-weight: bold;
+        font-size: 17px;
+    }
+
+    h3 {
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    h4 {
+        font-size: 15px;
+    }
+
+    h5 {
+        font-size: 12px;
+    }
+
+
+    #ToggleLeft {
+        display: none;
+    }
+    
+    .note {
+        margin: 0 30px 0px 30px;
+    }
+    
+    .codeblock {
+        margin: 0 30px 0px 30px;
+		font-size:12px;
+		font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .tocli {
+        list-style-type:none;
+    }
+
+    .betadraft {
+        color: red;
+    }
+
+</style>
+<script type="text/javascript">
+/* <![CDATA[ */
+    function leftBar() {
+        var nameq = 'tutorial_showLeftBar='
+        var cookies = document.cookie.split(';');
+        for (var i = 0; i < cookies.length; i++) {
+            var cookieString = cookies[i];
+            while (cookieString.charAt(0) == ' ') {
+                cookieString = cookieString.substring(1, cookieString.length);
+            }
+            if (cookieString.indexOf(nameq) == 0) {
+                cookieValue =  cookieString.substring(nameq.length,
+                        cookieString.length);
+                return cookieValue == 'yes';
+            }
+        }
+        return true;
+    }
+
+    function showLeft(b) {
+        var contents = document.getElementById("LeftBar");
+        var main = document.getElementById("MainFlow");
+        var toggle = document.getElementById("ToggleLeft");
+        if (b) {
+            contents.className = "LeftBar_shown";
+            main.className = "MainFlow_indented";
+            toggle.innerHTML = "Hide TOC";
+            document.cookie = 'tutorial_showLeftBar=yes; path=/';
+        } else {
+            contents.className = "LeftBar_hidden";
+            main.className = "MainFlow_wide";
+            toggle.innerHTML = "Show the TOC";
+            document.cookie = 'tutorial_showLeftBar=no; path=/';
+        }
+    }
+
+    function toggleLeft() {
+        showLeft(document.getElementById("LeftBar").className ==
+                "LeftBar_hidden");
+        document.getElementById("ToggleLeft").blur();
+    }
+
+    function load() {
+        showLeft(leftBar());
+        document.getElementById("ToggleLeft").style.display="inline";
+    }
+
+    function showCode(displayCodePage, codePath) {
+        var codePathEls = codePath.split("/");
+        var currDocPathEls = location.href.split("/");
+        //alert ("codePathEls = " + codePathEls + "\n" + "currDocPathEls = " + currDocPathEls);
+        currDocPathEls.pop(); // remove file name at the end
+        while (codePathEls.length > 0) {
+            if (codePathEls[0] == "..") {
+                codePathEls.shift();
+                currDocPathEls.pop();
+            } else {
+                break;
+            }
+        }
+        var fullCodePath = currDocPathEls.join("/") + "/" + codePathEls.join("/");
+        //alert ("fullCodePath = " + fullCodePath );
+        if (codePath.indexOf(".java") != -1 || codePath.indexOf(".jnlp") != -1) {
+            window.location.href = displayCodePage + "?code=" + encodeURI(fullCodePath);
+        } else {
+            window.location.href = fullCodePath;
+        }
+    }
+/* ]]> */    
+</script>
+
+
+    </head>
+<body onload="load()">
+    <noscript>
+        A browser with JavaScript enabled is required for this page to operate properly.
+    </noscript>
+        <!-- header -->
+    <div class="header-container">
+        <div class="bookwrapper clearfix">       
+            <div id="brandProdName">
+                <div id="logocover"></div>
+                <div id="productName">Documentation</div>
+            </div> 
+            <br class="clearfloat"/>
+        </div>
+    </div>
+    
+    <div id="TopBar">
+        <div id="TopBar_tr">
+            <div id="TopBar_tl">
+                <div id="TopBar_br"> <div id="TopBar_bl"> 
+                    <div id="TopBar_left">Java™ 教程</div>
+                        <div id="TopBar_right"><!--
+                            <a href="URL" target="_blank">外部链接</a><br/>
+                            -->
+<script type="text/javascript">function search() { var sform = document.getElementById("searchForm"); var srchelem = document.getElementById("searchField"); var srchelemreal = document.getElementById("keywordreal"); var srchval = srchelem.value; if (srchval.length == 0) { return false; } srchelemreal.value = srchval; sform.action = "http://docs.oracle.com/apps/search/search.jsp"; sform.method = "get"; sform.target = "_blank"; sform.submit(); }</script><form id="searchForm" onsubmit="return search()"><input name="category" type="hidden" value="java"/><input name="product" type="hidden" value="e25407-01"/><input id="keywordreal" name="q" type="hidden" value=""/><label for="searchField"><input id="searchField" onclick="this.value='';" size="30" type="text"/></label><input type="submit" value="搜索"/></form>
+<a href="javascript:toggleLeft()" id="ToggleLeft">隐藏目录</a></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="LeftBar_shown" id="LeftBar">
+        <div id="Contents">
+            <div class="linkLESSON"><a href="index.html">基本输入输出</a></div>
+<div class="linkAHEAD"><a href="streams.html">I/O 流</a></div>
+<div class="linkBHEAD"><a href="bytestreams.html">字节流</a></div>
+<div class="linkBHEAD"><a href="charstreams.html">字符流</a></div>
+<div class="linkBHEAD"><a href="buffers.html">缓冲流</a></div>
+<div class="linkBHEAD"><a href="scanfor.html">扫描和格式化</a></div>
+<div class="linkCHEAD"><a href="scanning.html">Scanning</a></div>
+<div class="linkCHEAD"><a href="formatting.html">Formatting</a></div>
+<div class="linkBHEAD"><a href="cl.html">从命令行进行输入输出</a></div>
+<div class="linkBHEAD"><a href="datastreams.html">数据流</a></div>
+<div class="linkBHEAD"><a href="objectstreams.html">对象流</a></div>
+<div class="linkAHEAD"><a href="fileio.html">文件 I/O（支持 NIO.2）</a></div>
+<div class="linkBHEAD"><a href="path.html">什么是路径？（以及其他文件系统知识）</a></div>
+<div class="linkBHEAD"><a href="pathClass.html">Path 类</a></div>
+<div class="linkCHEAD"><a href="pathOps.html">路径操作</a></div>
+<div class="nolinkBHEAD">文件操作</div>
+<div class="linkBHEAD"><a href="check.html">检查文件或目录</a></div>
+<div class="linkBHEAD"><a href="delete.html">删除文件或目录</a></div>
+<div class="linkBHEAD"><a href="copy.html">复制文件或目录</a></div>
+<div class="linkBHEAD"><a href="move.html">移动文件或目录</a></div>
+<div class="linkBHEAD"><a href="fileAttr.html">管理元数据（文件和文件存储属性）</a></div>
+<div class="linkBHEAD"><a href="file.html">读取、写入和创建文件</a></div>
+<div class="linkBHEAD"><a href="rafs.html">随机访问文件</a></div>
+<div class="linkBHEAD"><a href="dirs.html">创建和读取目录</a></div>
+<div class="linkBHEAD"><a href="links.html">链接，无论是符号的还是其他形式的</a></div>
+<div class="linkBHEAD"><a href="walk.html">遍历文件树</a></div>
+<div class="linkBHEAD"><a href="find.html">查找文件</a></div>
+<div class="linkBHEAD"><a href="notification.html">监视目录的更改</a></div>
+<div class="linkBHEAD"><a href="misc.html">其他有用的方法</a></div>
+<div class="linkBHEAD"><a href="legacy.html">旧版文件 I/O 代码</a></div>
+<div class="linkAHEAD"><a href="summary.html">Summary</a></div>
+<div class="linkQUESTIONS"><a href="QandE/questions.html">问题与练习</a></div>
+</div>
+    </div>
+    <div class="MainFlow_indented" id="MainFlow">
+    <div class="PrintHeaders"><b>路径：</b> Java 核心类
+        <br/><b>课程：</b> 基本 I/O
+        <br/><b>小节：</b> 文件 I/O（介绍 NIO.2）</div>
+            <div id="BreadCrumbs"><a href="../../index.html" target="_top">首页</a>
+                &gt;
+                <a href="../index.html" target="_top">核心 Java 类</a>
+                &gt;
+                <a href="index.html" target="_top">基本 I/O</a></div>
+            <div class="NavBit">
+                <a href="pathOps.html" target="_top">« Previous</a> • <a href="../TOC.html" target="_top">Trail</a> • <a href="check.html" target="_top">Next »</a>
+            </div>
+            <div class="Banner"><p style="background-color: rgb(247, 248, 249); border-width: 1px; padding: 10px; font-style: italic; border-style: solid; border-color: rgb(64, 74, 91);">Java 教程是为 JDK 8 编写的。本页面中描述的示例和实践未利用后续版本引入的改进，可能使用了已不再可用的技术。<br/>有关 Java SE 9 及后续版本中更新的语言特性的概要，请参见<a href="https://docs.oracle.com/pls/topic/lookup?ctx=en/java/javase&amp;id=java_language_changes">Java 语言变更</a>。<br/>有关所有 JDK 版本的新功能、改进以及已移除或已弃用选项的信息，请参见<a href="https://www.oracle.com/technetwork/java/javase/jdk-relnotes-index-2162236.html">JDK 版本说明</a>。</p></div>
+            <div id="PageTitle"><h1>文件操作</h1></div>
+            <div id="PageContent">
+
+<!-- File Operations -->
+<p><a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/nio/file/Files.html" target="_blank"><code>Files</code></a> 类是 <code>java.nio.file</code> 包的另一个主要入口点。该类提供了一组丰富的静态方法，用于读取、写入和操作文件及目录。<code>Files</code> 方法作用于 <code>Path</code> 对象的实例。在继续阅读后续章节之前，您应熟悉以下常见概念：</p>
+<ul>
+<li><a href="#resources">释放系统资源</a></li>
+<li><a href="#exception">捕获异常</a></li>
+<li><a href="#varargs">Varargs</a></li>
+<li><a href="#atomic">原子操作</a></li>
+<li><a href="#chaining">方法链</a></li>
+<li><a href="#glob">What <em>Is</em>一个 Glob？</a></li>
+<li><a href="#linkaware">链接感知</a></li>
+</ul>
+<h2><a id="resources" name="resources">释放系统资源</a></h2>
+<p>此 API 中使用的许多资源，例如流或通道，都实现或扩展了  
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/io/Closeable.html" target="_blank"><code>java.io.Closeable</code></a> 接口。<code>Closeable</code> 资源的一个要求是，当不再需要时必须调用 <code>close</code> 方法来释放资源。忽略关闭资源会对应用程序的性能产生负面影响。<code>try-</code>with-resources 语句（在下一节中描述）会为你处理这一步骤。</p>
+<h2><a id="exception" name="exception">捕获异常</a></h2>
+<p>使用文件 I/O 时，意外情况是不可避免的：文件可能在预期时存在（或不存在），程序可能无法访问文件系统，默认的文件系统实现可能不支持某个特定功能，等等。可能会遇到多种错误。</p>
+<p>所有访问文件系统的方法都可能抛出 <code>IOException</code>。最佳实践是将这些方法嵌入到 Java SE 7 版本中引入的 <code>try-</code>with-resources 语句中来捕获这些异常。<code>try-</code>with-resources 语句的优点在于，编译器会自动生成代码，在不再需要资源时关闭资源。下面的代码展示了其可能的写法：</p>
+<div class="codeblock"><pre>Charset charset = Charset.forName("US-ASCII");
+String s = ...;
+try (BufferedWriter writer = Files.newBufferedWriter(file, charset)) {
+    writer.write(s, 0, s.length());
+} catch (IOException x) {
+    System.err.format("IOException: %s%n", x);
+}
+</pre></div>
+<p>有关更多信息，请参阅  
+<a class="TutorialLink" href="../../essential/exceptions/tryResourceClose.html" target="_top">try-with-resources 语句</a>。</p>
+<p>或者，您可以将文件 I/O 方法嵌入到 <code>try</code> 块中，然后在 <code>catch</code> 块中捕获任何异常。如果您的代码打开了任何流或通道，应在 <code>finally</code> 块中关闭它们。使用 try-catch-finally 方法，前面的例子大致如下：</p>
+<div class="codeblock"><pre>Charset charset = Charset.forName("US-ASCII");
+String s = ...;
+BufferedWriter writer = null;
+try {
+    writer = Files.newBufferedWriter(file, charset);
+    writer.write(s, 0, s.length());
+} catch (IOException x) {
+    System.err.format("IOException: %s%n", x);
+} finally {
+    if (writer != null) writer.close();
+}
+</pre></div>
+<p>有关更多信息，请参阅  
+<a class="TutorialLink" href="../../essential/exceptions/handling.html" target="_top">捕获和处理异常</a>。</p>
+<p>除了 <code>IOException</code> 之外，许多特定的异常都继承自 
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/nio/file/FileSystemException.html" target="_blank"><code>FileSystemException</code></a>。该类包含一些有用的方法，可返回涉及的文件 
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/nio/file/FileSystemException.html#getFile--" target="_blank">(<code>getFile</code>)</a>、详细的消息字符串 
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/nio/file/FileSystemException.html#getMessage--" target="_blank">(<code>getMessage</code>)</a>、文件系统操作失败的原因 
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/nio/file/FileSystemException.html#getReason--" target="_blank">(<code>getReason</code>)</a>，以及另一个涉及的文件（如果存在的话） 
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/nio/file/FileSystemException.html#getOtherFile--" target="_blank">(<code>getOtherFile</code>)</a>。</p>
+<p>以下代码片段展示了 <code>getFile</code> 方法的使用方式：</p>
+<div class="codeblock"><pre>try (...) {
+    ...    
+} catch (NoSuchFileException x) {
+    System.err.format("%s does not exist\n", x.getFile());
+}
+</pre></div>
+<p>为了便于理解，本课中的文件 I/O 示例可能未显示异常处理，但你的代码中始终应包含异常处理。</p>
+<h2><a id="varargs" name="varargs">Varargs</a></h2>
+<p>当指定标志时，多个 <code>Files</code> 方法可接受任意数量的参数。例如，在以下方法签名中，<code>CopyOption</code> 参数后的省略号表示该方法可接受可变数量的参数，通常称为 <em>varargs</em>：</p>
+<div class="codeblock"><pre>Path Files.move(Path, Path, <b>CopyOption...</b>)
+</pre></div>
+<p>当一个方法接受可变参数时，你可以传递一个用逗号分隔的值列表或一个值数组（<code>CopyOption[]</code>）。</p>
+<p>在 <code>move</code> 示例中，该方法可以如下调用：</p>
+<div class="codeblock"><pre>import static java.nio.file.StandardCopyOption.*;
+
+Path source = ...;
+Path target = ...;
+Files.move(source,
+           target,
+           REPLACE_EXISTING,
+           ATOMIC_MOVE);
+</pre></div>
+<p>有关 varargs 语法的更多信息，请参阅<a class="TutorialLink" href="../../java/javaOO/arguments.html#varargs" target="_top">参数个数任意</a>。</p>
+<h2><a id="atomic" name="atomic">原子操作</a></h2>
+<p>某些 <code>Files</code> 方法，例如 <code>move</code>，在某些文件系统中可以原子地执行某些操作。</p>
+<p><em>原子文件操作</em> 是一种无法被中断或“部分”执行的操作。要么整个操作被执行，要么操作失败。当你有多个进程在操作文件系统的同一区域时，这一点非常重要，你需要确保每个进程都能访问到完整的文件。</p>
+<h2><a id="chaining" name="chaining">方法链</a></h2>
+<p>许多文件 I/O 方法都支持 <em>方法链</em> 的概念。</p>
+<p>您首先调用一个返回对象的方法。然后立即在<em>该</em>对象上调用另一个方法，该方法又返回另一个对象，依此类推。许多 I/O 示例使用以下技术：</p>
+<div class="codeblock"><pre>String value = Charset.defaultCharset().decode(buf).toString();
+UserPrincipal group =
+    file.getFileSystem().getUserPrincipalLookupService().
+         lookupPrincipalByName("me");
+</pre></div>
+<p>此技术可生成紧凑的代码并让你避免声明不需要的临时变量。</p>
+<h2><a id="glob" name="glob">What <em>Is</em>一个 Glob？</a></h2>
+<p><code>Files</code> 类中有两个方法接受 glob 参数，但什么是 <em>glob</em> 呢？</p>
+<p>您可以使用通配符语法来指定模式匹配行为。</p>
+<p>通配符模式以字符串形式指定，并与其它字符串（如目录名或文件名）进行匹配。通配符语法遵循几条简单规则：</p>
+<ul>
+<li>一个星号，<code>*</code>，匹配任意数量的字符（包括零个字符）。</li>
+<li>两个星号，<code>**</code>，作用类似于<code>*</code>但会跨越目录边界。这种语法通常用于匹配完整路径。</li>
+<li>一个问号，<code>?</code>，恰好匹配一个字符。</li>
+<li>大括号指定一组子模式。例如：<ul>
+<li><code>{sun,moon,stars}</code> matches "sun", "moon", or "stars".</li>
+<li><code>{temp*,tmp*}</code>匹配所有以 "temp" 或 "tmp" 开头的字符串。</li>
+</ul>
+</li>
+<li>方括号表示一组单个字符，或者当使用连字符字符（<code>-</code>) 用于表示一个字符范围。例如：<ul>
+<li><code>[aeiou]</code>匹配任意小写元音。</li>
+<li><code>[0-9]</code>匹配任意数字。</li>
+<li><code>[A-Z]</code>匹配任意大写字母。</li>
+<li><code>[a-z,A-Z]</code>匹配任意大小写字母。</li>
+</ul>方括号内，<code>*</code>, <code>?</code>, and <code>\</code>匹配自身。</li>
+<li>所有其他字符都与自身匹配。</li>
+<li>匹配<code>*</code>, <code>?</code>，或者其他特殊字符，你可以使用反斜杠字符进行转义，<code>\</code>例如：<code>\\</code>匹配单个反斜杠，以及<code>\?</code>匹配问号。</li>
+</ul>
+<p>以下是通配符语法的一些示例：</p>
+<ul>
+<li><code>*.html</code>– 匹配所有以结尾的字符串<em>.html</em></li>
+<li><code>???</code>– 匹配所有恰好包含三个字母或数字的字符串</li>
+<li><code>*[0-9]*</code>– 匹配包含数值的所有字符串</li>
+<li><code>*.{htm,html,pdf}</code>– 匹配任何以...结尾的字符串<em>.htm</em>, <em>.html</em> or <em>.pdf</em></li>
+<li><code>a?*.java</code>– 匹配任何以<code>a</code>，后跟至少一个字母或数字，并以<em>.java</em></li>
+<li><code>{foo*,*[0-9]*}</code>– 匹配任何以<em>foo</em>或任何包含数值的字符串</li>
+</ul>
+<div class="note"><hr/><strong>注意：</strong> 如果你通过键盘输入通配符模式并且其中包含特殊字符，必须将模式用引号括起来（<code>"*"</code>），使用反斜杠（<code>\*</code>），或使用命令行支持的其他转义机制。
+<hr/></div>
+<p>通配符语法功能强大且易于使用。然而，如果它不能满足您的需求，您也可以使用正则表达式。有关更多信息，请参阅<a class="TutorialLink" href="../../essential/regex/index.html" target="_top">正则表达式</a>课程。</p>
+<p>有关通配符语法的更多信息，请参阅 <code>FileSystem</code> 类中 <a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/nio/file/FileSystem.html#getPathMatcher-java.lang.String-" target="_blank"><code>getPathMatcher</code></a> 方法的 API 规范。</p>
+<h2><a id="linkaware" name="linkaware">链接感知</a></h2>
+<p><code>Files</code> 类是“链接感知”的。<code>Files</code> 的每个方法在遇到符号链接时，要么自动检测应采取的操作，要么提供一个选项，允许你配置遇到符号链接时的行为。</p>
+
+
+        </div>
+        <div class="NavBit">
+            <a href="pathOps.html" target="_top">« Previous</a>
+            •
+            <a href="../TOC.html" target="_top">Trail</a>
+            •
+            <a href="check.html" target="_top">Next »</a>
+        </div>
+    </div>
+    
+<hr class="clearfloat"/>
+
+<div id="Footer">
+
+<p class="footertext"><a href="https://www.oracle.com/corporate/">关于 Oracle</a> | 
+<a href="https://www.oracle.com/corporate/contact/">联系我们</a> | 
+<a href="https://www.oracle.com/legal/">法律声明</a> | 
+<a href="https://www.oracle.com/legal/terms.html">使用条款</a> | 
+<a href="https://www.oracle.com/legal/privacy/">您的隐私权</a></p>
+
+<p class="footertext"><a href="http://www.oracle.com/pls/topic/lookup?ctx=cpyr&amp;id=en-US">
+版权所有 © 1995, 2022  Oracle 和/或其附属公司。保留所有权利。</a></p>
+       
+</div>    
+    <div class="PrintHeaders"><b>上一页：</b> 路径操作
+        <br/><b>下一页：</b> 检查文件或目录</div>
+
+ 
+</body></html>

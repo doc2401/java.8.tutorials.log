@@ -1,0 +1,1167 @@
+<!--?xml version="1.0" encoding="utf-8"?--><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en-US" xmlns="http://www.w3.org/1999/xhtml"><head>
+        <title>创建可扩展的应用程序（Java™ 教程 &gt; 扩展机制 &gt; 创建和使用扩展）</title>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+     <meta content="This Java tutorial describes how to create and use extensions or optional packages and make them secure" name="description"/>
+     <meta content="java programming, learn java, java sample code, java extensions, java optional packages" name="keywords"/>
+        
+<style type="text/css">
+    body {
+        margin-left:10px;
+        margin-right:10px;
+        line-height: 1.5;
+        FONT-FAMILY: Arial, Helvetica, sans-serif; 
+        font-size: 0.8em;
+    }
+    
+    a:link{text-decoration:none; color:#09569d;}
+    a:visited{text-decoration:none; color: #3a87cf;}
+    a:hover{text-decoration:underline; }
+        
+    code{
+        font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .header-container {
+        background-color: #fff;
+        border-bottom: 1px solid #C1CFDA;
+        -webkit-box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+        box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+    }
+    
+    .bookwrapper {
+        width: auto;
+        margin: auto;
+    }
+    
+    .clearfix {
+    }
+    
+    .clearfloat {
+        clear: both;
+        overflow: auto;
+        height: 0px;
+        font-size: 1px;
+        line-height: 0px;
+    }
+    
+    #brandProdName {
+        width: auto;
+        height: auto;
+    }
+    
+    #logocover {
+        display: block;
+        background: transparent url(../../images/oracle-java-logo.png) 0px 0px no-repeat;
+        height: 50px;
+        width: 229px;
+        float: left;
+    }
+    
+    #productName {
+        font-size: 16px;
+        position: relative;
+        top: 19px;
+        padding-left: 3px;
+        color: #457798;
+        white-space: nowrap;
+        width: 340px;
+    }
+
+
+    .FigureCaption   { 
+        font-family: sans-serif; 
+        text-align: center;
+    }
+    
+    #TopBar_bl {        
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_br {
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_tl {
+        margin-left: -110px;
+        margin-right: -100px;       
+		align: left;
+        height: 60px;
+    }
+    #TopBar_tr {
+        width: 100%;
+        height: 60px;
+    }
+    
+    #TopBar {
+        min-width:700px;
+        padding:25px 100px 10px;
+        margin-bottom:25px;
+        clear:both;
+        
+        border-bottom:1px solid #d2dde5;
+        border-radius: 3px;
+    
+        background:#efefef; /* Old browsers */
+        /* IE9 SVG, needs conditional override of 'filter' to 'none' */
+        background: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiA/Pgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgdmlld0JveD0iMCAwIDEgMSIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJncmFkLXVjZ2ctZ2VuZXJhdGVkIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjAlIiB5MT0iMCUiIHgyPSIwJSIgeTI9IjEwMCUiPgogICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIgc3RvcC1vcGFjaXR5PSIxIi8+CiAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNlMmVmZjkiIHN0b3Atb3BhY2l0eT0iMSIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0idXJsKCNncmFkLXVjZ2ctZ2VuZXJhdGVkKSIgLz4KPC9zdmc+);
+        background: -moz-linear-gradient(top,  #ffffff 0%, #e2eff9 100%); /* FF3.6+ */
+        background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#ffffff), color-stop(100%,#e2eff9)); /* Chrome,Safari4+ */
+        background: -webkit-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Chrome10+,Safari5.1+ */
+        background: -o-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Opera 11.10+ */
+        background: -ms-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* IE10+ */
+        background: linear-gradient(to bottom,  #ffffff 0%,#e2eff9 100%); /* W3C */
+        filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ffffff', endColorstr='#e2eff9',GradientType=0 ); /* IE6-8 */
+        
+    }
+    
+    #TopBar_left {
+        line-height: 14px;
+        position: absolute;
+        padding-top: 30px;
+        padding-right: 30px;
+        padding-left: 30px;
+        text-align: left;
+        font: 13px/20px Arial, Helvetica, sans-serif;
+        font-weight: bold;
+        font-size: 20px;
+        color: #333;
+    }
+    
+    #TopBar_right {
+        line-height: 12px;
+        float: right;
+        padding-top: 10px;
+        padding-right: 30px;
+        text-align: left;
+    }
+    
+
+    @media print {
+        #BreadCrumbs, #Download {
+            display: none;
+        }
+    }
+    
+     
+    @media print {
+        #TopBar_right {
+            display: none;
+        }
+    }
+    #TopBar_right a {
+        font-size: 10px;
+        margin: 3px;
+        padding: 0;
+    }
+ 
+    #BreadCrumbs {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+        float: right;
+    }
+    
+    #BreadCrumbs a {
+        color:#09569d;
+    }
+    
+    #BreadCrumbs a:visited, #BreadCrumbs a:link {
+        text-decoration: none;
+    }
+    
+    #BreadCrumbs a:hover, #BreadCrumbs a:active {
+        text-decoration: underline;
+    }
+    
+    #PageTitle {
+        margin: 0 5px 0.5em 0;
+        color: #F90000;
+    }
+    
+    #PageContent{
+        margin: 0 5px 0 20px;
+    }
+    
+    .LeftBar_shown {
+        width: 13em;
+        float: left;
+    }
+    
+    @media print {
+        .LeftBar_shown {
+            display: none;
+        }
+    }
+    
+    .LeftBar_hidden {
+        display: none;
+    }
+    
+    #Footer {
+        padding-top: 10px;
+        padding-left: 10px;
+        margin-right: 10px;       
+    }
+    
+    .footertext {
+        font-size: 10px;
+        font-family: sans-serif; 
+        margin-top: 1px;
+    }
+
+    .NavBit  {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+    }
+    
+    @media print {
+        .NavBit {
+            display: none;
+        }
+    }
+    
+    #TagNotes {
+        text-align: right;        
+    }
+    
+    @media print {
+        #TagNotes a:visited, #TagNotes a:link {
+            color: #35556B;
+            text-decoration: none;
+        }
+    }
+    
+    #Contents a, .NavBit a, #TagNotes a {
+        color:#09569d;
+    }
+    
+    #TagNotes a:visited, #TagNotes a:link,
+    #Contents a:visited, #Contents a:link,
+    .NavBit a:visited, .NavBit a:link {
+        text-decoration: none;
+    }
+    
+    #TagNotes a:hover, #TagNotes a:active,   
+    #Contents a:hover, #Contents a:active,   
+    .NavBit a:hover, .NavBit a:active {  
+        text-decoration: underline;
+    }
+    
+    #Contents {
+        float: left;
+        font-family: sans-serif; 
+    }
+    @media print {
+        #Contents {
+            display: none;
+        }
+    }
+    @media screen {
+        div.PrintHeaders {
+            display: none;
+        }
+    }
+    .linkLESSON, .nolinkLESSON {
+        margin-left: 0.5em;
+        text-indent: -0.5em;
+    }
+    .linkAHEAD, .nolinkAHEAD, .linkQUESTIONS, .nolinkQUESTIONS   {
+        margin-left: 1.5em; 
+        text-indent: -0.5em
+    }
+    .linkBHEAD, .nolinkBHEAD   {
+        margin-left: 2.5em;
+        text-indent: -0.5em
+    }
+    .linkCHEAD, .nolinkCHEAD   {
+        margin-left: 3.5em;
+        text-indent: -0.5em
+    }
+    .nolinkLESSON, .nolinkAHEAD, .nolinkBHEAD, .nolinkCHEAD,
+    .nolinkQUESTIONS {
+        font-weight: bold;
+        color: #333;
+		
+		
+    }
+    .MainFlow_indented {
+        margin-right: 10px;
+        margin-left: 15em;
+        margin-bottom: 2em;
+
+    }
+    .MainFlow_wide {
+	
+        margin-right: 10px;
+        margin-left: 10px;
+        margin-bottom: 2em;
+
+    }
+    @media print {
+        .MainFlow_indented, .MainFlow_wide {
+            padding-top: 0;
+            margin-top: 10px;
+            margin-right: 10px;
+            margin-left: 0;
+        }
+    }
+    h1, h2, h3, h4, h5 {
+        color: #333;
+        
+    }
+
+    h1 {
+        font-weight: bold;
+        font-size: 20px;
+    }
+
+    h2 {
+        font-weight: bold;
+        font-size: 17px;
+    }
+
+    h3 {
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    h4 {
+        font-size: 15px;
+    }
+
+    h5 {
+        font-size: 12px;
+    }
+
+
+    #ToggleLeft {
+        display: none;
+    }
+    
+    .note {
+        margin: 0 30px 0px 30px;
+    }
+    
+    .codeblock {
+        margin: 0 30px 0px 30px;
+		font-size:12px;
+		font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .tocli {
+        list-style-type:none;
+    }
+
+    .betadraft {
+        color: red;
+    }
+
+</style>
+<script type="text/javascript">
+/* <![CDATA[ */
+    function leftBar() {
+        var nameq = 'tutorial_showLeftBar='
+        var cookies = document.cookie.split(';');
+        for (var i = 0; i < cookies.length; i++) {
+            var cookieString = cookies[i];
+            while (cookieString.charAt(0) == ' ') {
+                cookieString = cookieString.substring(1, cookieString.length);
+            }
+            if (cookieString.indexOf(nameq) == 0) {
+                cookieValue =  cookieString.substring(nameq.length,
+                        cookieString.length);
+                return cookieValue == 'yes';
+            }
+        }
+        return true;
+    }
+
+    function showLeft(b) {
+        var contents = document.getElementById("LeftBar");
+        var main = document.getElementById("MainFlow");
+        var toggle = document.getElementById("ToggleLeft");
+        if (b) {
+            contents.className = "LeftBar_shown";
+            main.className = "MainFlow_indented";
+            toggle.innerHTML = "Hide TOC";
+            document.cookie = 'tutorial_showLeftBar=yes; path=/';
+        } else {
+            contents.className = "LeftBar_hidden";
+            main.className = "MainFlow_wide";
+            toggle.innerHTML = "Show the TOC";
+            document.cookie = 'tutorial_showLeftBar=no; path=/';
+        }
+    }
+
+    function toggleLeft() {
+        showLeft(document.getElementById("LeftBar").className ==
+                "LeftBar_hidden");
+        document.getElementById("ToggleLeft").blur();
+    }
+
+    function load() {
+        showLeft(leftBar());
+        document.getElementById("ToggleLeft").style.display="inline";
+    }
+
+    function showCode(displayCodePage, codePath) {
+        var codePathEls = codePath.split("/");
+        var currDocPathEls = location.href.split("/");
+        //alert ("codePathEls = " + codePathEls + "\n" + "currDocPathEls = " + currDocPathEls);
+        currDocPathEls.pop(); // remove file name at the end
+        while (codePathEls.length > 0) {
+            if (codePathEls[0] == "..") {
+                codePathEls.shift();
+                currDocPathEls.pop();
+            } else {
+                break;
+            }
+        }
+        var fullCodePath = currDocPathEls.join("/") + "/" + codePathEls.join("/");
+        //alert ("fullCodePath = " + fullCodePath );
+        if (codePath.indexOf(".java") != -1 || codePath.indexOf(".jnlp") != -1) {
+            window.location.href = displayCodePage + "?code=" + encodeURI(fullCodePath);
+        } else {
+            window.location.href = fullCodePath;
+        }
+    }
+/* ]]> */    
+</script>
+
+
+    </head>
+<body onload="load()">
+    <noscript>
+        A browser with JavaScript enabled is required for this page to operate properly.
+    </noscript>
+        <!-- header -->
+    <div class="header-container">
+        <div class="bookwrapper clearfix">       
+            <div id="brandProdName">
+                <div id="logocover"></div>
+                <div id="productName">Documentation</div>
+            </div> 
+            <br class="clearfloat"/>
+        </div>
+    </div>
+    
+    <div id="TopBar">
+        <div id="TopBar_tr">
+            <div id="TopBar_tl">
+                <div id="TopBar_br"> <div id="TopBar_bl"> 
+                    <div id="TopBar_left">Java™ 教程</div>
+                        <div id="TopBar_right"><!--
+                            <a href="URL" target="_blank">外部链接</a><br/>
+                            -->
+<script type="text/javascript">function search() { var sform = document.getElementById("searchForm"); var srchelem = document.getElementById("searchField"); var srchelemreal = document.getElementById("keywordreal"); var srchval = srchelem.value; if (srchval.length == 0) { return false; } srchelemreal.value = srchval; sform.action = "http://docs.oracle.com/apps/search/search.jsp"; sform.method = "get"; sform.target = "_blank"; sform.submit(); }</script><form id="searchForm" onsubmit="return search()"><input name="category" type="hidden" value="java"/><input name="product" type="hidden" value="e25407-01"/><input id="keywordreal" name="q" type="hidden" value=""/><label for="searchField"><input id="searchField" onclick="this.value='';" size="30" type="text"/></label><input type="submit" value="搜索"/></form>
+<a href="javascript:toggleLeft()" id="ToggleLeft">隐藏目录</a></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="LeftBar_shown" id="LeftBar">
+        <div id="Contents">
+            <div class="linkLESSON"><a href="index.html">创建和使用扩展</a></div>
+<div class="linkAHEAD"><a href="install.html">已安装的扩展</a></div>
+<div class="linkAHEAD"><a href="download.html">下载扩展</a></div>
+<div class="linkAHEAD"><a href="load.html">了解扩展类加载</a></div>
+<div class="nolinkAHEAD">创建可扩展的应用程序</div>
+</div>
+    </div>
+    <div class="MainFlow_indented" id="MainFlow">
+    <div class="PrintHeaders"><b>路径：</b> 扩展机制
+        <br/><b>课程：</b> 创建和使用扩展</div>
+            <div id="BreadCrumbs"><a href="../../index.html" target="_top">首页</a>
+&gt;
+<a href="../index.html" target="_top">扩展机制</a>
+&gt;
+<a href="index.html" target="_top">创建和使用扩展</a></div>
+            <div class="NavBit">
+                <a href="load.html" target="_top">« Previous</a> • <a href="../TOC.html" target="_top">Trail</a> • <a href="../security/index.html" target="_top">Next »</a>
+            </div>
+            <div class="Banner"><p style="background-color: rgb(247, 248, 249); border-width: 1px; padding: 10px; font-style: italic; border-style: solid; border-color: rgb(64, 74, 91);">Java 教程是为 JDK 8 编写的。本页面中描述的示例和实践未利用后续版本引入的改进，可能使用了现已不可用的技术。<br/>有关 Java SE 9 及后续版本中更新的语言特性的摘要，请参见<a href="https://docs.oracle.com/pls/topic/lookup?ctx=en/java/javase&amp;id=java_language_changes">Java 语言变更</a>。<br/>有关所有 JDK 版本的新功能、改进以及已移除或已弃用选项的信息，请参见<a href="https://www.oracle.com/technetwork/java/javase/jdk-relnotes-index-2162236.html">JDK 版本说明</a>。</p></div>
+            <div id="PageTitle"><h1>创建可扩展的应用程序</h1></div>
+            <div id="PageContent">
+
+
+<p>以下主题已涵盖：</p>
+
+<ul>
+  <li><a href="#introduction">Introduction</a></li>
+  <li><a href="#dictionary-service-example">字典服务示例</a></li>
+  <li><a href="#running-the-dictionaryservicedemo-sample">运行 DictionaryServiceDemo 示例</a></li>
+  <li><a href="#compiling-and-running-the-dictionaryservicedemo-sample">编译并运行 DictionaryServiceDemo 示例</a></li>
+  <li><a href="#understanding-the-dictionaryservicedemo-sample">了解 DictionaryServiceDemo 示例</a>
+    <ol>
+      <li><a href="#define-the-service-provider-interface">定义服务提供者接口</a></li>
+      <li><a href="#definte-the-service-that-retrieves-service-provider-implementations">定义获取服务提供者实现的服务</a>
+        <ul>
+          <li><a href="#singleton">单例设计模式</a></li>
+        </ul>
+      </li>
+      <li><a href="#implement-the-service-provider">实现服务提供者</a></li>
+      <li><a href="#register-service-providers">注册服务提供者</a></li>
+      <li><a href="#create-a-client-that-uses-the-service-and-service-providers">创建一个使用服务和服务提供者的客户端</a></li>
+      <li><a href="#package-in-jar-files">将服务提供者、服务和服务客户端打包成 JAR 文件</a>
+        <ul>
+          <li><a href="#packaging-service-providers-in-jar-files">将打包服务提供者放入 JAR 文件中</a></li>
+          <li><a href="#packaging-the-dictionary-service-in-a-jar-file">将字典 SPI 和字典服务打包成 JAR 文件</a></li>
+          <li><a href="#packaging-the-client-in-a-jar-file">将客户端打包成 JAR 文件</a></li>
+        </ul>
+      </li>
+      <li><a href="#run-the-client">运行客户端</a></li>
+    </ol>
+  </li>
+  <li><a href="#the-serviceloader-class">ServiceLoader 类</a></li>  
+  <li><a href="#limitations-of-the-service-loader-api">ServiceLoader API 的限制</a></li>
+  <li><a href="#summary">Summary</a></li>  
+</ul>
+
+<h2><a name="introduction">Introduction</a></h2>
+
+<p>一个<i>可扩展</i>的应用程序是指你可以在不修改其原始代码库的情况下进行扩展。你可以通过添加新的插件或模块来增强其功能。开发人员、软件供应商和客户可以通过将新的 Java 归档文件（JAR）文件添加到应用程序的类路径中或应用程序特定的扩展目录中，来添加新的功能或应用程序编程接口（API）。</p>
+
+<p>本节描述了如何创建具有可扩展服务的应用程序，这些服务使您或他人能够提供无需修改原始应用程序的服务实现。通过设计一个可扩展的应用程序，您提供了一种在不更改核心应用程序的情况下升级或增强产品特定部分的方法。</p>
+
+<p>可扩展应用程序的一个例子是文字处理器，它允许最终用户添加新的词典或拼写检查器。在此示例中，文字处理器提供了一个词典或拼写检查功能，其他开发者甚至客户都可以通过提供该功能的自定义实现来扩展它。</p>
+
+<p>以下是理解可扩展应用程序时重要的术语和定义：</p>
+
+<dl>
+
+  <dt>Service</dt>
+  <dd>一组编程接口和类，用于访问某些特定的应用程序功能或特性。该服务可以定义功能的接口以及获取实现的方式。在文字处理器示例中，词典服务可以定义获取词典和单词定义的方式，但不会实现底层的功能集。相反，它依赖于一个<i>服务提供方</i>实现该功能。</dd>
+  
+  <dt>服务提供者接口（SPI）</dt>
+  <dd>服务所定义的公共接口和抽象类集合。SPI 定义了应用程序可用的类和方法。</dd>
+  
+  <dt>服务提供者</dt>
+  <dd>实现 SPI。具有可扩展服务的应用程序使您、供应商和客户能够在不修改原始应用程序的情况下添加服务提供者。</dd>
+  
+</dl>
+
+
+<h2><a name="dictionary-service-example">字典服务示例</a></h2>
+
+<p>考虑如何在文字处理器或编辑器中设计一个词典服务。一种方法是定义一个名为 <code>DictionaryService</code> 的类来表示服务，以及一个名为 <code>Dictionary</code> 的服务提供者接口。<code>DictionaryService</code> 提供一个单例 <code>DictionaryService</code> 对象。（有关更多信息，请参阅<a href="#singleton">单例设计模式</a>一节。）该对象从 <code>Dictionary</code> 提供者获取单词的定义。词典服务客户端——即你的应用程序代码——会获取此服务的实例，而该服务将搜索、实例化并使用 <code>Dictionary</code> 服务提供者。</p>
+
+<p>尽管文字处理器开发者很可能随原始产品提供一个基本的通用词典，但客户可能需要一个专业词典，其中包含法律或技术术语。理想情况下，客户能够创建或购买新的词典并将其添加到现有应用程序中。</p>
+
+
+
+<p><code><a href="examples/DictionaryServiceDemo/DictionaryServiceDemo.zip">DictionaryServiceDemo</a></code> 示例向您展示如何实现 <code>Dictionary</code> 服务，创建添加额外词典的 <code>Dictionary</code> 服务提供者，并创建一个简单的 <code>Dictionary</code> 服务客户端来测试该服务。此示例打包在名为 <code><a href="examples/DictionaryServiceDemo/DictionaryServiceDemo.zip">DictionaryServiceDemo.zip</a></code> 的压缩文件中，包含以下文件：</p>
+
+<ul>
+  <li>
+<a class="SourceLink" href="examples/DictionaryServiceDemo/build.xml" onclick="showCode('../../displayCode.html', 'examples/DictionaryServiceDemo/build.xml'); return false;" target="_blank"><code><code>build.xml</code></code></a>  </li>
+  
+  <li><code>DictionaryDemo</code>
+    <ul>
+      <li>
+<a class="SourceLink" href="examples/DictionaryServiceDemo/DictionaryDemo/build.xml" onclick="showCode('../../displayCode.html', 'examples/DictionaryServiceDemo/DictionaryDemo/build.xml'); return false;" target="_blank"><code><code>build.xml</code></code></a>      </li>
+      <li><code>build</code></li>
+      <li><code>dist</code>
+        <ul>
+          <li><code>DictionaryDemo.jar</code></li>
+        </ul>
+      </li>
+      <li><code>src</code>
+        <ul>
+          <li><code>dictionary</code>
+            <ul>
+              <li>
+<a class="SourceLink" href="examples/DictionaryServiceDemo/DictionaryDemo/src/dictionary/DictionaryDemo.java" onclick="showCode('../../displayCode.html', 'examples/DictionaryServiceDemo/DictionaryDemo/src/dictionary/DictionaryDemo.java'); return false;" target="_blank"><code><code>DictionaryDemo.java</code></code></a>              </li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+  
+    <li><code>DictionaryServiceProvider</code>
+    <ul>
+      <li>
+<a class="SourceLink" href="examples/DictionaryServiceDemo/DictionaryDemo/build.xml" onclick="showCode('../../displayCode.html', 'examples/DictionaryServiceDemo/DictionaryDemo/build.xml'); return false;" target="_blank"><code><code>build.xml</code></code></a>      </li>
+      <li><code>build</code></li>
+      <li><code>dist</code>
+        <ul>
+          <li><code>DictionaryServiceProvider.jar</code></li>
+        </ul>
+      </li>
+      <li><code>src</code>
+        <ul>
+          <li><code>dictionary</code>
+            <ul>
+              <li>
+<a class="SourceLink" href="examples/DictionaryServiceDemo/DictionaryServiceProvider/src/dictionary/DictionaryService.java" onclick="showCode('../../displayCode.html', 'examples/DictionaryServiceDemo/DictionaryServiceProvider/src/dictionary/DictionaryService.java'); return false;" target="_blank"><code><code>DictionaryService.java</code></code></a>              </li>
+              <li><code>spi</code>
+                <ul>
+                  <li>
+<a class="SourceLink" href="examples/DictionaryServiceDemo/DictionaryServiceProvider/src/dictionary/spi/Dictionary.java" onclick="showCode('../../displayCode.html', 'examples/DictionaryServiceDemo/DictionaryServiceProvider/src/dictionary/spi/Dictionary.java'); return false;" target="_blank"><code><code>Dictionary.java</code></code></a>                  </li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+  <li><code>ExtendedDictionary</code>
+    <ul>
+      <li>
+<a class="SourceLink" href="examples/DictionaryServiceDemo/ExtendedDictionary/build.xml" onclick="showCode('../../displayCode.html', 'examples/DictionaryServiceDemo/ExtendedDictionary/build.xml'); return false;" target="_blank"><code><code>build.xml</code></code></a>      </li>
+      <li><code>build</code></li>
+      <li><code>dist</code>
+        <ul>
+          <li><code>ExtendedDictionary.jar</code></li>
+        </ul>
+      </li>
+      <li><code>src</code>
+        <ul>
+          <li><code>dictionary</code>
+            <ul>
+              <li>
+<a class="SourceLink" href="examples/DictionaryServiceDemo/ExtendedDictionary/src/dictionary/ExtendedDictionary.java" onclick="showCode('../../displayCode.html', 'examples/DictionaryServiceDemo/ExtendedDictionary/src/dictionary/ExtendedDictionary.java'); return false;" target="_blank"><code><code>ExtendedDictionary.java</code></code></a>              </li>
+            </ul>
+          </li>
+          <li><code>META-INF</code>
+            <ul>
+              <li><code>services</code>
+                <ul>
+                  <li>
+<a class="SourceLink" href="examples/DictionaryServiceDemo/ExtendedDictionary/src/META-INF/services/dictionary.spi.Dictionary" onclick="showCode('../../displayCode.html', 'examples/DictionaryServiceDemo/ExtendedDictionary/src/META-INF/services/dictionary.spi.Dictionary'); return false;" target="_blank"><code><code>dictionary.spi.Dictionary</code></code></a>                  </li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+  <li><code>GeneralDictionary</code>
+    <ul>
+      <li>
+<a class="SourceLink" href="examples/DictionaryServiceDemo/GeneralDictionary/build.xml" onclick="showCode('../../displayCode.html', 'examples/DictionaryServiceDemo/GeneralDictionary/build.xml'); return false;" target="_blank"><code><code>build.xml</code></code></a>      </li>
+      <li><code>build</code></li>
+      <li><code>dist</code>
+        <ul>
+          <li><code>GeneralDictionary.jar</code></li>
+        </ul>
+      </li>
+      <li><code>src</code>
+        <ul>
+          <li><code>dictionary</code>
+            <ul>
+              <li>
+<a class="SourceLink" href="examples/DictionaryServiceDemo/GeneralDictionary/src/dictionary/GeneralDictionary.java" onclick="showCode('../../displayCode.html', 'examples/DictionaryServiceDemo/GeneralDictionary/src/dictionary/GeneralDictionary.java'); return false;" target="_blank"><code><code>GeneralDictionary.java</code></code></a>              </li>
+            </ul>
+          </li>
+          <li><code>META-INF</code>
+            <ul>
+              <li><code>services</code>
+                <ul>
+                  <li>
+<a class="SourceLink" href="examples/DictionaryServiceDemo/GeneralDictionary/src/META-INF/services/dictionary.spi.Dictionary" onclick="showCode('../../displayCode.html', 'examples/DictionaryServiceDemo/GeneralDictionary/src/META-INF/services/dictionary.spi.Dictionary'); return false;" target="_blank"><code><code>dictionary.spi.Dictionary</code></code></a>                  </li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<p><strong>注意</strong>：`build` 目录包含与 `src` 目录同级的 Java 源文件编译后的类文件。</p>
+
+<h2><a name="running-the-dictionaryservicedemo-sample">运行 DictionaryServiceDemo 示例</a></h2>
+
+<p>由于 zip 文件 <code><a href="examples/DictionaryServiceDemo/DictionaryServiceDemo.zip">DictionaryServiceDemo.zip</a></code> 包含已编译的类文件，您可以按照以下步骤将此文件解压到您的计算机并运行示例而无需重新编译：</p>
+
+<ol>
+  <li>                 
+    <p>下载并解压示例代码：将文件 <code><a href="examples/DictionaryServiceDemo/DictionaryServiceDemo.zip">DictionaryServiceDemo.zip</a></code> 下载并解压到您的计算机。这些步骤假设您已将该文件的内容解压到目录 <code>C:\DictionaryServiceDemo</code>。</p>
+  </li>
+  
+  <li>
+    <p>将当前目录更改为 <code>C:\DictionaryServiceDemo\DictionaryDemo</code>，然后按照步骤 <a href="#run-the-client">运行客户端</a>。</p>
+  </li>
+</ol>
+  
+
+
+<h2><a name="compiling-and-running-the-dictionaryservicedemo-sample">编译并运行 DictionaryServiceDemo 示例</a></h2>
+
+
+
+<p><code>DictionaryServiceDemo</code> 示例包含 Apache Ant 构建文件，所有文件均命名为 <code>build.xml</code>。以下是使用 Apache Ant 编译、构建和运行 <code>DictionaryServiceDemo</code> 示例的步骤：</p>
+
+<ol>
+
+  <li><p>安装 Apache Ant：请访问以下链接下载并安装 Apache Ant：</p>
+  
+  <p><code><a href="http://ant.apache.org/">http://ant.apache.org/</a></code></p>
+  
+  <p>确保包含 Apache Ant 可执行文件的目录位于您的 <code>PATH</code> 环境变量中，以便您可以从任何目录运行它。此外，请确保您的 JDK 的 <code>bin</code> 目录（其中包含 <code>java</code> 和 <code>javac</code> 可执行文件，Microsoft Windows 上为 <code>java.exe</code> 和 <code>javac.exe</code>）也位于您的 <code>PATH</code> 环境变量中。有关设置 <code>PATH</code> 环境变量的信息，请参阅
+<a class="TutorialLink" href="../../essential/environment/paths.html" target="_top"><code>PATH</code> 和 <code>CLASSPATH</code></a>。</p></li>
+  
+  <li>
+    <p>下载并解压示例代码：将文件 <code><a href="examples/DictionaryServiceDemo/DictionaryServiceDemo.zip">DictionaryServiceDemo.zip</a></code> 下载并解压到您的计算机。这些步骤假设您已将该文件的内容解压到目录 <code>C:\DictionaryServiceDemo</code>。</p>
+  </li>
+  
+  <li>
+    <p>编译代码：将当前目录更改为 <code>C:\DictionaryServiceDemo</code> 并运行以下命令：</p>
+  
+    <pre class="codeblock">ant compile-all</pre>
+  
+    <p>该命令编译位于 <code>DictionaryDemo</code>、<code>DictionaryServiceProvider</code>、<code>ExtendedDictionary</code> 和 <code>GeneralDictionary</code> 目录中的 <code>src</code> 目录内的源代码，并将生成的 <code>class</code> 文件放入对应的 <code>build</code> 目录中。</p>
+  </li>
+  
+  <li>
+    <p>将编译后的 Java 文件打包成 JAR 文件：确保当前目录为 <code>C:\DictionaryServiceDemo</code>，然后运行以下命令：</p>
+  
+    <pre class="codeblock">ant jar</pre>
+  
+    <p>此命令将创建以下 JAR 文件：</p>
+    
+    <ul>
+      <li><code>DictionaryDemo/dist/DictionaryDemo.jar</code></li>
+      <li><code>DictionaryServiceProvider/dist/DictionaryServiceProvider.jar</code></li>
+      <li><code>GeneralDictionary/dist/GeneralDictionary.jar</code></li>
+      <li><code>ExtendedDictionary/dist/ExtendedDictionary.jar</code></li>
+    </ul>
+  </li>
+  
+  <li>
+    <p>运行示例：确保包含 <code>java</code> 可执行文件的目录在您的 <code>PATH</code> 环境变量中。有关更多信息，请参阅<a class="TutorialLink" href="../../essential/environment/paths.html" target="_top">PATH 和 CLASSPATH</a>。</p>
+     
+    <p>将当前目录更改为 <code>C:\DictionaryServiceDemo\DictionaryDemo</code> 并运行以下命令：</p>
+    
+    <pre class="codeblock">ant run</pre>
+    
+    <p>该示例打印以下内容：</p>
+    
+    <p><code>book: a set of written or printed pages, usually bound with a protective cover<br/>editor: a person who edits<br/>xml: a document standard often used in web services, among other things<br/>REST: an architecture style for creating, reading, updating, and deleting data that attempts to use the common vocabulary of the HTTP protocol; Representational State Transfer</code></p>
+    
+  </li>
+</ol>
+
+<h2><a name="understanding-the-dictionaryservicedemo-sample">了解 DictionaryServiceDemo 示例</a></h2>
+
+<p>以下步骤将向您展示如何重新创建文件 <code><a href="examples/DictionaryServiceDemo/DictionaryServiceDemo.zip">DictionaryServiceDemo.zip</a></code> 的内容。这些步骤将向您展示示例的工作原理以及如何运行它。</p>
+
+<h3><a name="define-the-service-provider-interface">1. 定义服务提供者接口</a></h3>
+
+<p><code>DictionaryServiceDemo</code> 示例定义了一个 SPI，即
+<a class="SourceLink" href="examples/DictionaryServiceDemo/DictionaryServiceProvider/src/dictionary/spi/Dictionary.java" onclick="showCode('../../displayCode.html', 'examples/DictionaryServiceDemo/DictionaryServiceProvider/src/dictionary/spi/Dictionary.java'); return false;" target="_blank"><code><code>Dictionary.java</code></code></a> 接口。它仅包含一个方法：</p>
+
+<pre class="codeblock">
+package dictionary.spi;
+
+public interface Dictionary {
+    public String getDefinition(String word);
+}
+</pre>
+
+<p>该示例将编译后的类文件存储在目录 <code>DictionaryServiceProvider/build</code> 中。</p>
+
+
+<h3><a name="definte-the-service-that-retrieves-service-provider-implementations">2. 定义获取服务提供者实现的服务</a></h3>
+
+<p><a class="SourceLink" href="examples/DictionaryServiceDemo/DictionaryServiceProvider/src/dictionary/DictionaryService.java" onclick="showCode('../../displayCode.html', 'examples/DictionaryServiceDemo/DictionaryServiceProvider/src/dictionary/DictionaryService.java'); return false;" target="_blank"><code><code>DictionaryService.java</code></code></a> 类代表字典服务客户端加载并访问可用的 <code>Dictionary</code> 服务提供者：</p> 
+
+<pre class="codeblock">
+package dictionary;
+
+import dictionary.spi.Dictionary;
+import java.util.Iterator;
+import java.util.ServiceConfigurationError;
+import java.util.ServiceLoader;
+
+public class DictionaryService {
+
+    private static DictionaryService service;
+    private ServiceLoader&lt;Dictionary&gt; loader;
+
+    private DictionaryService() {
+        loader = ServiceLoader.load(Dictionary.class);
+    }
+
+    public static synchronized DictionaryService getInstance() {
+        if (service == null) {
+            service = new DictionaryService();
+        }
+        return service;
+    }
+
+
+    public String getDefinition(String word) {
+        String definition = null;
+
+        try {
+            Iterator&lt;Dictionary&gt; dictionaries = loader.iterator();
+            while (definition == null &amp;&amp; dictionaries.hasNext()) {
+                Dictionary d = dictionaries.next();
+                definition = d.getDefinition(word);
+            }
+        } catch (ServiceConfigurationError serviceError) {
+            definition = null;
+            serviceError.printStackTrace();
+
+        }
+        return definition;
+    }
+}
+</pre>
+
+<p>该示例将编译后的类文件存储在目录 <code>DictionaryServiceProvider/build</code> 中。</p>
+
+
+<p><code>DictionaryService</code> 类实现了单例设计模式。这意味着只会创建 <code>DictionaryService</code> 类的单一实例。有关更多信息，请参阅章节<a href="#singleton">单例设计模式</a>。</p>
+
+<p><code>DictionaryService</code> 类是字典服务客户端使用任何已安装的 <code>Dictionary</code> 服务提供者的入口点。使用
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/util/ServiceLoader.html#load-java.lang.Class-" target="_blank"><code>ServiceLoader.load</code></a> 方法来获取私有静态成员 <code>DictionaryService.service</code>，即单例服务入口点。然后应用程序可以调用 <code>getDefinition</code> 方法，该方法会遍历所有可用的 <code>Dictionary</code> 提供者，直到找到目标单词。如果没有任何 <code>Dictionary</code> 实例包含指定单词的定义，则 <code>getDefinition</code> 方法返回 null。</p>
+
+<p>字典服务使用 <code>ServiceLoader.load</code> 方法查找目标类。SPI 由接口 <code>dictionary.spi.Dictionary</code> 定义，因此示例将此作为加载方法的参数。默认的加载方法会使用默认类加载器在应用程序类路径中搜索。</p>
+
+<p>然而，该方法的一个重载版本允许您指定自定义类加载器。这使您可以进行更复杂的类搜索。例如，一位特别热衷的程序员可能会创建一个
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/lang/ClassLoader.html" target="_blank"><code>ClassLoader</code></a> 实例，该实例可以在运行时动态添加的提供者 JAR 文件所在的特定于应用程序的子目录中进行搜索。结果是，应用程序无需重启即可访问新的提供者类。</p>
+
+<p>该类的加载器存在后，你可以使用其迭代器方法来访问并使用找到的每个提供者。`getDefinition` 方法使用 `Dictionary` 迭代器遍历提供者，直到找到指定单词的定义。迭代器方法会缓存 `Dictionary` 实例，因此后续调用所需的额外处理时间很少。如果自上次调用以来已有新的提供者投入服务，迭代器方法会将其添加到列表中。</p>
+
+<p><a class="SourceLink" href="examples/DictionaryServiceDemo/DictionaryDemo/src/dictionary/DictionaryDemo.java" onclick="showCode('../../displayCode.html', 'examples/DictionaryServiceDemo/DictionaryDemo/src/dictionary/DictionaryDemo.java'); return false;" target="_blank"><code><code>DictionaryDemo.java</code></code></a> 类使用此服务。要使用该服务，应用程序获取一个 <code>DictionaryService</code> 实例并调用 <code>getDefinition</code> 方法。如果可以获取定义，应用程序将打印该定义。如果无法获取定义，应用程序将打印一条消息，说明没有可用的词典包含该单词。</p>
+
+ 
+<h4><a name="singleton">单例设计模式</a></h4>
+
+<p>设计模式是软件设计中常见问题的通用解决方案。其理念是将解决方案转化为代码，该代码可以在出现相同问题的不同情境中应用。单例模式描述了一种确保某个类仅创建一个实例的技术。本质上，该技术采用以下方法：不允许类外部的任何人创建该对象的实例。</p>
+
+<p>例如，<a class="SourceLink" href="examples/DictionaryServiceDemo/DictionaryServiceProvider/src/dictionary/DictionaryService.java" onclick="showCode('../../displayCode.html', 'examples/DictionaryServiceDemo/DictionaryServiceProvider/src/dictionary/DictionaryService.java'); return false;" target="_blank"><code><code>DictionaryService</code></code></a> 类如下实现单例模式：</p>
+
+<ul>
+  
+  <li>声明了<code>DictionaryService</code>构造函数作为<code>private</code>，这会阻止所有其他类，除了<code>DictionaryService</code>，从创建它的实例。</li>
+  
+  <li>定义了<code>DictionaryService</code>成员变量<code>service</code> as <code>static</code>，确保只有一个实例<code>DictionaryService</code> exists.</li>
+  
+  <li>定义了该方法<code>getInstance</code>，这使得其他类能够受控地访问<code>DictionaryService</code>成员变量<code>service</code>.</li>
+</ul>  
+
+<h3><a name="implement-the-service-provider">3. 实现服务提供者</a></h3>
+
+<p>要提供此服务，您必须创建一个
+<a class="SourceLink" href="examples/DictionaryServiceDemo/DictionaryServiceProvider/src/dictionary/spi/Dictionary.java" onclick="showCode('../../displayCode.html', 'examples/DictionaryServiceDemo/DictionaryServiceProvider/src/dictionary/spi/Dictionary.java'); return false;" target="_blank"><code><code>Dictionary.java</code></code></a> 实现。为简化起见，创建一个通用词典，仅定义几个单词。您可以使用数据库、一组属性文件或任何其他技术来实现该词典。演示提供者模式最简单的方法是将所有单词和定义包含在一个文件中。</p>
+
+<p>以下代码展示了 <code>Dictionary</code> SPI 的实现，即 <a class="SourceLink" href="examples/DictionaryServiceDemo/GeneralDictionary/src/dictionary/GeneralDictionary.java" onclick="showCode('../../displayCode.html', 'examples/DictionaryServiceDemo/GeneralDictionary/src/dictionary/GeneralDictionary.java'); return false;" target="_blank"><code><code>GeneralDictionary.java</code></code></a> 类。请注意，它提供了一个无参构造函数，并实现了 SPI 中定义的 <code>getDefinition</code> 方法。</p>
+
+<pre class="codeblock">
+package dictionary;
+
+import dictionary.spi.Dictionary;
+import java.util.SortedMap;
+import java.util.TreeMap;
+
+public class GeneralDictionary implements Dictionary {
+
+    private SortedMap&lt;String, String&gt; map;
+    
+    public GeneralDictionary() {
+        map = new TreeMap&lt;String, String&gt;();
+        map.put(
+            "book",
+            "a set of written or printed pages, usually bound with " +
+                "a protective cover");
+        map.put(
+            "editor",
+            "a person who edits");
+    }
+
+    @Override
+    public String getDefinition(String word) {
+        return map.get(word);
+    }
+
+}
+</pre>
+
+<p>该示例将编译后的类文件存储在目录 <code>GeneralDictionary/build</code> 中。<strong>注意</strong>：您必须先编译类 <code>dictionary.DictionaryService</code> 和 <code>dictionary.spi.Dictionary</code>，然后再编译类 <code>GeneralDictionary</code>。</p>
+
+<p>此示例中的 <code>GeneralDictionary</code> 提供者仅定义了两个词：<i>book</i> 和 <i>editor</i>。显然，一个更实用的词典应提供更丰富的常用词汇列表。</p>
+
+<p>为了演示多个提供者如何实现相同的 SPI，以下代码展示了另一种可能的提供者。  
+<a class="SourceLink" href="examples/DictionaryServiceDemo/ExtendedDictionary/src/dictionary/ExtendedDictionary.java" onclick="showCode('../../displayCode.html', 'examples/DictionaryServiceDemo/ExtendedDictionary/src/dictionary/ExtendedDictionary.java'); return false;" target="_blank"><code><code>ExtendedDictionary.java</code></code></a> 服务提供者是一个扩展词典，包含大多数软件开发人员熟悉的术语。</p>
+
+<pre class="codeblock">
+package dictionary;
+
+import dictionary.spi.Dictionary;
+import java.util.SortedMap;
+import java.util.TreeMap;
+
+public class ExtendedDictionary implements Dictionary {
+
+        private SortedMap&lt;String, String&gt; map;
+
+    public ExtendedDictionary() {
+        map = new TreeMap&lt;String, String&gt;();
+        map.put(
+            "xml",
+            "a document standard often used in web services, among other " +
+                "things");
+        map.put(
+            "REST",
+            "an architecture style for creating, reading, updating, " +
+                "and deleting data that attempts to use the common " +
+                "vocabulary of the HTTP protocol; Representational State " +
+                "Transfer");
+    }
+
+    @Override
+    public String getDefinition(String word) {
+        return map.get(word);
+    }
+
+}
+</pre>
+
+<p>该示例将编译后的类文件存储在目录 <code>ExtendedDictionary/build</code> 中。<strong>注意</strong>：您必须先编译类 <code>dictionary.DictionaryService</code> 和 <code>dictionary.spi.Dictionary</code>，然后再编译类 <code>ExtendedDictionary</code>。</p>
+
+<p>很容易想象客户会使用一套完整的 <code>Dictionary</code> 提供者来满足他们自身特殊的需求。服务加载器 API 使他们能够在需求或偏好发生变化时，向自己的应用程序中添加新的词典。由于底层的文字处理应用程序具有可扩展性，客户无需额外编码即可使用新的提供者。</p>
+
+<h3><a name="register-service-providers">4. 注册服务提供者</a></h3>
+
+<p>要注册你的服务提供者，需创建一个提供者配置文件，该文件存储在服务提供者的 JAR 文件的 <code>META-INF/services</code> 目录中。配置文件的名称是服务提供者的完全限定类名，其中名称的各个部分用句点（<code>.</code>）分隔，嵌套类则用美元符号（<code>$</code>）分隔。</p>
+
+<p>提供者配置文件包含您服务提供者的完全限定类名，每行一个名称。该文件必须使用 UTF-8 编码。此外，您可以通过在注释行开头使用井号（<code>#</code>）来在文件中包含注释。</p> 
+
+<p>例如，要注册服务提供者 <code>GeneralDictionary</code>，请创建一个名为
+<a class="SourceLink" href="examples/DictionaryServiceDemo/GeneralDictionary/src/META-INF/services/dictionary.spi.Dictionary" onclick="showCode('../../displayCode.html', 'examples/DictionaryServiceDemo/GeneralDictionary/src/META-INF/services/dictionary.spi.Dictionary'); return false;" target="_blank"><code><code>dictionary.spi.Dictionary</code></code></a> 的文本文件。该文件包含一行内容：</p>
+
+<pre class="codeblock">dictionary.GeneralDictionary
+</pre>
+
+<p>同样，要注册服务提供者 <code>ExtendedDictionary</code>，请创建一个名为  
+<a class="SourceLink" href="examples/DictionaryServiceDemo/ExtendedDictionary/src/META-INF/services/dictionary.spi.Dictionary" onclick="showCode('../../displayCode.html', 'examples/DictionaryServiceDemo/ExtendedDictionary/src/META-INF/services/dictionary.spi.Dictionary'); return false;" target="_blank"><code><code>dictionary.spi.Dictionary</code></code></a> 的文本文件。该文件包含一行内容：</p>
+
+<pre class="codeblock">dictionary.ExtendedDictionary
+</pre>
+
+<h3><a name="create-a-client-that-uses-the-service-and-service-providers">5. 创建一个使用服务和服务提供者的客户端</a></h3>
+
+<p>由于开发一个完整的文字处理应用程序是一项重大任务，本教程提供了一个更简单的应用程序，该程序使用了 <code>DictionaryService</code> 和 <code>Dictionary</code> SPI。<code>DictionaryDemo</code> 示例会从类路径上的任意 <code>Dictionary</code> 提供者中搜索单词 <em>book</em>、<em>editor</em>、<em>xml</em> 和 <em>REST</em>，并获取它们的定义。</p>
+
+<p>以下是
+<a class="SourceLink" href="examples/DictionaryServiceDemo/DictionaryDemo/src/dictionary/DictionaryDemo.java" onclick="showCode('../../displayCode.html', 'examples/DictionaryServiceDemo/DictionaryDemo/src/dictionary/DictionaryDemo.java'); return false;" target="_blank"><code><code>DictionaryDemo</code></code></a> 示例。它从 <code>DictionaryService</code> 实例请求目标单词的定义，该实例将请求传递给其已知的 <code>Dictionary</code> 提供者。</p>
+
+<pre class="codeblock">
+package dictionary;
+
+import dictionary.DictionaryService;
+
+public class DictionaryDemo {
+
+  public static void main(String[] args) {
+
+    DictionaryService dictionary = DictionaryService.getInstance();
+    System.out.println(DictionaryDemo.lookup(dictionary, "book"));
+    System.out.println(DictionaryDemo.lookup(dictionary, "editor"));
+    System.out.println(DictionaryDemo.lookup(dictionary, "xml"));
+    System.out.println(DictionaryDemo.lookup(dictionary, "REST"));
+  }
+
+  public static String lookup(DictionaryService dictionary, String word) {
+    String outputString = word + ": ";
+    String definition = dictionary.getDefinition(word);
+    if (definition == null) {
+      return outputString + "Cannot find definition for this word.";
+    } else {
+      return outputString + definition;
+    }
+  }
+}
+</pre>
+
+<p>该示例将编译后的类文件存储在目录 <code>DictionaryDemo/build</code> 中。<strong>注意</strong>：您必须先编译类 <code>dictionary.DictionaryService</code> 和 <code>dictionary.spi.Dictionary</code>，然后再编译类 <code>DictionaryDemo</code>。</p>
+
+<h3><a name="package-in-jar-files">6. 将服务提供者、服务和服务客户端打包成 JAR 文件</a></h3>
+
+<p>参见课程
+<a class="TutorialLink" href="../../deployment/jar/index.html" target="_top">将程序打包成 JAR 文件</a>，了解如何创建 JAR 文件。</p>
+ 
+<h4><a name="packaging-service-providers-in-jar-files">将打包服务提供者放入 JAR 文件中</a></h4>
+
+<p>要打包 <code>GeneralDictionary</code> 服务提供者，请创建一个名为 <code>GeneralDictionary/dist/GeneralDictionary.jar</code> 的 JAR 文件，该文件包含此服务提供者的编译类文件以及以下目录结构中的配置文件：</p>
+
+<ul>
+  <li><code>META-INF</code>
+    <ul>
+      <li><code>services</code>
+        <ul>
+          <li><code>dictionary.spi.Dictionary</code></li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+  <li><code>dictionary</code>
+    <ul>
+      <li><code>GeneralDictionary.class</code></li>
+    </ul>
+  </li>
+</ul>
+
+<p>同样，要打包 <code>ExtendedDictionary</code> 服务提供者，请创建一个名为 <code>ExtendedDictionary/dist/ExtendedDictionary.jar</code> 的 JAR 文件，其中包含该服务提供者的编译类文件以及以下目录结构中的配置文件：</p>
+
+<ul>
+  <li><code>META-INF</code>
+    <ul>
+      <li><code>services</code>
+        <ul>
+          <li><code>dictionary.spi.Dictionary</code></li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+  <li><code>dictionary</code>
+    <ul>
+      <li><code>ExtendedDictionary.class</code></li>
+    </ul>
+  </li>
+</ul>
+
+<p>请注意，提供者配置文件必须位于 JAR 文件中的目录 <code>META-INF/services</code> 内。</p>
+
+<h4><a name="packaging-the-dictionary-service-in-a-jar-file">将字典 SPI 和字典服务打包成 JAR 文件</a></h4>
+
+<p>创建一个名为 <code>DictionaryServiceProvider/dist/DictionaryServiceProvider.jar</code> 的 JAR 文件，其中包含以下文件：</p>
+
+<ul>
+  <li><code>dictionary</code>
+    <ul>
+      <li><code>DictionaryService.class</code></li>
+      <li><code>spi</code>
+        <ul>
+          <li><code>Dictionary.class</code></li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+</ul>
+        
+<h4><a name="packaging-the-client-in-a-jar-file">将客户端打包成 JAR 文件</a></h4>
+
+<p>创建一个名为 <code>DictionaryDemo/dist/DictionaryDemo.jar</code> 的 JAR 文件，其中包含以下文件：</p>
+
+<ul>
+  <li><code>dictionary</code>
+    <ul>
+      <li><code>DictionaryDemo.class</code></li>
+    </ul>
+  </li>
+</ul>
+ 
+<h3><a name="run-the-client">7. 运行客户端</a></h3>
+
+<p>以下命令使用 <code>GeneralDictionary</code> 服务提供者运行 <code>DictionaryDemo</code> 示例：</p>
+
+<p><strong>Linux 和 Solaris：</strong></p>
+<p><code>java -Djava.ext.dirs=../DictionaryServiceProvider/dist:../GeneralDictionary/dist -cp dist/DictionaryDemo.jar dictionary.DictionaryDemo</code></p>
+
+<p><strong>Windows:</strong></p>
+<p><code>java -Djava.ext.dirs=..\DictionaryServiceProvider\dist;..\GeneralDictionary\dist -cp dist\DictionaryDemo.jar dictionary.DictionaryDemo</code></p>
+
+<p>使用此命令时，假定如下：</p>
+
+<ul>
+  <li>当前目录是<code>DictionaryDemo</code>.</li>
+  <li>以下 JAR 文件存在：<ul>
+      <li><code>DictionaryDemo/dist/DictionaryDemo.jar</code>: 包含<code>DictionaryDemo</code> class</li>
+      <li><code>DictionaryServiceProvider/dist/DictionaryServiceProvider.jar</code>: 包含<code>Dictionary</code>SPI 和<code>DictionaryService</code> class</li>
+      <li><code>GeneralDictionary/dist/GeneralDictionary.jar</code>: 包含<code>GeneralDictionary</code>服务提供方和配置文件</li>
+    </ul>
+  </li>
+</ul>
+
+
+<p>该命令将输出以下内容：</p>
+
+<pre class="codeblock">book: a set of written or printed pages, usually bound with a protective cover
+editor: a person who edits
+xml: Cannot find definition for this word.
+REST: Cannot find definition for this word.
+</pre>
+
+<p>假设你运行以下命令且 <code>ExtendedDictionary/dist/ExtendedDictionary.jar</code> 存在：</p> 
+
+<p><strong>Linux 和 Solaris：</strong></p>
+<p><code>java -Djava.ext.dirs=../DictionaryServiceProvider/dist:../ExtendedDictionary/dist -cp dist/DictionaryDemo.jar dictionary.DictionaryDemo</code></p>
+
+<p><strong>Windows:</strong></p>
+<p><code>java -Djava.ext.dirs=..\DictionaryServiceProvider\dist;..\ExtendedDictionary\dist -cp dist\DictionaryDemo.jar dictionary.DictionaryDemo</code></p>
+
+<p>该命令将输出以下内容：</p>
+
+<pre class="codeblock">book: Cannot find definition for this word.
+editor: Cannot find definition for this word.
+xml: a document standard often used in web services, among other things
+REST: an architecture style for creating, reading, updating, and deleting data that attempts to use the common vocabulary of the HTTP protocol; Representational State Transfer
+</pre>
+
+<h2><a name="the-serviceloader-class">ServiceLoader 类</a></h2>
+
+<p><code>java.util.ServiceLoader</code> 类帮助您查找、加载并使用服务提供者。它会在应用程序的类路径或运行时环境的扩展目录中搜索服务提供者。它会加载这些提供者，并使您的应用程序能够使用提供者的 API。如果您将新的提供者添加到类路径或运行时扩展目录中，<code>ServiceLoader</code> 类会自动发现它们。如果您的应用程序知道提供者接口，就可以找到并使用该接口的不同实现。您可以使用第一个可加载的实例，也可以遍历所有可用的接口。</p>
+
+<p><code>ServiceLoader</code> 类是 final 的，这意味着你不能将其作为子类或重写其加载算法。例如，你无法更改其算法以从不同位置搜索服务。</p>
+
+<p>从 <code>ServiceLoader</code> 类的角度来看，所有服务都具有单一类型，通常是一个接口或抽象类。提供者本身包含一个或多个具体类，这些类扩展了服务类型并提供了针对其用途的具体实现。<code>ServiceLoader</code> 类要求单个公开的提供者类型具有无参的默认构造函数。这使得 <code>ServiceLoader</code> 类能够轻松实例化它所发现的服务提供者。</p>
+
+<p>提供者是按需定位和实例化的。服务加载器维护一个已加载提供者的缓存。每次调用加载器的 <code>iterator</code> 方法都会返回一个迭代器，该迭代器首先按实例化顺序生成缓存中的所有元素。然后服务加载器会定位并实例化任何新的提供者，依次将每个新提供者添加到缓存中。您可以使用 <code>reload</code> 方法清除提供者缓存。</p>
+
+<p>要为特定类创建加载器，请将该类本身提供给 <code>load</code> 或 <code>loadInstalled</code> 方法。您可以使用默认的类加载器，也可以提供自己的 <code>ClassLoader</code> 子类。</p>
+
+<p><code>loadInstalled</code> 方法会搜索运行时环境的已安装运行时提供者扩展目录。默认的扩展目录位置是运行时环境的 <code>jre/lib/ext</code> 目录。您应仅对知名且可信的提供者使用此扩展目录，因为该目录会成为所有应用程序类路径的一部分。在本文中，提供者不会使用扩展目录，而是依赖于特定应用程序的类路径。</p>
+
+<h2><a name="limitations-of-the-service-loader-api">ServiceLoader API 的限制</a></h2>
+
+<p><code>ServiceLoader</code> API 虽然很有用，但存在一些限制。例如，无法从 <code>ServiceLoader</code> 类派生出子类，因此无法修改其行为。虽然可以使用自定义的 <code>ClassLoader</code> 子类来改变类的查找方式，但 <code>ServiceLoader</code> 本身无法被扩展。此外，当前的 <code>ServiceLoader</code> 类无法在运行时告知你的应用程序有新的提供者可用。同时，你也不能向加载器添加变更监听器来得知是否将新的提供者放入了应用程序特定的扩展目录中。</p>
+
+
+<p>公共的 <code>ServiceLoader</code> API 自 Java SE 6 起可用。  
+尽管加载服务早在 JDK 1.3 时期就已存在，但该 API 为私有，仅对内部 Java 运行时代码可用。</p>
+
+
+<h2><a name="summary">Summary</a></h2>
+
+<p>可扩展的应用程序提供服务点，这些服务点可以由服务提供者进行扩展。创建可扩展应用程序最简单的方法是使用 <code>ServiceLoader</code>，该类自 Java SE 6 起可用。通过使用此类，您可以将提供者实现添加到应用程序的类路径中，从而让新功能可用。<code>ServiceLoader</code> 类是 final 的，因此您无法修改其功能。</p>
+
+        </div>
+        <div class="NavBit">
+            <a href="load.html" target="_top">« Previous</a>
+            •
+            <a href="../TOC.html" target="_top">Trail</a>
+            •
+            <a href="../security/index.html" target="_top">Next »</a>
+        </div>
+    </div>
+    
+<hr class="clearfloat"/>
+
+<div id="Footer">
+
+<p class="footertext"><a href="https://www.oracle.com/corporate/">关于 Oracle</a> | 
+<a href="https://www.oracle.com/corporate/contact/">联系我们</a> | 
+<a href="https://www.oracle.com/legal/">法律声明</a> | 
+<a href="https://www.oracle.com/legal/terms.html">使用条款</a> | 
+<a href="https://www.oracle.com/legal/privacy/">您的隐私权益</a></p>
+
+<p class="footertext"><a href="http://www.oracle.com/pls/topic/lookup?ctx=cpyr&amp;id=en-US">
+版权所有 © 1995, 2022  Oracle 及其附属公司。保留所有权利。</a></p>
+       
+</div>    
+    <div class="PrintHeaders"><b>上一页：</b>理解扩展类加载  
+        <br/><b>下一页：</b>使扩展安全</div>
+
+ 
+</body></html>

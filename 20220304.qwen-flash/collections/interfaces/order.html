@@ -1,0 +1,741 @@
+<!--?xml version="1.0" encoding="utf-8"?--><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en-US" xmlns="http://www.w3.org/1999/xhtml"><head>
+        <title>对象排序（Java™ 教程 &gt; 集合 &gt; 接口）</title>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+     <meta content="This collections Java tutorial describes interfaces, implementations, and algorithms in the Java Collections framework" name="description"/>
+     <meta content="java programming, learn java, java sample code, java collections, set, list, queue, map, array, arraylist, sortedset, sortedmap, deque" name="keywords"/>
+        
+<style type="text/css">
+    body {
+        margin-left:10px;
+        margin-right:10px;
+        line-height: 1.5;
+        FONT-FAMILY: Arial, Helvetica, sans-serif; 
+        font-size: 0.8em;
+    }
+    
+    a:link{text-decoration:none; color:#09569d;}
+    a:visited{text-decoration:none; color: #3a87cf;}
+    a:hover{text-decoration:underline; }
+        
+    code{
+        font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .header-container {
+        background-color: #fff;
+        border-bottom: 1px solid #C1CFDA;
+        -webkit-box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+        box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+    }
+    
+    .bookwrapper {
+        width: auto;
+        margin: auto;
+    }
+    
+    .clearfix {
+    }
+    
+    .clearfloat {
+        clear: both;
+        overflow: auto;
+        height: 0px;
+        font-size: 1px;
+        line-height: 0px;
+    }
+    
+    #brandProdName {
+        width: auto;
+        height: auto;
+    }
+    
+    #logocover {
+        display: block;
+        background: transparent url(../../images/oracle-java-logo.png) 0px 0px no-repeat;
+        height: 50px;
+        width: 229px;
+        float: left;
+    }
+    
+    #productName {
+        font-size: 16px;
+        position: relative;
+        top: 19px;
+        padding-left: 3px;
+        color: #457798;
+        white-space: nowrap;
+        width: 340px;
+    }
+
+
+    .FigureCaption   { 
+        font-family: sans-serif; 
+        text-align: center;
+    }
+    
+    #TopBar_bl {        
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_br {
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_tl {
+        margin-left: -110px;
+        margin-right: -100px;       
+		align: left;
+        height: 60px;
+    }
+    #TopBar_tr {
+        width: 100%;
+        height: 60px;
+    }
+    
+    #TopBar {
+        min-width:700px;
+        padding:25px 100px 10px;
+        margin-bottom:25px;
+        clear:both;
+        
+        border-bottom:1px solid #d2dde5;
+        border-radius: 3px;
+    
+        background:#efefef; /* Old browsers */
+        /* IE9 SVG, needs conditional override of 'filter' to 'none' */
+        background: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiA/Pgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgdmlld0JveD0iMCAwIDEgMSIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJncmFkLXVjZ2ctZ2VuZXJhdGVkIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjAlIiB5MT0iMCUiIHgyPSIwJSIgeTI9IjEwMCUiPgogICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIgc3RvcC1vcGFjaXR5PSIxIi8+CiAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNlMmVmZjkiIHN0b3Atb3BhY2l0eT0iMSIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0idXJsKCNncmFkLXVjZ2ctZ2VuZXJhdGVkKSIgLz4KPC9zdmc+);
+        background: -moz-linear-gradient(top,  #ffffff 0%, #e2eff9 100%); /* FF3.6+ */
+        background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#ffffff), color-stop(100%,#e2eff9)); /* Chrome,Safari4+ */
+        background: -webkit-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Chrome10+,Safari5.1+ */
+        background: -o-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Opera 11.10+ */
+        background: -ms-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* IE10+ */
+        background: linear-gradient(to bottom,  #ffffff 0%,#e2eff9 100%); /* W3C */
+        filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ffffff', endColorstr='#e2eff9',GradientType=0 ); /* IE6-8 */
+        
+    }
+    
+    #TopBar_left {
+        line-height: 14px;
+        position: absolute;
+        padding-top: 30px;
+        padding-right: 30px;
+        padding-left: 30px;
+        text-align: left;
+        font: 13px/20px Arial, Helvetica, sans-serif;
+        font-weight: bold;
+        font-size: 20px;
+        color: #333;
+    }
+    
+    #TopBar_right {
+        line-height: 12px;
+        float: right;
+        padding-top: 10px;
+        padding-right: 30px;
+        text-align: left;
+    }
+    
+
+    @media print {
+        #BreadCrumbs, #Download {
+            display: none;
+        }
+    }
+    
+     
+    @media print {
+        #TopBar_right {
+            display: none;
+        }
+    }
+    #TopBar_right a {
+        font-size: 10px;
+        margin: 3px;
+        padding: 0;
+    }
+ 
+    #BreadCrumbs {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+        float: right;
+    }
+    
+    #BreadCrumbs a {
+        color:#09569d;
+    }
+    
+    #BreadCrumbs a:visited, #BreadCrumbs a:link {
+        text-decoration: none;
+    }
+    
+    #BreadCrumbs a:hover, #BreadCrumbs a:active {
+        text-decoration: underline;
+    }
+    
+    #PageTitle {
+        margin: 0 5px 0.5em 0;
+        color: #F90000;
+    }
+    
+    #PageContent{
+        margin: 0 5px 0 20px;
+    }
+    
+    .LeftBar_shown {
+        width: 13em;
+        float: left;
+    }
+    
+    @media print {
+        .LeftBar_shown {
+            display: none;
+        }
+    }
+    
+    .LeftBar_hidden {
+        display: none;
+    }
+    
+    #Footer {
+        padding-top: 10px;
+        padding-left: 10px;
+        margin-right: 10px;       
+    }
+    
+    .footertext {
+        font-size: 10px;
+        font-family: sans-serif; 
+        margin-top: 1px;
+    }
+
+    .NavBit  {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+    }
+    
+    @media print {
+        .NavBit {
+            display: none;
+        }
+    }
+    
+    #TagNotes {
+        text-align: right;        
+    }
+    
+    @media print {
+        #TagNotes a:visited, #TagNotes a:link {
+            color: #35556B;
+            text-decoration: none;
+        }
+    }
+    
+    #Contents a, .NavBit a, #TagNotes a {
+        color:#09569d;
+    }
+    
+    #TagNotes a:visited, #TagNotes a:link,
+    #Contents a:visited, #Contents a:link,
+    .NavBit a:visited, .NavBit a:link {
+        text-decoration: none;
+    }
+    
+    #TagNotes a:hover, #TagNotes a:active,   
+    #Contents a:hover, #Contents a:active,   
+    .NavBit a:hover, .NavBit a:active {  
+        text-decoration: underline;
+    }
+    
+    #Contents {
+        float: left;
+        font-family: sans-serif; 
+    }
+    @media print {
+        #Contents {
+            display: none;
+        }
+    }
+    @media screen {
+        div.PrintHeaders {
+            display: none;
+        }
+    }
+    .linkLESSON, .nolinkLESSON {
+        margin-left: 0.5em;
+        text-indent: -0.5em;
+    }
+    .linkAHEAD, .nolinkAHEAD, .linkQUESTIONS, .nolinkQUESTIONS   {
+        margin-left: 1.5em; 
+        text-indent: -0.5em
+    }
+    .linkBHEAD, .nolinkBHEAD   {
+        margin-left: 2.5em;
+        text-indent: -0.5em
+    }
+    .linkCHEAD, .nolinkCHEAD   {
+        margin-left: 3.5em;
+        text-indent: -0.5em
+    }
+    .nolinkLESSON, .nolinkAHEAD, .nolinkBHEAD, .nolinkCHEAD,
+    .nolinkQUESTIONS {
+        font-weight: bold;
+        color: #333;
+		
+		
+    }
+    .MainFlow_indented {
+        margin-right: 10px;
+        margin-left: 15em;
+        margin-bottom: 2em;
+
+    }
+    .MainFlow_wide {
+	
+        margin-right: 10px;
+        margin-left: 10px;
+        margin-bottom: 2em;
+
+    }
+    @media print {
+        .MainFlow_indented, .MainFlow_wide {
+            padding-top: 0;
+            margin-top: 10px;
+            margin-right: 10px;
+            margin-left: 0;
+        }
+    }
+    h1, h2, h3, h4, h5 {
+        color: #333;
+        
+    }
+
+    h1 {
+        font-weight: bold;
+        font-size: 20px;
+    }
+
+    h2 {
+        font-weight: bold;
+        font-size: 17px;
+    }
+
+    h3 {
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    h4 {
+        font-size: 15px;
+    }
+
+    h5 {
+        font-size: 12px;
+    }
+
+
+    #ToggleLeft {
+        display: none;
+    }
+    
+    .note {
+        margin: 0 30px 0px 30px;
+    }
+    
+    .codeblock {
+        margin: 0 30px 0px 30px;
+		font-size:12px;
+		font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .tocli {
+        list-style-type:none;
+    }
+
+    .betadraft {
+        color: red;
+    }
+
+</style>
+<script type="text/javascript">
+/* <![CDATA[ */
+    function leftBar() {
+        var nameq = 'tutorial_showLeftBar='
+        var cookies = document.cookie.split(';');
+        for (var i = 0; i < cookies.length; i++) {
+            var cookieString = cookies[i];
+            while (cookieString.charAt(0) == ' ') {
+                cookieString = cookieString.substring(1, cookieString.length);
+            }
+            if (cookieString.indexOf(nameq) == 0) {
+                cookieValue =  cookieString.substring(nameq.length,
+                        cookieString.length);
+                return cookieValue == 'yes';
+            }
+        }
+        return true;
+    }
+
+    function showLeft(b) {
+        var contents = document.getElementById("LeftBar");
+        var main = document.getElementById("MainFlow");
+        var toggle = document.getElementById("ToggleLeft");
+        if (b) {
+            contents.className = "LeftBar_shown";
+            main.className = "MainFlow_indented";
+            toggle.innerHTML = "Hide TOC";
+            document.cookie = 'tutorial_showLeftBar=yes; path=/';
+        } else {
+            contents.className = "LeftBar_hidden";
+            main.className = "MainFlow_wide";
+            toggle.innerHTML = "Show the TOC";
+            document.cookie = 'tutorial_showLeftBar=no; path=/';
+        }
+    }
+
+    function toggleLeft() {
+        showLeft(document.getElementById("LeftBar").className ==
+                "LeftBar_hidden");
+        document.getElementById("ToggleLeft").blur();
+    }
+
+    function load() {
+        showLeft(leftBar());
+        document.getElementById("ToggleLeft").style.display="inline";
+    }
+
+    function showCode(displayCodePage, codePath) {
+        var codePathEls = codePath.split("/");
+        var currDocPathEls = location.href.split("/");
+        //alert ("codePathEls = " + codePathEls + "\n" + "currDocPathEls = " + currDocPathEls);
+        currDocPathEls.pop(); // remove file name at the end
+        while (codePathEls.length > 0) {
+            if (codePathEls[0] == "..") {
+                codePathEls.shift();
+                currDocPathEls.pop();
+            } else {
+                break;
+            }
+        }
+        var fullCodePath = currDocPathEls.join("/") + "/" + codePathEls.join("/");
+        //alert ("fullCodePath = " + fullCodePath );
+        if (codePath.indexOf(".java") != -1 || codePath.indexOf(".jnlp") != -1) {
+            window.location.href = displayCodePage + "?code=" + encodeURI(fullCodePath);
+        } else {
+            window.location.href = fullCodePath;
+        }
+    }
+/* ]]> */    
+</script>
+
+
+    </head>
+<body onload="load()">
+    <noscript>
+        A browser with JavaScript enabled is required for this page to operate properly.
+    </noscript>
+        <!-- header -->
+    <div class="header-container">
+        <div class="bookwrapper clearfix">       
+            <div id="brandProdName">
+                <div id="logocover"></div>
+                <div id="productName">Documentation</div>
+            </div> 
+            <br class="clearfloat"/>
+        </div>
+    </div>
+    
+    <div id="TopBar">
+        <div id="TopBar_tr">
+            <div id="TopBar_tl">
+                <div id="TopBar_br"> <div id="TopBar_bl"> 
+                    <div id="TopBar_left">Java™ 教程</div>
+                        <div id="TopBar_right"><!--
+                            <a href="URL" target="_blank">外部链接</a><br/>
+                            -->
+<script type="text/javascript">function search() { var sform = document.getElementById("searchForm"); var srchelem = document.getElementById("searchField"); var srchelemreal = document.getElementById("keywordreal"); var srchval = srchelem.value; if (srchval.length == 0) { return false; } srchelemreal.value = srchval; sform.action = "http://docs.oracle.com/apps/search/search.jsp"; sform.method = "get"; sform.target = "_blank"; sform.submit(); }</script><form id="searchForm" onsubmit="return search()"><input name="category" type="hidden" value="java"/><input name="product" type="hidden" value="e25407-01"/><input id="keywordreal" name="q" type="hidden" value=""/><label for="searchField"><input id="searchField" onclick="this.value='';" size="30" type="text"/></label><input type="submit" value="搜索"/></form>
+<a href="javascript:toggleLeft()" id="ToggleLeft">隐藏目录</a></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="LeftBar_shown" id="LeftBar">
+        <div id="Contents">
+            <div class="linkLESSON"><a href="index.html">Interfaces</a></div>
+<div class="linkAHEAD"><a href="collection.html">Collection 接口</a></div>
+<div class="linkAHEAD"><a href="set.html">Set 接口</a></div>
+<div class="linkAHEAD"><a href="list.html">List 接口</a></div>
+<div class="linkAHEAD"><a href="queue.html">队列接口</a></div>
+<div class="linkAHEAD"><a href="deque.html">Deque 接口</a></div>
+<div class="linkAHEAD"><a href="map.html">Map 接口</a></div>
+<div class="nolinkAHEAD">对象排序</div>
+<div class="linkAHEAD"><a href="sorted-set.html">SortedSet 接口</a></div>
+<div class="linkAHEAD"><a href="sorted-map.html">SortedMap 接口</a></div>
+<div class="linkAHEAD"><a href="summary.html">接口概览</a></div>
+<div class="linkQUESTIONS"><a href="QandE/questions.html">问题与练习</a></div>
+</div>
+    </div>
+    <div class="MainFlow_indented" id="MainFlow">
+    <div class="PrintHeaders">
+        <b>Trail:</b> Collections
+        <br/><b>Lesson:</b> Interfaces
+    </div>
+            <div id="BreadCrumbs"><a href="../../index.html" target="_top">首页</a>
+                &gt;
+                <a href="../index.html" target="_top">集合</a>
+                &gt;
+                <a href="index.html" target="_top">接口</a></div>
+            <div class="NavBit">
+                <a href="map.html" target="_top">« Previous</a> • <a href="../TOC.html" target="_top">Trail</a> • <a href="sorted-set.html" target="_top">Next »</a>
+            </div>
+            <div class="Banner"><p style="background-color: rgb(247, 248, 249); border-width: 1px; padding: 10px; font-style: italic; border-style: solid; border-color: rgb(64, 74, 91);">Java 教程是为 JDK 8 编写的。本页面中描述的示例和实践未利用后续版本引入的改进，可能使用了现已不可用的技术。<br/>有关 Java SE 9 及后续版本中更新的语言特性的摘要，请参见<a href="https://docs.oracle.com/pls/topic/lookup?ctx=en/java/javase&amp;id=java_language_changes">Java 语言变更</a>。<br/>有关所有 JDK 版本的新功能、改进以及已移除或已弃用选项的信息，请参见<a href="https://www.oracle.com/technetwork/java/javase/jdk-relnotes-index-2162236.html">JDK 版本说明</a>。</p></div>
+            <div id="PageTitle"><h1>对象排序</h1></div>
+            <div id="PageContent">
+
+<p><code>List</code> <code>l</code> 可以如下进行排序。</p>
+<div class="codeblock"><pre>Collections.sort(l);
+</pre></div>
+<p>如果 <code>List</code> 包含 <code>String</code> 元素，它将按字母顺序排序。如果包含 <code>Date</code> 元素，它将按时间顺序排序。这是如何实现的呢？<code>String</code> 和 <code>Date</code> 都实现了 <code>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/lang/Comparable.html" target="_blank">Comparable</a></code> 接口。<code>Comparable</code> 的实现为类提供了一种<i>自然排序</i>，使得该类的对象可以自动排序。  
+<span id="table:comparable-implementations">下表</span> 总结了一些重要的 Java 平台类，它们实现了 <code>Comparable</code>。</p>
+<table border="1" summary="comparable-implementations">
+<caption id="comparable-implementations"><strong>实现 Comparable 的类</strong></caption>
+<tbody><tr>
+<th id="h1">Class</th>
+<th id="h2">自然排序</th>
+</tr>
+<tr>
+<td headers="h1"><code>Byte</code></td>
+<td headers="h2">带符号的数值</td>
+</tr>
+<tr>
+<td headers="h1"><code>Character</code></td>
+<td headers="h2">无符号数值</td>
+</tr>
+<tr>
+<td headers="h1"><code>Long</code></td>
+<td headers="h2">带符号的数值</td>
+</tr>
+<tr>
+<td headers="h1"><code>Integer</code></td>
+<td headers="h2">带符号的数值</td>
+</tr>
+<tr>
+<td headers="h1"><code>Short</code></td>
+<td headers="h2">带符号的数值</td>
+</tr>
+<tr>
+<td headers="h1"><code>Double</code></td>
+<td headers="h2">带符号的数值</td>
+</tr>
+<tr>
+<td headers="h1"><code>Float</code></td>
+<td headers="h2">带符号的数值</td>
+</tr>
+<tr>
+<td headers="h1"><code>BigInteger</code></td>
+<td headers="h2">带符号的数值</td>
+</tr>
+<tr>
+<td headers="h1"><code>BigDecimal</code></td>
+<td headers="h2">带符号的数值</td>
+</tr>
+<tr>
+<td headers="h1"><code>Boolean</code></td>
+<td headers="h2"><code>Boolean.FALSE &lt; Boolean.TRUE</code></td>
+</tr>
+<tr>
+<td headers="h1"><code>File</code></td>
+<td headers="h2">与系统相关的路径名称字典序</td>
+</tr>
+<tr>
+<td headers="h1"><code>String</code></td>
+<td headers="h2">Lexicographic</td>
+</tr>
+<tr>
+<td headers="h1"><code>Date</code></td>
+<td headers="h2">Chronological</td>
+</tr>
+<tr>
+<td headers="h1"><code>CollationKey</code></td>
+<td headers="h2">特定区域的词典顺序</td>
+</tr>
+</tbody></table>
+<br/>
+<p>如果你尝试对一个元素未实现 <code>Comparable</code> 的列表进行排序，<code>Collections.sort(list)</code> 将抛出  
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/lang/ClassCastException.html" target="_blank"><code>ClassCastException</code></a>。类似地，如果尝试对一个元素无法通过 <code>comparator</code> 相互比较的列表进行排序，<code>Collections.sort(list, comparator)</code> 也会抛出 <code>ClassCastException</code>。能够相互比较的元素称为 <i>互可比较</i>。尽管不同类型的元素可能互可比较，但此处列出的任何类都不允许跨类比较。</p>
+<p>如果你只想对可比较元素的列表进行排序或创建它们的有序集合，那么你真正需要了解的关于 <code>Comparable</code> 接口的信息就这些了。如果你想实现自己的 <code>Comparable</code> 类型，那么下一节对你来说会很有用。</p>
+<h2>编写您自己的 Comparable 类型</h2>
+<p><code>Comparable</code> 接口包含以下方法。</p>
+<div class="codeblock"><pre>public interface Comparable&lt;T&gt; {
+    public int compareTo(T o);
+}
+</pre></div>
+<p><code>compareTo</code> 方法将接收对象与指定对象进行比较，如果接收对象小于、等于或大于指定对象，则返回负整数、0 或正整数。如果无法将指定对象与接收对象进行比较，则该方法抛出 <code>ClassCastException</code>。</p>
+<p>The 
+<a class="SourceLink" href="examples/Name.java" onclick="showCode('../../displayCode.html', 'examples/Name.java'); return false;" target="_blank"><code>following class representing a person's name</code></a> implements <code>Comparable</code>.</p>
+<div class="codeblock"><pre>import java.util.*;
+
+public class Name implements Comparable&lt;Name&gt; {
+    private final String firstName, lastName;
+
+    public Name(String firstName, String lastName) {
+        if (firstName == null || lastName == null)
+            throw new NullPointerException();
+        this.firstName = firstName;
+        this.lastName = lastName;
+    }
+
+    public String firstName() { return firstName; }
+    public String lastName()  { return lastName;  }
+
+    public boolean equals(Object o) {
+        if (!(o instanceof Name))
+            return false;
+        Name n = (Name) o;
+        return n.firstName.equals(firstName) &amp;&amp; n.lastName.equals(lastName);
+    }
+
+    public int hashCode() {
+        return 31*firstName.hashCode() + lastName.hashCode();
+    }
+
+    public String toString() {
+	return firstName + " " + lastName;
+    }
+
+    public int compareTo(Name n) {
+        int lastCmp = lastName.compareTo(n.lastName);
+        return (lastCmp != 0 ? lastCmp : firstName.compareTo(n.firstName));
+    }
+}
+</pre></div>
+<p>为了使前面的例子简短，这个类在某种程度上有所限制：它不支持中间名，要求同时提供名字和姓氏，并且在任何方面都没有实现国际化。尽管如此，它仍然说明了以下几个重要观点：</p>
+<ul>
+<li><code>Name</code>对象是<i>immutable</i>. 在其他条件相同的情况下，不可变类型是首选，特别是对于将用作元素的对象。<code>Set</code>或作为键<code>Map</code>这些集合在它们的元素或键被修改时会失效。</li>
+<li>构造函数检查其参数的<code>null</code>。这确保了所有<code>Name</code>对象格式正确，因此其他任何方法都不会抛出异常。<code>NullPointerException</code>.</li>
+<li>The <code>hashCode</code>方法被重新定义。这对于任何重新定义该方法的类都是必不可少的。<code>equals</code>方法。（相等的对象必须具有相等的哈希码。）</li>
+<li>The <code>equals</code>方法返回<code>false</code>如果指定的对象是<code>null</code>或类型不匹配。该<code>compareTo</code>该方法在这些情况下抛出运行时异常。这两种行为都是相应方法通用契约所要求的。</li>
+<li>The <code>toString</code>方法已被重新定义，因此它会打印出<code>Name</code>以人类可读的形式。这始终是一个好主意，尤其是当对象将被放入集合中时。各种集合类型<code>toString</code>方法依赖于<code>toString</code>它们元素、键和值的方法。</li>
+</ul>
+<p>由于本节讨论的是元素排序，让我们再多谈谈 <code>Name</code> 的 <code>compareTo</code> 方法。它实现了标准的姓名排序算法，其中姓氏优先于名字。这正是自然排序所期望的结果。如果自然排序显得不自然，那将会非常令人困惑！</p>
+<p>看看 <code>compareTo</code> 的实现方式，因为它非常典型。首先，你比较对象的最重要部分（在这种情况下是姓氏）。通常，你可以直接使用该部分类型的自然排序。在这种情况下，该部分是 <code>String</code>，而自然（字典序）排序正是所需的方式。如果比较结果不为零（零表示相等），你就完成了：直接返回结果即可。如果最重要的部分相等，你就继续比较次重要的部分。在这种情况下，只有两个部分——名字和姓氏。如果有更多部分，你会以显而易见的方式继续比较各部分，直到找到两个不相等的部分，或者你正在比较最不重要的部分，此时返回比较结果即可。</p>
+<p>为了展示一切都能正常工作，这里有一个  
+<a class="SourceLink" href="examples/NameSort.java" onclick="showCode('../../displayCode.html', 'examples/NameSort.java'); return false;" target="_blank"><code>构建名字列表并对其进行排序的程序</code></a>。</p>
+<div class="codeblock"><pre>import java.util.*;
+
+public class NameSort {
+    public static void main(String[] args) {
+        Name nameArray[] = {
+            new Name("John", "Smith"),
+            new Name("Karl", "Ng"),
+            new Name("Jeff", "Smith"),
+            new Name("Tom", "Rich")
+        };
+
+        List&lt;Name&gt; names = Arrays.asList(nameArray);
+        Collections.sort(names);
+        System.out.println(names);
+    }
+}
+</pre></div>
+<p>如果你运行这个程序，它会打印出以下内容。</p>
+<div class="codeblock"><pre>[Karl Ng, Tom Rich, Jeff Smith, John Smith]
+</pre></div>
+<p><code>compareTo</code> 方法的行为有四项限制，我们现在不深入讨论，因为它们相当技术性且枯燥，最好留在 API 文档中。所有实现 <code>Comparable</code> 的类都必须遵守这些限制，因此如果你在编写一个实现该接口的类，请务必阅读 <code>Comparable</code> 的文档。尝试对违反这些限制的对象列表进行排序会导致未定义行为。从技术上讲，这些限制确保了实现该接口的类的对象上的自然排序是一种<i>全序</i>；这是保证排序结果明确所必需的。</p>
+<h2>Comparators</h2>
+<p>如果你想要以不同于自然顺序的方式对某些对象进行排序，或者想要对那些没有实现 <code>Comparable</code> 的对象进行排序，该怎么办？要完成其中任一操作，你需要提供一个 
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/util/Comparator.html" target="_blank"><code>Comparator</code></a> —— 一个封装了排序规则的对象。与 <code>Comparable</code> 接口类似，<code>Comparator</code> 接口也只包含一个方法。</p>
+<div class="codeblock"><pre>public interface Comparator&lt;T&gt; {
+    int compare(T o1, T o2);
+}
+</pre></div>
+<p><code>compare</code> 方法比较其两个参数，根据第一个参数小于、等于或大于第二个参数，分别返回负整数、0 或正整数。如果任一参数的类型不适合该 <code>Comparator</code>，<code>compare</code> 方法将抛出 <code>ClassCastException</code>。</p>
+<p>关于 <code>Comparable</code> 的许多说法同样适用于 <code>Comparator</code>。编写 <code>compare</code> 方法几乎与编写 <code>compareTo</code> 方法相同，只是前者会将两个对象都作为参数传入。<code>compare</code> 方法必须遵守与 <code>Comparable</code> 的 <code>compareTo</code> 方法相同的四项技术限制，原因相同——<code>Comparator</code> 必须在其比较的对象上诱导出一个全序关系。</p>
+<p>假设你有一个名为 <code>Employee</code> 的类，如下所示。</p>
+<div class="codeblock"><pre>public class Employee implements Comparable&lt;Employee&gt; {
+    public Name name()     { ... }
+    public int number()    { ... }
+    public Date hireDate() { ... }
+       ...
+}
+</pre></div>
+<p>假设 <code>Employee</code> 实例的自然排序是按员工姓名的 <code>Name</code> 排序（如前例所定义）。不幸的是，老板要求按资历顺序列出员工。这意味着我们需要做一些工作，但工作量不大。下面的程序将生成所需的列表。</p>
+<div class="codeblock"><pre>import java.util.*;
+public class EmpSort {
+    static final Comparator&lt;Employee&gt; SENIORITY_ORDER = 
+                                        new Comparator&lt;Employee&gt;() {
+            public int compare(Employee e1, Employee e2) {
+                return e2.hireDate().compareTo(e1.hireDate());
+            }
+    };
+
+    // Employee database
+    static final Collection&lt;Employee&gt; employees = ... ;
+
+    public static void main(String[] args) {
+        List&lt;Employee&gt; e = new ArrayList&lt;Employee&gt;(employees);
+        Collections.sort(e, SENIORITY_ORDER);
+        System.out.println(e);
+    }
+}
+</pre></div>
+<p>程序中的 <code>Comparator</code> 非常直接。它依赖于 <code>Date</code> 的自然排序，应用于 <code>hireDate</code> 访问方法返回的值。请注意，<code>Comparator</code> 将第二个参数的雇佣日期传递给第一个参数，而不是反过来。原因是最近雇佣的员工资历最浅；按雇佣日期排序会使列表按资历倒序排列。另一种人们有时采用的技术是保持参数顺序不变，但对比较结果取反。</p>
+<div class="codeblock"><pre>// Don't do this!!
+return -r1.hireDate().compareTo(r2.hireDate());
+</pre></div>
+<p>你应该始终优先使用前一种方法而不是后一种方法因为后一种方法不能保证有效。原因在于，当其参数小于调用该方法的对象时<code>compareTo</code>方法可以返回任意负的<code>int</code>值。有一个负的<code>int</code>值在取反后仍然为负这听起来很奇怪但确实存在。</p>
+<div class="codeblock"><pre>-Integer.MIN_VALUE == Integer.MIN_VALUE
+</pre></div>
+<p>前面程序中的 <code>Comparator</code> 在对 <code>List</code> 排序时工作正常，但它有一个缺陷：无法用于对有序集合（如 <code>TreeSet</code>）进行排序，因为它生成的顺序与 <code>equals</code> <i>不兼容</i>。这意味着该 <code>Comparator</code> 会将 <code>equals</code> 方法认为不相等的对象视为相等。特别是，任何在同一天被雇佣的两名员工都会被比较为相等。当你对 <code>List</code> 排序时，这无关紧要；但当你使用 <code>Comparator</code> 对有序集合进行排序时，这会导致严重问题。如果你使用此 <code>Comparator</code> 将多名同一天被雇佣的员工插入到 <code>TreeSet</code>，只有第一个会被加入集合；第二个会被视为重复元素而被忽略。</p>
+<p>为解决此问题，只需调整 <code>Comparator</code>，使其产生的排序顺序与 <code>equals</code> <i>兼容</i>。换句话说，调整它使得使用 <code>compare</code> 时被视为相等的元素，在使用 <code>equals</code> 比较时也应被视为相等。实现方法是进行两部分比较（如 <code>Name</code> 所示），第一部分是我们关注的内容——本例中为雇佣日期——第二部分是唯一标识对象的属性。此处员工编号显然是合适的属性。这就是 resulting 的 <code>Comparator</code>。</p>
+<div class="codeblock"><pre>static final Comparator&lt;Employee&gt; SENIORITY_ORDER = 
+                                        new Comparator&lt;Employee&gt;() {
+    public int compare(Employee e1, Employee e2) {
+        int dateCmp = e2.hireDate().compareTo(e1.hireDate());
+        if (dateCmp != 0)
+            return dateCmp;
+
+        return (e1.number() &lt; e2.number() ? -1 :
+               (e1.number() == e2.number() ? 0 : 1));
+    }
+};
+</pre></div>
+<p>最后再提醒一点：你可能会想将 <code>Comparator</code> 中的最后一个 <code>return</code> 语句替换为更简单的写法：</p>
+<div class="codeblock"><pre>return e1.number() - e2.number();
+</pre></div>
+<p>除非你 <i>绝对确定</i> 从来不会有人拥有负的员工编号，否则不要这样做！这个技巧并不普遍适用，因为有符号整数类型不足以表示两个任意有符号整数之间的差值。如果 <code>i</code> 是一个较大的正整数而 <code>j</code> 是一个较大的负整数，<code>i - j</code> 将发生溢出并返回一个负整数。由此产生的 <code>comparator</code> 将违反我们一直提到的四个技术限制之一（传递性），从而产生糟糕且难以察觉的错误。这并非纯粹的理论问题；人们确实因此吃过亏。</p>
+
+
+        </div>
+        <div class="NavBit">
+            <a href="map.html" target="_top">« Previous</a>
+            •
+            <a href="../TOC.html" target="_top">Trail</a>
+            •
+            <a href="sorted-set.html" target="_top">Next »</a>
+        </div>
+    </div>
+    
+<hr class="clearfloat"/>
+
+<div id="Footer">
+
+<p class="footertext"><a href="https://www.oracle.com/corporate/">关于 Oracle</a> | 
+<a href="https://www.oracle.com/corporate/contact/">联系我们</a> | 
+<a href="https://www.oracle.com/legal/">法律声明</a> | 
+<a href="https://www.oracle.com/legal/terms.html">使用条款</a> | 
+<a href="https://www.oracle.com/legal/privacy/">您的隐私权利</a></p>
+
+<p class="footertext"><a href="http://www.oracle.com/pls/topic/lookup?ctx=cpyr&amp;id=en-US">
+版权所有 © 1995, 2022  Oracle 和/或其附属公司。保留所有权利。</a></p>
+       
+</div>    
+    <div class="PrintHeaders"><b>上一页：</b> Map 接口
+        <br/><b>下一页：</b> SortedSet 接口</div>
+
+ 
+</body></html>

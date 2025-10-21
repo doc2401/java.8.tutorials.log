@@ -1,0 +1,796 @@
+<!--?xml version="1.0" encoding="utf-8"?--><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en-US" xmlns="http://www.w3.org/1999/xhtml"><head>
+        <title>如何使用 GridBagLayout（Java™ 教程 &gt; 使用 Swing 创建 GUI &gt; 在容器中布局组件）</title>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+     <meta content="This Swing Java Tutorial describes developing graphical user interfaces (GUIs) for applications and applets using Swing components" name="description"/>
+     <meta content="java programming, learn java, java sample code, java swing, java ui, java user interface, swing components, swing events, swing layout, jfc, look and feel" name="keywords"/>
+        
+<style type="text/css">
+    body {
+        margin-left:10px;
+        margin-right:10px;
+        line-height: 1.5;
+        FONT-FAMILY: Arial, Helvetica, sans-serif; 
+        font-size: 0.8em;
+    }
+    
+    a:link{text-decoration:none; color:#09569d;}
+    a:visited{text-decoration:none; color: #3a87cf;}
+    a:hover{text-decoration:underline; }
+        
+    code{
+        font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .header-container {
+        background-color: #fff;
+        border-bottom: 1px solid #C1CFDA;
+        -webkit-box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+        box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+    }
+    
+    .bookwrapper {
+        width: auto;
+        margin: auto;
+    }
+    
+    .clearfix {
+    }
+    
+    .clearfloat {
+        clear: both;
+        overflow: auto;
+        height: 0px;
+        font-size: 1px;
+        line-height: 0px;
+    }
+    
+    #brandProdName {
+        width: auto;
+        height: auto;
+    }
+    
+    #logocover {
+        display: block;
+        background: transparent url(../../images/oracle-java-logo.png) 0px 0px no-repeat;
+        height: 50px;
+        width: 229px;
+        float: left;
+    }
+    
+    #productName {
+        font-size: 16px;
+        position: relative;
+        top: 19px;
+        padding-left: 3px;
+        color: #457798;
+        white-space: nowrap;
+        width: 340px;
+    }
+
+
+    .FigureCaption   { 
+        font-family: sans-serif; 
+        text-align: center;
+    }
+    
+    #TopBar_bl {        
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_br {
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_tl {
+        margin-left: -110px;
+        margin-right: -100px;       
+		align: left;
+        height: 60px;
+    }
+    #TopBar_tr {
+        width: 100%;
+        height: 60px;
+    }
+    
+    #TopBar {
+        min-width:700px;
+        padding:25px 100px 10px;
+        margin-bottom:25px;
+        clear:both;
+        
+        border-bottom:1px solid #d2dde5;
+        border-radius: 3px;
+    
+        background:#efefef; /* Old browsers */
+        /* IE9 SVG, needs conditional override of 'filter' to 'none' */
+        background: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiA/Pgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgdmlld0JveD0iMCAwIDEgMSIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJncmFkLXVjZ2ctZ2VuZXJhdGVkIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjAlIiB5MT0iMCUiIHgyPSIwJSIgeTI9IjEwMCUiPgogICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIgc3RvcC1vcGFjaXR5PSIxIi8+CiAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNlMmVmZjkiIHN0b3Atb3BhY2l0eT0iMSIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0idXJsKCNncmFkLXVjZ2ctZ2VuZXJhdGVkKSIgLz4KPC9zdmc+);
+        background: -moz-linear-gradient(top,  #ffffff 0%, #e2eff9 100%); /* FF3.6+ */
+        background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#ffffff), color-stop(100%,#e2eff9)); /* Chrome,Safari4+ */
+        background: -webkit-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Chrome10+,Safari5.1+ */
+        background: -o-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Opera 11.10+ */
+        background: -ms-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* IE10+ */
+        background: linear-gradient(to bottom,  #ffffff 0%,#e2eff9 100%); /* W3C */
+        filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ffffff', endColorstr='#e2eff9',GradientType=0 ); /* IE6-8 */
+        
+    }
+    
+    #TopBar_left {
+        line-height: 14px;
+        position: absolute;
+        padding-top: 30px;
+        padding-right: 30px;
+        padding-left: 30px;
+        text-align: left;
+        font: 13px/20px Arial, Helvetica, sans-serif;
+        font-weight: bold;
+        font-size: 20px;
+        color: #333;
+    }
+    
+    #TopBar_right {
+        line-height: 12px;
+        float: right;
+        padding-top: 10px;
+        padding-right: 30px;
+        text-align: left;
+    }
+    
+
+    @media print {
+        #BreadCrumbs, #Download {
+            display: none;
+        }
+    }
+    
+     
+    @media print {
+        #TopBar_right {
+            display: none;
+        }
+    }
+    #TopBar_right a {
+        font-size: 10px;
+        margin: 3px;
+        padding: 0;
+    }
+ 
+    #BreadCrumbs {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+        float: right;
+    }
+    
+    #BreadCrumbs a {
+        color:#09569d;
+    }
+    
+    #BreadCrumbs a:visited, #BreadCrumbs a:link {
+        text-decoration: none;
+    }
+    
+    #BreadCrumbs a:hover, #BreadCrumbs a:active {
+        text-decoration: underline;
+    }
+    
+    #PageTitle {
+        margin: 0 5px 0.5em 0;
+        color: #F90000;
+    }
+    
+    #PageContent{
+        margin: 0 5px 0 20px;
+    }
+    
+    .LeftBar_shown {
+        width: 13em;
+        float: left;
+    }
+    
+    @media print {
+        .LeftBar_shown {
+            display: none;
+        }
+    }
+    
+    .LeftBar_hidden {
+        display: none;
+    }
+    
+    #Footer {
+        padding-top: 10px;
+        padding-left: 10px;
+        margin-right: 10px;       
+    }
+    
+    .footertext {
+        font-size: 10px;
+        font-family: sans-serif; 
+        margin-top: 1px;
+    }
+
+    .NavBit  {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+    }
+    
+    @media print {
+        .NavBit {
+            display: none;
+        }
+    }
+    
+    #TagNotes {
+        text-align: right;        
+    }
+    
+    @media print {
+        #TagNotes a:visited, #TagNotes a:link {
+            color: #35556B;
+            text-decoration: none;
+        }
+    }
+    
+    #Contents a, .NavBit a, #TagNotes a {
+        color:#09569d;
+    }
+    
+    #TagNotes a:visited, #TagNotes a:link,
+    #Contents a:visited, #Contents a:link,
+    .NavBit a:visited, .NavBit a:link {
+        text-decoration: none;
+    }
+    
+    #TagNotes a:hover, #TagNotes a:active,   
+    #Contents a:hover, #Contents a:active,   
+    .NavBit a:hover, .NavBit a:active {  
+        text-decoration: underline;
+    }
+    
+    #Contents {
+        float: left;
+        font-family: sans-serif; 
+    }
+    @media print {
+        #Contents {
+            display: none;
+        }
+    }
+    @media screen {
+        div.PrintHeaders {
+            display: none;
+        }
+    }
+    .linkLESSON, .nolinkLESSON {
+        margin-left: 0.5em;
+        text-indent: -0.5em;
+    }
+    .linkAHEAD, .nolinkAHEAD, .linkQUESTIONS, .nolinkQUESTIONS   {
+        margin-left: 1.5em; 
+        text-indent: -0.5em
+    }
+    .linkBHEAD, .nolinkBHEAD   {
+        margin-left: 2.5em;
+        text-indent: -0.5em
+    }
+    .linkCHEAD, .nolinkCHEAD   {
+        margin-left: 3.5em;
+        text-indent: -0.5em
+    }
+    .nolinkLESSON, .nolinkAHEAD, .nolinkBHEAD, .nolinkCHEAD,
+    .nolinkQUESTIONS {
+        font-weight: bold;
+        color: #333;
+		
+		
+    }
+    .MainFlow_indented {
+        margin-right: 10px;
+        margin-left: 15em;
+        margin-bottom: 2em;
+
+    }
+    .MainFlow_wide {
+	
+        margin-right: 10px;
+        margin-left: 10px;
+        margin-bottom: 2em;
+
+    }
+    @media print {
+        .MainFlow_indented, .MainFlow_wide {
+            padding-top: 0;
+            margin-top: 10px;
+            margin-right: 10px;
+            margin-left: 0;
+        }
+    }
+    h1, h2, h3, h4, h5 {
+        color: #333;
+        
+    }
+
+    h1 {
+        font-weight: bold;
+        font-size: 20px;
+    }
+
+    h2 {
+        font-weight: bold;
+        font-size: 17px;
+    }
+
+    h3 {
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    h4 {
+        font-size: 15px;
+    }
+
+    h5 {
+        font-size: 12px;
+    }
+
+
+    #ToggleLeft {
+        display: none;
+    }
+    
+    .note {
+        margin: 0 30px 0px 30px;
+    }
+    
+    .codeblock {
+        margin: 0 30px 0px 30px;
+		font-size:12px;
+		font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .tocli {
+        list-style-type:none;
+    }
+
+    .betadraft {
+        color: red;
+    }
+
+</style>
+<script type="text/javascript">
+/* <![CDATA[ */
+    function leftBar() {
+        var nameq = 'tutorial_showLeftBar='
+        var cookies = document.cookie.split(';');
+        for (var i = 0; i < cookies.length; i++) {
+            var cookieString = cookies[i];
+            while (cookieString.charAt(0) == ' ') {
+                cookieString = cookieString.substring(1, cookieString.length);
+            }
+            if (cookieString.indexOf(nameq) == 0) {
+                cookieValue =  cookieString.substring(nameq.length,
+                        cookieString.length);
+                return cookieValue == 'yes';
+            }
+        }
+        return true;
+    }
+
+    function showLeft(b) {
+        var contents = document.getElementById("LeftBar");
+        var main = document.getElementById("MainFlow");
+        var toggle = document.getElementById("ToggleLeft");
+        if (b) {
+            contents.className = "LeftBar_shown";
+            main.className = "MainFlow_indented";
+            toggle.innerHTML = "Hide TOC";
+            document.cookie = 'tutorial_showLeftBar=yes; path=/';
+        } else {
+            contents.className = "LeftBar_hidden";
+            main.className = "MainFlow_wide";
+            toggle.innerHTML = "Show the TOC";
+            document.cookie = 'tutorial_showLeftBar=no; path=/';
+        }
+    }
+
+    function toggleLeft() {
+        showLeft(document.getElementById("LeftBar").className ==
+                "LeftBar_hidden");
+        document.getElementById("ToggleLeft").blur();
+    }
+
+    function load() {
+        showLeft(leftBar());
+        document.getElementById("ToggleLeft").style.display="inline";
+    }
+
+    function showCode(displayCodePage, codePath) {
+        var codePathEls = codePath.split("/");
+        var currDocPathEls = location.href.split("/");
+        //alert ("codePathEls = " + codePathEls + "\n" + "currDocPathEls = " + currDocPathEls);
+        currDocPathEls.pop(); // remove file name at the end
+        while (codePathEls.length > 0) {
+            if (codePathEls[0] == "..") {
+                codePathEls.shift();
+                currDocPathEls.pop();
+            } else {
+                break;
+            }
+        }
+        var fullCodePath = currDocPathEls.join("/") + "/" + codePathEls.join("/");
+        //alert ("fullCodePath = " + fullCodePath );
+        if (codePath.indexOf(".java") != -1 || codePath.indexOf(".jnlp") != -1) {
+            window.location.href = displayCodePage + "?code=" + encodeURI(fullCodePath);
+        } else {
+            window.location.href = fullCodePath;
+        }
+    }
+/* ]]> */    
+</script>
+
+
+    </head>
+<body onload="load()">
+    <noscript>
+        A browser with JavaScript enabled is required for this page to operate properly.
+    </noscript>
+        <!-- header -->
+    <div class="header-container">
+        <div class="bookwrapper clearfix">       
+            <div id="brandProdName">
+                <div id="logocover"></div>
+                <div id="productName">Documentation</div>
+            </div> 
+            <br class="clearfloat"/>
+        </div>
+    </div>
+    
+    <div id="TopBar">
+        <div id="TopBar_tr">
+            <div id="TopBar_tl">
+                <div id="TopBar_br"> <div id="TopBar_bl"> 
+                    <div id="TopBar_left">Java™ 教程</div>
+                        <div id="TopBar_right"><!--
+                            <a href="URL" target="_blank">外部链接</a><br/>
+                            -->
+<script type="text/javascript">function search() { var sform = document.getElementById("searchForm"); var srchelem = document.getElementById("searchField"); var srchelemreal = document.getElementById("keywordreal"); var srchval = srchelem.value; if (srchval.length == 0) { return false; } srchelemreal.value = srchval; sform.action = "http://docs.oracle.com/apps/search/search.jsp"; sform.method = "get"; sform.target = "_blank"; sform.submit(); }</script><form id="searchForm" onsubmit="return search()"><input name="category" type="hidden" value="java"/><input name="product" type="hidden" value="e25407-01"/><input id="keywordreal" name="q" type="hidden" value=""/><label for="searchField"><input id="searchField" onclick="this.value='';" size="30" type="text"/></label><input type="submit" value="搜索"/></form>
+<a href="javascript:toggleLeft()" id="ToggleLeft">隐藏目录</a></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="LeftBar_shown" id="LeftBar">
+        <div id="Contents">
+            <div class="linkLESSON"><a href="index.html">在容器中布局组件</a></div>
+<div class="linkAHEAD"><a href="visual.html">布局管理器的视觉指南</a></div>
+<div class="linkAHEAD"><a href="using.html">使用布局管理器</a></div>
+<div class="linkAHEAD"><a href="howLayoutWorks.html">布局管理如何工作</a></div>
+<div class="linkAHEAD"><a href="layoutlist.html">如何使用各种布局管理器</a></div>
+<div class="linkAHEAD"><a href="border.html">如何使用 BorderLayout</a></div>
+<div class="linkAHEAD"><a href="box.html">如何使用 BoxLayout</a></div>
+<div class="linkAHEAD"><a href="card.html">如何使用 CardLayout</a></div>
+<div class="linkAHEAD"><a href="flow.html">如何使用 FlowLayout</a></div>
+<div class="nolinkAHEAD">如何使用 GridBagLayout</div>
+<div class="linkAHEAD"><a href="grid.html">如何使用 GridLayout</a></div>
+<div class="linkAHEAD"><a href="group.html">如何使用 GroupLayout</a></div>
+<div class="linkBHEAD"><a href="groupExample.html"> GroupLayout 示例</a></div>
+<div class="linkAHEAD"><a href="spring.html">如何使用 SpringLayout</a></div>
+<div class="linkAHEAD"><a href="custom.html">创建自定义布局管理器</a></div>
+<div class="linkAHEAD"><a href="none.html">无需布局管理器（绝对定位）</a></div>
+<div class="linkAHEAD"><a href="problems.html">解决常见的布局问题</a></div>
+</div>
+    </div>
+    <div class="MainFlow_indented" id="MainFlow">
+    <div class="PrintHeaders"><b>路径：</b> 使用 Swing 创建 GUI  
+        <br/><b>课程：</b> 在容器中布局组件</div>
+            <div id="BreadCrumbs"><a href="../../index.html" target="_top">首页</a>
+&gt;
+<a href="../index.html" target="_top">使用 Swing 创建 GUI</a>
+&gt;
+<a href="index.html" target="_top">在容器中布局组件</a></div>
+            <div class="NavBit">
+                <a href="flow.html" target="_top">« Previous</a> • <a href="../TOC.html" target="_top">Trail</a> • <a href="grid.html" target="_top">Next »</a>
+            </div>
+            <div class="Banner"><p style="background-color: rgb(247, 248, 249); border-width: 1px; padding: 10px; font-style: italic; border-style: solid; border-color: rgb(64, 74, 91);">Java 教程是为 JDK 8 编写的。本页面中描述的示例和实践并未利用后续版本引入的改进，可能使用了现已不可用的技术。<br/>有关 Java SE 9 及后续版本中更新的语言特性的概要，请参见<a href="https://docs.oracle.com/pls/topic/lookup?ctx=en/java/javase&amp;id=java_language_changes">Java 语言变更</a>。<br/>有关所有 JDK 版本的新功能、增强功能以及已移除或已弃用选项的信息，请参见<a href="https://www.oracle.com/technetwork/java/javase/jdk-relnotes-index-2162236.html">JDK 版本说明</a>。</p></div>
+            <div id="PageTitle"><h1>如何使用 GridBagLayout</h1></div>
+            <div id="PageContent">
+
+
+<div class="note"><hr/><strong>注意：</strong> 本教程讲解手动编写布局代码，这可能具有挑战性。如果你不打算学习布局管理的所有细节，可以考虑使用 <code>GroupLayout</code> 布局管理器配合构建工具来布局你的 GUI。其中一个这样的构建工具是 
+<a class="TutorialLink" href="../learn/index.html" target="_top">NetBeans IDE</a>。否则，如果你希望手动编码且不想使用 <code>GroupLayout</code>，那么推荐使用 <code>GridBagLayout</code>，它是次灵活且功能强大的布局管理器。</div> 
+
+<p>如果您有兴趣使用 JavaFX 创建您的 GUI，请参阅
+<a class="OutsideLink" href="https://docs.oracle.com/javase/8/javafx/layout-tutorial/index.html" target="_blank">使用 JavaFX 处理布局</a>。</p>
+
+
+<p>这是一个使用<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/awt/GridBagLayout.html" target="_blank"><code>GridBagLayout</code></a>的示例图片。</p>
+<center><img align="bottom" alt="A snapshot of GridBagLayoutDemo" height="164" src="../../figures/uiswing/layout/GridBagLayoutDemo.png" width="250"/></center><p>点击启动按钮，使用<a class="OutsideLink" href="http://www.oracle.com/technetwork/java/javase/javawebstart/index.html" target="_blank">Java™ Web Start</a>运行 GridBagLayoutDemo（<a href="http://www.oracle.com/technetwork/java/javase/downloads/index.html">下载 JDK 7 或更高版本</a>）。或者，若要自行编译和运行此示例，请参阅<a href="../examples/layout/index.html#GridBagLayoutDemo">示例索引</a>。</p>
+<a href="https://docs.oracle.com/javase/tutorialJWS/samples/uiswing/GridBagLayoutDemoProject/GridBagLayoutDemo.jnlp"><img align="bottom" alt="Launches the GridBagLayoutDemo example" height="23" src="../../images/jws-launch-button.png" width="88"/></a><br/>
+<p>GridBagDemo 的代码位于 
+<a class="SourceLink" href="../examples/layout/GridBagLayoutDemoProject/src/layout/GridBagLayoutDemo.java" onclick="showCode('../../displayCode.html', '../examples/layout/GridBagLayoutDemoProject/src/layout/GridBagLayoutDemo.java'); return false;" target="_blank"><code>GridBagLayoutDemo.java</code></a>。</p>
+<p><code>GridBagLayout</code> 是 Java 平台提供的最灵活——也最复杂——的布局管理器之一。<code>GridBagLayout</code> 将组件放置在行和列组成的网格中，允许指定的组件跨越多行或多列。并非所有行的高度都必须相同。同样，并非所有列的宽度都必须相同。本质上，<code>GridBagLayout</code> 将组件放置在网格中的矩形（单元格）里，然后使用组件的首选大小来确定单元格应有多大。</p>
+<p>下图显示了前面小应用程序的网格。如您所见，该网格有三行三列。第二行中的按钮跨接所有列；第三行中的按钮跨接右侧两个列。</p>
+<center><img align="bottom" alt="A snapshot of GridBagLayoutDemo with its grid" height="164" src="../../figures/uiswing/layout/GridBagLayoutDemoGrid.jpg" width="250"/></center><p>如果将窗口放大，如以下图所示，您会注意到包含按钮 5 的底部行会获得所有新增的垂直空间。新增的水平空间则在所有列之间平均分配。这种调整大小的行为基于程序为 <code>GridBagLayout</code> 中各个组件分配的权重。您还会注意到，每个组件都占据所有可用的水平空间——但并非（如按钮 5 所示）占据所有可用的垂直空间。这种行为同样由程序指定。</p>
+<center><img align="bottom" alt="GridBagLayout shown after the user enlarged it." height="182" src="../../figures/uiswing/layout/gridbagbigA.png" width="388"/></center><p>程序指定其组件大小和位置特性的方法是为每个组件指定<em>约束</em>。设置组件约束的推荐方法是使用<code>Container.add</code>的变体，传入一个<code>GridBagConstraints</code>对象，如接下来的章节所示。</p>
+<p>以下各节将解释您可以设置的约束并提供示例。</p>
+<h2><a id="gridbagConstraints" name="gridbagConstraints">指定约束条件</a></h2>
+
+<p>以下代码是使用<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/awt/GridBagLayout.html" target="_blank"><code>GridBagLayout</code></a>的容器中常见的写法。下一节将提供更详细的示例。</p>
+<div class="codeblock"><pre>JPanel pane = new JPanel(new GridBagLayout());
+GridBagConstraints c = new GridBagConstraints();
+
+<em>//For each component to be added to this container:</em>
+<em>//...Create the component...</em>
+<em>//...Set instance variables in the GridBagConstraints instance...</em>
+pane.add(theComponent, c);
+</pre></div>
+<p>正如你从上面的例子中猜到的那样，可以重复使用同一个 <code>GridBagConstraints</code> 实例来布局多个组件，即使这些组件具有不同的约束。然而，建议不要重复使用 <code>GridBagConstraints</code>，因为如果你忘记为每个新实例重置字段，很容易引入细微的错误。</p>
+<div class="note"><hr/><strong>注意：</strong> 以下讨论假设 <code>GridBagLayout</code> 控制的容器具有从左到右的组件方向。
+<hr/></div>
+<p>您可以设置以下 
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/awt/GridBagConstraints.html" target="_blank"><code>GridBagConstraints</code></a> 实例变量：</p>
+<dl>
+<dt><strong><code>gridx</code></strong>, <strong><code>gridy</code></strong></dt>
+<dd>指定组件左上角的行和列。最左边的列具有地址<code>gridx=0</code>并且第一行包含地址<code>gridy=0</code>. Use <code>GridBagConstraints.RELATIVE</code>（默认值）指定该组件紧接在（对于<code>gridx</code>) 或者就在下方（对于<code>gridy</code>) 在此组件之前添加到容器中的组件。我们建议指定<code>gridx</code> and <code>gridy</code>每个组件的值，而不是仅仅使用<code>GridBagConstraints.RELATIVE</code>; 这通常会导致更可预测的布局。</dd>
+<dt><strong><code>gridwidth</code></strong>, <strong><code>gridheight</code></strong></dt>
+<dd>指定列数（用于<code>gridwidth</code>) 或行（用于<code>gridheight</code>）在组件的显示区域内。这些约束条件指定了组件所使用的单元格数量，<em>not</em>它所使用的像素数量。默认值为 1。使用<code>GridBagConstraints.REMAINDER</code>指定该组件为其所在行的最后一个组件（对于<code>gridwidth</code>) 或列（用于<code>gridheight</code>). Use <code>GridBagConstraints.RELATIVE</code>指定该组件为其所在行的倒数第二个<code>gridwidth</code>) 或列（用于<code>gridheight</code>）。我们建议指定<code>gridwidth</code> and <code>gridheight</code>每个组件的值，而不是仅仅使用<code>GridBagConstraints.RELATIVE</code> and <code>GridBagConstraints.REMAINDER</code>; 这通常会导致更可预测的布局。<p><strong>注意：</strong><code>GridBagLayout</code> 不允许组件跨越多行，除非该组件位于最左列，或者您已为该组件指定了正的 <code>gridx</code> 和 <code>gridy</code> 值。</p>
+</dd>
+<dt><strong><code>fill</code></strong></dt>
+<dd>当组件的显示区域大于组件请求的大小时，用于确定是否以及如何调整组件的大小。有效值（定义为<code>GridBagConstraints</code> constants) include <code>NONE</code>（默认），<code>HORIZONTAL</code>（使组件的宽度足够填满其水平显示区域，但不要改变其高度），<code>VERTICAL</code>（使组件在垂直方向上足够高以填满其显示区域，但不要更改其宽度），并且<code>BOTH</code>（使组件完全填充其显示区域）。</dd>
+<dt><strong><code>ipadx</code></strong>, <strong><code>ipady</code></strong></dt>
+<dd>指定内部填充：向组件大小添加多少。默认值为零。组件的宽度至少为其最小宽度加上<code>ipadx*2</code>像素，因为内边距会同时应用于组件的两侧。类似地，组件的高度至少为其最小高度加上<code>ipady*2</code> pixels.</dd>
+<dt><strong><code>insets</code></strong></dt>
+<dd>指定组件的外部填充——即组件与其显示区域边缘之间的最小间距。该值以<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/awt/Insets.html" target="_blank"><code>Insets</code></a>object。默认情况下，每个组件都没有外部填充。</dd>
+<dt><strong><code>anchor</code></strong></dt>
+<dd>当组件小于其显示区域时用于确定在该区域内放置组件的位置。有效值（定义为<code>GridBagConstraints</code> constants) are <code>CENTER</code>（默认），<code>PAGE_START</code>, <code>PAGE_END</code>, <code>LINE_START</code>, <code>LINE_END</code>, <code>FIRST_LINE_START</code>, <code>FIRST_LINE_END</code>, <code>LAST_LINE_END</code>, and <code>LAST_LINE_START</code>.
+<p>下图展示了在具有默认从左到右组件方向的容器中，这些值是如何被解释的。 <!--[PENDING: 这里将插入一张真实图形。
+     它会在每个常量周围添加一个按钮边框的提示，
+     以便清楚地表明组件正紧贴其显示区域的指定部分。]--></p>
+<table cellpadding="10" summary="">
+<tbody><tr>
+<td>FIRST_LINE_START</td>
+<td>PAGE_START</td>
+<td align="right">FIRST_LINE_END</td>
+</tr>
+<tr>
+<td>LINE_START</td>
+<td align="center">CENTER</td>
+<td align="right">LINE_END</td>
+</tr>
+<tr>
+<td>LAST_LINE_START</td>
+<td>PAGE_END</td>
+<td align="right">LAST_LINE_END</td>
+</tr>
+</tbody></table>
+<div class="note"><hr/><strong>版本说明：</strong> `PAGE_*` 和 `*LINE_*` 常量自 1.4 版本开始引入。之前的版本需要使用表示方位的名称。例如，`NORTHEAST` 表示显示区域的右上部分。我们建议您使用新的常量，因为它们有助于更轻松地实现本地化。
+<hr/></div>
+</dd>
+<dt><strong><code>weightx</code></strong>, <strong><code>weighty</code></strong></dt>
+<dd>指定权重是一门艺术，会对组件的外观产生重大影响。<code>GridBagLayout</code>控件。权重用于确定如何在列之间分配空间（<code>weightx</code>）以及行之间（<code>weighty</code>）；这对于指定调整大小行为很重要。<p>除非您为 <code>weightx</code> 或 <code>weighty</code> 指定至少一个非零值，否则所有组件都会聚集在容器的中心。这是因为当权重为 0.0（默认值）时，<code>GridBagLayout</code> 会将任何额外的空间放在其单元格网格与容器边缘之间。</p>
+<p>通常权重以 0.0 和 1.0 作为极值：中间的数值按需使用。较大的数值表示该组件的行或列应获得更多的空间。对于每一列，其权重与该列中某个组件指定的最高 <code>weightx</code> 相关，而跨多列的组件的权重会以某种方式分配到其所跨越的各列中。类似地，每一行的权重与该行中某个组件指定的最高 <code>weighty</code> 相关。额外的空间倾向于分配给最右侧的列和最底下的行。</p>
+</dd>
+</dl>
+<p>下一节将深入讨论约束，结合解释示例程序的工作原理来说明。</p>
+
+
+<h2><a id="gridbagExample" name="gridbagExample">示例说明</a></h2>
+
+<p>这里，再次展示一下 GridBagLayoutDemo 应用程序的图片。</p>
+<center><img align="bottom" alt="A snapshot of GridBagLayoutDemo" height="164" src="../../figures/uiswing/layout/GridBagLayoutDemo.png" width="250"/></center><p>点击启动按钮，使用<a class="OutsideLink" href="http://www.oracle.com/technetwork/java/javase/javawebstart/index.html" target="_blank">Java™ Web Start</a>运行 GridBagLayoutDemo（<a href="http://www.oracle.com/technetwork/java/javase/downloads/index.html">下载 JDK 7 或更高版本</a>）。或者，若要自行编译和运行此示例，请参阅<a href="../examples/layout/index.html#GridBagLayoutDemo">示例索引</a>。</p>
+<a href="https://docs.oracle.com/javase/tutorialJWS/samples/uiswing/GridBagLayoutDemoProject/GridBagLayoutDemo.jnlp"><img align="bottom" alt="Launches the GridBagLayoutDemo example" height="23" src="../../images/jws-launch-button.png" width="88"/></a><br/>
+<p>以下代码创建了 <code>GridBagLayout</code> 及其管理的组件。您可以在 
+<a class="SourceLink" href="../examples/layout/GridBagLayoutDemoProject/src/layout/GridBagLayoutDemo.java" onclick="showCode('../../displayCode.html', '../examples/layout/GridBagLayoutDemoProject/src/layout/GridBagLayoutDemo.java'); return false;" target="_blank"><code>GridBagLayoutDemo.java</code></a> 找到完整的源文件。</p>
+<div class="codeblock"><pre>JButton button;
+pane.setLayout(new GridBagLayout());
+GridBagConstraints c = new GridBagConstraints();
+if (shouldFill) {
+                //natural height, maximum width
+                c.fill = GridBagConstraints.HORIZONTAL;
+}
+
+button = new JButton("Button 1");
+if (shouldWeightX) {
+                   c.weightx = 0.5;
+}
+c.fill = GridBagConstraints.HORIZONTAL;
+c.gridx = 0;
+c.gridy = 0;
+pane.add(button, c);
+
+button = new JButton("Button 2");
+c.fill = GridBagConstraints.HORIZONTAL;
+c.weightx = 0.5;
+c.gridx = 1;
+c.gridy = 0;
+pane.add(button, c);
+
+button = new JButton("Button 3");
+c.fill = GridBagConstraints.HORIZONTAL;
+c.weightx = 0.5;
+c.gridx = 2;
+c.gridy = 0;
+pane.add(button, c);
+
+button = new JButton("Long-Named Button 4");
+c.fill = GridBagConstraints.HORIZONTAL;
+c.ipady = 40;      //make this component tall
+c.weightx = 0.0;
+c.gridwidth = 3;
+c.gridx = 0;
+c.gridy = 1;
+pane.add(button, c);
+
+button = new JButton("5");
+c.fill = GridBagConstraints.HORIZONTAL;
+c.ipady = 0;       //reset to default
+c.weighty = 1.0;   //request any extra vertical space
+c.anchor = GridBagConstraints.PAGE_END; //bottom of space
+c.insets = new Insets(10,0,0,0);  //top padding
+c.gridx = 1;       //aligned with button 2
+c.gridwidth = 2;   //2 columns wide
+c.gridy = 2;       //third row
+pane.add(button, c);
+</pre></div>
+<p>此示例对 <code>GridBagLayout</code> 管理的所有组件使用同一个 <code>GridBagConstraints</code> 实例，但在实际应用中建议不要重用 <code>GridBagConstraints</code>，因为如果你忘记为每个新实例重置字段，很容易引入细微的错误。在将每个组件添加到容器之前，代码会设置（或重置为默认值） <code>GridBagConstraints</code> 对象中的相应实例变量。然后将组件添加到其容器中，并将 <code>GridBagConstraints</code> 对象作为 <code>add</code> 方法的第二个参数指定。</p>
+<p>例如，要让按钮 4 变得更高，示例代码如下：</p>
+<div class="codeblock"><pre>c.ipady = 40;
+</pre></div>
+<p>在设置下一个组件的约束之前，代码将 <code>ipady</code> 的值重置为默认值：</p>
+<div class="codeblock"><pre>c.ipady = 0;
+</pre></div>
+<p>如果组件的显示区域大于组件本身，则可以使用 <code>GridBagConstraints.anchor</code> 约束来指定组件在显示区域中的位置。<code>anchor</code> 约束的值可以是绝对方向（如 north、south、east、west 等），也可以是相对于布局方向的（如页面起始处、行末尾、第一行起始处等），或者相对于组件基线的位置。有关 <code>anchor</code> 约束的所有可能值（包括基于基线的值）的完整列表，请参阅 
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/awt/GridBagConstraints.html#anchor" target="_blank"><code>GridBagConstraints.anchor</code></a> 的 API 文档。您可以在上面的代码片段中看到，按钮 5 通过将锚点设置为 <code>GridBagConstraints.PAGE_END</code> 来指定其应显示在显示区域的末尾。</p>
+<div class="note"><hr/><strong>Note:</strong>教程中的示例曾以另一种方式指定约束对象，你可能在其他程序中也见过这种方式。而不是通过以下方式指定约束：<code>add</code>方法，我们的示例曾用来调用该<code>setConstraints</code>方法在<code>GridBagLayout</code>对象。例如：<div class="codeblock"><pre>GridBagLayout gridbag = new GridBagLayout();
+pane.setLayout(gridbag);
+...
+gridbag.setConstraints(button, c);
+pane.add(button);
+</pre></div>然而，我们建议您使用<code>Container.add</code>方法，因为它比使用其他方式编写代码更简洁。<code>setConstraints</code>.
+<hr/></div>
+
+<p>下表显示了 GridBagLayoutDemo 内容窗格中每个组件的所有约束。非默认值以<b>粗体</b>标出。与前一表项不同的值以<i>斜体</i>标出。</p>
+<table summary="constraints for each component">
+<tbody><tr>
+<th align="left" id="h101">Component</th>
+<th align="left" id="h102">Constraints</th>
+</tr>
+<tr>
+<td headers="h101">所有组件</td>
+<td headers="h102">
+<div class="codeblock"><pre>
+ipadx = 0
+<b>fill = GridBagConstraints.HORIZONTAL</b>
+</pre></div>
+</td>
+</tr>
+<tr>
+<td headers="h101">按钮 1</td>
+<td headers="h102">
+<div class="codeblock"><pre>
+ipady = 0 <b>weightx = 0.5</b> weighty = 0.0 gridwidth = 1 anchor = GridBagConstraints.CENTER insets = new Insets(0,0,0,0) <b>gridx = 0</b> <b>gridy = 0</b>
+</pre></div>
+</td>
+</tr>
+<tr>
+<td headers="h101">按钮 2</td>
+<td headers="h102">
+<div class="codeblock"><pre>
+<b>weightx = 0.5</b>
+<i><b>gridx = 1</b></i>
+<b>gridy = 0</b>
+</pre></div>
+</td>
+</tr>
+<tr>
+<td headers="h101">按钮 3</td>
+<td headers="h102">
+<div class="codeblock"><pre>
+<b>weightx = 0.5</b>
+<i><b>gridx = 2</b></i>
+<b>gridy = 0</b>
+</pre></div>
+</td>
+</tr>
+<tr>
+<td headers="h101">按钮 4</td>
+<td headers="h102">
+<div class="codeblock"><pre>
+<i><b>ipady = 40</b></i>
+<i>weightx = 0.0</i>
+<i><b>gridwidth = 3</b></i>
+<i><b>gridx = 0</b></i>
+<i><b>gridy = 1</b></i>
+</pre></div>
+</td>
+</tr>
+<tr>
+<td headers="h101">按钮 5</td>
+<td headers="h102">
+<div class="codeblock"><pre>
+<i>ipady = 0</i>
+weightx = 0.0
+<i><b>weighty = 1.0</b></i>
+<i><b>anchor = GridBagConstraints.PAGE_END</b></i>
+<i><b>insets = new Insets(10,0,0,0)</b></i>
+<i><b>gridwidth = 2</b></i>
+<i><b>gridx = 1</b></i>
+<i><b>gridy = 2</b></i>
+</pre></div>
+</td>
+</tr>
+</tbody></table>
+<p>GridBagLayoutDemo 有两个组件跨越多列（按钮 4 和 5）。为了使按钮 4 更高，我们为其添加了内部填充（<code>ipady</code>）。为了在按钮 4 和 5 之间留出空间，我们使用边距（insets）在按钮 5 上方添加了至少 10 像素的空白，并使按钮 5 紧贴其单元格的底部边缘。</p>
+<p><code>pane</code> 容器中的所有组件都尽可能宽，这是由它们所占据的单元格决定的。程序通过将 <code>GridBagConstraints</code> 的 <code>fill</code> 实例变量设置为 <code>GridBagConstraints.HORIZONTAL</code> 来实现这一点，并且对所有组件都保持该设置不变。如果程序没有指定填充方式，按钮将保持其自然宽度，如下所示：</p>
+<center><img align="bottom" alt="GridBagLayoutDemo with default fill values." height="161" src="../../figures/uiswing/layout/GridBagLayoutDemo-nofill.png" width="253"/></center><p>当您放大 GridBagLayoutDemo 的窗口时，列会按比例增长。这是因为第一行中的每个组件（每个组件占一列）的 <code>weightx = 0.5</code>。这些组件的 <code>weightx</code> 的实际值并不重要。重要的是所有组件，从而所有列，都具有相等且大于 0 的权重。如果由 <code>GridBagLayout</code> 管理的任何组件都没有设置 <code>weightx</code>，那么当组件容器变宽时，组件将保持聚集在容器的中心，就像这样：</p>
+<center><img align="bottom" alt="GridBagLayoutDemo with default weightx values and enlarged by the user." height="161" src="../../figures/uiswing/layout/GridBagLayoutDemo-noweightx.png" width="320"/></center><p>如果容器的大小小于或大于首选大小，则任何多余的空间将根据 <code>GridBagContainer</code> 的权重进行分配。</p>
+<p>请注意，如果您放大窗口，只有最后一行会变高。这是因为只有按钮 5 的 <code>weighty</code> 大于零。</p>
+
+
+<h2><a id="api" name="api">GridBagLayout API</a></h2>
+<!--
+[PENDING: This section will be changed to use standard API tables.]
+-->
+<p><code>GridBagLayout</code> 和 <code>GridBagConstraints</code> 类都只有一个无参构造函数。与其调用 <code>GridBagConstraints</code> 对象上的方法，不如直接操作其实例变量，具体说明见<a href="#gridbagConstraints">指定约束条件</a>。通常，您在 <code>GridBagLayout</code> 对象上唯一调用的方法是 <code>setConstraints</code>，如<a href="#gridbagExample">示例详解</a>所示。</p>
+<h2><a id="eg" name="eg">使用 GridBagLayout 的示例</a></h2>
+<p>您可以在本教程的各个部分找到使用 <code>GridBagLayout</code> 的示例。下表列出了其中一些。</p>
+<table summary="Examples that use GridBagLayout">
+<tbody><tr>
+<th align="left" id="h201">Example</th>
+<th align="left" id="h202">在哪里描述</th>
+<th align="left" id="h203">Notes</th>
+</tr>
+<tr>
+<td headers="h201" valign="top"><a href="../examples/layout/index.html#GridBagLayoutDemo"><code>GridBagLayoutDemo</code></a></td>
+<td headers="h202" valign="top">本节</td>
+<td headers="h203" valign="top">使用了许多特性——权重、边距、内部填充、水平填充、精确单元格定位、多列单元格以及锚定（组件在单元格内的定位）。</td>
+</tr>
+<tr>
+<td headers="h201" valign="top">
+<a class="TutorialLink" href="../components/../examples/components/index.html#TextSamplerDemo" target="_top"><code>TextSamplerDemo</code></a></td>
+<td headers="h202" valign="top">
+<a class="TutorialLink" href="../components/text.html" target="_top">使用文本组件</a></td>
+<td headers="h203" valign="top">对齐两对标签和文本字段，并在容器的整个宽度上添加一个标签。</td>
+</tr>
+<tr>
+<td headers="h201" valign="top">
+<a class="TutorialLink" href="../events/../examples/events/index.html#ContainerEventDemo" target="_top"><code>ContainerEventDemo</code></a></td>
+<td headers="h202" valign="top">
+<a class="TutorialLink" href="../events/containerlistener.html" target="_top">如何编写容器监听器</a></td>
+<td headers="h203" valign="top">使用权重、填充和相对定位在容器中放置五个组件。</td>
+</tr>
+</tbody></table>
+
+
+        </div>
+        <div class="NavBit">
+            <a href="flow.html" target="_top">« Previous</a>
+            •
+            <a href="../TOC.html" target="_top">Trail</a>
+            •
+            <a href="grid.html" target="_top">Next »</a>
+        </div>
+    </div>
+    
+<hr class="clearfloat"/>
+
+<div id="Footer">
+
+<p class="footertext"><a href="https://www.oracle.com/corporate/">关于 Oracle</a> | 
+<a href="https://www.oracle.com/corporate/contact/">联系我们</a> | 
+<a href="https://www.oracle.com/legal/">法律声明</a> | 
+<a href="https://www.oracle.com/legal/terms.html">使用条款</a> | 
+<a href="https://www.oracle.com/legal/privacy/">您的隐私权益</a></p>
+
+<p class="footertext"><a href="http://www.oracle.com/pls/topic/lookup?ctx=cpyr&amp;id=en-US">
+版权所有 © 1995, 2022  Oracle 及其附属公司。保留所有权利。</a></p>
+       
+</div>    
+    <div class="PrintHeaders"><b>上一页：</b>如何使用 FlowLayout  
+<br/><b>下一页：</b>如何使用 GridLayout</div>
+
+ 
+</body></html>

@@ -1,0 +1,603 @@
+<!--?xml version="1.0" encoding="utf-8"?--><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en-US" xmlns="http://www.w3.org/1999/xhtml"><head>
+        <title>使用高级序列器功能（Java™ 教程 &gt; 声音）</title>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+     <meta content="This Java tutorial describes the sampled-audio system, the MIDI system, and the Java Sound API packages." name="description"/>
+     <meta content="java programming, learn java, java sample code, java sound API, sampled audio, MIDI, sequencer, audio" name="keywords"/>
+        
+<style type="text/css">
+    body {
+        margin-left:10px;
+        margin-right:10px;
+        line-height: 1.5;
+        FONT-FAMILY: Arial, Helvetica, sans-serif; 
+        font-size: 0.8em;
+    }
+    
+    a:link{text-decoration:none; color:#09569d;}
+    a:visited{text-decoration:none; color: #3a87cf;}
+    a:hover{text-decoration:underline; }
+        
+    code{
+        font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .header-container {
+        background-color: #fff;
+        border-bottom: 1px solid #C1CFDA;
+        -webkit-box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+        box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+    }
+    
+    .bookwrapper {
+        width: auto;
+        margin: auto;
+    }
+    
+    .clearfix {
+    }
+    
+    .clearfloat {
+        clear: both;
+        overflow: auto;
+        height: 0px;
+        font-size: 1px;
+        line-height: 0px;
+    }
+    
+    #brandProdName {
+        width: auto;
+        height: auto;
+    }
+    
+    #logocover {
+        display: block;
+        background: transparent url(../images/oracle-java-logo.png) 0px 0px no-repeat;
+        height: 50px;
+        width: 229px;
+        float: left;
+    }
+    
+    #productName {
+        font-size: 16px;
+        position: relative;
+        top: 19px;
+        padding-left: 3px;
+        color: #457798;
+        white-space: nowrap;
+        width: 340px;
+    }
+
+
+    .FigureCaption   { 
+        font-family: sans-serif; 
+        text-align: center;
+    }
+    
+    #TopBar_bl {        
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_br {
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_tl {
+        margin-left: -110px;
+        margin-right: -100px;       
+		align: left;
+        height: 60px;
+    }
+    #TopBar_tr {
+        width: 100%;
+        height: 60px;
+    }
+    
+    #TopBar {
+        min-width:700px;
+        padding:25px 100px 10px;
+        margin-bottom:25px;
+        clear:both;
+        
+        border-bottom:1px solid #d2dde5;
+        border-radius: 3px;
+    
+        background:#efefef; /* Old browsers */
+        /* IE9 SVG, needs conditional override of 'filter' to 'none' */
+        background: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiA/Pgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgdmlld0JveD0iMCAwIDEgMSIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJncmFkLXVjZ2ctZ2VuZXJhdGVkIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjAlIiB5MT0iMCUiIHgyPSIwJSIgeTI9IjEwMCUiPgogICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIgc3RvcC1vcGFjaXR5PSIxIi8+CiAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNlMmVmZjkiIHN0b3Atb3BhY2l0eT0iMSIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0idXJsKCNncmFkLXVjZ2ctZ2VuZXJhdGVkKSIgLz4KPC9zdmc+);
+        background: -moz-linear-gradient(top,  #ffffff 0%, #e2eff9 100%); /* FF3.6+ */
+        background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#ffffff), color-stop(100%,#e2eff9)); /* Chrome,Safari4+ */
+        background: -webkit-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Chrome10+,Safari5.1+ */
+        background: -o-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Opera 11.10+ */
+        background: -ms-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* IE10+ */
+        background: linear-gradient(to bottom,  #ffffff 0%,#e2eff9 100%); /* W3C */
+        filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ffffff', endColorstr='#e2eff9',GradientType=0 ); /* IE6-8 */
+        
+    }
+    
+    #TopBar_left {
+        line-height: 14px;
+        position: absolute;
+        padding-top: 30px;
+        padding-right: 30px;
+        padding-left: 30px;
+        text-align: left;
+        font: 13px/20px Arial, Helvetica, sans-serif;
+        font-weight: bold;
+        font-size: 20px;
+        color: #333;
+    }
+    
+    #TopBar_right {
+        line-height: 12px;
+        float: right;
+        padding-top: 10px;
+        padding-right: 30px;
+        text-align: left;
+    }
+    
+
+    @media print {
+        #BreadCrumbs, #Download {
+            display: none;
+        }
+    }
+    
+     
+    @media print {
+        #TopBar_right {
+            display: none;
+        }
+    }
+    #TopBar_right a {
+        font-size: 10px;
+        margin: 3px;
+        padding: 0;
+    }
+ 
+    #BreadCrumbs {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+        float: right;
+    }
+    
+    #BreadCrumbs a {
+        color:#09569d;
+    }
+    
+    #BreadCrumbs a:visited, #BreadCrumbs a:link {
+        text-decoration: none;
+    }
+    
+    #BreadCrumbs a:hover, #BreadCrumbs a:active {
+        text-decoration: underline;
+    }
+    
+    #PageTitle {
+        margin: 0 5px 0.5em 0;
+        color: #F90000;
+    }
+    
+    #PageContent{
+        margin: 0 5px 0 20px;
+    }
+    
+    .LeftBar_shown {
+        width: 13em;
+        float: left;
+    }
+    
+    @media print {
+        .LeftBar_shown {
+            display: none;
+        }
+    }
+    
+    .LeftBar_hidden {
+        display: none;
+    }
+    
+    #Footer {
+        padding-top: 10px;
+        padding-left: 10px;
+        margin-right: 10px;       
+    }
+    
+    .footertext {
+        font-size: 10px;
+        font-family: sans-serif; 
+        margin-top: 1px;
+    }
+
+    .NavBit  {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+    }
+    
+    @media print {
+        .NavBit {
+            display: none;
+        }
+    }
+    
+    #TagNotes {
+        text-align: right;        
+    }
+    
+    @media print {
+        #TagNotes a:visited, #TagNotes a:link {
+            color: #35556B;
+            text-decoration: none;
+        }
+    }
+    
+    #Contents a, .NavBit a, #TagNotes a {
+        color:#09569d;
+    }
+    
+    #TagNotes a:visited, #TagNotes a:link,
+    #Contents a:visited, #Contents a:link,
+    .NavBit a:visited, .NavBit a:link {
+        text-decoration: none;
+    }
+    
+    #TagNotes a:hover, #TagNotes a:active,   
+    #Contents a:hover, #Contents a:active,   
+    .NavBit a:hover, .NavBit a:active {  
+        text-decoration: underline;
+    }
+    
+    #Contents {
+        float: left;
+        font-family: sans-serif; 
+    }
+    @media print {
+        #Contents {
+            display: none;
+        }
+    }
+    @media screen {
+        div.PrintHeaders {
+            display: none;
+        }
+    }
+    .linkLESSON, .nolinkLESSON {
+        margin-left: 0.5em;
+        text-indent: -0.5em;
+    }
+    .linkAHEAD, .nolinkAHEAD, .linkQUESTIONS, .nolinkQUESTIONS   {
+        margin-left: 1.5em; 
+        text-indent: -0.5em
+    }
+    .linkBHEAD, .nolinkBHEAD   {
+        margin-left: 2.5em;
+        text-indent: -0.5em
+    }
+    .linkCHEAD, .nolinkCHEAD   {
+        margin-left: 3.5em;
+        text-indent: -0.5em
+    }
+    .nolinkLESSON, .nolinkAHEAD, .nolinkBHEAD, .nolinkCHEAD,
+    .nolinkQUESTIONS {
+        font-weight: bold;
+        color: #333;
+		
+		
+    }
+    .MainFlow_indented {
+        margin-right: 10px;
+        margin-left: 15em;
+        margin-bottom: 2em;
+
+    }
+    .MainFlow_wide {
+	
+        margin-right: 10px;
+        margin-left: 10px;
+        margin-bottom: 2em;
+
+    }
+    @media print {
+        .MainFlow_indented, .MainFlow_wide {
+            padding-top: 0;
+            margin-top: 10px;
+            margin-right: 10px;
+            margin-left: 0;
+        }
+    }
+    h1, h2, h3, h4, h5 {
+        color: #333;
+        
+    }
+
+    h1 {
+        font-weight: bold;
+        font-size: 20px;
+    }
+
+    h2 {
+        font-weight: bold;
+        font-size: 17px;
+    }
+
+    h3 {
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    h4 {
+        font-size: 15px;
+    }
+
+    h5 {
+        font-size: 12px;
+    }
+
+
+    #ToggleLeft {
+        display: none;
+    }
+    
+    .note {
+        margin: 0 30px 0px 30px;
+    }
+    
+    .codeblock {
+        margin: 0 30px 0px 30px;
+		font-size:12px;
+		font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .tocli {
+        list-style-type:none;
+    }
+
+    .betadraft {
+        color: red;
+    }
+
+</style>
+<script type="text/javascript">
+/* <![CDATA[ */
+    function leftBar() {
+        var nameq = 'tutorial_showLeftBar='
+        var cookies = document.cookie.split(';');
+        for (var i = 0; i < cookies.length; i++) {
+            var cookieString = cookies[i];
+            while (cookieString.charAt(0) == ' ') {
+                cookieString = cookieString.substring(1, cookieString.length);
+            }
+            if (cookieString.indexOf(nameq) == 0) {
+                cookieValue =  cookieString.substring(nameq.length,
+                        cookieString.length);
+                return cookieValue == 'yes';
+            }
+        }
+        return true;
+    }
+
+    function showLeft(b) {
+        var contents = document.getElementById("LeftBar");
+        var main = document.getElementById("MainFlow");
+        var toggle = document.getElementById("ToggleLeft");
+        if (b) {
+            contents.className = "LeftBar_shown";
+            main.className = "MainFlow_indented";
+            toggle.innerHTML = "Hide TOC";
+            document.cookie = 'tutorial_showLeftBar=yes; path=/';
+        } else {
+            contents.className = "LeftBar_hidden";
+            main.className = "MainFlow_wide";
+            toggle.innerHTML = "Show the TOC";
+            document.cookie = 'tutorial_showLeftBar=no; path=/';
+        }
+    }
+
+    function toggleLeft() {
+        showLeft(document.getElementById("LeftBar").className ==
+                "LeftBar_hidden");
+        document.getElementById("ToggleLeft").blur();
+    }
+
+    function load() {
+        showLeft(leftBar());
+        document.getElementById("ToggleLeft").style.display="inline";
+    }
+
+    function showCode(displayCodePage, codePath) {
+        var codePathEls = codePath.split("/");
+        var currDocPathEls = location.href.split("/");
+        //alert ("codePathEls = " + codePathEls + "\n" + "currDocPathEls = " + currDocPathEls);
+        currDocPathEls.pop(); // remove file name at the end
+        while (codePathEls.length > 0) {
+            if (codePathEls[0] == "..") {
+                codePathEls.shift();
+                currDocPathEls.pop();
+            } else {
+                break;
+            }
+        }
+        var fullCodePath = currDocPathEls.join("/") + "/" + codePathEls.join("/");
+        //alert ("fullCodePath = " + fullCodePath );
+        if (codePath.indexOf(".java") != -1 || codePath.indexOf(".jnlp") != -1) {
+            window.location.href = displayCodePage + "?code=" + encodeURI(fullCodePath);
+        } else {
+            window.location.href = fullCodePath;
+        }
+    }
+/* ]]> */    
+</script>
+
+
+    </head>
+<body onload="load()">
+    <noscript>
+        A browser with JavaScript enabled is required for this page to operate properly.
+    </noscript>
+        <!-- header -->
+    <div class="header-container">
+        <div class="bookwrapper clearfix">       
+            <div id="brandProdName">
+                <div id="logocover"></div>
+                <div id="productName">Documentation</div>
+            </div> 
+            <br class="clearfloat"/>
+        </div>
+    </div>
+    
+    <div id="TopBar">
+        <div id="TopBar_tr">
+            <div id="TopBar_tl">
+                <div id="TopBar_br"> <div id="TopBar_bl"> 
+                    <div id="TopBar_left">Java™ 教程</div>
+                        <div id="TopBar_right"><!--
+                            <a href="URL" target="_blank">外部链接</a><br/>
+                            -->
+<script type="text/javascript">function search() { var sform = document.getElementById("searchForm"); var srchelem = document.getElementById("searchField"); var srchelemreal = document.getElementById("keywordreal"); var srchval = srchelem.value; if (srchval.length == 0) { return false; } srchelemreal.value = srchval; sform.action = "http://docs.oracle.com/apps/search/search.jsp"; sform.method = "get"; sform.target = "_blank"; sform.submit(); }</script><form id="searchForm" onsubmit="return search()"><input name="category" type="hidden" value="java"/><input name="product" type="hidden" value="e25407-01"/><input id="keywordreal" name="q" type="hidden" value=""/><label for="searchField"><input id="searchField" onclick="this.value='';" size="30" type="text"/></label><input type="submit" value="搜索"/></form>
+<a href="javascript:toggleLeft()" id="ToggleLeft">隐藏目录</a></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="LeftBar_shown" id="LeftBar">
+        <div id="Contents">
+            <div class="linkAHEAD"><a href="sampled-overview.html">Sampled 包概述</a></div>
+<div class="linkAHEAD"><a href="accessing.html">访问音频系统资源</a></div>
+<div class="linkAHEAD"><a href="playing.html">播放音频</a></div>
+<div class="linkAHEAD"><a href="capturing.html">捕获音频</a></div>
+<div class="linkAHEAD"><a href="controls.html">使用控件处理音频</a></div>
+<div class="linkAHEAD"><a href="converters.html">使用文件和格式转换器</a></div>
+<div class="linkAHEAD"><a href="overview-MIDI.html">MIDI 包概述</a></div>
+<div class="linkAHEAD"><a href="accessing-MIDI.html">访问 MIDI 系统资源</a></div>
+<div class="linkAHEAD"><a href="MIDI-messages.html">发送和接收 MIDI 消息</a></div>
+<div class="linkAHEAD"><a href="MIDI-seq-intro.html">序列器简介</a></div>
+<div class="linkAHEAD"><a href="MIDI-seq-methods.html">使用 Sequencer 方法</a></div>
+<div class="nolinkAHEAD">使用高级序列器功能</div>
+<div class="linkAHEAD"><a href="MIDI-synth.html">合成声音</a></div>
+<div class="linkAHEAD"><a href="SPI-intro.html">服务提供者接口简介</a></div>
+<div class="linkAHEAD"><a href="SPI-providing-sampled.html">提供采样音频服务</a></div>
+<div class="linkAHEAD"><a href="SPI-providing-MIDI.html">提供 MIDI 服务</a></div>
+</div>
+    </div>
+    <div class="MainFlow_indented" id="MainFlow">
+    <div class="PrintHeaders">
+        <b>Trail:</b> Sound
+    </div>
+            <div id="BreadCrumbs"><a href="../index.html" target="_top">首页</a>
+                &gt;
+                <a href="./index.html" target="_top">声音</a></div>
+            <div class="NavBit">
+                <a href="MIDI-seq-methods.html" target="_top">« Previous</a> • <a href="./TOC.html" target="_top">Trail</a> • <a href="MIDI-synth.html" target="_top">Next »</a>
+            </div>
+            <div class="Banner"><p style="background-color: rgb(247, 248, 249); border-width: 1px; padding: 10px; font-style: italic; border-style: solid; border-color: rgb(64, 74, 91);">Java 教程是为 JDK 8 编写的。本页面中描述的示例和实践未利用后续版本引入的改进，可能使用了已不再可用的技术。<br/>有关 Java SE 9 及后续版本中更新的语言特性的概要，请参见<a href="https://docs.oracle.com/pls/topic/lookup?ctx=en/java/javase&amp;id=java_language_changes">Java 语言变更</a>。<br/>有关所有 JDK 版本的新功能、增强功能以及已移除或已弃用选项的信息，请参见<a href="https://www.oracle.com/technetwork/java/javase/jdk-relnotes-index-2162236.html">JDK 版本说明</a>。</p></div>
+            <div id="PageTitle"><h1>使用高级序列器功能</h1></div>
+            <div id="PageContent">
+
+<p><a name="124685"></a> 到目前为止，我们主要关注 MIDI 数据的简单播放和录制。本节将简要介绍通过 <code>Sequencer</code> 接口和 <code>Sequence</code> 类的方法提供的部分更高级的功能。</p>
+<p><a name="124686"></a></p>
+<h2>移动到序列中的任意位置</h2>
+<p><a name="124687"></a> 有两个 <code>Sequencer</code> 方法可以获取序列播放器当前在序列中的位置。其中第一个是：</p>
+<div class="codeblock"><pre>long getTickPosition()
+</pre></div>
+<p><a name="124689"></a> 返回从序列开始处测量的 MIDI 时tick 位置。第二个方法：</p>
+<div class="codeblock"><pre>long getMicrosecondPosition()
+</pre></div>
+<p>返回当前的微秒位置。该方法假设序列正以 MIDI 文件或 <code>Sequence</code> 中存储的默认速率播放。如果按照下面所述更改了播放速度，它不会返回不同的值。</p>
+<p><a name="124692"></a> 您也可以根据其中一个单位来设置序列器的当前位置：</p>
+<div class="codeblock"><pre>void setTickPosition(long tick)
+</pre></div>
+<p>or</p>
+<div class="codeblock"><pre>void setMicrosecondPosition(long microsecond)
+</pre></div>
+<p><a name="124696"></a></p>
+<h2>更改播放速度</h2>
+<p><a name="124697"></a> 如前所述，序列的速度由其速度（tempo）表示，该速度可以在序列过程中变化。序列可以包含封装标准 MIDI 速度变更消息的事件。当播放器处理此类事件时，它会更改播放速度以反映指定的速度。此外，您可以通过调用以下任意 <code>Sequencer</code> 方法来编程方式更改速度：</p>
+<div class="codeblock"><pre>    public void setTempoInBPM(float bpm)
+    public void setTempoInMPQ(float mpq)
+    public void setTempoFactor(float factor)
+</pre></div>
+<p>前两种方法分别以每分钟拍数或每四分音符微秒数设置速度。速度将保持在指定值，直到再次调用其中任一方法，或在序列中遇到速度变化事件时，当前速度将被新指定的速度覆盖。</p>
+<p><a name="124702"></a> 第三种方法 <code>setTempoFactor</code> 在性质上有所不同。它会缩放为序列发生器设置的任何节奏（无论是通过节奏变化事件还是上述前两种方法）。默认缩放因子是 1.0（无变化）。尽管此方法会使播放或录制速度比标称节奏快或慢（除非因子为 1.0），但它不会改变标称节奏。换句话说，<code>getTempoInBPM</code> 和 <code>getTempoInMPQ</code> 返回的节奏值不受节奏因子的影响，尽管节奏因子确实会影响实际的播放或录制速率。此外，如果通过节奏变化事件或上述前两种方法之一更改了节奏，它仍然会按最后设置的节奏因子进行缩放。但是，如果您加载一个新的序列，则节奏因子将重置为 1.0。</p>
+<p><a name="124703"></a> 请注意，当序列的时钟类型为 SMPTE 类型而非 PPQ 类型时，所有这些速度变化指令均无效。</p>
+<p><a name="124704"></a></p>
+<h2>在序列中静音或独奏单个音轨</h2>
+<p><a name="124705"></a> 对于序列器的用户来说，能够关闭某些音轨通常非常方便，这样可以更清楚地听到音乐中正在发生的事情。功能完整的序列器程序允许用户选择在播放时哪些音轨应该发声。（更准确地说，由于序列器本身并不产生声音，因此用户选择的是哪些音轨将参与序列器生成的MIDI消息流。）每个音轨上通常有两种图形化控制按钮：一个 <em>静音</em> 按钮和一个 <em>独奏</em> 按钮。如果激活了静音按钮，该音轨在任何情况下都不会发声，直到静音按钮被取消激活。独奏功能则是一个不太为人熟知的功能。它大致与静音相反。如果某个音轨的独奏按钮被激活，则只有那些独奏按钮也被激活的音轨才会发声。此功能使用户能够快速试听少量音轨，而无需逐一静音其他所有音轨。通常，静音按钮的优先级高于独奏按钮：如果两者都被激活，该音轨将不会发声。</p>
+<p><a name="124706"></a> 使用 <code>Sequencer</code> 方法，轻松实现静音或独奏轨道（以及查询轨道当前的静音或独奏状态）。假设我们已获取默认的 <code>Sequencer</code> 并将序列数据加载到其中。要静音序列中的第五个轨道，可按如下方式操作：</p>
+<div class="codeblock"><pre>    sequencer.setTrackMute(4, true);
+    boolean muted = sequencer.getTrackMute(4);
+    if (!muted) { 
+        return;         // muting failed
+    }
+</pre></div>
+<p>上面代码片段需要注意几点。首先，序列的音轨编号从 0 开始，到音轨总数减 1 结束。其次，<code>setTrackMute</code> 的第二个参数是一个布尔值。如果是 true，则表示请求静音该音轨；否则表示请求取消静音指定音轨。最后，为了测试静音是否生效，我们调用 <code>Sequencer getTrackMute</code> 方法，并传入要查询的音轨编号。如果返回 <code>true</code>，正如我们预期的那样，则说明静音请求成功。如果返回 <code>false</code>，则说明请求失败。</p>
+<p><a name="124713"></a> 静音请求可能会因各种原因而失败。例如，<code>setTrackMute</code> 调用中指定的音轨编号可能超过了总音轨数，或者序列器可能不支持静音。通过调用 <code>getTrackMute</code>，我们可以确定请求是否成功或失败。</p>
+<p><a name="124714"></a> 顺便说一下，<code>getTrackMute</code> 返回的布尔值确实可以告诉我们是否发生了错误，但无法告诉我们错误发生的原因。我们可以测试错误是否由向 <code>setTrackMute</code> 方法传递了无效的音轨编号引起。要做到这一点，我们可以调用 <code>Sequence</code> 的 <code>getTracks</code> 方法，该方法返回一个包含序列中所有音轨的数组。如果 <code>setTrackMute</code> 调用中指定的音轨编号超过了该数组的长度，那么我们就知道指定的音轨编号是无效的。</p>
+<p><a name="124715"></a> 如果静音请求成功，那么在我们的示例中，当序列播放时第五个轨道将不会发出声音，且任何当前处于静音状态的其他轨道也不会发声。</p>
+<p><a name="124716"></a> 独奏音轨的方法和技巧与静音非常相似。要独奏某个音轨，请调用 <code>Sequence</code> 的 <code>setTrackSolo</code> 方法。</p>
+<div class="codeblock"><pre>void setTrackSolo(int track, boolean bSolo)
+</pre></div>
+<p>与 <code>setTrackMute</code> 一样，第一个参数指定从零开始计数的音轨编号，第二个参数如果为 <code>true</code>，则表示该音轨应处于独奏模式；否则音轨不应处于独奏模式。</p>
+<p><a name="124719"></a> 默认情况下，音轨既不会静音也不会独奏。</p>
+<p><a name="124721"></a></p>
+<h2>与其他 MIDI 设备同步</h2>
+<p><a name="124722"></a> <code>Sequencer</code> 有一个名为 <code>Sequencer.SyncMode</code> 的内部类。<code>SyncMode</code> 对象表示 MIDI 播放器的时间概念与主设备或从设备同步的一种方式。如果播放器正被主设备同步，播放器会根据来自主设备的某些 MIDI 消息来调整其当前时间。如果播放器拥有从设备，播放器则会发送 MIDI 消息来控制从设备的时间。</p>
+<p><a name="124723"></a> 有三种预定义模式可指定序列器可能的主控源：`INTERNAL_CLOCK`、`MIDI_SYNC` 和 `MIDI_TIME_CODE`。后两种模式在序列器从其他设备接收 MIDI 消息时生效。在这两种模式下，序列器的时间将分别基于系统实时定时时钟消息或 MIDI 时间码（MTC）消息进行重置。（有关这些类型消息的更多信息，请参阅 MIDI 规范。）这两种模式也可用作从属模式，在此情况下，序列器会向其接收方发送相应类型的 MIDI 消息。第四种模式 `NO_SYNC` 用于指示序列器不应向其接收方发送定时信息。</p>
+<p>通过调用带有支持的 <code>SyncMode</code> 对象作为参数的 <code>setMasterSyncMode</code> 方法，可以指定如何控制序列器的定时。同样，<code>setSlaveSyncMode</code> 方法决定了序列器将向其接收方发送何种定时信息。此信息控制使用序列器作为主定时源的设备的定时。</p>
+<p><a name="124725"></a></p>
+<h2>指定特殊事件监听器</h2>
+<p><a name="124726"></a> 序列的每个音轨可以包含多种不同的 <code>MidiEvents</code>。这些事件包括音符开始和音符结束消息、程序变更、控制变更以及元事件。Java Sound API 为后两种事件类型（控制变更事件和元事件）指定了“监听器”接口。您可以使用这些接口在播放序列时接收此类事件发生的通知。</p>
+<p><a name="124727"></a> 支持 <code>ControllerEventListener</code> 接口的对象可以在 <code>Sequencer</code> 处理特定的控制变化消息时收到通知。控制变化消息是一种标准的 MIDI 消息类型，表示 MIDI 控制器值的变化，例如弯音轮或数据滑块。 （有关控制变化消息的完整列表，请参阅 MIDI 规范。）当此类消息在序列播放过程中被处理时，该消息会指示接收来自 sequencer 数据的任何设备（可能是合成器）更新某个参数的值。该参数通常控制声音合成的某个方面，例如如果控制器是弯音轮，则控制当前发声音符的音高。当序列正在录制时，控制变化消息意味着创建该消息的外部物理设备上的控制器已被移动，或者该移动已在软件中模拟。</p>
+<p><a name="124728"></a> 下面介绍如何使用 <code>ControllerEventListener</code> 接口。假设你已经开发了一个实现了 <code>ControllerEventListener</code> 接口的类，这意味着你的类包含以下方法：</p>
+<div class="codeblock"><pre>    void controlChange(ShortMessage msg)
+</pre></div>
+<p>同时假设你已经创建了该类的实例并将其赋值给一个名为 <code>myListener</code> 的变量。如果你在程序中的某个位置包含以下语句：</p>
+<div class="codeblock"><pre>    int[] controllersOfInterest = { 1, 2, 4 };
+    sequencer.addControllerEventListener(myListener,
+        controllersOfInterest);
+</pre></div>
+<p>然后，每当序列器处理 MIDI 控制器编号为 1、2 或 4 的控制变化消息时，您类的 <code>controlChange</code> 方法就会被调用。换句话说，当 <code>Sequencer</code> 处理设置任一已注册控制器值的请求时，<code>Sequencer</code> 将调用您类的 <code>controlChange</code> 方法。（请注意，MIDI 控制器编号与特定控制设备的对应关系详见 MIDI 1.0 规范。）</p>
+<p><a name="124734"></a> `controlChange` 方法接收一个包含受影响控制器编号以及该控制器新设置值的 `ShortMessage`。您可以使用 `ShortMessage.getData1` 方法获取控制器编号，使用 `ShortMessage.getData2` 方法获取控制器值的新设置。</p>
+<p>另一种特殊的事件监听器由 <code>MetaEventListener</code> 接口定义。根据 MIDI 文件 1.0 规范，元消息是指不在 MIDI 传输协议中出现但可以嵌入 MIDI 文件中的消息。这些消息对合成器没有意义，但可被音序器解释。元消息包括指令（如速度变化命令）、歌词或其他文本以及其它指示信息（如结束标记）。</p>
+<p><a name="124736"></a> <code>MetaEventListener</code> 机制与 <code>ControllerEventListener</code> 类似。在任何需要在序列器处理 <code>MetaMessage</code> 时收到通知的类中实现 <code>MetaEventListener</code> 接口。这涉及向该类添加以下方法：</p>
+<div class="codeblock"><pre>void meta(MetaMessage msg)
+</pre></div>
+<p><a name="124738"></a> 您通过将该类的实例作为参数传递给 <code>Sequencer addMetaEventListener</code> 方法来注册该类的实例：</p>
+<div class="codeblock"><pre>boolean b = sequencer.addMetaEventListener
+        (myMetaListener);
+</pre></div>
+<p>这与 <code>ControllerEventListener</code> 接口所采用的方法略有不同，因为您必须注册以接收所有的 <code>MetaMessages</code>，而不仅仅是感兴趣的特定消息。如果序列器在其序列中遇到一个 <code>MetaMessage</code>，它将调用 <code>myMetaListener.meta</code>，并将遇到的 <code>MetaMessage</code> 传递给它。<code>meta</code> 方法可以对其 <code>MetaMessage</code> 参数调用 <code>getType</code>，以获取一个介于 0 到 127 之间的整数，该整数表示消息类型，如 Standard MIDI Files 1.0 规范所定义。</p>
+<p> </p>
+
+
+        </div>
+        <div class="NavBit">
+            <a href="MIDI-seq-methods.html" target="_top">« Previous</a>
+            •
+            <a href="./TOC.html" target="_top">Trail</a>
+            •
+            <a href="MIDI-synth.html" target="_top">Next »</a>
+        </div>
+    </div>
+    
+<hr class="clearfloat"/>
+
+<div id="Footer">
+
+<p class="footertext"><a href="https://www.oracle.com/corporate/">关于 Oracle</a> | 
+<a href="https://www.oracle.com/corporate/contact/">联系我们</a> | 
+<a href="https://www.oracle.com/legal/">法律声明</a> | 
+<a href="https://www.oracle.com/legal/terms.html">使用条款</a> | 
+<a href="https://www.oracle.com/legal/privacy/">您的隐私权利</a></p>
+
+<p class="footertext"><a href="http://www.oracle.com/pls/topic/lookup?ctx=cpyr&amp;id=en-US">
+版权所有 © 1995, 2022  Oracle 和/或其附属公司。保留所有权利。</a></p>
+       
+</div>    
+    <div class="PrintHeaders"><b>上一页：</b> 使用 Sequencer 方法
+        <br/><b>下一页：</b> 合成声音</div>
+
+ 
+</body></html>

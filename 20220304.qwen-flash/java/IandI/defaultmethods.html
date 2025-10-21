@@ -1,0 +1,978 @@
+<!--?xml version="1.0" encoding="utf-8"?--><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en-US" xmlns="http://www.w3.org/1999/xhtml"><head>
+        <title>默认方法（Java™ 教程 &gt; 学习 Java 语言 &gt; 接口与继承）</title>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+     <meta content="This beginner Java tutorial describes fundamentals of programming in the Java programming language" name="description"/>
+     <meta content="java programming, learn java, java sample code, java objects, java classes, java inheritance, interfaces, variables, arrays, data types, operators, control flow, number, string, package, expression, statement, block, enum, annotation, character, generics" name="keywords"/>
+        
+<style type="text/css">
+    body {
+        margin-left:10px;
+        margin-right:10px;
+        line-height: 1.5;
+        FONT-FAMILY: Arial, Helvetica, sans-serif; 
+        font-size: 0.8em;
+    }
+    
+    a:link{text-decoration:none; color:#09569d;}
+    a:visited{text-decoration:none; color: #3a87cf;}
+    a:hover{text-decoration:underline; }
+        
+    code{
+        font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .header-container {
+        background-color: #fff;
+        border-bottom: 1px solid #C1CFDA;
+        -webkit-box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+        box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+    }
+    
+    .bookwrapper {
+        width: auto;
+        margin: auto;
+    }
+    
+    .clearfix {
+    }
+    
+    .clearfloat {
+        clear: both;
+        overflow: auto;
+        height: 0px;
+        font-size: 1px;
+        line-height: 0px;
+    }
+    
+    #brandProdName {
+        width: auto;
+        height: auto;
+    }
+    
+    #logocover {
+        display: block;
+        background: transparent url(../../images/oracle-java-logo.png) 0px 0px no-repeat;
+        height: 50px;
+        width: 229px;
+        float: left;
+    }
+    
+    #productName {
+        font-size: 16px;
+        position: relative;
+        top: 19px;
+        padding-left: 3px;
+        color: #457798;
+        white-space: nowrap;
+        width: 340px;
+    }
+
+
+    .FigureCaption   { 
+        font-family: sans-serif; 
+        text-align: center;
+    }
+    
+    #TopBar_bl {        
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_br {
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_tl {
+        margin-left: -110px;
+        margin-right: -100px;       
+		align: left;
+        height: 60px;
+    }
+    #TopBar_tr {
+        width: 100%;
+        height: 60px;
+    }
+    
+    #TopBar {
+        min-width:700px;
+        padding:25px 100px 10px;
+        margin-bottom:25px;
+        clear:both;
+        
+        border-bottom:1px solid #d2dde5;
+        border-radius: 3px;
+    
+        background:#efefef; /* Old browsers */
+        /* IE9 SVG, needs conditional override of 'filter' to 'none' */
+        background: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiA/Pgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgdmlld0JveD0iMCAwIDEgMSIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJncmFkLXVjZ2ctZ2VuZXJhdGVkIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjAlIiB5MT0iMCUiIHgyPSIwJSIgeTI9IjEwMCUiPgogICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIgc3RvcC1vcGFjaXR5PSIxIi8+CiAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNlMmVmZjkiIHN0b3Atb3BhY2l0eT0iMSIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0idXJsKCNncmFkLXVjZ2ctZ2VuZXJhdGVkKSIgLz4KPC9zdmc+);
+        background: -moz-linear-gradient(top,  #ffffff 0%, #e2eff9 100%); /* FF3.6+ */
+        background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#ffffff), color-stop(100%,#e2eff9)); /* Chrome,Safari4+ */
+        background: -webkit-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Chrome10+,Safari5.1+ */
+        background: -o-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Opera 11.10+ */
+        background: -ms-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* IE10+ */
+        background: linear-gradient(to bottom,  #ffffff 0%,#e2eff9 100%); /* W3C */
+        filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ffffff', endColorstr='#e2eff9',GradientType=0 ); /* IE6-8 */
+        
+    }
+    
+    #TopBar_left {
+        line-height: 14px;
+        position: absolute;
+        padding-top: 30px;
+        padding-right: 30px;
+        padding-left: 30px;
+        text-align: left;
+        font: 13px/20px Arial, Helvetica, sans-serif;
+        font-weight: bold;
+        font-size: 20px;
+        color: #333;
+    }
+    
+    #TopBar_right {
+        line-height: 12px;
+        float: right;
+        padding-top: 10px;
+        padding-right: 30px;
+        text-align: left;
+    }
+    
+
+    @media print {
+        #BreadCrumbs, #Download {
+            display: none;
+        }
+    }
+    
+     
+    @media print {
+        #TopBar_right {
+            display: none;
+        }
+    }
+    #TopBar_right a {
+        font-size: 10px;
+        margin: 3px;
+        padding: 0;
+    }
+ 
+    #BreadCrumbs {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+        float: right;
+    }
+    
+    #BreadCrumbs a {
+        color:#09569d;
+    }
+    
+    #BreadCrumbs a:visited, #BreadCrumbs a:link {
+        text-decoration: none;
+    }
+    
+    #BreadCrumbs a:hover, #BreadCrumbs a:active {
+        text-decoration: underline;
+    }
+    
+    #PageTitle {
+        margin: 0 5px 0.5em 0;
+        color: #F90000;
+    }
+    
+    #PageContent{
+        margin: 0 5px 0 20px;
+    }
+    
+    .LeftBar_shown {
+        width: 13em;
+        float: left;
+    }
+    
+    @media print {
+        .LeftBar_shown {
+            display: none;
+        }
+    }
+    
+    .LeftBar_hidden {
+        display: none;
+    }
+    
+    #Footer {
+        padding-top: 10px;
+        padding-left: 10px;
+        margin-right: 10px;       
+    }
+    
+    .footertext {
+        font-size: 10px;
+        font-family: sans-serif; 
+        margin-top: 1px;
+    }
+
+    .NavBit  {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+    }
+    
+    @media print {
+        .NavBit {
+            display: none;
+        }
+    }
+    
+    #TagNotes {
+        text-align: right;        
+    }
+    
+    @media print {
+        #TagNotes a:visited, #TagNotes a:link {
+            color: #35556B;
+            text-decoration: none;
+        }
+    }
+    
+    #Contents a, .NavBit a, #TagNotes a {
+        color:#09569d;
+    }
+    
+    #TagNotes a:visited, #TagNotes a:link,
+    #Contents a:visited, #Contents a:link,
+    .NavBit a:visited, .NavBit a:link {
+        text-decoration: none;
+    }
+    
+    #TagNotes a:hover, #TagNotes a:active,   
+    #Contents a:hover, #Contents a:active,   
+    .NavBit a:hover, .NavBit a:active {  
+        text-decoration: underline;
+    }
+    
+    #Contents {
+        float: left;
+        font-family: sans-serif; 
+    }
+    @media print {
+        #Contents {
+            display: none;
+        }
+    }
+    @media screen {
+        div.PrintHeaders {
+            display: none;
+        }
+    }
+    .linkLESSON, .nolinkLESSON {
+        margin-left: 0.5em;
+        text-indent: -0.5em;
+    }
+    .linkAHEAD, .nolinkAHEAD, .linkQUESTIONS, .nolinkQUESTIONS   {
+        margin-left: 1.5em; 
+        text-indent: -0.5em
+    }
+    .linkBHEAD, .nolinkBHEAD   {
+        margin-left: 2.5em;
+        text-indent: -0.5em
+    }
+    .linkCHEAD, .nolinkCHEAD   {
+        margin-left: 3.5em;
+        text-indent: -0.5em
+    }
+    .nolinkLESSON, .nolinkAHEAD, .nolinkBHEAD, .nolinkCHEAD,
+    .nolinkQUESTIONS {
+        font-weight: bold;
+        color: #333;
+		
+		
+    }
+    .MainFlow_indented {
+        margin-right: 10px;
+        margin-left: 15em;
+        margin-bottom: 2em;
+
+    }
+    .MainFlow_wide {
+	
+        margin-right: 10px;
+        margin-left: 10px;
+        margin-bottom: 2em;
+
+    }
+    @media print {
+        .MainFlow_indented, .MainFlow_wide {
+            padding-top: 0;
+            margin-top: 10px;
+            margin-right: 10px;
+            margin-left: 0;
+        }
+    }
+    h1, h2, h3, h4, h5 {
+        color: #333;
+        
+    }
+
+    h1 {
+        font-weight: bold;
+        font-size: 20px;
+    }
+
+    h2 {
+        font-weight: bold;
+        font-size: 17px;
+    }
+
+    h3 {
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    h4 {
+        font-size: 15px;
+    }
+
+    h5 {
+        font-size: 12px;
+    }
+
+
+    #ToggleLeft {
+        display: none;
+    }
+    
+    .note {
+        margin: 0 30px 0px 30px;
+    }
+    
+    .codeblock {
+        margin: 0 30px 0px 30px;
+		font-size:12px;
+		font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .tocli {
+        list-style-type:none;
+    }
+
+    .betadraft {
+        color: red;
+    }
+
+</style>
+<script type="text/javascript">
+/* <![CDATA[ */
+    function leftBar() {
+        var nameq = 'tutorial_showLeftBar='
+        var cookies = document.cookie.split(';');
+        for (var i = 0; i < cookies.length; i++) {
+            var cookieString = cookies[i];
+            while (cookieString.charAt(0) == ' ') {
+                cookieString = cookieString.substring(1, cookieString.length);
+            }
+            if (cookieString.indexOf(nameq) == 0) {
+                cookieValue =  cookieString.substring(nameq.length,
+                        cookieString.length);
+                return cookieValue == 'yes';
+            }
+        }
+        return true;
+    }
+
+    function showLeft(b) {
+        var contents = document.getElementById("LeftBar");
+        var main = document.getElementById("MainFlow");
+        var toggle = document.getElementById("ToggleLeft");
+        if (b) {
+            contents.className = "LeftBar_shown";
+            main.className = "MainFlow_indented";
+            toggle.innerHTML = "Hide TOC";
+            document.cookie = 'tutorial_showLeftBar=yes; path=/';
+        } else {
+            contents.className = "LeftBar_hidden";
+            main.className = "MainFlow_wide";
+            toggle.innerHTML = "Show the TOC";
+            document.cookie = 'tutorial_showLeftBar=no; path=/';
+        }
+    }
+
+    function toggleLeft() {
+        showLeft(document.getElementById("LeftBar").className ==
+                "LeftBar_hidden");
+        document.getElementById("ToggleLeft").blur();
+    }
+
+    function load() {
+        showLeft(leftBar());
+        document.getElementById("ToggleLeft").style.display="inline";
+    }
+
+    function showCode(displayCodePage, codePath) {
+        var codePathEls = codePath.split("/");
+        var currDocPathEls = location.href.split("/");
+        //alert ("codePathEls = " + codePathEls + "\n" + "currDocPathEls = " + currDocPathEls);
+        currDocPathEls.pop(); // remove file name at the end
+        while (codePathEls.length > 0) {
+            if (codePathEls[0] == "..") {
+                codePathEls.shift();
+                currDocPathEls.pop();
+            } else {
+                break;
+            }
+        }
+        var fullCodePath = currDocPathEls.join("/") + "/" + codePathEls.join("/");
+        //alert ("fullCodePath = " + fullCodePath );
+        if (codePath.indexOf(".java") != -1 || codePath.indexOf(".jnlp") != -1) {
+            window.location.href = displayCodePage + "?code=" + encodeURI(fullCodePath);
+        } else {
+            window.location.href = fullCodePath;
+        }
+    }
+/* ]]> */    
+</script>
+
+
+    </head>
+<body onload="load()">
+    <noscript>
+        A browser with JavaScript enabled is required for this page to operate properly.
+    </noscript>
+        <!-- header -->
+    <div class="header-container">
+        <div class="bookwrapper clearfix">       
+            <div id="brandProdName">
+                <div id="logocover"></div>
+                <div id="productName">Documentation</div>
+            </div> 
+            <br class="clearfloat"/>
+        </div>
+    </div>
+    
+    <div id="TopBar">
+        <div id="TopBar_tr">
+            <div id="TopBar_tl">
+                <div id="TopBar_br"> <div id="TopBar_bl"> 
+                    <div id="TopBar_left">Java™ 教程</div>
+                        <div id="TopBar_right"><!--
+                            <a href="URL" target="_blank">外部链接</a><br/>
+                            -->
+<script type="text/javascript">function search() { var sform = document.getElementById("searchForm"); var srchelem = document.getElementById("searchField"); var srchelemreal = document.getElementById("keywordreal"); var srchval = srchelem.value; if (srchval.length == 0) { return false; } srchelemreal.value = srchval; sform.action = "http://docs.oracle.com/apps/search/search.jsp"; sform.method = "get"; sform.target = "_blank"; sform.submit(); }</script><form id="searchForm" onsubmit="return search()"><input name="category" type="hidden" value="java"/><input name="product" type="hidden" value="e25407-01"/><input id="keywordreal" name="q" type="hidden" value=""/><label for="searchField"><input id="searchField" onclick="this.value='';" size="30" type="text"/></label><input type="submit" value="搜索"/></form>
+<a href="javascript:toggleLeft()" id="ToggleLeft">隐藏目录</a></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="LeftBar_shown" id="LeftBar">
+        <div id="Contents">
+            <div class="linkLESSON"><a href="index.html">接口与继承</a></div>
+<div class="linkAHEAD"><a href="createinterface.html">Interfaces</a></div>
+<div class="linkBHEAD"><a href="interfaceDef.html">定义接口</a></div>
+<div class="linkBHEAD"><a href="usinginterface.html">实现接口</a></div>
+<div class="linkBHEAD"><a href="interfaceAsType.html">将接口用作类型</a></div>
+<div class="linkBHEAD"><a href="nogrow.html">演化接口</a></div>
+<div class="nolinkBHEAD">默认方法</div>
+<div class="linkBHEAD"><a href="summary-interface.html">接口概览</a></div>
+<div class="linkQUESTIONS"><a href="QandE/interfaces-questions.html">问题与练习</a></div>
+<div class="linkAHEAD"><a href="subclasses.html">Inheritance</a></div>
+<div class="linkBHEAD"><a href="multipleinheritance.html">状态、实现和类型的多重继承</a></div>
+<div class="linkBHEAD"><a href="override.html">重写和隐藏方法</a></div>
+<div class="linkBHEAD"><a href="polymorphism.html">Polymorphism</a></div>
+<div class="linkBHEAD"><a href="hidevariables.html">隐藏字段</a></div>
+<div class="linkBHEAD"><a href="super.html">使用关键字 super</a></div>
+<div class="linkBHEAD"><a href="objectclass.html">对象作为父类</a></div>
+<div class="linkBHEAD"><a href="final.html">编写最终类和方法</a></div>
+<div class="linkBHEAD"><a href="abstract.html">抽象方法和类</a></div>
+<div class="linkBHEAD"><a href="summaryinherit.html">继承总结</a></div>
+<div class="linkQUESTIONS"><a href="QandE/inherit-questions.html">问题与练习</a></div>
+</div>
+    </div>
+    <div class="MainFlow_indented" id="MainFlow">
+    <div class="PrintHeaders"><b>路径：</b>学习 Java 语言  
+        <br/><b>课程：</b>接口与继承  
+        <br/><b>小节：</b>接口</div>
+            <div id="BreadCrumbs"><a href="../../index.html" target="_top">首页</a>
+&gt;
+<a href="../index.html" target="_top">学习 Java 语言</a>
+&gt;
+<a href="index.html" target="_top">接口与继承</a></div>
+            <div class="NavBit">
+                <a href="nogrow.html" target="_top">« Previous</a> • <a href="../TOC.html" target="_top">Trail</a> • <a href="summary-interface.html" target="_top">Next »</a>
+            </div>
+            <div class="Banner"><p style="background-color: rgb(247, 248, 249); border-width: 1px; padding: 10px; font-style: italic; border-style: solid; border-color: rgb(64, 74, 91);">Java 教程是为 JDK 8 编写的。本页面中描述的示例和实践未利用后续版本引入的改进，可能使用了已不再可用的技术。<br/>有关 Java SE 9 及后续版本中更新的语言特性的概要，请参阅<a href="https://docs.oracle.com/pls/topic/lookup?ctx=en/java/javase&amp;id=java_language_changes">Java 语言变更</a>。<br/>有关所有 JDK 版本的新功能、改进以及已移除或已弃用选项的信息，请参阅<a href="https://www.oracle.com/technetwork/java/javase/jdk-relnotes-index-2162236.html">JDK 发行说明</a>。</p></div>
+            <div id="PageTitle"><h1>默认方法</h1></div>
+            <div id="PageContent">
+
+
+<p>该节
+<a class="TutorialLink" href="../../java/IandI/createinterface.html" target="_top">接口</a> 描述了一个示例，涉及计算机控制汽车的制造商发布行业标准接口，以说明可以调用哪些方法来操作他们的汽车。如果这些计算机控制汽车的制造商为其汽车增加新功能，例如飞行功能，那么他们就需要指定新的方法，以便其他公司（如电子导航仪器制造商）能够将其软件适配到飞行汽车上。这些汽车制造商应在哪里声明这些与飞行相关的新增方法呢？如果他们将这些方法添加到原有的接口中，那么已经实现这些接口的程序员就必须重写他们的实现。如果他们将这些方法作为静态方法添加，那么程序员会将其视为工具方法，而非核心必需的方法。</p>
+
+<p>默认方法使您能够在库的接口中添加新功能，并确保与使用旧版本接口编写的代码的二进制兼容性。</p> 
+
+<p>考虑以下接口，
+<a class="SourceLink" href="examples/TimeClient.java" onclick="showCode('../../displayCode.html', 'examples/TimeClient.java'); return false;" target="_blank"><code>TimeClient</code></a>，如
+<a class="TutorialLink" href="../../java/IandI/QandE/interfaces-answers.html" target="_top">问题与练习解答：接口</a>中所述：</p>
+
+<div class="codeblock"><pre>
+import java.time.*; 
+ 
+public interface TimeClient {
+    void setTime(int hour, int minute, int second);
+    void setDate(int day, int month, int year);
+    void setDateAndTime(int day, int month, int year,
+                               int hour, int minute, int second);
+    LocalDateTime getLocalDateTime();
+}
+</pre></div>
+
+<p>以下类，
+<a class="SourceLink" href="examples/defaultmethods/SimpleTimeClient.java" onclick="showCode('../../displayCode.html', 'examples/defaultmethods/SimpleTimeClient.java'); return false;" target="_blank"><code>SimpleTimeClient</code></a>，实现了 <code>TimeClient</code>：</p>
+
+<div class="codeblock"><pre>
+package defaultmethods;
+
+import java.time.*;
+import java.lang.*;
+import java.util.*;
+
+public class SimpleTimeClient implements TimeClient {
+    
+    private LocalDateTime dateAndTime;
+    
+    public SimpleTimeClient() {
+        dateAndTime = LocalDateTime.now();
+    }
+    
+    public void setTime(int hour, int minute, int second) {
+        LocalDate currentDate = LocalDate.from(dateAndTime);
+        LocalTime timeToSet = LocalTime.of(hour, minute, second);
+        dateAndTime = LocalDateTime.of(currentDate, timeToSet);
+    }
+    
+    public void setDate(int day, int month, int year) {
+        LocalDate dateToSet = LocalDate.of(day, month, year);
+        LocalTime currentTime = LocalTime.from(dateAndTime);
+        dateAndTime = LocalDateTime.of(dateToSet, currentTime);
+    }
+    
+    public void setDateAndTime(int day, int month, int year,
+                               int hour, int minute, int second) {
+        LocalDate dateToSet = LocalDate.of(day, month, year);
+        LocalTime timeToSet = LocalTime.of(hour, minute, second); 
+        dateAndTime = LocalDateTime.of(dateToSet, timeToSet);
+    }
+    
+    public LocalDateTime getLocalDateTime() {
+        return dateAndTime;
+    }
+    
+    public String toString() {
+        return dateAndTime.toString();
+    }
+    
+    public static void main(String... args) {
+        TimeClient myTimeClient = new SimpleTimeClient();
+        System.out.println(myTimeClient.toString());
+    }
+}
+</pre></div>
+
+<p>假设您想要向 <code>TimeClient</code> 接口添加新功能，例如通过一个
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/time/ZonedDateTime.html" target="_blank"><code>ZonedDateTime</code></a> 对象指定时区（这类似于
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/time/LocalDateTime.html" target="_blank"><code>LocalDateTime</code></a> 对象，但会存储时区信息）：</p>
+
+<div class="codeblock"><pre>public interface TimeClient {
+    void setTime(int hour, int minute, int second);
+    void setDate(int day, int month, int year);
+    void setDateAndTime(int day, int month, int year,
+        int hour, int minute, int second);
+    LocalDateTime getLocalDateTime();                           
+    <strong>ZonedDateTime getZonedDateTime(String zoneString);</strong>
+}
+</pre></div>
+
+<p>在对 <code>TimeClient</code> 接口进行此修改后，您还需要修改类 <code>SimpleTimeClient</code> 并实现方法 <code>getZonedDateTime</code>。不过，与前一个示例中将 <code>getZonedDateTime</code> 保留为 <code>abstract</code>（抽象）不同，您可以定义一个 <em>默认实现</em>。（请记住，<a class="TutorialLink" href="../../java/IandI/abstract.html" target="_top">抽象方法</a> 是指没有实现的方法。）</p>
+
+<div class="codeblock"><pre>
+package defaultmethods;
+ 
+import java.time.*;
+
+public interface TimeClient {
+    void setTime(int hour, int minute, int second);
+    void setDate(int day, int month, int year);
+    void setDateAndTime(int day, int month, int year,
+                               int hour, int minute, int second);
+    LocalDateTime getLocalDateTime();
+    
+    static ZoneId getZoneId (String zoneString) {
+        try {
+            return ZoneId.of(zoneString);
+        } catch (DateTimeException e) {
+            System.err.println("Invalid time zone: " + zoneString +
+                "; using default time zone instead.");
+            return ZoneId.systemDefault();
+        }
+    }
+        
+    default ZonedDateTime getZonedDateTime(String zoneString) {
+        return ZonedDateTime.of(getLocalDateTime(), getZoneId(zoneString));
+    }
+}
+</pre></div>
+
+<p>您可以通过在方法签名开头使用 <code>default</code> 关键字来指定接口中的方法定义为默认方法。接口中所有方法声明（包括默认方法）都隐式地是 <code>public</code>，因此您可以省略 <code>public</code> 修饰符。</p>
+
+<p>通过此接口，您无需修改类 <code>SimpleTimeClient</code>，该类（以及任何实现 <code>TimeClient</code> 接口的类）将已定义方法 <code>getZonedDateTime</code>。以下示例，<a class="SourceLink" href="examples/defaultmethods/TestSimpleTimeClient.java" onclick="showCode('../../displayCode.html', 'examples/defaultmethods/TestSimpleTimeClient.java'); return false;" target="_blank"><code>TestSimpleTimeClient</code></a>，从 <code>SimpleTimeClient</code> 的实例调用 <code>getZonedDateTime</code> 方法：</p>
+
+<div class="codeblock"><pre>
+package defaultmethods;
+ 
+import java.time.*;
+import java.lang.*;
+import java.util.*;
+
+public class TestSimpleTimeClient {
+    public static void main(String... args) {
+        TimeClient myTimeClient = new SimpleTimeClient();
+        System.out.println("Current time: " + myTimeClient.toString());
+        System.out.println("Time in California: " +
+            myTimeClient.getZonedDateTime("Blah blah").toString());
+    }
+}
+</pre></div>
+
+<!-- *********************************************************************** -->
+
+<h2><a name="extending">扩展包含默认方法的接口</a></h2>
+
+<p>当你扩展一个包含默认方法的接口时，你可以执行以下操作：</p>
+
+<ul>
+    <li>完全不提及默认方法，这样你的扩展接口就能继承默认方法。</li>
+    <li>重新声明默认方法，使其<code>abstract</code>.</li>
+    <li>重新定义默认方法，将其覆盖。</li>
+</ul>
+
+<p>假设你按如下方式扩展接口 <code>TimeClient</code>：</p>
+
+<div class="codeblock"><pre>public interface AnotherTimeClient extends TimeClient { }
+</pre></div>
+
+<p>任何实现 <code>AnotherTimeClient</code> 接口的类都将具有由默认方法 <code>TimeClient.getZonedDateTime</code> 指定的实现。</p>
+
+<p>假设你按如下方式扩展接口 <code>TimeClient</code>：</p>
+
+<div class="codeblock"><pre>public interface AbstractZoneTimeClient extends TimeClient {
+    public ZonedDateTime getZonedDateTime(String zoneString);
+}
+</pre></div>
+
+<p>任何实现接口 <code>AbstractZoneTimeClient</code> 的类都必须实现方法 <code>getZonedDateTime</code>；该方法是 <code>abstract</code> 方法，就像接口中所有其他非默认（和非静态）方法一样。</p>
+
+<p>假设你按如下方式扩展接口 <code>TimeClient</code>：</p>
+
+<div class="codeblock"><pre>public interface HandleInvalidTimeZoneClient extends TimeClient {
+    default public ZonedDateTime getZonedDateTime(String zoneString) {
+        try {
+            return ZonedDateTime.of(getLocalDateTime(),ZoneId.of(zoneString)); 
+        } catch (DateTimeException e) {
+            System.err.println("Invalid zone ID: " + zoneString +
+                "; using the default time zone instead.");
+            return ZonedDateTime.of(getLocalDateTime(),ZoneId.systemDefault());
+        }
+    }
+}
+</pre></div>
+
+<p>任何实现 <code>HandleInvalidTimeZoneClient</code> 接口的类都将使用该接口指定的 <code>getZonedDateTime</code> 实现，而不是使用 <code>TimeClient</code> 接口指定的实现。</p>
+
+<!-- *********************************************************************** -->
+
+<h2><a name="static">静态方法</a></h2>
+
+<p>除了默认方法之外，你还可以在接口中定义  
+<a class="TutorialLink" href="../../java/javaOO/classvars.html" target="_top">静态方法 </a>。（静态方法是与它所在的类相关联的方法，而不是与任何对象相关联。该类的每个实例都共享其静态方法。）这使你能够更轻松地组织库中的辅助方法；你可以将特定于某个接口的静态方法保留在同一个接口中，而无需将其放在单独的类中。下面的例子定义了一个静态方法，用于获取对应于时区标识符的  
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/time/ZoneId.html" target="_blank"><code>ZoneId</code></a> 对象；如果不存在对应于给定标识符的 <code>ZoneId</code> 对象，则使用系统默认时区。（因此，你可以简化方法 <code>getZonedDateTime</code>）：</p>
+
+<div class="codeblock"><pre>public interface TimeClient {
+    // ...
+    static public ZoneId getZoneId (String zoneString) {
+        try {
+            return ZoneId.of(zoneString);
+        } catch (DateTimeException e) {
+            System.err.println("Invalid time zone: " + zoneString +
+                "; using default time zone instead.");
+            return ZoneId.systemDefault();
+        }
+    }
+
+    default public ZonedDateTime getZonedDateTime(String zoneString) {
+        return ZonedDateTime.of(getLocalDateTime(), getZoneId(zoneString));
+    }    
+}
+</pre></div>
+
+<p>与类中的静态方法类似，您可以在接口的方法定义中通过在方法签名开头使用 <code>static</code> 关键字来指定该方法为静态方法。接口中所有方法声明（包括静态方法）都隐式地是 <code>public</code>，因此您可以省略 <code>public</code> 修饰符。</p>
+
+
+<!-- *********************************************************************** -->
+
+<h2><a name="existing_libraries">将默认方法集成到现有库中</a></h2>
+
+<p>默认方法使你能够在现有接口中添加新功能，并确保与使用旧版本接口编写的代码的二进制兼容性。特别是，默认方法使你能够向现有接口添加接受 lambda 表达式作为参数的方法。本节演示了
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/util/Comparator.html" target="_blank"><code>Comparator</code></a> 接口如何通过默认方法和静态方法得到增强。</p> 
+
+<p>考虑如<a class="TutorialLink" href="../../java/javaOO/QandE/creating-questions.html" target="_top">问题与练习：类</a>中所述的 <code>Card</code> 和 <code>Deck</code> 类。此示例将<a class="SourceLink" href="examples/defaultmethods/Card.java" onclick="showCode('../../displayCode.html', 'examples/defaultmethods/Card.java'); return false;" target="_blank"><code>Card</code></a> 和 <a class="SourceLink" href="examples/defaultmethods/Deck.java" onclick="showCode('../../displayCode.html', 'examples/defaultmethods/Deck.java'); return false;" target="_blank"><code>Deck</code></a> 类重写为接口。 <code>Card</code> 接口包含两个 <code>enum</code> 类型（<code>Suit</code> 和 <code>Rank</code>）以及两个抽象方法（<code>getSuit</code> 和 <code>getRank</code>）：</p>
+ 
+<div class="codeblock"><pre>
+package defaultmethods;
+
+public interface Card extends Comparable&lt;Card&gt; {
+    
+    public enum Suit { 
+        DIAMONDS (1, "Diamonds"), 
+        CLUBS    (2, "Clubs"   ), 
+        HEARTS   (3, "Hearts"  ), 
+        SPADES   (4, "Spades"  );
+        
+        private final int value;
+        private final String text;
+        Suit(int value, String text) {
+            this.value = value;
+            this.text = text;
+        }
+        public int value() {return value;}
+        public String text() {return text;}
+    }
+    
+    public enum Rank { 
+        DEUCE  (2 , "Two"  ),
+        THREE  (3 , "Three"), 
+        FOUR   (4 , "Four" ), 
+        FIVE   (5 , "Five" ), 
+        SIX    (6 , "Six"  ), 
+        SEVEN  (7 , "Seven"),
+        EIGHT  (8 , "Eight"), 
+        NINE   (9 , "Nine" ), 
+        TEN    (10, "Ten"  ), 
+        JACK   (11, "Jack" ),
+        QUEEN  (12, "Queen"), 
+        KING   (13, "King" ),
+        ACE    (14, "Ace"  );
+        private final int value;
+        private final String text;
+        Rank(int value, String text) {
+            this.value = value;
+            this.text = text;
+        }
+        public int value() {return value;}
+        public String text() {return text;}
+    }
+    
+    public Card.Suit getSuit();
+    public Card.Rank getRank();
+}
+</pre></div>
+
+<p><code>Deck</code> 接口包含多种用于操作牌组中卡片的方法：</p>
+
+<div class="codeblock"><pre>
+package defaultmethods; 
+ 
+import java.util.*;
+import java.util.stream.*;
+import java.lang.*;
+ 
+public interface Deck {
+    
+    List&lt;Card&gt; getCards();
+    Deck deckFactory();
+    int size();
+    void addCard(Card card);
+    void addCards(List&lt;Card&gt; cards);
+    void addDeck(Deck deck);
+    void shuffle();
+    void sort();
+    void sort(Comparator&lt;Card&gt; c);
+    String deckToString();
+
+    Map&lt;Integer, Deck&gt; deal(int players, int numberOfCards)
+        throws IllegalArgumentException;
+
+}
+</pre></div>
+
+<p>类
+<a class="SourceLink" href="examples/defaultmethods/PlayingCard.java" onclick="showCode('../../displayCode.html', 'examples/defaultmethods/PlayingCard.java'); return false;" target="_blank"><code>PlayingCard</code></a> 实现了接口 <code>Card</code>，而类
+<a class="SourceLink" href="examples/defaultmethods/StandardDeck.java" onclick="showCode('../../displayCode.html', 'examples/defaultmethods/StandardDeck.java'); return false;" target="_blank"><code>StandardDeck</code></a> 实现了接口 <code>Deck</code>。</p>
+
+<p>类 <code>StandardDeck</code> 按如下方式实现抽象方法 <code>Deck.sort</code>：</p>
+
+<div class="codeblock"><pre>public class StandardDeck implements Deck {
+    
+    private List&lt;Card&gt; entireDeck;
+    
+    // ...
+    
+    public void sort() {
+        Collections.sort(entireDeck);
+    }
+    
+    // ...
+}
+</pre></div>
+
+<p>方法 <code>Collections.sort</code> 用于排序一个其元素类型实现了接口 <a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/lang/Comparable.html" target="_blank"><code>Comparable</code></a> 的 <code>List</code> 实例。成员 <code>entireDeck</code> 是一个 <code>List</code> 实例，其元素类型为 <code>Card</code>，而 <code>Card</code> 类继承了 <code>Comparable</code>。类 <code>PlayingCard</code> 实现了 <a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/lang/Comparable.html#compareTo-T-" target="_blank"><code>Comparable.compareTo</code></a> 方法如下：</p>
+
+<div class="codeblock"><pre>public int hashCode() {
+    return ((suit.value()-1)*13)+rank.value();
+}
+
+public int compareTo(Card o) {
+    return this.hashCode() - o.hashCode();
+}
+</pre></div>
+
+<p>方法 <code>compareTo</code> 使得方法 <code>StandardDeck.sort()</code> 按花色然后按点数对牌组进行排序。</p>
+
+<p>如果你希望先按牌的点数排序，再按花色排序，就需要实现
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/util/Comparator.html" target="_blank"><code>Comparator</code></a> 接口来指定新的排序规则，并使用方法
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/util/Collections.html#sort-java.util.List-java.util.Comparator-" target="_blank"><code>sort(List&lt;T&gt; list, Comparator&lt;? super T&gt; c)</code></a>（包含 <code>Comparator</code> 参数版本的 <code>sort</code> 方法）。你可以在类 <code>StandardDeck</code> 中定义如下方法：</p>
+
+<div class="codeblock"><pre>public void sort(Comparator&lt;Card&gt; c) {
+    Collections.sort(entireDeck, c);
+}  
+</pre></div>
+
+<p>通过此方法，您可以指定 <code>Collections.sort</code> 方法如何对 <code>Card</code> 类的实例进行排序。一种实现方式是实现 <code>Comparator</code> 接口来指定您希望如何对卡片进行排序。示例
+<a class="SourceLink" href="examples/defaultmethods/SortByRankThenSuit.java" onclick="showCode('../../displayCode.html', 'examples/defaultmethods/SortByRankThenSuit.java'); return false;" target="_blank"><code>SortByRankThenSuit</code></a> 就是这样做的：</p>
+
+<div class="codeblock"><pre>
+package defaultmethods;
+
+import java.util.*;
+import java.util.stream.*;
+import java.lang.*;
+
+public class SortByRankThenSuit implements Comparator&lt;Card&gt; {
+    public int compare(Card firstCard, Card secondCard) {
+        int compVal =
+            firstCard.getRank().value() - secondCard.getRank().value();
+        if (compVal != 0)
+            return compVal;
+        else
+            return firstCard.getSuit().value() - secondCard.getSuit().value(); 
+    }
+}
+</pre></div>
+
+<p>以下调用首先按等级，然后按花色对一副扑克牌进行排序：</p>
+
+<div class="codeblock"><pre>StandardDeck myDeck = new StandardDeck();
+myDeck.shuffle();
+myDeck.sort(new SortByRankThenSuit());
+</pre></div>
+
+<p>然而，这种方法过于冗长；如果能够只指定排序条件并避免创建多个排序实现会更好。假设你是编写 <code>Comparator</code> 接口的开发者，你可以在 <code>Comparator</code> 接口中添加哪些默认或静态方法，以帮助其他开发者更轻松地指定排序条件？</p>
+
+<p>首先，假设你想按牌的点数对一副扑克牌进行排序，而不考虑花色。你可以如下调用 <code>StandardDeck.sort</code> 方法：</p>
+
+<div class="codeblock"><pre>StandardDeck myDeck = new StandardDeck();
+myDeck.shuffle();
+myDeck.sort(
+    (firstCard, secondCard) -&gt;
+        firstCard.getRank().value() - secondCard.getRank().value()
+); 
+</pre></div>
+
+<p>由于接口 <code>Comparator</code> 是一个
+<a class="TutorialLink" href="../../java/javaOO/lambdaexpressions.html#approach6" target="_top">函数式接口</a>，你可以使用 lambda 表达式作为 <code>sort</code> 方法的参数。在此示例中，lambda 表达式用于比较两个整数值。</p>
+
+<p>对于你的开发人员来说，如果他们只需调用方法 <code>Card.getRank</code> 就能创建一个 <code>Comparator</code> 实例，将会更加简便。特别是，如果开发人员能够创建一个 <code>Comparator</code> 实例，用于比较任何可以通过类似 <code>getValue</code> 或 <code>hashCode</code> 这样的方法返回数值的对象，那将非常有帮助。<code>Comparator</code> 接口已通过静态方法
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/util/Comparator.html#comparing-java.util.function.Function-java.util.Comparator-" target="_blank"><code>comparing</code></a> 增强了这一能力：</p>
+ 
+<div class="codeblock"><pre>myDeck.sort(Comparator.comparing((card) -&gt; card.getRank()));  
+</pre></div>
+
+<p>在此示例中，你可以使用  
+<a class="TutorialLink" href="../../java/javaOO/methodreferences.html" target="_top">方法引用</a> 代替：</p>
+
+<div class="codeblock"><pre>myDeck.sort(Comparator.comparing(Card::getRank));  
+</pre></div>
+
+<p>此次调用更好地展示了如何指定不同的排序条件并避免创建多个排序实现。</p>
+
+<p><code>Comparator</code> 接口已通过其他版本的静态方法 <code>comparing</code> 得到增强，例如  
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/util/Comparator.html#comparingDouble-java.util.function.ToDoubleFunction-java.util.Comparator-" target="_blank"><code>comparingDouble</code></a> 和  
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/util/Comparator.html#comparingLong-java.util.function.ToLongFunction-" target="_blank"><code>comparingLong</code></a>，这些方法使您能够创建比较其他数据类型的 <code>Comparator</code> 实例。</p>
+
+<p>假设你的开发人员希望创建一个 <code>Comparator</code> 实例，该实例能够根据多个标准来比较对象。例如，如何先按等级再按花色对一副扑克牌进行排序？和之前一样，你可以使用 lambda 表达式来指定这些排序标准：</p>  
+
+<div class="codeblock"><pre>StandardDeck myDeck = new StandardDeck();
+myDeck.shuffle();
+myDeck.sort(
+    (firstCard, secondCard) -&gt; {
+        int compare =
+            firstCard.getRank().value() - secondCard.getRank().value();
+        if (compare != 0)
+            return compare;
+        else
+            return firstCard.getSuit().value() - secondCard.getSuit().value();
+    }      
+); 
+</pre></div>
+
+<p>如果您的开发人员能够从一系列 <code>Comparator</code> 实例构建一个 <code>Comparator</code> 实例，将会更加简便。<code>Comparator</code> 接口已通过默认方法
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/util/Comparator.html#thenComparing-java.util.Comparator-" target="_blank"><code>thenComparing</code></a> 增强了这一能力：</p>
+
+<div class="codeblock"><pre>myDeck.sort(
+    Comparator
+        .comparing(Card::getRank)
+        .thenComparing(Comparator.comparing(Card::getSuit)));
+</pre></div>
+
+<p><code>Comparator</code> 接口已通过其他版本的默认方法 <code>thenComparing</code>（例如  
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/util/Comparator.html#thenComparingDouble-java.util.function.ToDoubleFunction-" target="_blank"><code>thenComparingDouble</code></a> 和
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/util/Comparator.html#thenComparingLong-java.util.function.ToLongFunction-" target="_blank"><code>thenComparingLong</code></a>）进行了增强，使您能够构建比较其他数据类型的 <code>Comparator</code> 实例。</p>
+ 
+<p>假设你的开发人员希望创建一个 <code>Comparator</code> 实例，以便能够以逆序对对象集合进行排序。例如，如何先按点数从 A 到 2 的降序排列一副扑克牌（而不是从 2 到 A）？和之前一样，你可以指定另一个 lambda 表达式。但如果你的开发人员可以通过调用一个方法来反转现有的 <code>Comparator</code>，那将更加简便。<code>Comparator</code> 接口已通过默认方法
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/util/Comparator.html#reversed--" target="_blank"><code>reversed</code></a> 增强了这一功能：</p>
+
+<div class="codeblock"><pre>myDeck.sort(
+    Comparator.comparing(Card::getRank)
+        .reversed()
+        .thenComparing(Comparator.comparing(Card::getSuit)));
+</pre></div>
+       
+<p>此示例演示了如何通过默认方法、静态方法、lambda 表达式和方法引用对 <code>Comparator</code> 接口进行增强，从而创建出更具表现力的库方法，程序员仅需查看其调用方式即可快速理解其功能。请使用这些构造来增强您库中的接口。</p>     
+    
+
+        </div>
+        <div class="NavBit">
+            <a href="nogrow.html" target="_top">« Previous</a>
+            •
+            <a href="../TOC.html" target="_top">Trail</a>
+            •
+            <a href="summary-interface.html" target="_top">Next »</a>
+        </div>
+    </div>
+    
+<hr class="clearfloat"/>
+
+<div id="Footer">
+
+<p class="footertext"><a href="https://www.oracle.com/corporate/">关于 Oracle</a> | 
+<a href="https://www.oracle.com/corporate/contact/">联系我们</a> | 
+<a href="https://www.oracle.com/legal/">法律声明</a> | 
+<a href="https://www.oracle.com/legal/terms.html">使用条款</a> | 
+<a href="https://www.oracle.com/legal/privacy/">您的隐私权</a></p>
+
+<p class="footertext"><a href="http://www.oracle.com/pls/topic/lookup?ctx=cpyr&amp;id=en-US">
+版权所有 © 1995, 2022  Oracle 和/或其附属公司。保留所有权利。</a></p>
+       
+</div>    
+    <div class="PrintHeaders"><b>上一页：</b>演进的接口
+        <br/><b>下一页：</b>接口概要</div>
+
+ 
+</body></html>

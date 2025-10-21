@@ -1,0 +1,875 @@
+<!--?xml version="1.0" encoding="utf-8"?--><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en-US" xmlns="http://www.w3.org/1999/xhtml"><head>
+        <title>如何创建框架（主窗口）（Java™ 教程 &gt; 使用 Swing 创建 GUI &gt; 使用 Swing 组件）</title>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+     <meta content="This Swing Java Tutorial describes developing graphical user interfaces (GUIs) for applications and applets using Swing components" name="description"/>
+     <meta content="java programming, learn java, java sample code, java swing, java ui, java user interface, swing components, swing events, swing layout, jfc, look and feel" name="keywords"/>
+        
+<style type="text/css">
+    body {
+        margin-left:10px;
+        margin-right:10px;
+        line-height: 1.5;
+        FONT-FAMILY: Arial, Helvetica, sans-serif; 
+        font-size: 0.8em;
+    }
+    
+    a:link{text-decoration:none; color:#09569d;}
+    a:visited{text-decoration:none; color: #3a87cf;}
+    a:hover{text-decoration:underline; }
+        
+    code{
+        font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .header-container {
+        background-color: #fff;
+        border-bottom: 1px solid #C1CFDA;
+        -webkit-box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+        box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+    }
+    
+    .bookwrapper {
+        width: auto;
+        margin: auto;
+    }
+    
+    .clearfix {
+    }
+    
+    .clearfloat {
+        clear: both;
+        overflow: auto;
+        height: 0px;
+        font-size: 1px;
+        line-height: 0px;
+    }
+    
+    #brandProdName {
+        width: auto;
+        height: auto;
+    }
+    
+    #logocover {
+        display: block;
+        background: transparent url(../../images/oracle-java-logo.png) 0px 0px no-repeat;
+        height: 50px;
+        width: 229px;
+        float: left;
+    }
+    
+    #productName {
+        font-size: 16px;
+        position: relative;
+        top: 19px;
+        padding-left: 3px;
+        color: #457798;
+        white-space: nowrap;
+        width: 340px;
+    }
+
+
+    .FigureCaption   { 
+        font-family: sans-serif; 
+        text-align: center;
+    }
+    
+    #TopBar_bl {        
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_br {
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_tl {
+        margin-left: -110px;
+        margin-right: -100px;       
+		align: left;
+        height: 60px;
+    }
+    #TopBar_tr {
+        width: 100%;
+        height: 60px;
+    }
+    
+    #TopBar {
+        min-width:700px;
+        padding:25px 100px 10px;
+        margin-bottom:25px;
+        clear:both;
+        
+        border-bottom:1px solid #d2dde5;
+        border-radius: 3px;
+    
+        background:#efefef; /* Old browsers */
+        /* IE9 SVG, needs conditional override of 'filter' to 'none' */
+        background: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiA/Pgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgdmlld0JveD0iMCAwIDEgMSIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJncmFkLXVjZ2ctZ2VuZXJhdGVkIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjAlIiB5MT0iMCUiIHgyPSIwJSIgeTI9IjEwMCUiPgogICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIgc3RvcC1vcGFjaXR5PSIxIi8+CiAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNlMmVmZjkiIHN0b3Atb3BhY2l0eT0iMSIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0idXJsKCNncmFkLXVjZ2ctZ2VuZXJhdGVkKSIgLz4KPC9zdmc+);
+        background: -moz-linear-gradient(top,  #ffffff 0%, #e2eff9 100%); /* FF3.6+ */
+        background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#ffffff), color-stop(100%,#e2eff9)); /* Chrome,Safari4+ */
+        background: -webkit-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Chrome10+,Safari5.1+ */
+        background: -o-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Opera 11.10+ */
+        background: -ms-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* IE10+ */
+        background: linear-gradient(to bottom,  #ffffff 0%,#e2eff9 100%); /* W3C */
+        filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ffffff', endColorstr='#e2eff9',GradientType=0 ); /* IE6-8 */
+        
+    }
+    
+    #TopBar_left {
+        line-height: 14px;
+        position: absolute;
+        padding-top: 30px;
+        padding-right: 30px;
+        padding-left: 30px;
+        text-align: left;
+        font: 13px/20px Arial, Helvetica, sans-serif;
+        font-weight: bold;
+        font-size: 20px;
+        color: #333;
+    }
+    
+    #TopBar_right {
+        line-height: 12px;
+        float: right;
+        padding-top: 10px;
+        padding-right: 30px;
+        text-align: left;
+    }
+    
+
+    @media print {
+        #BreadCrumbs, #Download {
+            display: none;
+        }
+    }
+    
+     
+    @media print {
+        #TopBar_right {
+            display: none;
+        }
+    }
+    #TopBar_right a {
+        font-size: 10px;
+        margin: 3px;
+        padding: 0;
+    }
+ 
+    #BreadCrumbs {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+        float: right;
+    }
+    
+    #BreadCrumbs a {
+        color:#09569d;
+    }
+    
+    #BreadCrumbs a:visited, #BreadCrumbs a:link {
+        text-decoration: none;
+    }
+    
+    #BreadCrumbs a:hover, #BreadCrumbs a:active {
+        text-decoration: underline;
+    }
+    
+    #PageTitle {
+        margin: 0 5px 0.5em 0;
+        color: #F90000;
+    }
+    
+    #PageContent{
+        margin: 0 5px 0 20px;
+    }
+    
+    .LeftBar_shown {
+        width: 13em;
+        float: left;
+    }
+    
+    @media print {
+        .LeftBar_shown {
+            display: none;
+        }
+    }
+    
+    .LeftBar_hidden {
+        display: none;
+    }
+    
+    #Footer {
+        padding-top: 10px;
+        padding-left: 10px;
+        margin-right: 10px;       
+    }
+    
+    .footertext {
+        font-size: 10px;
+        font-family: sans-serif; 
+        margin-top: 1px;
+    }
+
+    .NavBit  {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+    }
+    
+    @media print {
+        .NavBit {
+            display: none;
+        }
+    }
+    
+    #TagNotes {
+        text-align: right;        
+    }
+    
+    @media print {
+        #TagNotes a:visited, #TagNotes a:link {
+            color: #35556B;
+            text-decoration: none;
+        }
+    }
+    
+    #Contents a, .NavBit a, #TagNotes a {
+        color:#09569d;
+    }
+    
+    #TagNotes a:visited, #TagNotes a:link,
+    #Contents a:visited, #Contents a:link,
+    .NavBit a:visited, .NavBit a:link {
+        text-decoration: none;
+    }
+    
+    #TagNotes a:hover, #TagNotes a:active,   
+    #Contents a:hover, #Contents a:active,   
+    .NavBit a:hover, .NavBit a:active {  
+        text-decoration: underline;
+    }
+    
+    #Contents {
+        float: left;
+        font-family: sans-serif; 
+    }
+    @media print {
+        #Contents {
+            display: none;
+        }
+    }
+    @media screen {
+        div.PrintHeaders {
+            display: none;
+        }
+    }
+    .linkLESSON, .nolinkLESSON {
+        margin-left: 0.5em;
+        text-indent: -0.5em;
+    }
+    .linkAHEAD, .nolinkAHEAD, .linkQUESTIONS, .nolinkQUESTIONS   {
+        margin-left: 1.5em; 
+        text-indent: -0.5em
+    }
+    .linkBHEAD, .nolinkBHEAD   {
+        margin-left: 2.5em;
+        text-indent: -0.5em
+    }
+    .linkCHEAD, .nolinkCHEAD   {
+        margin-left: 3.5em;
+        text-indent: -0.5em
+    }
+    .nolinkLESSON, .nolinkAHEAD, .nolinkBHEAD, .nolinkCHEAD,
+    .nolinkQUESTIONS {
+        font-weight: bold;
+        color: #333;
+		
+		
+    }
+    .MainFlow_indented {
+        margin-right: 10px;
+        margin-left: 15em;
+        margin-bottom: 2em;
+
+    }
+    .MainFlow_wide {
+	
+        margin-right: 10px;
+        margin-left: 10px;
+        margin-bottom: 2em;
+
+    }
+    @media print {
+        .MainFlow_indented, .MainFlow_wide {
+            padding-top: 0;
+            margin-top: 10px;
+            margin-right: 10px;
+            margin-left: 0;
+        }
+    }
+    h1, h2, h3, h4, h5 {
+        color: #333;
+        
+    }
+
+    h1 {
+        font-weight: bold;
+        font-size: 20px;
+    }
+
+    h2 {
+        font-weight: bold;
+        font-size: 17px;
+    }
+
+    h3 {
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    h4 {
+        font-size: 15px;
+    }
+
+    h5 {
+        font-size: 12px;
+    }
+
+
+    #ToggleLeft {
+        display: none;
+    }
+    
+    .note {
+        margin: 0 30px 0px 30px;
+    }
+    
+    .codeblock {
+        margin: 0 30px 0px 30px;
+		font-size:12px;
+		font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .tocli {
+        list-style-type:none;
+    }
+
+    .betadraft {
+        color: red;
+    }
+
+</style>
+<script type="text/javascript">
+/* <![CDATA[ */
+    function leftBar() {
+        var nameq = 'tutorial_showLeftBar='
+        var cookies = document.cookie.split(';');
+        for (var i = 0; i < cookies.length; i++) {
+            var cookieString = cookies[i];
+            while (cookieString.charAt(0) == ' ') {
+                cookieString = cookieString.substring(1, cookieString.length);
+            }
+            if (cookieString.indexOf(nameq) == 0) {
+                cookieValue =  cookieString.substring(nameq.length,
+                        cookieString.length);
+                return cookieValue == 'yes';
+            }
+        }
+        return true;
+    }
+
+    function showLeft(b) {
+        var contents = document.getElementById("LeftBar");
+        var main = document.getElementById("MainFlow");
+        var toggle = document.getElementById("ToggleLeft");
+        if (b) {
+            contents.className = "LeftBar_shown";
+            main.className = "MainFlow_indented";
+            toggle.innerHTML = "Hide TOC";
+            document.cookie = 'tutorial_showLeftBar=yes; path=/';
+        } else {
+            contents.className = "LeftBar_hidden";
+            main.className = "MainFlow_wide";
+            toggle.innerHTML = "Show the TOC";
+            document.cookie = 'tutorial_showLeftBar=no; path=/';
+        }
+    }
+
+    function toggleLeft() {
+        showLeft(document.getElementById("LeftBar").className ==
+                "LeftBar_hidden");
+        document.getElementById("ToggleLeft").blur();
+    }
+
+    function load() {
+        showLeft(leftBar());
+        document.getElementById("ToggleLeft").style.display="inline";
+    }
+
+    function showCode(displayCodePage, codePath) {
+        var codePathEls = codePath.split("/");
+        var currDocPathEls = location.href.split("/");
+        //alert ("codePathEls = " + codePathEls + "\n" + "currDocPathEls = " + currDocPathEls);
+        currDocPathEls.pop(); // remove file name at the end
+        while (codePathEls.length > 0) {
+            if (codePathEls[0] == "..") {
+                codePathEls.shift();
+                currDocPathEls.pop();
+            } else {
+                break;
+            }
+        }
+        var fullCodePath = currDocPathEls.join("/") + "/" + codePathEls.join("/");
+        //alert ("fullCodePath = " + fullCodePath );
+        if (codePath.indexOf(".java") != -1 || codePath.indexOf(".jnlp") != -1) {
+            window.location.href = displayCodePage + "?code=" + encodeURI(fullCodePath);
+        } else {
+            window.location.href = fullCodePath;
+        }
+    }
+/* ]]> */    
+</script>
+
+
+    </head>
+<body onload="load()">
+    <noscript>
+        A browser with JavaScript enabled is required for this page to operate properly.
+    </noscript>
+        <!-- header -->
+    <div class="header-container">
+        <div class="bookwrapper clearfix">       
+            <div id="brandProdName">
+                <div id="logocover"></div>
+                <div id="productName">Documentation</div>
+            </div> 
+            <br class="clearfloat"/>
+        </div>
+    </div>
+    
+    <div id="TopBar">
+        <div id="TopBar_tr">
+            <div id="TopBar_tl">
+                <div id="TopBar_br"> <div id="TopBar_bl"> 
+                    <div id="TopBar_left">Java™ 教程</div>
+                        <div id="TopBar_right"><!--
+                            <a href="URL" target="_blank">外部链接</a><br/>
+                            -->
+<script type="text/javascript">function search() { var sform = document.getElementById("searchForm"); var srchelem = document.getElementById("searchField"); var srchelemreal = document.getElementById("keywordreal"); var srchval = srchelem.value; if (srchval.length == 0) { return false; } srchelemreal.value = srchval; sform.action = "http://docs.oracle.com/apps/search/search.jsp"; sform.method = "get"; sform.target = "_blank"; sform.submit(); }</script><form id="searchForm" onsubmit="return search()"><input name="category" type="hidden" value="java"/><input name="product" type="hidden" value="e25407-01"/><input id="keywordreal" name="q" type="hidden" value=""/><label for="searchField"><input id="searchField" onclick="this.value='';" size="30" type="text"/></label><input type="submit" value="搜索"/></form>
+<a href="javascript:toggleLeft()" id="ToggleLeft">隐藏目录</a></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="LeftBar_shown" id="LeftBar">
+        <div id="Contents">
+            <div class="linkLESSON"><a href="index.html">使用 Swing 组件</a></div>
+<div class="linkAHEAD"><a href="toplevel.html">使用顶层容器</a></div>
+<div class="linkAHEAD"><a href="jcomponent.html">JComponent 类</a></div>
+<div class="linkAHEAD"><a href="text.html">使用文本组件</a></div>
+<div class="linkBHEAD"><a href="generaltext.html">文本组件功能</a></div>
+<div class="linkBHEAD"><a href="textapi.html">文本组件 API</a></div>
+<div class="linkAHEAD"><a href="componentlist.html">如何使用各种组件</a></div>
+<div class="linkBHEAD"><a href="applet.html">如何创建小程序</a></div>
+<div class="linkBHEAD"><a href="button.html">如何使用按钮、复选框和单选按钮</a></div>
+<div class="linkBHEAD"><a href="buttongroup.html">如何使用 ButtonGroup 组件</a></div>
+<div class="linkBHEAD"><a href="colorchooser.html">如何使用颜色选择器</a></div>
+<div class="linkBHEAD"><a href="combobox.html">如何使用组合框</a></div>
+<div class="linkBHEAD"><a href="dialog.html">如何创建对话框</a></div>
+<div class="linkBHEAD"><a href="editorpane.html">如何使用编辑窗格和文本窗格</a></div>
+<div class="linkBHEAD"><a href="filechooser.html">如何使用文件选择器</a></div>
+<div class="linkBHEAD"><a href="formattedtextfield.html">如何使用格式化文本字段</a></div>
+<div class="nolinkBHEAD">如何创建框架（主窗口）</div>
+<div class="linkBHEAD"><a href="internalframe.html">如何使用内部框架</a></div>
+<div class="linkBHEAD"><a href="label.html">标签的使用方法</a></div>
+<div class="linkBHEAD"><a href="layeredpane.html">如何使用分层面板</a></div>
+<div class="linkBHEAD"><a href="list.html">如何使用列表</a></div>
+<div class="linkBHEAD"><a href="menu.html">如何使用菜单</a></div>
+<div class="linkBHEAD"><a href="panel.html">如何使用面板</a></div>
+<div class="linkBHEAD"><a href="passwordfield.html">如何使用密码字段</a></div>
+<div class="linkBHEAD"><a href="progress.html">如何使用进度条</a></div>
+<div class="linkBHEAD"><a href="rootpane.html">如何使用根面板</a></div>
+<div class="linkBHEAD"><a href="scrollpane.html">如何使用滚动窗格</a></div>
+<div class="linkBHEAD"><a href="separator.html">如何使用分隔符</a></div>
+<div class="linkBHEAD"><a href="slider.html">如何使用滑块</a></div>
+<div class="linkBHEAD"><a href="spinner.html">如何使用下拉框</a></div>
+<div class="linkBHEAD"><a href="splitpane.html">如何使用分隔面板</a></div>
+<div class="linkBHEAD"><a href="tabbedpane.html">如何使用选项卡面板</a></div>
+<div class="linkBHEAD"><a href="table.html">如何使用表格</a></div>
+<div class="linkBHEAD"><a href="textarea.html">如何使用文本区域</a></div>
+<div class="linkBHEAD"><a href="textfield.html">如何使用文本字段</a></div>
+<div class="linkBHEAD"><a href="toolbar.html">如何使用工具栏</a></div>
+<div class="linkBHEAD"><a href="tooltip.html">如何使用工具提示</a></div>
+<div class="linkBHEAD"><a href="tree.html">如何使用树结构</a></div>
+<div class="linkAHEAD"><a href="html.html">如何在 Swing 组件中使用 HTML</a></div>
+<div class="linkAHEAD"><a href="model.html">如何使用模型</a></div>
+<div class="linkAHEAD"><a href="icon.html">如何使用图标</a></div>
+<div class="linkAHEAD"><a href="border.html">如何使用边框</a></div>
+<div class="linkAHEAD"><a href="problems.html">解决常见组件问题</a></div>
+</div>
+    </div>
+    <div class="MainFlow_indented" id="MainFlow">
+    <div class="PrintHeaders"><b>路径：</b> 使用 Swing 创建 GUI  
+        <br/><b>课程：</b> 使用 Swing 组件  
+        <br/><b>小节：</b> 如何使用各种组件</div>
+            <div id="BreadCrumbs"><a href="../../index.html" target="_top">首页</a>
+                &gt;
+                <a href="../index.html" target="_top">使用 Swing 创建 GUI</a>
+                &gt;
+                <a href="index.html" target="_top">使用 Swing 组件</a></div>
+            <div class="NavBit">
+                <a href="formattedtextfield.html" target="_top">« Previous</a> • <a href="../TOC.html" target="_top">Trail</a> • <a href="internalframe.html" target="_top">Next »</a>
+            </div>
+            <div class="Banner"><p style="background-color: rgb(247, 248, 249); border-width: 1px; padding: 10px; font-style: italic; border-style: solid; border-color: rgb(64, 74, 91);">Java 教程是为 JDK 8 编写的。本页面中描述的示例和实践未利用后续版本引入的改进，可能使用了现已不可用的技术。<br/>有关 Java SE 9 及后续版本中更新的语言特性的概要，请参见<a href="https://docs.oracle.com/pls/topic/lookup?ctx=en/java/javase&amp;id=java_language_changes">Java 语言变更</a>。<br/>有关所有 JDK 版本的新功能、改进以及已移除或已弃用选项的信息，请参见<a href="https://www.oracle.com/technetwork/java/javase/jdk-relnotes-index-2162236.html">JDK 版本说明</a>。</p></div>
+            <div id="PageTitle"><h1>如何创建框架（主窗口）</h1></div>
+            <div id="PageContent">
+
+<p>Frame 是一个带有标题和边框的顶层窗口。Frame 的大小包括用于边框的任何区域。可以使用 <code>getInsets</code> 方法获取边框区域的尺寸。由于边框区域包含在 Frame 的整体大小中，边框实际上遮挡了 Frame 的一部分，从而将可用于渲染和/或显示子组件的区域限制在左上角位于 <code>(insets.left</code>, <code>insets.top)</code> 的矩形内，其大小为 <code>width - (insets.left + insets.right)</code> 乘以 <code>height - (insets.top + insets.bottom)</code>。</p>
+<p>一个框架，作为<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JFrame.html" target="_blank"><code>JFrame</code></a>类的实例实现，是一个带有装饰（如边框、标题）并支持关闭或最小化窗口的按钮组件的窗口。具有图形用户界面的应用程序通常至少包含一个框架。小程序有时也会使用框架。</p>
+<p>要创建一个依赖于另一窗口的窗口——例如，当另一个窗口被最小化时也消失——请使用<a href="dialog.html"><code>dialog</code></a>而不是<code>frame</code>。要创建一个出现在另一窗口内的窗口，请使用<a href="internalframe.html">内部窗口</a>。<a id="anexample" name="anexample"></a></p>
+<h2><a id="anexample__1" name="anexample__1">创建和显示框架</a></h2>
+<p>这是由 <code>FrameDemo</code> 演示应用程序创建的极其简单的窗口的图片。你可以在  
+<a class="SourceLink" href="../examples/components/FrameDemoProject/src/components/FrameDemo.java" onclick="showCode('../../displayCode.html', '../examples/components/FrameDemoProject/src/components/FrameDemo.java'); return false;" target="_blank"><code>FrameDemo.java</code></a> 找到源代码。你可以 <a href="https://docs.oracle.com/javase/tutorialJWS/samples/uiswing/FrameDemoProject/FrameDemo.jnlp">运行 FrameDemo</a>（  
+<a class="OutsideLink" href="http://www.oracle.com/technetwork/java/javase/downloads/index.html" target="_blank">下载 JDK 7 或更高版本</a>）。</p>
+<center><img align="bottom" alt="A very boring frame" height="134" src="../../figures/uiswing/components/FrameDemoMetal.png" width="183"/></center><p>以下 <code>FrameDemo</code> 代码展示了如何创建和设置框架。</p>
+<div class="codeblock"><pre><!-- removed as per Shannon's notes. dsd
+//1. Optional: Specify who draws the window decorations. 
+JFrame.setDefaultLookAndFeelDecorated(true);
+-->
+//1. Create the frame.
+JFrame frame = new JFrame("FrameDemo");
+
+//2. Optional: What happens when the frame closes?
+frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+
+//3. Create components and put them in the frame.
+<em>//...create emptyLabel...</em>
+frame.getContentPane().add(emptyLabel, BorderLayout.CENTER);
+
+//4. Size the frame.
+frame.pack();
+
+//5. Show it.
+frame.setVisible(true);
+</pre></div>
+<p>以下是有关代码的一些详细信息：</p>
+<ol><!-- commented out as per Shannon's notes.dsd
+<li>
+Calling <code>setDefaultLookAndFeelDecorated(true)</code> 
+requests that 
+any subsequently created frames
+have window decorations provided
+by the look and feel,
+and not by the window system.
+For details, see
+<a href="#setDefaultLookAndFeelDecorated">Specifying Window Decorations</a>.
+<p>
+-->
+<li>第一行代码使用一个构造函数创建了一个框架，该构造函数允许你设置框架标题。其他常用<code>JFrame</code>构造函数是无参构造函数。</li>
+<li>接下来，代码指定了当您的用户关闭窗口时会发生什么。<code>EXIT_ON_CLOSE</code>操作在用户关闭窗口时退出程序。这种行为对本程序是合适的，因为该程序只有一个窗口，关闭窗口后程序将变得无用。<p>有关更多信息，请参见<a href="#windowevents">响应窗口关闭事件</a>。</p>
+</li>
+<li>接下来的代码向框架内容窗格添加一个空白标签。如果你还不熟悉内容窗格以及如何向其中添加组件，请阅读<a href="toplevel.html#contentpane">向内容窗格添加组件</a>.
+<p>对于带有菜单的框架，通常在此处使用 <code>setJMenuBar</code> 方法添加菜单栏。详细信息请参阅 <a href="menu.html">如何使用菜单</a>。</p>
+</li>
+<li>The <code>pack</code>方法将框架大小调整为使其所有内容均达到或超过其首选大小。另一种选择是<code>pack</code>通过调用显式建立帧大小<code>setSize</code> or <code>setBounds</code>（这也设置了框架位置）。一般来说，使用<code>pack</code>更可取的做法是调用<code>setSize</code>, since <code>pack</code>让框架布局管理器负责框架的大小，而布局管理器擅长根据平台依赖性及其他影响组件大小的因素进行调整。<p>此示例未设置框架位置，但可以使用 <code>setLocationRelativeTo</code> 或 <code>setLocation</code> 方法轻松实现。例如，以下代码可将框架居中显示在屏幕上：</p>
+<div class="codeblock"><pre>frame.setLocationRelativeTo(null);
+</pre></div>
+</li>
+<li>Calling <code>setVisible(true)</code>使窗口显示在屏幕上。有时你可能会看到<code>show</code>方法代替。这两种用法是等价的，但我们使用<code>setVisible(true)</code>为了保持一致性。</li>
+</ol>
+<!-- commented out as per Shannon's notes. dsd
+
+<div class="note"><hr /><strong>Note:</strong>&nbsp;The <code>pack</code> and <code>setVisible</code> methods
+<em>realize</em> the frame and the components it contains.
+Once a component has been realized,
+any code that modifies or inspects it
+should be executed on the event-dispatching thread.
+For more information, refer to
+<a class="TutorialLink" target="_top" href="../concurrency/index.html">Concurrency in Swing</a>.
+<hr /></div>
+-->
+<p>
+</p>
+<h2><a id="setDefaultLookAndFeelDecorated" name="setDefaultLookAndFeelDecorated">指定窗口装饰</a></h2>
+<p>默认情况下，窗口装饰由原生窗口系统提供。但是，您可以请求外观和感觉（look-and-feel）为框架提供装饰。您还可以指定框架完全不带窗口装饰，这一功能可以单独使用，也可以用于提供自定义装饰，或与<a class="TutorialLink" href="../../extra/fullscreen/index.html" target="_top">全屏独占模式</a>结合使用。</p>
+<p>除了指定窗口装饰由谁提供外，您还可以指定用于表示窗口的图标。该图标的具体使用方式取决于提供窗口装饰的窗口系统或外观。如果窗口系统支持最小化，则该图标将用于表示最小化的窗口。大多数窗口系统或外观还会在窗口装饰中显示该图标。典型的图标大小为 16x16 像素，但某些窗口系统会使用其他尺寸。</p>
+<p>以下快照显示了三个帧，它们除了窗口装饰外完全相同。从每个帧中按钮的外观可以看出，这三个帧均使用了 Java 外观。第一个帧使用了窗口系统提供的装饰，恰好是 Microsoft Windows，但也可能是任何运行 Java 平台的其他系统。第二个和第三个帧使用了 Java 外观提供的窗口装饰。第三个帧使用了 Java 外观的窗口装饰，但具有自定义图标。<!-- 根据 Shannon 的笔记调整了截图顺序.dsd --></p>
+<table datatable="0" summary="">
+<tbody><tr>
+<td>
+<img alt="A frame with decorations provided by the window system" height="100" src="../../figures/uiswing/components/FrameDemo2_2.png" width="170"/></td>
+<td>
+<img alt="A frame with decorations provided by the look and feel" height="100" src="../../figures/uiswing/components/FrameDemo2_1.png" width="170"/></td>
+<td>
+<img alt="A frame with a custom icon" height="100" src="../../figures/uiswing/components/FrameDemo2_3.png" width="170"/></td>
+</tr>
+<tr>
+<td>由外观和感觉提供的窗口装饰</td>
+<td>由窗口系统提供的窗口装饰</td>
+<td>自定义图标；窗口装饰由外观和感觉提供</td>
+</tr>
+</tbody></table>
+<p>以下是创建一个带有自定义图标且由外观和感觉提供窗口装饰的框架的示例：</p>
+<div class="codeblock"><pre>//Ask for window decorations provided by the look and feel.
+JFrame.setDefaultLookAndFeelDecorated(true);
+
+//Create the frame.
+JFrame frame = new JFrame("A window");
+
+//Set the frame icon to an image loaded from a file.
+frame.setIconImage(new ImageIcon(imgURL).getImage());
+</pre></div>
+<p>正如前面的代码片段所示，您必须在创建要影响其装饰的框架之前调用 <code>setDefaultLookAndFeelDecorated</code> 方法。您使用 <code>setDefaultLookAndFeelDecorated</code> 设置的值将用于所有后续创建的 <code>JFrame</code>。您可以通过调用 <code>JFrame.setDefaultLookAndFeelDecorated(false)</code> 切换回使用窗口系统装饰。某些外观可能不支持窗口装饰；在这种情况下，将使用窗口系统的装饰。</p>
+<p>创建上述窗口的完整源代码位于<a class="SourceLink" href="../examples/components/FrameDemo2Project/src/components/FrameDemo2.java" onclick="showCode('../../displayCode.html', '../examples/components/FrameDemo2Project/src/components/FrameDemo2.java'); return false;" target="_blank"><code>FrameDemo2.java</code></a>。除了展示如何选择窗口装饰外，FrameDemo2还演示了如何禁用所有窗口装饰并给出了窗口定位的示例。它包含两个方法，用于创建用作图标 <code>Image</code> 对象——一个从文件加载，另一个从头绘制。<!-- ***************** boilerplate stuff **************** --></p>
+<div class="note"><hr/><strong>试试这个::</strong> <ol>
+<li>点击启动按钮，使用<a class="OutsideLink" href="http://www.oracle.com/technetwork/java/javase/javawebstart/index.html" target="_blank">Java™ Web Start</a> (<a href="http://www.oracle.com/technetwork/java/javase/downloads/index.html">下载 JDK 7 或更高版本</a>）。或者，要自行编译和运行示例，请参阅<a href="../examples/components/index.html#FrameDemo2">示例索引</a>.<a href="https://docs.oracle.com/javase/tutorialJWS/samples/uiswing/FrameDemo2Project/FrameDemo2.jnlp"><img align="bottom" alt="Launches the FrameDemo2 example" height="23" src="../../images/jws-launch-button.png" width="88"/></a><br/>
+<p><!--  ******* end boilerplate stuff  *******  -->
+ <!--
+
+<div class="note"><hr /><strong>Try this:</strong>&nbsp;<ol>
+<li> <a href="https://docs.oracle.com/javase/tutorialJWS/samples/uiswing/FrameDemo2Project/FrameDemo2.jnlp">Run FrameDemo2</a> (
+<a class="OutsideLink" target="_blank" href="http://www.oracle.com/technetwork/java/javase/downloads/index.html">download JDK 7 or later</a>).    Or, to compile and run the example yourself,
+     consult the
+     <a href="../examples/components/index.html#FrameDemo2">example index</a>.
+
+        --></p>
+</li>
+<li>打开两个窗口，两者都带有外观和感觉提供的装饰，但图标不同。<br/>Java 的外观显示其窗口装饰中的图标。根据您的窗口系统，该图标可能在其他地方用于表示窗口，尤其是在窗口最小化时。</li>
+<li>显示一个或多个带有窗口系统装饰的窗口。<br/>查看你的窗口系统是否对这些图标有不同的处理方式。</li>
+<li>打开一个或多个无窗口装饰的窗口。<br/>尝试各种类型的窗口，看看窗口装饰、窗口系统和框架图标是如何相互作用的。</li>
+</ol>
+<hr/></div>
+<h2><a id="windowevents" name="windowevents">响应窗口关闭事件</a></h2>
+<p>默认情况下，当用户关闭屏幕上的窗口时，该窗口将被隐藏。尽管不可见，但窗口仍然存在，程序可以再次将其显示出来。如果需要不同的行为，则需要注册一个处理窗口关闭事件的窗口监听器，或者使用 <code>setDefaultCloseOperation</code> 方法指定默认的关闭行为。你甚至可以同时采用这两种方式。</p>
+<p><code>setDefaultCloseOperation</code> 的参数必须是以下值之一，前三个值在 
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/WindowConstants.html" target="_blank"><code>WindowConstants</code></a> 接口中定义（由 <code>JFrame</code>、<code>JInternalPane</code> 和 <code>JDialog</code> 实现）：</p>
+<dl>
+<dt><code>DO_NOTHING_ON_CLOSE</code></dt>
+<dd>当用户请求关闭窗口时不要执行任何操作。相反，程序可能应该使用一个窗口监听器，在其<code>windowClosing</code> method.</dd>
+<dt><code>HIDE_ON_CLOSE</code>（默认为<code>JDialog</code> and <code>JFrame</code>)</dt>
+<dd>当用户关闭窗口时隐藏该窗口。这会将窗口从屏幕上移除但仍然保持可显示状态。</dd>
+<dt><code>DISPOSE_ON_CLOSE</code>（默认为<code>JInternalFrame</code>)</dt>
+<dd>当用户关闭窗口时隐藏并释放窗口。这会将窗口从屏幕上移除并释放其使用的任何资源。</dd>
+<dt><code>EXIT_ON_CLOSE</code>（在中定义）<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JFrame.html" target="_blank"><code>JFrame</code></a> class)</dt>
+<dd>使用<code>System.exit(0)</code>。这仅推荐用于应用程序。如果在小程序中使用，则<code>SecurityException</code>可能会被抛出。</dd>
+</dl>
+<p><a name="4030718"></a></p>
+<div class="note"><hr/><strong>Note:</strong> <p><code>DISPOSE_ON_CLOSE</code> 在屏幕上仅有一个窗口时，其效果可能与 <code>EXIT_ON_CLOSE</code> 类似。更准确地说，当 Java 虚拟机（VM）中的最后一个可显示窗口被释放时，虚拟机可能会终止。详细信息请参见 
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/awt/doc-files/AWTThreadIssues.html" target="_blank">AWT 线程问题</a>。</p>
+<hr/></div>
+<p>默认关闭操作在任何窗口监听器处理窗口关闭事件之后执行。例如，假设您指定默认关闭操作是释放一个框架。您还实现了一个窗口监听器，用于测试该框架是否为最后一个可见的框架，如果是，则保存一些数据并退出应用程序。在这种情况下，当用户关闭一个框架时，将首先调用窗口监听器。如果它没有退出应用程序，那么接下来将执行默认关闭操作——释放该框架。</p>
+<p>有关处理窗口关闭事件的更多信息，请参见<a class="TutorialLink" href="../events/windowlistener.html" target="_top">如何编写窗口监听器</a>。除了处理窗口关闭事件外，窗口监听器还可以响应其他窗口状态变化，例如最小化和激活。</p>
+<h2><a id="api" name="api">Frame API</a></h2>
+<p>下表列出了常用的 <code>JFrame</code> 构造方法和方法。您可能还需要调用的其他方法由以下类定义：  
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/awt/Frame.html" target="_blank"><code>java.awt.Frame</code></a>、  
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/awt/Window.html" target="_blank"><code>java.awt.Window</code></a> 以及  
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/awt/Component.html" target="_blank"><code>java.awt.Component</code></a>，<code>JFrame</code> 从这些类继承而来。</p>
+<p>由于每个 <code>JFrame</code> 对象都有一个根窗格，因此框架支持在框架子组件前方插入输入和绘制行为，将子组件置于不同的“层”上，并支持 Swing 菜单栏。这些主题在 <a href="toplevel.html">使用顶层容器</a> 中进行了介绍，并在 <a href="rootpane.html">如何使用根窗格</a> 中详细说明。</p>
+<p>使用帧的 API 分为以下几类：</p>
+<ul>
+<li><a href="#creating">创建和设置框架</a></li>
+<li><a href="#sizeplace">设置窗口大小和位置</a></li>
+<li><a href="#rootpane">与根面板相关的方法</a></li>
+</ul>
+<table border="1" summary="Creating and Setting Up a Frame">
+<caption><a id="creating" name="creating">创建和设置框架</a></caption>
+<tbody><tr>
+<th align="left" id="h101">方法或构造函数</th>
+<th align="left" id="h102">Purpose</th>
+</tr>
+<tr>
+<td headers="h101">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JFrame.html#JFrame--" target="_blank">JFrame()</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JFrame.html#JFrame-java.lang.String-" target="_blank">JFrame(String)</a></td>
+<td headers="h102">创建一个最初不可见的框架。该<code>String</code>参数提供框架的标题。要使框架可见，请调用<code>setVisible(true)</code>在上面。</td>
+</tr>
+<tr>
+<td headers="h101">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JFrame.html#setDefaultCloseOperation-int-" target="_blank">void setDefaultCloseOperation(int)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JFrame.html#getDefaultCloseOperation--" target="_blank">int getDefaultCloseOperation()</a></td>
+<td headers="h102">设置或获取用户点击此窗口的关闭按钮时发生的操作。可能的选择包括：<ul>
+<li><code>DO_NOTHING_ON_CLOSE</code></li>
+<li><code>HIDE_ON_CLOSE</code></li>
+<li><code>DISPOSE_ON_CLOSE</code></li>
+<li><code>EXIT_ON_CLOSE</code></li>
+</ul>前三个常量在<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/WindowConstants.html" target="_blank"><code>WindowConstants</code></a> interface, which <code>JFrame</code> implements. The <code>EXIT_ON_CLOSE</code>常量在以下位置定义<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JFrame.html" target="_blank"><code>JFrame</code></a> class.</td>
+</tr>
+<tr>
+<td headers="h101">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/awt/Frame.html#setIconImage-java.awt.Image-" target="_blank">void setIconImage(Image)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/awt/Frame.html#getIconImage--" target="_blank">`Image getIconImage()`</a><br/>
+<em>(in <code>Frame</code>)</em></td>
+<td headers="h102">设置或获取表示该窗口的图标。请注意，参数是<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/awt/Image.html" target="_blank">java.awt.Image</a>对象，而不是一个<code>javax.swing.ImageIcon</code>（或任何其他<code>javax.swing.Icon</code> implementation).</td>
+</tr>
+<tr>
+<td headers="h101">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/awt/Frame.html#setTitle-java.lang.String-" target="_blank">void setTitle(String)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/awt/Frame.html#getTitle--" target="_blank">String getTitle()</a><br/>
+<em>(in <code>Frame</code>)</em></td>
+<td headers="h102">设置或获取框架标题。</td>
+</tr>
+<tr>
+<td headers="h101">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/awt/Frame.html#setUndecorated-boolean-" target="_blank">void setUndecorated(boolean)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/awt/Frame.html#isUndecorated--" target="_blank">boolean isUndecorated()</a><br/>
+<em>(in <code>Frame</code>)</em></td>
+<td headers="h102">设置或获取此框架是否应带有装饰。仅在框架尚不可见（未打包或显示）时有效。通常与<a class="TutorialLink" href="../../extra/fullscreen/index.html" target="_top">全屏独占模式</a>或启用自定义窗口装饰。</td>
+</tr>
+<tr>
+<td headers="h101">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JFrame.html#setDefaultLookAndFeelDecorated-boolean-" target="_blank">static void setDefaultLookAndFeelDecorated(boolean)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JFrame.html#isDefaultLookAndFeelDecorated--" target="_blank">static boolean isDefaultLookAndFeelDecorated()</a></td>
+<td headers="h102">确定随后创建的<code>JFrame</code>应由当前的外观样式提供窗口装饰（如边框以及关闭窗口的控件）。请注意，这只是一个提示，因为某些外观样式可能不支持此功能。</td>
+</tr>
+</tbody></table>
+<table border="1" summary="Setting the Window Size and Location">
+<caption><a id="sizeplace" name="sizeplace">设置窗口大小和位置</a></caption>
+<tbody><tr>
+<th align="left" id="h201">Method</th>
+<th align="left" id="h202">Purpose</th>
+</tr>
+<tr>
+<td headers="h201">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/awt/Window.html#pack--" target="_blank">void pack()</a><br/>
+<em>(in <code>Window</code>)</em></td>
+<td headers="h202">将窗口调整大小，使其所有内容均处于或高于其首选大小。</td>
+</tr>
+<tr>
+<td headers="h201">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/awt/Component.html#setSize-int-int-" target="_blank">void setSize(int, int)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/awt/Component.html#setSize-java.awt.Dimension-" target="_blank">void setSize(Dimension)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/awt/Component.html#getSize--" target="_blank">Dimension getSize()</a><br/>
+<em>(in <code>Component</code>)</em></td>
+<td headers="h202">设置或获取窗口的总大小。整数参数用于<code>setSize</code>分别指定宽度和高度。</td>
+</tr>
+<tr>
+<td headers="h201">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/awt/Component.html#setBounds-int-int-int-int-" target="_blank">void setBounds(int, int, int, int)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/awt/Component.html#setBounds-java.awt.Rectangle-" target="_blank">void setBounds(Rectangle)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/awt/Component.html#getBounds--" target="_blank">`Rectangle getBounds()`</a><br/>
+<em>(in <code>Component</code>)</em></td>
+<td headers="h202">设置或获取窗口的大小和位置。对于整数版本的<code>setBounds</code>，窗口左上角位于<em>x, y</em>由前两个参数指定的位置，以及由后两个参数指定的宽度和高度。</td>
+</tr>
+<tr>
+<td headers="h201">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/awt/Component.html#setLocation-int-int-" target="_blank">void setLocation(int, int)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/awt/Component.html#getLocation--" target="_blank">获取位置。</a><br/>
+<em>(in <code>Component</code>)</em></td>
+<td headers="h202">设置或获取窗口左上角的位置。参数为<em>x</em> and <em>y</em> values, respectively.</td>
+</tr>
+<tr>
+<td headers="h201">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/awt/Window.html#setLocationRelativeTo-java.awt.Component-" target="_blank">void setLocationRelativeTo(组件)</a><br/>
+<em>(in <code>Window</code>)</em></td>
+<td headers="h202">将窗口定位，使其居中于指定的组件上方。如果参数是<code>null</code>，窗口将居中显示在屏幕上。为了正确地居中窗口，应在设置完窗口大小后调用此方法。</td>
+</tr>
+</tbody></table>
+<table border="1" summary="Methods Related to the Root Pane">
+<caption><a id="rootpane" name="rootpane">与根面板相关的方法</a></caption>
+<tbody><tr>
+<th align="left" id="h301">Method</th>
+<th align="left" id="h302">Purpose</th>
+</tr>
+<tr>
+<td headers="h301">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JFrame.html#setContentPane-java.awt.Container-" target="_blank">void setContentPane(Container)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JFrame.html#getContentPane--" target="_blank">容器 getContentPane()</a></td>
+<td headers="h302">设置或获取框架的内容窗格。内容窗格包含框架内的可见 GUI 组件。</td>
+</tr>
+<tr>
+<td headers="h301">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JFrame.html#createRootPane--" target="_blank">JRootPane createRootPane()</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JFrame.html#setRootPane-javax.swing.JRootPane-" target="_blank">void setRootPane(JRootPane)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JFrame.html#getRootPane--" target="_blank">`JRootPane` getRootPane()</a></td>
+<td headers="h302">创建、设置或获取框架的根面板。根面板管理框架内部区域，包括内容面板、玻璃面板等。</td>
+</tr>
+<tr>
+<td headers="h301">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JFrame.html#setJMenuBar-javax.swing.JMenuBar-" target="_blank">void setJMenuBar(JMenuBar)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JFrame.html#getJMenuBar--" target="_blank">`JMenuBar getJMenuBar()`</a></td>
+<td headers="h302">设置或获取框架的菜单栏，用于管理框架的一组菜单。</td>
+</tr>
+<tr>
+<td headers="h301">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JFrame.html#setGlassPane-java.awt.Component-" target="_blank">void setGlassPane(Component)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JFrame.html#getGlassPane--" target="_blank">Component getGlassPane()</a></td>
+<td headers="h302">设置或获取框架的玻璃层。您可以使用玻璃层来拦截鼠标事件或在程序 GUI 之上绘制内容。</td>
+</tr>
+<tr>
+<td headers="h301">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JFrame.html#setLayeredPane-javax.swing.JLayeredPane-" target="_blank">void setLayeredPane(JLayeredPane)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JFrame.html#getLayeredPane--" target="_blank">JLayeredPane getLayeredPane()</a></td>
+<td headers="h302">设置或获取框架的分层面板。您可以使用框架分层面板将组件置于其他组件的上方或下方。</td>
+</tr>
+</tbody></table>
+<h2><a id="eg" name="eg">使用框架的示例</a></h2>
+<p>本路径中的所有独立应用程序均使用 <code>JFrame</code>。下表列出了其中几个并告知您每个在何处讨论。</p>
+<table summary="Examples that Use Frames">
+<tbody><tr>
+<th align="left" id="h401">Example</th>
+<th align="left" id="h402">在哪里描述</th>
+<th align="left" id="h403">Notes</th>
+</tr>
+<tr>
+<td headers="h401"><a href="../examples/components/index.html#FrameDemo"><code>FrameDemo</code></a></td>
+<td headers="h402"><a href="#anexample">示例详解</a></td>
+<td headers="h403">显示一个包含一个组件的基本框架。</td>
+</tr>
+<tr>
+<td headers="h401"><a href="../examples/components/index.html#FrameDemo2"><code>FrameDemo2</code></a></td>
+<td headers="h402"><a href="#setDefaultLookAndFeelDecorated">指定窗口装饰</a></td>
+<td headers="h403">让您创建具有各种窗口装饰的框架。</td>
+</tr>
+<tr>
+<td headers="h401"><a href="../examples/components/index.html#Framework"><code>Framework</code></a></td>
+<td headers="h402">—</td>
+<td headers="h403">一个关于创建和销毁窗口、实现菜单栏以及退出应用程序的研究。</td>
+</tr>
+<tr>
+<td headers="h401"><a href="../examples/components/index.html#LayeredPaneDemo"><code>LayeredPaneDemo</code></a></td>
+<td headers="h402"><a href="layeredpane.html">如何使用分层面板</a></td>
+<td headers="h403">演示如何使用分层面板（但不是框架的分层面板）。</td>
+</tr>
+<tr>
+<td headers="h401"><a href="../examples/components/index.html#GlassPaneDemo"><code>GlassPaneDemo</code></a></td>
+<td headers="h402"><a href="rootpane.html#glasspane">玻璃面板</a></td>
+<td headers="h403">演示了框架玻璃面板的用法。</td>
+</tr>
+<tr>
+<td headers="h401"><a href="../examples/components/index.html#MenuDemo"><code>MenuDemo</code></a></td>
+<td headers="h402"><a href="menu.html">如何使用菜单</a></td>
+<td headers="h403">展示如何放置一个<code>JMenuBar</code>在<code>JFrame</code>.</td>
+</tr>
+</tbody></table>
+
+
+        </div>
+        <div class="NavBit">
+            <a href="formattedtextfield.html" target="_top">« Previous</a>
+            •
+            <a href="../TOC.html" target="_top">Trail</a>
+            •
+            <a href="internalframe.html" target="_top">Next »</a>
+        </div>
+    </div>
+    
+<hr class="clearfloat"/>
+
+<div id="Footer">
+
+<p class="footertext"><a href="https://www.oracle.com/corporate/">关于 Oracle</a> | 
+<a href="https://www.oracle.com/corporate/contact/">联系我们</a> | 
+<a href="https://www.oracle.com/legal/">法律声明</a> | 
+<a href="https://www.oracle.com/legal/terms.html">使用条款</a> | 
+<a href="https://www.oracle.com/legal/privacy/">您的隐私权益</a></p>
+
+<p class="footertext"><a href="http://www.oracle.com/pls/topic/lookup?ctx=cpyr&amp;id=en-US">
+版权所有 © 1995, 2022  Oracle 及其附属公司。保留所有权利。</a></p>
+       
+</div>    
+    <div class="PrintHeaders"><b>上一页：</b>如何使用格式化文本字段
+        <br/><b>下一页：</b>如何使用内部框架</div>
+
+ 
+</body></html>

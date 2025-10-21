@@ -1,0 +1,616 @@
+<!--?xml version="1.0" encoding="utf-8"?--><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en-US" xmlns="http://www.w3.org/1999/xhtml"><head>
+        <title>JarClassLoader 类（Java™ 教程 &gt; 部署 &gt; 在 JAR 文件中打包程序）</title>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+     <meta content="This deployment Java tutorial describes development and deployment of applets, Java Web Start applications, rich Internet applications, and JAR related tools" name="description"/>
+     <meta content="java programming, learn java, java sample code, java applet, java web start, rich internet application, RIA, jar, plugin, plug-in, JWS, JNLP" name="keywords"/>
+        
+<style type="text/css">
+    body {
+        margin-left:10px;
+        margin-right:10px;
+        line-height: 1.5;
+        FONT-FAMILY: Arial, Helvetica, sans-serif; 
+        font-size: 0.8em;
+    }
+    
+    a:link{text-decoration:none; color:#09569d;}
+    a:visited{text-decoration:none; color: #3a87cf;}
+    a:hover{text-decoration:underline; }
+        
+    code{
+        font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .header-container {
+        background-color: #fff;
+        border-bottom: 1px solid #C1CFDA;
+        -webkit-box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+        box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+    }
+    
+    .bookwrapper {
+        width: auto;
+        margin: auto;
+    }
+    
+    .clearfix {
+    }
+    
+    .clearfloat {
+        clear: both;
+        overflow: auto;
+        height: 0px;
+        font-size: 1px;
+        line-height: 0px;
+    }
+    
+    #brandProdName {
+        width: auto;
+        height: auto;
+    }
+    
+    #logocover {
+        display: block;
+        background: transparent url(../../images/oracle-java-logo.png) 0px 0px no-repeat;
+        height: 50px;
+        width: 229px;
+        float: left;
+    }
+    
+    #productName {
+        font-size: 16px;
+        position: relative;
+        top: 19px;
+        padding-left: 3px;
+        color: #457798;
+        white-space: nowrap;
+        width: 340px;
+    }
+
+
+    .FigureCaption   { 
+        font-family: sans-serif; 
+        text-align: center;
+    }
+    
+    #TopBar_bl {        
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_br {
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_tl {
+        margin-left: -110px;
+        margin-right: -100px;       
+		align: left;
+        height: 60px;
+    }
+    #TopBar_tr {
+        width: 100%;
+        height: 60px;
+    }
+    
+    #TopBar {
+        min-width:700px;
+        padding:25px 100px 10px;
+        margin-bottom:25px;
+        clear:both;
+        
+        border-bottom:1px solid #d2dde5;
+        border-radius: 3px;
+    
+        background:#efefef; /* Old browsers */
+        /* IE9 SVG, needs conditional override of 'filter' to 'none' */
+        background: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiA/Pgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgdmlld0JveD0iMCAwIDEgMSIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJncmFkLXVjZ2ctZ2VuZXJhdGVkIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjAlIiB5MT0iMCUiIHgyPSIwJSIgeTI9IjEwMCUiPgogICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIgc3RvcC1vcGFjaXR5PSIxIi8+CiAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNlMmVmZjkiIHN0b3Atb3BhY2l0eT0iMSIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0idXJsKCNncmFkLXVjZ2ctZ2VuZXJhdGVkKSIgLz4KPC9zdmc+);
+        background: -moz-linear-gradient(top,  #ffffff 0%, #e2eff9 100%); /* FF3.6+ */
+        background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#ffffff), color-stop(100%,#e2eff9)); /* Chrome,Safari4+ */
+        background: -webkit-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Chrome10+,Safari5.1+ */
+        background: -o-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Opera 11.10+ */
+        background: -ms-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* IE10+ */
+        background: linear-gradient(to bottom,  #ffffff 0%,#e2eff9 100%); /* W3C */
+        filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ffffff', endColorstr='#e2eff9',GradientType=0 ); /* IE6-8 */
+        
+    }
+    
+    #TopBar_left {
+        line-height: 14px;
+        position: absolute;
+        padding-top: 30px;
+        padding-right: 30px;
+        padding-left: 30px;
+        text-align: left;
+        font: 13px/20px Arial, Helvetica, sans-serif;
+        font-weight: bold;
+        font-size: 20px;
+        color: #333;
+    }
+    
+    #TopBar_right {
+        line-height: 12px;
+        float: right;
+        padding-top: 10px;
+        padding-right: 30px;
+        text-align: left;
+    }
+    
+
+    @media print {
+        #BreadCrumbs, #Download {
+            display: none;
+        }
+    }
+    
+     
+    @media print {
+        #TopBar_right {
+            display: none;
+        }
+    }
+    #TopBar_right a {
+        font-size: 10px;
+        margin: 3px;
+        padding: 0;
+    }
+ 
+    #BreadCrumbs {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+        float: right;
+    }
+    
+    #BreadCrumbs a {
+        color:#09569d;
+    }
+    
+    #BreadCrumbs a:visited, #BreadCrumbs a:link {
+        text-decoration: none;
+    }
+    
+    #BreadCrumbs a:hover, #BreadCrumbs a:active {
+        text-decoration: underline;
+    }
+    
+    #PageTitle {
+        margin: 0 5px 0.5em 0;
+        color: #F90000;
+    }
+    
+    #PageContent{
+        margin: 0 5px 0 20px;
+    }
+    
+    .LeftBar_shown {
+        width: 13em;
+        float: left;
+    }
+    
+    @media print {
+        .LeftBar_shown {
+            display: none;
+        }
+    }
+    
+    .LeftBar_hidden {
+        display: none;
+    }
+    
+    #Footer {
+        padding-top: 10px;
+        padding-left: 10px;
+        margin-right: 10px;       
+    }
+    
+    .footertext {
+        font-size: 10px;
+        font-family: sans-serif; 
+        margin-top: 1px;
+    }
+
+    .NavBit  {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+    }
+    
+    @media print {
+        .NavBit {
+            display: none;
+        }
+    }
+    
+    #TagNotes {
+        text-align: right;        
+    }
+    
+    @media print {
+        #TagNotes a:visited, #TagNotes a:link {
+            color: #35556B;
+            text-decoration: none;
+        }
+    }
+    
+    #Contents a, .NavBit a, #TagNotes a {
+        color:#09569d;
+    }
+    
+    #TagNotes a:visited, #TagNotes a:link,
+    #Contents a:visited, #Contents a:link,
+    .NavBit a:visited, .NavBit a:link {
+        text-decoration: none;
+    }
+    
+    #TagNotes a:hover, #TagNotes a:active,   
+    #Contents a:hover, #Contents a:active,   
+    .NavBit a:hover, .NavBit a:active {  
+        text-decoration: underline;
+    }
+    
+    #Contents {
+        float: left;
+        font-family: sans-serif; 
+    }
+    @media print {
+        #Contents {
+            display: none;
+        }
+    }
+    @media screen {
+        div.PrintHeaders {
+            display: none;
+        }
+    }
+    .linkLESSON, .nolinkLESSON {
+        margin-left: 0.5em;
+        text-indent: -0.5em;
+    }
+    .linkAHEAD, .nolinkAHEAD, .linkQUESTIONS, .nolinkQUESTIONS   {
+        margin-left: 1.5em; 
+        text-indent: -0.5em
+    }
+    .linkBHEAD, .nolinkBHEAD   {
+        margin-left: 2.5em;
+        text-indent: -0.5em
+    }
+    .linkCHEAD, .nolinkCHEAD   {
+        margin-left: 3.5em;
+        text-indent: -0.5em
+    }
+    .nolinkLESSON, .nolinkAHEAD, .nolinkBHEAD, .nolinkCHEAD,
+    .nolinkQUESTIONS {
+        font-weight: bold;
+        color: #333;
+		
+		
+    }
+    .MainFlow_indented {
+        margin-right: 10px;
+        margin-left: 15em;
+        margin-bottom: 2em;
+
+    }
+    .MainFlow_wide {
+	
+        margin-right: 10px;
+        margin-left: 10px;
+        margin-bottom: 2em;
+
+    }
+    @media print {
+        .MainFlow_indented, .MainFlow_wide {
+            padding-top: 0;
+            margin-top: 10px;
+            margin-right: 10px;
+            margin-left: 0;
+        }
+    }
+    h1, h2, h3, h4, h5 {
+        color: #333;
+        
+    }
+
+    h1 {
+        font-weight: bold;
+        font-size: 20px;
+    }
+
+    h2 {
+        font-weight: bold;
+        font-size: 17px;
+    }
+
+    h3 {
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    h4 {
+        font-size: 15px;
+    }
+
+    h5 {
+        font-size: 12px;
+    }
+
+
+    #ToggleLeft {
+        display: none;
+    }
+    
+    .note {
+        margin: 0 30px 0px 30px;
+    }
+    
+    .codeblock {
+        margin: 0 30px 0px 30px;
+		font-size:12px;
+		font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .tocli {
+        list-style-type:none;
+    }
+
+    .betadraft {
+        color: red;
+    }
+
+</style>
+<script type="text/javascript">
+/* <![CDATA[ */
+    function leftBar() {
+        var nameq = 'tutorial_showLeftBar='
+        var cookies = document.cookie.split(';');
+        for (var i = 0; i < cookies.length; i++) {
+            var cookieString = cookies[i];
+            while (cookieString.charAt(0) == ' ') {
+                cookieString = cookieString.substring(1, cookieString.length);
+            }
+            if (cookieString.indexOf(nameq) == 0) {
+                cookieValue =  cookieString.substring(nameq.length,
+                        cookieString.length);
+                return cookieValue == 'yes';
+            }
+        }
+        return true;
+    }
+
+    function showLeft(b) {
+        var contents = document.getElementById("LeftBar");
+        var main = document.getElementById("MainFlow");
+        var toggle = document.getElementById("ToggleLeft");
+        if (b) {
+            contents.className = "LeftBar_shown";
+            main.className = "MainFlow_indented";
+            toggle.innerHTML = "Hide TOC";
+            document.cookie = 'tutorial_showLeftBar=yes; path=/';
+        } else {
+            contents.className = "LeftBar_hidden";
+            main.className = "MainFlow_wide";
+            toggle.innerHTML = "Show the TOC";
+            document.cookie = 'tutorial_showLeftBar=no; path=/';
+        }
+    }
+
+    function toggleLeft() {
+        showLeft(document.getElementById("LeftBar").className ==
+                "LeftBar_hidden");
+        document.getElementById("ToggleLeft").blur();
+    }
+
+    function load() {
+        showLeft(leftBar());
+        document.getElementById("ToggleLeft").style.display="inline";
+    }
+
+    function showCode(displayCodePage, codePath) {
+        var codePathEls = codePath.split("/");
+        var currDocPathEls = location.href.split("/");
+        //alert ("codePathEls = " + codePathEls + "\n" + "currDocPathEls = " + currDocPathEls);
+        currDocPathEls.pop(); // remove file name at the end
+        while (codePathEls.length > 0) {
+            if (codePathEls[0] == "..") {
+                codePathEls.shift();
+                currDocPathEls.pop();
+            } else {
+                break;
+            }
+        }
+        var fullCodePath = currDocPathEls.join("/") + "/" + codePathEls.join("/");
+        //alert ("fullCodePath = " + fullCodePath );
+        if (codePath.indexOf(".java") != -1 || codePath.indexOf(".jnlp") != -1) {
+            window.location.href = displayCodePage + "?code=" + encodeURI(fullCodePath);
+        } else {
+            window.location.href = fullCodePath;
+        }
+    }
+/* ]]> */    
+</script>
+
+
+    </head>
+<body onload="load()">
+    <noscript>
+        A browser with JavaScript enabled is required for this page to operate properly.
+    </noscript>
+        <!-- header -->
+    <div class="header-container">
+        <div class="bookwrapper clearfix">       
+            <div id="brandProdName">
+                <div id="logocover"></div>
+                <div id="productName">Documentation</div>
+            </div> 
+            <br class="clearfloat"/>
+        </div>
+    </div>
+    
+    <div id="TopBar">
+        <div id="TopBar_tr">
+            <div id="TopBar_tl">
+                <div id="TopBar_br"> <div id="TopBar_bl"> 
+                    <div id="TopBar_left">Java™ 教程</div>
+                        <div id="TopBar_right"><!--
+                            <a href="URL" target="_blank">外部链接</a><br/>
+                            -->
+<script type="text/javascript">function search() { var sform = document.getElementById("searchForm"); var srchelem = document.getElementById("searchField"); var srchelemreal = document.getElementById("keywordreal"); var srchval = srchelem.value; if (srchval.length == 0) { return false; } srchelemreal.value = srchval; sform.action = "http://docs.oracle.com/apps/search/search.jsp"; sform.method = "get"; sform.target = "_blank"; sform.submit(); }</script><form id="searchForm" onsubmit="return search()"><input name="category" type="hidden" value="java"/><input name="product" type="hidden" value="e25407-01"/><input id="keywordreal" name="q" type="hidden" value=""/><label for="searchField"><input id="searchField" onclick="this.value='';" size="30" type="text"/></label><input type="submit" value="搜索"/></form>
+<a href="javascript:toggleLeft()" id="ToggleLeft">隐藏目录</a></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="LeftBar_shown" id="LeftBar">
+        <div id="Contents">
+            <div class="linkLESSON"><a href="index.html">将程序打包成 JAR 文件</a></div>
+<div class="linkAHEAD"><a href="basicsindex.html">使用 JAR 文件：基本知识</a></div>
+<div class="linkBHEAD"><a href="build.html">创建 JAR 文件</a></div>
+<div class="linkBHEAD"><a href="view.html">查看 JAR 文件的内容</a></div>
+<div class="linkBHEAD"><a href="unpack.html">提取 JAR 文件的内容</a></div>
+<div class="linkBHEAD"><a href="update.html">更新 JAR 文件</a></div>
+<div class="linkBHEAD"><a href="run.html">运行 JAR 打包的软件</a></div>
+<div class="linkAHEAD"><a href="manifestindex.html">使用清单文件：基础知识</a></div>
+<div class="linkBHEAD"><a href="defman.html">了解默认清单</a></div>
+<div class="linkBHEAD"><a href="modman.html">修改清单文件</a></div>
+<div class="linkBHEAD"><a href="appman.html">设置应用程序的入口点</a></div>
+<div class="linkBHEAD"><a href="downman.html">将类添加到 JAR 文件的类路径中</a></div>
+<div class="linkBHEAD"><a href="packageman.html">设置包版本信息</a></div>
+<div class="linkBHEAD"><a href="sealman.html">在 JAR 文件中封装包</a></div>
+<div class="linkBHEAD"><a href="secman.html">使用清单属性增强安全性</a></div>
+<div class="linkAHEAD"><a href="signindex.html">签署和验证 JAR 文件</a></div>
+<div class="linkBHEAD"><a href="intro.html">了解签名与验证</a></div>
+<div class="linkBHEAD"><a href="signing.html">签署 JAR 文件</a></div>
+<div class="linkBHEAD"><a href="verify.html">验证已签名的 JAR 文件</a></div>
+<div class="linkAHEAD"><a href="apiindex.html">使用 JAR 相关 API</a></div>
+<div class="nolinkBHEAD">JarClassLoader 类</div>
+<div class="linkBHEAD"><a href="jarrunner.html">JarRunner 类</a></div>
+<div class="linkQUESTIONS"><a href="QandE/questions.html">问题与练习</a></div>
+</div>
+    </div>
+    <div class="MainFlow_indented" id="MainFlow">
+    <div class="PrintHeaders"><b>路径：</b> 部署  
+        <br/><b>课程：</b> 将程序打包成 JAR 文件  
+        <br/><b>小节：</b> 使用 JAR 相关的 API</div>
+            <div id="BreadCrumbs"><a href="../../index.html" target="_top">首页</a>
+                &gt;
+                <a href="../index.html" target="_top">部署</a>
+                &gt;
+                <a href="index.html" target="_top">将程序打包成 JAR 文件</a></div>
+            <div class="NavBit">
+                <a href="apiindex.html" target="_top">« Previous</a> • <a href="../TOC.html" target="_top">Trail</a> • <a href="jarrunner.html" target="_top">Next »</a>
+            </div>
+            <div class="Banner"><p style="background-color: rgb(247, 248, 249); border-width: 1px; padding: 10px; font-style: italic; border-style: solid; border-color: rgb(64, 74, 91);">Java 教程是为 JDK 8 编写的。本页面中描述的示例和实践未利用后续版本引入的改进，可能使用了现已不可用的技术。<br/>有关 Java SE 9 及后续版本中更新的语言特性的摘要，请参见<a href="https://docs.oracle.com/pls/topic/lookup?ctx=en/java/javase&amp;id=java_language_changes">Java 语言变更</a>。<br/>有关所有 JDK 版本的新功能、增强功能以及已移除或已弃用选项的信息，请参见<a href="https://www.oracle.com/technetwork/java/javase/jdk-relnotes-index-2162236.html">JDK 版本说明</a>。</p></div>
+            <div id="PageTitle"><h1>JarClassLoader 类</h1></div>
+            <div id="PageContent">
+
+<p><tt>JarClassLoader</tt> 类继承自 <tt>java.net.URLClassLoader</tt>。顾名思义，<tt>URLClassLoader</tt> 旨在用于加载通过搜索一组 URL 来访问的类和资源。这些 URL 可以指向目录或 JAR 文件。</p>
+<p>除了继承 <tt>URLClassLoader</tt> 之外，<tt>JarClassLoader</tt> 还利用了另外两个新的与 JAR 相关的 API 的功能，分别是 <tt>java.util.jar</tt> 包和 <tt>java.net.JarURLConnection</tt> 类。在本节中，我们将详细分析 <tt>JarClassLoader</tt> 的构造函数以及其中的两个方法。</p>
+<h2>JarClassLoader 构造函数</h2>
+<p>构造函数接受一个 <tt>java.net.URL</tt> 实例作为参数。传递给此构造函数的 URL 将在 <tt>JarClassLoader</tt> 的其他地方使用，以查找要加载类的 JAR 文件。</p>
+<div class="codeblock"><pre>public JarClassLoader(URL url) {
+    super(new URL[] { url });
+    this.url = url;
+}
+</pre></div>
+<p><tt>URL</tt> 对象被传递给超类 <tt>URLClassLoader</tt> 的构造函数，该构造函数接受一个 <tt>URL[]</tt> 数组作为参数，而不是单个 <tt>URL</tt> 实例。</p>
+<h2>getMainClassName 方法</h2>
+<p>一旦使用 JAR 包应用程序的 URL 构建了 <tt>JarClassLoader</tt> 对象，就需要一种方法来确定 JAR 文件中的哪个类是应用程序的入口点。这就是 <tt>getMainClassName</tt> 方法的任务：</p>
+<div class="codeblock"><pre>public String getMainClassName() throws IOException {
+    URL u = new URL("jar", "", url + "!/");
+    JarURLConnection uc = (JarURLConnection)u.openConnection();
+    Attributes attr = uc.getMainAttributes();
+    return attr != null
+                   ? attr.getValue(Attributes.Name.MAIN_CLASS)
+                   : null;
+}
+</pre></div>
+<p>您可能还记得在<a href="run.html">前一课</a>中提到的内容，JAR 打包的应用程序的入口点由 JAR 文件清单中的 <tt>Main-Class</tt> 标头指定。为了理解 <tt>getMainClassName</tt> 是如何访问 <tt>Main-Class</tt> 标头值的，让我们详细分析该方法，特别关注它所使用的新的 JAR 处理功能：</p>
+<h2>JarURLConnection 类和 JAR URL</h2>
+<p><tt>getMainClassName</tt> 方法使用 <tt>java.net.JarURLConnection</tt> 类指定的 JAR URL 格式。JAR 文件的 URL 语法如下例所示：</p>
+<div class="codeblock"><pre>jar:http://www.example.com/jarfile.jar!/
+</pre></div>
+<p>终止符 <tt>!/</tt> 表示该 URL 指向一个完整的 JAR 文件。分隔符之后的内容指的是特定的 JAR 文件内容，如以下示例所示：</p>
+<div class="codeblock"><pre>jar:http://www.example.com/jarfile.jar!/mypackage/myclass.class
+</pre></div>
+<p><tt>getMainClassName</tt> 方法的第一行是：</p>
+<div class="codeblock"><pre>URL u = new URL("jar", "", url + "!/");
+</pre></div>
+<p>该语句构造了一个新的 <tt>URL</tt> 对象，表示一个 JAR URL，并在创建 <tt>JarClassLoader</tt> 实例时所用的 URL 后面追加 <tt>!/</tt> 分隔符。</p>
+<h2>java.net.JarURLConnection 类</h2>
+<p>该类表示应用程序与 JAR 文件之间的通信链接。它提供了访问 JAR 文件清单的方法。`getMainClassName` 的第二行是：</p>
+<div class="codeblock"><pre>JarURLConnection uc = (JarURLConnection)u.openConnection();
+</pre></div>
+<p>在该语句中，第一行创建的 <tt>URL</tt> 实例打开一个 <tt>URLConnection</tt>。然后将 <tt>URLConnection</tt> 实例强制转换为 <tt>JarURLConnection</tt>，以便利用 <tt>JarURLConnection</tt> 的 JAR 处理功能。</p>
+<h2>获取清单属性：java.util.jar.Attributes</h2>
+<p>通过打开指向 JAR 文件的 <tt>JarURLConnection</tt>，您可以使用 <tt>JarURLConnection</tt> 的 <tt>getMainAttributes</tt> 方法访问 JAR 文件清单中的头信息。该方法返回一个 <tt>java.util.jar.Attributes</tt> 实例，这是一个将 JAR 文件清单中的头名称与其关联的字符串值进行映射的类。<tt>getMainClassName</tt> 中的第三行创建了一个 <tt>Attributes</tt> 对象：</p>
+<div class="codeblock"><pre>Attributes attr = uc.getMainAttributes();
+</pre></div>
+<p>要获取清单文件中 <tt>Main-Class</tt> 头部的值，<tt>getMainClassName</tt> 的第四行调用了 <tt>Attributes.getValue</tt> 方法：</p>
+<div class="codeblock"><pre>return attr != null
+               ? attr.getValue(Attributes.Name.MAIN_CLASS)
+               : null;
+</pre></div>
+<p>该方法的参数 <tt>Attributes.Name.MAIN_CLASS</tt> 指定您想要的是 <tt>Main-Class</tt> 头部的值。（<tt>Attributes.Name</tt> 类还提供了诸如 <tt>MANIFEST_VERSION</tt>、<tt>CLASS_PATH</tt> 和 <tt>SEALED</tt> 等静态字段，用于指定其他标准清单头。）</p>
+<h2>invokeClass 方法</h2>
+<p>我们已经看到 <tt>JarURLClassLoader</tt> 如何识别 JAR 包装应用程序中的主类。最后一个需要考虑的方法是 <tt>JarURLClassLoader.invokeClass</tt>，它使主类能够被调用以启动 JAR 包装的应用程序：</p>
+<div class="codeblock"><pre>public void invokeClass(String name, String[] args)
+    throws ClassNotFoundException,
+           NoSuchMethodException,
+           InvocationTargetException
+{
+    Class c = loadClass(name);
+    Method m = c.getMethod("main", new Class[] { args.getClass() });
+    m.setAccessible(true);
+    int mods = m.getModifiers();
+    if (m.getReturnType() != void.class || !Modifier.isStatic(mods) ||
+        !Modifier.isPublic(mods)) {
+        throw new NoSuchMethodException("main");
+    }
+    try {
+        m.invoke(null, new Object[] { args });
+    } catch (IllegalAccessException e) {
+        // This should not happen, as we have disabled access checks
+    }
+}
+</pre></div>
+<p><tt>invokeClass</tt> 方法接受两个参数：应用程序入口类的名称以及要传递给入口类 <tt>main</tt> 方法的字符串参数数组。首先，加载主类：</p>
+<div class="codeblock"><pre>Class c = loadClass(name);
+</pre></div>
+
+<p><tt>loadClass</tt> 方法继承自 <tt>java.lang.ClassLoader</tt>。</p>
+<p>主类加载后，将使用 <tt>java.lang.reflect</tt> 包中的反射 API 将参数传递给该类并启动它。如需复习反射，请参阅 <a href="../../reflect/index.html">反射 API 教程</a>。</p>
+
+
+
+
+        </div>
+        <div class="NavBit">
+            <a href="apiindex.html" target="_top">« Previous</a>
+            •
+            <a href="../TOC.html" target="_top">Trail</a>
+            •
+            <a href="jarrunner.html" target="_top">Next »</a>
+        </div>
+    </div>
+    
+<hr class="clearfloat"/>
+
+<div id="Footer">
+
+<p class="footertext"><a href="https://www.oracle.com/corporate/">关于 Oracle</a> | 
+<a href="https://www.oracle.com/corporate/contact/">联系我们</a> | 
+<a href="https://www.oracle.com/legal/">法律声明</a> | 
+<a href="https://www.oracle.com/legal/terms.html">使用条款</a> | 
+<a href="https://www.oracle.com/legal/privacy/">您的隐私权益</a></p>
+
+<p class="footertext"><a href="http://www.oracle.com/pls/topic/lookup?ctx=cpyr&amp;id=en-US">
+版权所有 © 1995, 2022  Oracle 及其附属公司。保留所有权利。</a></p>
+       
+</div>    
+    <div class="PrintHeaders"><b>上一页：</b> 使用 JAR 相关的 API
+        <br/><b>下一页：</b> JarRunner 类</div>
+
+ 
+</body></html>

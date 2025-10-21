@@ -1,0 +1,880 @@
+<!--?xml version="1.0" encoding="utf-8"?--><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en-US" xmlns="http://www.w3.org/1999/xhtml"><head>
+        <title>XPath 是如何工作的（Java™ 教程 &gt; Java API for XML 处理 (JAXP) &gt; 可扩展样式表语言转换）</title>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+     <meta content="This JAXP Java tutorial describes Java API for XML Processing (jaxp), XSLT, SAX, and related XML topics" name="description"/>
+     <meta content="java programming, learn java, java sample code, jaxp, xml, xslt, sax, stax, xpath" name="keywords"/>
+        
+<style type="text/css">
+    body {
+        margin-left:10px;
+        margin-right:10px;
+        line-height: 1.5;
+        FONT-FAMILY: Arial, Helvetica, sans-serif; 
+        font-size: 0.8em;
+    }
+    
+    a:link{text-decoration:none; color:#09569d;}
+    a:visited{text-decoration:none; color: #3a87cf;}
+    a:hover{text-decoration:underline; }
+        
+    code{
+        font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .header-container {
+        background-color: #fff;
+        border-bottom: 1px solid #C1CFDA;
+        -webkit-box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+        box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+    }
+    
+    .bookwrapper {
+        width: auto;
+        margin: auto;
+    }
+    
+    .clearfix {
+    }
+    
+    .clearfloat {
+        clear: both;
+        overflow: auto;
+        height: 0px;
+        font-size: 1px;
+        line-height: 0px;
+    }
+    
+    #brandProdName {
+        width: auto;
+        height: auto;
+    }
+    
+    #logocover {
+        display: block;
+        background: transparent url(../../images/oracle-java-logo.png) 0px 0px no-repeat;
+        height: 50px;
+        width: 229px;
+        float: left;
+    }
+    
+    #productName {
+        font-size: 16px;
+        position: relative;
+        top: 19px;
+        padding-left: 3px;
+        color: #457798;
+        white-space: nowrap;
+        width: 340px;
+    }
+
+
+    .FigureCaption   { 
+        font-family: sans-serif; 
+        text-align: center;
+    }
+    
+    #TopBar_bl {        
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_br {
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_tl {
+        margin-left: -110px;
+        margin-right: -100px;       
+		align: left;
+        height: 60px;
+    }
+    #TopBar_tr {
+        width: 100%;
+        height: 60px;
+    }
+    
+    #TopBar {
+        min-width:700px;
+        padding:25px 100px 10px;
+        margin-bottom:25px;
+        clear:both;
+        
+        border-bottom:1px solid #d2dde5;
+        border-radius: 3px;
+    
+        background:#efefef; /* Old browsers */
+        /* IE9 SVG, needs conditional override of 'filter' to 'none' */
+        background: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiA/Pgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgdmlld0JveD0iMCAwIDEgMSIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJncmFkLXVjZ2ctZ2VuZXJhdGVkIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjAlIiB5MT0iMCUiIHgyPSIwJSIgeTI9IjEwMCUiPgogICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIgc3RvcC1vcGFjaXR5PSIxIi8+CiAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNlMmVmZjkiIHN0b3Atb3BhY2l0eT0iMSIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0idXJsKCNncmFkLXVjZ2ctZ2VuZXJhdGVkKSIgLz4KPC9zdmc+);
+        background: -moz-linear-gradient(top,  #ffffff 0%, #e2eff9 100%); /* FF3.6+ */
+        background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#ffffff), color-stop(100%,#e2eff9)); /* Chrome,Safari4+ */
+        background: -webkit-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Chrome10+,Safari5.1+ */
+        background: -o-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Opera 11.10+ */
+        background: -ms-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* IE10+ */
+        background: linear-gradient(to bottom,  #ffffff 0%,#e2eff9 100%); /* W3C */
+        filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ffffff', endColorstr='#e2eff9',GradientType=0 ); /* IE6-8 */
+        
+    }
+    
+    #TopBar_left {
+        line-height: 14px;
+        position: absolute;
+        padding-top: 30px;
+        padding-right: 30px;
+        padding-left: 30px;
+        text-align: left;
+        font: 13px/20px Arial, Helvetica, sans-serif;
+        font-weight: bold;
+        font-size: 20px;
+        color: #333;
+    }
+    
+    #TopBar_right {
+        line-height: 12px;
+        float: right;
+        padding-top: 10px;
+        padding-right: 30px;
+        text-align: left;
+    }
+    
+
+    @media print {
+        #BreadCrumbs, #Download {
+            display: none;
+        }
+    }
+    
+     
+    @media print {
+        #TopBar_right {
+            display: none;
+        }
+    }
+    #TopBar_right a {
+        font-size: 10px;
+        margin: 3px;
+        padding: 0;
+    }
+ 
+    #BreadCrumbs {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+        float: right;
+    }
+    
+    #BreadCrumbs a {
+        color:#09569d;
+    }
+    
+    #BreadCrumbs a:visited, #BreadCrumbs a:link {
+        text-decoration: none;
+    }
+    
+    #BreadCrumbs a:hover, #BreadCrumbs a:active {
+        text-decoration: underline;
+    }
+    
+    #PageTitle {
+        margin: 0 5px 0.5em 0;
+        color: #F90000;
+    }
+    
+    #PageContent{
+        margin: 0 5px 0 20px;
+    }
+    
+    .LeftBar_shown {
+        width: 13em;
+        float: left;
+    }
+    
+    @media print {
+        .LeftBar_shown {
+            display: none;
+        }
+    }
+    
+    .LeftBar_hidden {
+        display: none;
+    }
+    
+    #Footer {
+        padding-top: 10px;
+        padding-left: 10px;
+        margin-right: 10px;       
+    }
+    
+    .footertext {
+        font-size: 10px;
+        font-family: sans-serif; 
+        margin-top: 1px;
+    }
+
+    .NavBit  {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+    }
+    
+    @media print {
+        .NavBit {
+            display: none;
+        }
+    }
+    
+    #TagNotes {
+        text-align: right;        
+    }
+    
+    @media print {
+        #TagNotes a:visited, #TagNotes a:link {
+            color: #35556B;
+            text-decoration: none;
+        }
+    }
+    
+    #Contents a, .NavBit a, #TagNotes a {
+        color:#09569d;
+    }
+    
+    #TagNotes a:visited, #TagNotes a:link,
+    #Contents a:visited, #Contents a:link,
+    .NavBit a:visited, .NavBit a:link {
+        text-decoration: none;
+    }
+    
+    #TagNotes a:hover, #TagNotes a:active,   
+    #Contents a:hover, #Contents a:active,   
+    .NavBit a:hover, .NavBit a:active {  
+        text-decoration: underline;
+    }
+    
+    #Contents {
+        float: left;
+        font-family: sans-serif; 
+    }
+    @media print {
+        #Contents {
+            display: none;
+        }
+    }
+    @media screen {
+        div.PrintHeaders {
+            display: none;
+        }
+    }
+    .linkLESSON, .nolinkLESSON {
+        margin-left: 0.5em;
+        text-indent: -0.5em;
+    }
+    .linkAHEAD, .nolinkAHEAD, .linkQUESTIONS, .nolinkQUESTIONS   {
+        margin-left: 1.5em; 
+        text-indent: -0.5em
+    }
+    .linkBHEAD, .nolinkBHEAD   {
+        margin-left: 2.5em;
+        text-indent: -0.5em
+    }
+    .linkCHEAD, .nolinkCHEAD   {
+        margin-left: 3.5em;
+        text-indent: -0.5em
+    }
+    .nolinkLESSON, .nolinkAHEAD, .nolinkBHEAD, .nolinkCHEAD,
+    .nolinkQUESTIONS {
+        font-weight: bold;
+        color: #333;
+		
+		
+    }
+    .MainFlow_indented {
+        margin-right: 10px;
+        margin-left: 15em;
+        margin-bottom: 2em;
+
+    }
+    .MainFlow_wide {
+	
+        margin-right: 10px;
+        margin-left: 10px;
+        margin-bottom: 2em;
+
+    }
+    @media print {
+        .MainFlow_indented, .MainFlow_wide {
+            padding-top: 0;
+            margin-top: 10px;
+            margin-right: 10px;
+            margin-left: 0;
+        }
+    }
+    h1, h2, h3, h4, h5 {
+        color: #333;
+        
+    }
+
+    h1 {
+        font-weight: bold;
+        font-size: 20px;
+    }
+
+    h2 {
+        font-weight: bold;
+        font-size: 17px;
+    }
+
+    h3 {
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    h4 {
+        font-size: 15px;
+    }
+
+    h5 {
+        font-size: 12px;
+    }
+
+
+    #ToggleLeft {
+        display: none;
+    }
+    
+    .note {
+        margin: 0 30px 0px 30px;
+    }
+    
+    .codeblock {
+        margin: 0 30px 0px 30px;
+		font-size:12px;
+		font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .tocli {
+        list-style-type:none;
+    }
+
+    .betadraft {
+        color: red;
+    }
+
+</style>
+<script type="text/javascript">
+/* <![CDATA[ */
+    function leftBar() {
+        var nameq = 'tutorial_showLeftBar='
+        var cookies = document.cookie.split(';');
+        for (var i = 0; i < cookies.length; i++) {
+            var cookieString = cookies[i];
+            while (cookieString.charAt(0) == ' ') {
+                cookieString = cookieString.substring(1, cookieString.length);
+            }
+            if (cookieString.indexOf(nameq) == 0) {
+                cookieValue =  cookieString.substring(nameq.length,
+                        cookieString.length);
+                return cookieValue == 'yes';
+            }
+        }
+        return true;
+    }
+
+    function showLeft(b) {
+        var contents = document.getElementById("LeftBar");
+        var main = document.getElementById("MainFlow");
+        var toggle = document.getElementById("ToggleLeft");
+        if (b) {
+            contents.className = "LeftBar_shown";
+            main.className = "MainFlow_indented";
+            toggle.innerHTML = "Hide TOC";
+            document.cookie = 'tutorial_showLeftBar=yes; path=/';
+        } else {
+            contents.className = "LeftBar_hidden";
+            main.className = "MainFlow_wide";
+            toggle.innerHTML = "Show the TOC";
+            document.cookie = 'tutorial_showLeftBar=no; path=/';
+        }
+    }
+
+    function toggleLeft() {
+        showLeft(document.getElementById("LeftBar").className ==
+                "LeftBar_hidden");
+        document.getElementById("ToggleLeft").blur();
+    }
+
+    function load() {
+        showLeft(leftBar());
+        document.getElementById("ToggleLeft").style.display="inline";
+    }
+
+    function showCode(displayCodePage, codePath) {
+        var codePathEls = codePath.split("/");
+        var currDocPathEls = location.href.split("/");
+        //alert ("codePathEls = " + codePathEls + "\n" + "currDocPathEls = " + currDocPathEls);
+        currDocPathEls.pop(); // remove file name at the end
+        while (codePathEls.length > 0) {
+            if (codePathEls[0] == "..") {
+                codePathEls.shift();
+                currDocPathEls.pop();
+            } else {
+                break;
+            }
+        }
+        var fullCodePath = currDocPathEls.join("/") + "/" + codePathEls.join("/");
+        //alert ("fullCodePath = " + fullCodePath );
+        if (codePath.indexOf(".java") != -1 || codePath.indexOf(".jnlp") != -1) {
+            window.location.href = displayCodePage + "?code=" + encodeURI(fullCodePath);
+        } else {
+            window.location.href = fullCodePath;
+        }
+    }
+/* ]]> */    
+</script>
+
+
+    </head>
+<body onload="load()">
+    <noscript>
+        A browser with JavaScript enabled is required for this page to operate properly.
+    </noscript>
+        <!-- header -->
+    <div class="header-container">
+        <div class="bookwrapper clearfix">       
+            <div id="brandProdName">
+                <div id="logocover"></div>
+                <div id="productName">Documentation</div>
+            </div> 
+            <br class="clearfloat"/>
+        </div>
+    </div>
+    
+    <div id="TopBar">
+        <div id="TopBar_tr">
+            <div id="TopBar_tl">
+                <div id="TopBar_br"> <div id="TopBar_bl"> 
+                    <div id="TopBar_left">Java™ 教程</div>
+                        <div id="TopBar_right"><!--
+                            <a href="URL" target="_blank">外部链接</a><br/>
+                            -->
+<script type="text/javascript">function search() { var sform = document.getElementById("searchForm"); var srchelem = document.getElementById("searchField"); var srchelemreal = document.getElementById("keywordreal"); var srchval = srchelem.value; if (srchval.length == 0) { return false; } srchelemreal.value = srchval; sform.action = "http://docs.oracle.com/apps/search/search.jsp"; sform.method = "get"; sform.target = "_blank"; sform.submit(); }</script><form id="searchForm" onsubmit="return search()"><input name="category" type="hidden" value="java"/><input name="product" type="hidden" value="e25407-01"/><input id="keywordreal" name="q" type="hidden" value=""/><label for="searchField"><input id="searchField" onclick="this.value='';" size="30" type="text"/></label><input type="submit" value="搜索"/></form>
+<a href="javascript:toggleLeft()" id="ToggleLeft">隐藏目录</a></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="LeftBar_shown" id="LeftBar">
+        <div id="Contents">
+            <div class="linkLESSON"><a href="index.html">可扩展样式表语言转换</a></div>
+<div class="linkAHEAD"><a href="intro.html">介绍 XSL、XSLT 和 XPath</a></div>
+<div class="nolinkAHEAD">XPath 的工作原理</div>
+<div class="linkAHEAD"><a href="writingDom.html">将 DOM 写入 XML 文件</a></div>
+<div class="linkAHEAD"><a href="generatingXML.html">从任意数据结构生成 XML</a></div>
+<div class="linkAHEAD"><a href="transformingXML.html">使用 XSLT 转换 XML 数据</a></div>
+</div>
+    </div>
+    <div class="MainFlow_indented" id="MainFlow">
+    <div class="PrintHeaders"><b>路径：</b> Java API for XML Processing (JAXP)  
+<br/><b>课程：</b> 可扩展样式表语言转换</div>
+            <div id="BreadCrumbs"><a href="../../index.html" target="_top">首页</a>
+                &gt;
+                <a href="../index.html" target="_top">XML 处理的 Java API (JAXP)</a>
+                &gt;
+                <a href="index.html" target="_top">可扩展样式表语言转换</a></div>
+            <div class="NavBit">
+                <a href="intro.html" target="_top">« Previous</a> • <a href="../TOC.html" target="_top">Trail</a> • <a href="writingDom.html" target="_top">Next »</a>
+            </div>
+            <div class="Banner"><p style="background-color: rgb(247, 248, 249); border-width: 1px; padding: 10px; font-style: italic; border-style: solid; border-color: rgb(64, 74, 91);">Java 教程是为 JDK 8 编写的。本页面中描述的示例和实践未利用后续版本引入的改进，可能使用了现已不可用的技术。<br/>有关 Java SE 9 及后续版本中更新的语言特性的概要，请参见<a href="https://docs.oracle.com/pls/topic/lookup?ctx=en/java/javase&amp;id=java_language_changes">Java 语言变更</a>。<br/>有关所有 JDK 版本的新功能、改进以及已移除或已弃用选项的信息，请参见<a href="https://www.oracle.com/technetwork/java/javase/jdk-relnotes-index-2162236.html">JDK 发行说明</a>。</p></div>
+            <div id="PageTitle"><h1>XPath 的工作原理</h1></div>
+            <div id="PageContent">
+
+<!-- How XPath Works -->
+<p>XPath 规范是多种规范的基础，包括 XSLT 以及诸如 <tt>XPointer</tt> 的链接/定位规范。因此，理解 XPath 对于许多高级 XML 使用至关重要。本节在 XSLT 的背景下介绍了 XPath。</p>
+<h2>XPath 表达式</h2>
+<p>通常情况下，XPath 表达式指定一个模式用于选择一组 XML 节点。XSLT 模板随后在应用转换时使用这些模式。（<tt>XPointer</tt> 则增加了定义<b>点</b>或<b>范围</b>的机制，使得 XPath 表达式可用于定位。）</p>
+<p>XPath 表达式中的节点不仅指元素，还指文本、属性等其他内容。事实上，XPath 规范定义了一个抽象文档模型，该模型定义了七种类型的节点：</p>
+<ul>
+<li>
+<p>Root</p>
+</li>
+<li>
+<p>Element</p>
+</li>
+<li>
+<p>Text</p>
+</li>
+<li>
+<p>Attribute</p>
+</li>
+<li>
+<p>Comment</p>
+</li>
+<li>
+<p>处理指令</p>
+</li>
+<li>
+<p>Namespace</p>
+</li>
+</ul>
+<p>XML 数据的根元素由一个 <b>element</b> 节点表示。XPath 根节点包含文档的根元素以及其他与文档相关的信息。</p>
+<p><a id="gchlm" name="gchlm"></a></p>
+<h2>XSLT/XPath 数据模型</h2>
+<p>与文档对象模型（DOM）类似，XSLT/XPath 数据模型由一棵包含各种节点的树组成。在任意给定的元素节点下，存在文本节点、属性节点、元素节点、注释节点和处理指令节点。</p>
+<p>在这个抽象模型中，语法上的区别消失了，你将得到数据的标准化视图。例如，在文本节点中，文本是定义在 CDATA 部分中，还是包含了实体引用，这都不再重要。文本节点将包含经过所有解析后的标准化数据。因此，无论是否使用了像 <tt>&lt;</tt> 这样的实体引用或 CDATA 部分来包含它，文本都将包含一个 <tt>&lt;</tt> 字符。（同样，无论使用 <tt>&amp;</tt> 还是位于 CDATA 部分中，文本都将包含一个 <tt>&amp;</tt> 字符。）</p>
+<p>在本节中，我们将主要处理元素节点和文本节点。有关其他定位机制，请参阅 XPath 规范。</p>
+<p><a id="gchkv" name="gchkv"></a></p>
+<h2>模板和上下文</h2>
+<p>XSLT 模板是一组格式化指令，应用于由 XPath 表达式选择的节点。在样式表中，XSLT 模板看起来可能像这样：</p>
+<div class="codeblock"><pre>&lt;xsl:template match="//LIST"&gt;
+    ...
+&lt;/xsl:template&gt;
+</pre></div>
+<p>表达式 <tt>//LIST</tt> 从输入流中选择一组 <tt>LIST</tt> 节点。模板中的其他指令告诉系统如何处理它们。</p>
+<p>由这种表达式选择的节点集定义了模板中其他表达式求值的上下文。该上下文可以被视为整个集合——例如，当确定其包含的节点数量时。</p>
+<p>上下文也可以被视为集合中的单个成员，因为每个成员都是逐个处理的。例如，在 <tt>LIST</tt> 处理模板内部，表达式 <tt>@type</tt> 指向当前 <tt>LIST</tt> 节点的 type 属性。（类似地，表达式 <tt>@*</tt> 指向当前 LIST 元素的所有属性）。</p>
+<p><a id="gchlo" name="gchlo"></a></p>
+<h2>基本 XPath 定位</h2>
+<p>XML 文档是一种树状结构（层次结构）的节点集合。与层次目录结构类似，指定一个指向层次结构中某个特定节点的<i>路径</i>非常有用（因此该规范被称为 XPath）。事实上，许多目录路径的表示法被完整地保留了下来：</p>
+<ul>
+<li>
+<p>正斜杠（/）用作路径分隔符。</p>
+</li>
+<li>
+<p>从文档根目录开始的绝对路径以 / 开头。</p>
+</li>
+<li>
+<p>从给定位置开始的相对路径以其他任何内容开头。</p>
+</li>
+<li>
+<p>双点（..）表示当前节点的父节点。</p>
+</li>
+<li>
+<p>一个单独的句点（.）表示当前节点。</p>
+</li>
+</ul>
+<p>例如，在一个可扩展的 HTML（XHTML）文档中（即一个看起来像 HTML 但根据 XML 规则格式良好的 XML 文档），路径 <tt>/h1/h2/</tt> 就表示位于 <tt>h1</tt> 元素下的 <tt>h2</tt> 元素。（请记住，在 XML 中，元素名称是区分大小写的，因此这种指定方式在 XHTML 中比在普通 HTML 中效果更好，因为 HTML 不区分大小写。）</p>
+<p>在像 XPath 这样的模式匹配规范中，规范 <tt>/h1/h2</tt> 会选择所有位于 <tt>h1</tt> 元素之下的 <tt>h2</tt> 元素。要选择特定的 <tt>h2</tt> 元素，可以使用方括号 <tt>[]</tt> 进行索引（类似于数组的用法）。因此，路径 <tt>/h1[4]/h2[5]</tt> 会选择第四个 <tt>h1</tt> 元素下的第五个 <tt>h2</tt> 元素。</p>
+<hr/>
+<p><b>注意 -</b> 在 XHTML 中，所有元素名称都使用小写。这是 XML 文档中相当常见的约定。然而，在像这样的教程中，大写字母更容易阅读。因此，在接下来的 XSLT 课程中，所有 XML 元素名称都将使用大写。（另一方面，属性名称将保持小写）。</p>
+<hr/>
+<p>XPath 表达式中指定的名称指的是一个元素。例如，<tt>/h1/h2</tt> 中的 <tt>h1</tt> 指的是一个 <tt>h1</tt> 元素。要引用属性，需在属性名称前加上 <tt>@</tt> 符号。例如，<tt>@type</tt> 指的是某个元素的 type 属性。假设你有一个包含 LIST 元素的 XML 文档，那么表达式 <tt>LIST/@type</tt> 就会选择 <tt>LIST</tt> 元素的 type 属性。</p>
+<hr/>
+<p><b>注意 -</b> 由于该表达式不以 <tt>/</tt> 开头，因此引用指定的是相对于当前上下文的列表节点——无论文档中的当前位置是什么。</p>
+<hr/>
+<p><a id="gchly" name="gchly"></a></p>
+<h2>基本 XPath 表达式</h2>
+<p>XPath 表达式的完整范围利用了 XPath 定义的通配符、运算符和函数。你很快就会学到更多相关内容。在这里，我们仅介绍几个最常见的 XPath 表达式，以帮助你初步了解它们。</p>
+<p>表达式 <tt>@type="unordered"</tt> 指定了一个名为 <tt>type</tt> 的属性，其值为 <tt>unordered</tt>。类似地，表达式 <tt>LIST/@type</tt> 指定了 <tt>LIST</tt> 元素的 type 属性。</p>
+<p>你可以将这两种表示法结合起来，得到一些有趣的结果。在 XPath 中，通常用于索引的方括号表示法（<tt>[]</tt>）被扩展以指定选择条件。因此表达式 <tt>LIST[@type="unordered"]</tt> 会选择所有 type 属性值为 unordered 的 <tt>LIST</tt> 元素。</p>
+<p>元素也有类似的表达方式。每个元素都关联一个字符串值，该值由位于该元素下的所有文本片段连接而成。（该过程的更详细说明见<a href="#gchmn">元素的字符串值</a>）。</p>
+<p>假设您使用一种包含 <tt>PROJECT</tt> 元素和 <tt>ACTIVITY</tt> 元素的 XML 结构来描述组织中的情况，其中包含一个带有项目名称的文本字符串，多个 <tt>PERSON</tt> 元素列出参与人员，并且可选地包含一个 <tt>STATUS</tt> 元素来记录项目状态。以下是使用扩展方括号表示法的其他示例：</p>
+<ul>
+<li>
+<p><tt>/PROJECT[.="MyProject"]</tt>：选择名为 <tt>"MyProject"</tt> 的 <tt>PROJECT</tt>。</p>
+</li>
+<li>
+<p><tt>/PROJECT[STATUS]</tt>：选择所有包含 <tt>STATUS</tt> 子元素的项目。</p>
+</li>
+<li>
+<p><tt>/PROJECT[STATUS="Critical"]</tt>：选择所有具有字符串值为 <tt>Critical</tt> 的 <tt>STATUS</tt> 子元素的项目。</p>
+</li>
+</ul>
+<p><a id="gchml" name="gchml"></a></p>
+<h2>组合索引地址</h2>
+<p>XPath 规范定义了许多寻址机制，它们可以以多种不同方式组合使用。因此，尽管规范本身相对简单，XPath 却提供了强大的表达能力。本节将展示其他一些有趣的组合：</p>
+<ul>
+<li>
+<p><tt>LIST[@type="ordered"][3]</tt>：选择所有类型为 <tt>ordered</tt> 的 <tt>LIST</tt> 元素，并返回第三个。</p>
+</li>
+<li>
+<p><tt>LIST[3][@type="ordered"]</tt>：选择第三个 <tt>LIST</tt> 元素，但仅当其类型为 <tt>ordered</tt> 时。</p>
+</li>
+</ul>
+<hr/>
+<p><b>注意 -</b> 更多地址运算符的组合列在<a class="OutsideLink" href="http://www.w3.org/TR/xpath/" target="_blank">XPath 规范</a>的第 2.5 节中。这可以说是定义 XSLT 转换时最有用的一节规范。</p>
+<hr/>
+<p><a id="gchlg" name="gchlg"></a></p>
+<h2>通配符</h2>
+<p>根据定义，一个未限定的 XPath 表达式会选择匹配指定模式的一组 XML 节点。例如，<tt>/HEAD</tt> 匹配所有顶层的 <tt>HEAD</tt> 条目，而 <tt>/HEAD[1]</tt> 仅匹配第一个。<a href="#gchlc">表 4-1</a> 列出了可在 XPath 表达式中使用的通配符，以扩大模式匹配的范围。</p>
+<p><a id="gchlc" name="gchlc"></a></p>
+<p>表 4-1 XPath 通配符</p>
+<table summary="XPath Wild Cards">
+<colgroup><col width="50%"/>
+<col width="50%"/>
+</colgroup><tbody><tr>
+<th align="left" id="h1" valign="top">
+<p>通配符</p>
+</th>
+<th align="left" id="h2" valign="top">
+<p>Meaning</p>
+</th>
+</tr>
+<tr>
+<td align="left" headers="h1" valign="top">
+<p><tt>*</tt></p>
+</td>
+<td align="left" headers="h2" valign="top">
+<p>匹配任何元素节点（不包括属性或文本）。</p>
+</td>
+</tr>
+<tr>
+<td align="left" headers="h1" valign="top">
+<p><tt>node()</tt></p>
+</td>
+<td align="left" headers="h2" valign="top">
+<p>匹配任何类型的节点：元素节点、文本节点、属性节点、处理指令节点、命名空间节点或注释节点。</p>
+</td>
+</tr>
+<tr>
+<td align="left" headers="h1" valign="top">
+<p><tt>@*</tt></p>
+</td>
+<td align="left" headers="h2" valign="top">
+<p>匹配任何属性节点。</p>
+</td>
+</tr>
+</tbody></table>
+<p>在项目数据库示例中，<tt>/*/PERSON[.="Fred"]</tt> 匹配任何名为 Fred 的 <tt>PROJECT</tt> 或 <tt>ACTIVITY</tt> 元素。</p>
+<p><a id="gchnx" name="gchnx"></a></p>
+<h2>扩展路径寻址</h2>
+<p>到目前为止，你看到的所有模式都指定了层次结构中的确切层级数。例如，<tt>/HEAD</tt> 指定层次结构第一级中的任意 <tt>HEAD</tt> 元素，而 <tt>/*/*</tt> 指定层次结构第二级中的任意元素。要指定层次结构中不确定的层级，请使用双正斜杠 (<tt>//</tt>)。例如，XPath 表达式 <tt>//PARA</tt> 会选择文档中任意位置的段落元素。</p>
+<p><tt>//</tt> 模式也可以用于路径中。因此表达式 <tt>/HEAD/LIST//PARA</tt> 表示从 /<tt>HEAD/LIST</tt> 开始的子树中的所有段落元素。</p>
+<p><a id="gchmu" name="gchmu"></a></p>
+<h2>XPath 数据类型和运算符</h2>
+<p>XPath 表达式的结果可以是节点集、字符串、布尔值（true/false 值）或数字。<a href="#gchmt">表 4-2</a> 列出了可以在 XPath 表达式中使用的运算符：</p>
+<p><a id="gchmt" name="gchmt"></a></p>
+<p>表 4-2 XPath 运算符</p>
+<table summary="XPath Operators">
+<colgroup><col width="50%"/>
+<col width="50%"/>
+</colgroup><tbody><tr>
+<th align="left" id="h101" valign="top">
+<p>Operator</p>
+</th>
+<th align="left" id="h102" valign="top">
+<p>Meaning</p>
+</th>
+</tr>
+<tr>
+<td align="left" headers="h101" valign="top">
+<p><tt>|</tt></p>
+</td>
+<td align="left" headers="h102" valign="top">
+<p>另一种方式。例如，<tt>PARA|LIST</tt> 选择所有 <tt>PARA</tt> 和 <tt>LIST</tt> 元素。</p>
+</td>
+</tr>
+<tr>
+<td align="left" headers="h101" valign="top">
+<p><tt>or</tt>, <tt>and</tt></p>
+</td>
+<td align="left" headers="h102" valign="top">
+<p>返回两个布尔值的或/与结果。</p>
+</td>
+</tr>
+<tr>
+<td align="left" headers="h101" valign="top">
+<p><tt>=</tt>, <tt>!=</tt></p>
+</td>
+<td align="left" headers="h102" valign="top">
+<p>布尔值、字符串和数字的相等或不相等。</p>
+</td>
+</tr>
+<tr>
+<td align="left" headers="h101" valign="top">
+<p><tt>&lt;</tt>, <tt>&gt;</tt>, <tt>&lt;=</tt>, <tt>&gt;=</tt></p>
+</td>
+<td align="left" headers="h102" valign="top">
+<p>小于、大于、小于等于、大于等于，用于数字。</p>
+</td>
+</tr>
+<tr>
+<td align="left" headers="h101" valign="top">
+<p><tt>+</tt>, <tt>-</tt>, <tt>*</tt>, <tt>div</tt>, <tt>mod</tt></p>
+</td>
+<td align="left" headers="h102" valign="top">
+<p>添加、减去、相乘、浮点除法以及取模（余数）运算（例如，6 mod 4 = 2）。</p>
+</td>
+</tr>
+</tbody></table>
+<p>表达式可以使用括号分组，因此你不必担心运算符优先级。</p>
+<hr/>
+<p><b>注意 -</b> 运算符优先级是一个术语，用于回答这样的问题：“如果你写 a + b * c，这表示 (a+b) * c 还是 a + (b*c)？”（运算符优先级大致与表格中所示相同）。</p>
+<hr/>
+<p><a id="gchmn" name="gchmn"></a></p>
+<h2>元素的字符串值</h2>
+<p>元素的字符串值是所有后代文本节点的连接，无论嵌套多深。考虑以下混合内容的 XML 数据：</p>
+<div class="codeblock"><pre>&lt;PARA&gt;This paragraph contains a &lt;b&gt;bold&lt;/b&gt; word&lt;/PARA&gt;
+</pre></div>
+<p><tt>&lt;PARA&gt;</tt> 元素的字符串值是 <b>这个段落包含一个粗体字</b>。特别注意，<tt>&lt;B&gt;</tt> 是 <tt>&lt;PARA&gt;</tt> 的子元素，而文本 <tt>bold</tt> 是 <tt>&lt;B&gt;</tt> 的子元素。</p>
+<p>关键在于，节点所有子节点中的所有文本都会连接起来形成字符串值。</p>
+<p>此外，需要理解的是，XPath 定义的抽象数据模型中的文本是完全规范化的。因此，无论 XML 结构中包含实体引用 <tt>&amp;lt;</tt> 还是 <tt>&lt;</tt>，元素的字符串值都将包含 <tt>&lt;</tt> 字符。因此，在使用 XSLT 样式表生成 HTML 或 XML 时，必须将 <tt>&lt;</tt> 的出现转换为 <tt>&amp;lt;</tt>，或将其包含在 <tt>CDATA</tt> 部分中。同样，<tt>&amp;</tt> 的出现必须转换为 <tt>&amp;amp;</tt>。</p>
+<p><a id="gchnl" name="gchnl"></a></p>
+<h2>XPath 函数</h2>
+<p>本节以 XPath 函数的概述结束。您可以使用 XPath 函数以与使用元素规范相同的方式选择一组节点，这些元素规范您已经见过。其他函数返回字符串、数字或布尔值。例如，表达式 <tt>/PROJECT/text()</tt> 获取 <tt>PROJECT</tt> 节点的字符串值。</p>
+<p>许多函数依赖于当前上下文。在前面的例子中，每次调用 <tt>text()</tt> 函数时的上下文都是当前选中的 <tt>PROJECT</tt> 节点。</p>
+<p>有许多 XPath 函数——多到无法在此详细描述。本节简要列出可用的 XPath 函数，并对它们的功能进行概述。有关函数的更多信息，请参阅<a class="OutsideLink" href="http://www.w3.org/TR/xpath/" target="_blank">XPath 规范</a>第 4 节。</p>
+<p><a id="gchoa" name="gchoa"></a></p>
+<h3>节点集函数</h3>
+<p>许多 XPath 表达式选择一组节点。本质上，它们返回一个节点集。有一个函数也是如此。<tt>id(...)</tt> 函数返回具有指定 ID 的节点。（元素只有在文档具有 DTD 时才具有 ID，而 DTD 指定了哪个属性具有 ID 类型）。</p>
+<p><a id="gchob" name="gchob"></a></p>
+<h3>位置函数</h3>
+<p>这些函数返回基于位置的数值。</p>
+<ul>
+<li>
+<p><tt>last()</tt>：返回最后一个元素的索引。例如，<tt>/HEAD[last()]</tt> 选择最后一个 <tt>HEAD</tt> 元素。</p>
+</li>
+<li>
+<p><tt>position()</tt>：返回索引位置。例如，<tt>/HEAD[position() &lt;= 5]</tt> 选择前五个 <tt>HEAD</tt> 元素。</p>
+</li>
+<li>
+<p><tt>count(...)</tt>：返回元素的数量。例如，<tt>/HEAD[count(HEAD)=0]</tt> 选择所有不包含子标题的 <tt>HEAD</tt> 元素。</p>
+</li>
+</ul>
+<p><a id="gchmp" name="gchmp"></a></p>
+<h3>字符串函数</h3>
+<p>这些函数作用于字符串或返回字符串。</p>
+<ul>
+<li>
+<p><tt>concat(string, string, ...)</tt>：连接字符串值。</p>
+</li>
+<li>
+<p><tt>starts-with(string1, string2)</tt>：如果 <tt>string1</tt> 以 <tt>string2</tt> 开头，则返回 true。</p>
+</li>
+<li>
+<p><tt>contains(string1, string2)</tt>：如果 <tt>string1</tt> 包含 <tt>string2</tt>，则返回 true。</p>
+</li>
+<li>
+<p><tt>substring-before(string1, string2)</tt>：返回 <tt>string1</tt> 中 <tt>string2</tt> 出现之前的开头部分。</p>
+</li>
+<li>
+<p><tt>substring-after(string1, string2)</tt>：返回 <tt>string1</tt> 中 <tt>string2</tt> 出现后的剩余部分。</p>
+</li>
+<li>
+<p><tt>substring(string, idx)</tt>：从索引位置返回子字符串到末尾，其中第一个 <tt>char</tt> 的索引 = 1。</p>
+</li>
+<li>
+<p><tt>substring(string, idx, len)</tt>：从指定索引位置开始，返回指定长度的子字符串。</p>
+</li>
+<li>
+<p><tt>string-length()</tt>：返回上下文节点的字符串值的长度；上下文节点是指由 XPath 表达式选择的当前选中的节点，即在应用了如 <tt>string-length()</tt> 这类函数的 XPath 表达式中所选中的节点。</p>
+</li>
+<li>
+<p><tt>string-length(string)</tt>：返回指定字符串的长度。</p>
+</li>
+<li>
+<p><tt>normalize-space()</tt>：返回当前节点的规范化字符串值（去除首尾空白字符，将空白字符序列转换为单个空格）。</p>
+</li>
+<li>
+<p><tt>normalize-space(string)</tt>：返回指定字符串的规范化字符串值。</p>
+</li>
+<li>
+<p><tt>translate(string1, string2, string3)</tt>：将 <tt>string1</tt> 中的字符替换为 <tt>string2</tt> 中出现的字符，用 <tt>string3</tt> 中对应的字符进行替换。</p>
+</li>
+</ul>
+<hr/>
+<p><b>注意 -</b> XPath 定义了三种获取元素文本的方法：<tt>text()</tt>、<tt>string(object)</tt>，以及在类似这样的表达式中由元素名称隐含的字符串值：<tt>/PROJECT[PERSON="Fred"]</tt>。</p>
+<hr/>
+<p><a id="gchny" name="gchny"></a></p>
+<h3>布尔函数</h3>
+<p>这些函数作用于或返回布尔值。</p>
+<ul>
+<li>
+<p><tt>not(...)</tt>：否定指定的布尔值。</p>
+</li>
+<li>
+<p><tt>true()</tt>：返回 true。</p>
+</li>
+<li>
+<p><tt>false()</tt>：返回 false。</p>
+</li>
+<li>
+<p><tt>lang(string)</tt>：如果上下文节点的语言（由 <tt>xml:Lang</tt> 属性指定）与指定语言相同或为其子语言，则返回 true；例如，对于 <tt>&lt;PARA xml:Lang="en"&gt;...&lt;/PARA&gt;</tt>，Lang("en") 为 true。</p>
+</li>
+</ul>
+<p><a id="gchta" name="gchta"></a></p>
+<h3>数值函数</h3>
+<p>这些函数作用于或返回数值。</p>
+<ul>
+<li>
+<p><tt>sum(...)</tt>：返回指定节点集中每个节点的数值之和。</p>
+</li>
+<li>
+<p><tt>floor(N)</tt>：返回不大于 <i>N</i> 的最大整数。</p>
+</li>
+<li>
+<p><tt>ceiling(N)</tt>：返回不小于 <i>N</i> 的最小整数。</p>
+</li>
+<li>
+<p><tt>round(N)</tt>：返回最接近 <i>N</i> 的整数。</p>
+</li>
+</ul>
+<p><a id="gchsp" name="gchsp"></a></p>
+<h3>转换函数</h3>
+<p>这些函数将一种数据类型转换为另一种。</p>
+<ul>
+<li>
+<p><tt>string(...)</tt>：返回数字、布尔值或节点集的字符串值。</p>
+</li>
+<li>
+<p><tt>boolean(...)</tt>：对于数字、字符串或节点集返回一个布尔值（非零数字、非空节点集和非空字符串均为真）。</p>
+</li>
+<li>
+<p><tt>number(...)</tt>：返回布尔值、字符串或节点集的数值（true 为 1，false 为 0，包含数字的字符串会转换为该数字，节点集的字符串值会被转换为数字）。</p>
+</li>
+</ul>
+<p><a id="gchtb" name="gchtb"></a></p>
+<h3>命名空间函数</h3>
+<p>这些函数可让您确定节点的命名空间特征。</p>
+<ul>
+<li>
+<p><tt>local-name()</tt>：返回当前节点的名称，不包含命名空间前缀。</p>
+</li>
+<li>
+<p><tt>local-name(...)</tt>：返回指定节点集中的第一个节点的名称，不包含命名空间前缀。</p>
+</li>
+<li>
+<p><tt>namespace-uri()</tt>：从当前节点返回命名空间 URI。</p>
+</li>
+<li>
+<p><tt>namespace-uri(...)</tt>：从指定节点集中第一个节点返回命名空间URI。</p>
+</li>
+<li>
+<p><tt>name()</tt>：返回当前节点的扩展名称（URI 加上本地名称）。</p>
+</li>
+<li>
+<p><tt>name(...)</tt>：返回指定节点集中第一个节点的扩展名称（URI 加上本地名称）。</p>
+</li>
+</ul>
+<p><a id="gchsu" name="gchsu"></a></p>
+<h2>Summary</h2>
+<p>XPath 运算符、函数、通配符和节点定位机制可以以多种方式组合使用。到目前为止的介绍应该能让你在为任何特定用途指定所需模式时有一个良好的开端。</p>
+
+
+        </div>
+        <div class="NavBit">
+            <a href="intro.html" target="_top">« Previous</a>
+            •
+            <a href="../TOC.html" target="_top">Trail</a>
+            •
+            <a href="writingDom.html" target="_top">Next »</a>
+        </div>
+    </div>
+    
+<hr class="clearfloat"/>
+
+<div id="Footer">
+
+<p class="footertext"><a href="https://www.oracle.com/corporate/">关于 Oracle</a> | 
+<a href="https://www.oracle.com/corporate/contact/">联系我们</a> | 
+<a href="https://www.oracle.com/legal/">法律声明</a> | 
+<a href="https://www.oracle.com/legal/terms.html">使用条款</a> | 
+<a href="https://www.oracle.com/legal/privacy/">您的隐私权</a></p>
+
+<p class="footertext"><a href="http://www.oracle.com/pls/topic/lookup?ctx=cpyr&amp;id=en-US">
+版权所有 © 1995, 2022  Oracle 和/或其附属公司。保留所有权利。</a></p>
+       
+</div>    
+    <div class="PrintHeaders"><b>上一页：</b> 介绍 XSL、XSLT 和 XPath
+        <br/><b>下一页：</b> 将 DOM 写出为 XML 文件</div>
+
+ 
+</body></html>

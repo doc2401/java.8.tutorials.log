@@ -1,0 +1,781 @@
+<!--?xml version="1.0" encoding="utf-8"?--><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en-US" xmlns="http://www.w3.org/1999/xhtml"><head>
+        <title>基本运算之外（Java™ 教程 &gt; 学习 Java 语言 &gt; 数字和字符串）</title>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+     <meta content="This beginner Java tutorial describes fundamentals of programming in the Java programming language" name="description"/>
+     <meta content="java programming, learn java, java sample code, java objects, java classes, java inheritance, interfaces, variables, arrays, data types, operators, control flow, number, string, package, expression, statement, block, enum, annotation, character, generics" name="keywords"/>
+        
+<style type="text/css">
+    body {
+        margin-left:10px;
+        margin-right:10px;
+        line-height: 1.5;
+        FONT-FAMILY: Arial, Helvetica, sans-serif; 
+        font-size: 0.8em;
+    }
+    
+    a:link{text-decoration:none; color:#09569d;}
+    a:visited{text-decoration:none; color: #3a87cf;}
+    a:hover{text-decoration:underline; }
+        
+    code{
+        font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .header-container {
+        background-color: #fff;
+        border-bottom: 1px solid #C1CFDA;
+        -webkit-box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+        box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+    }
+    
+    .bookwrapper {
+        width: auto;
+        margin: auto;
+    }
+    
+    .clearfix {
+    }
+    
+    .clearfloat {
+        clear: both;
+        overflow: auto;
+        height: 0px;
+        font-size: 1px;
+        line-height: 0px;
+    }
+    
+    #brandProdName {
+        width: auto;
+        height: auto;
+    }
+    
+    #logocover {
+        display: block;
+        background: transparent url(../../images/oracle-java-logo.png) 0px 0px no-repeat;
+        height: 50px;
+        width: 229px;
+        float: left;
+    }
+    
+    #productName {
+        font-size: 16px;
+        position: relative;
+        top: 19px;
+        padding-left: 3px;
+        color: #457798;
+        white-space: nowrap;
+        width: 340px;
+    }
+
+
+    .FigureCaption   { 
+        font-family: sans-serif; 
+        text-align: center;
+    }
+    
+    #TopBar_bl {        
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_br {
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_tl {
+        margin-left: -110px;
+        margin-right: -100px;       
+		align: left;
+        height: 60px;
+    }
+    #TopBar_tr {
+        width: 100%;
+        height: 60px;
+    }
+    
+    #TopBar {
+        min-width:700px;
+        padding:25px 100px 10px;
+        margin-bottom:25px;
+        clear:both;
+        
+        border-bottom:1px solid #d2dde5;
+        border-radius: 3px;
+    
+        background:#efefef; /* Old browsers */
+        /* IE9 SVG, needs conditional override of 'filter' to 'none' */
+        background: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiA/Pgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgdmlld0JveD0iMCAwIDEgMSIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJncmFkLXVjZ2ctZ2VuZXJhdGVkIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjAlIiB5MT0iMCUiIHgyPSIwJSIgeTI9IjEwMCUiPgogICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIgc3RvcC1vcGFjaXR5PSIxIi8+CiAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNlMmVmZjkiIHN0b3Atb3BhY2l0eT0iMSIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0idXJsKCNncmFkLXVjZ2ctZ2VuZXJhdGVkKSIgLz4KPC9zdmc+);
+        background: -moz-linear-gradient(top,  #ffffff 0%, #e2eff9 100%); /* FF3.6+ */
+        background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#ffffff), color-stop(100%,#e2eff9)); /* Chrome,Safari4+ */
+        background: -webkit-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Chrome10+,Safari5.1+ */
+        background: -o-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Opera 11.10+ */
+        background: -ms-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* IE10+ */
+        background: linear-gradient(to bottom,  #ffffff 0%,#e2eff9 100%); /* W3C */
+        filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ffffff', endColorstr='#e2eff9',GradientType=0 ); /* IE6-8 */
+        
+    }
+    
+    #TopBar_left {
+        line-height: 14px;
+        position: absolute;
+        padding-top: 30px;
+        padding-right: 30px;
+        padding-left: 30px;
+        text-align: left;
+        font: 13px/20px Arial, Helvetica, sans-serif;
+        font-weight: bold;
+        font-size: 20px;
+        color: #333;
+    }
+    
+    #TopBar_right {
+        line-height: 12px;
+        float: right;
+        padding-top: 10px;
+        padding-right: 30px;
+        text-align: left;
+    }
+    
+
+    @media print {
+        #BreadCrumbs, #Download {
+            display: none;
+        }
+    }
+    
+     
+    @media print {
+        #TopBar_right {
+            display: none;
+        }
+    }
+    #TopBar_right a {
+        font-size: 10px;
+        margin: 3px;
+        padding: 0;
+    }
+ 
+    #BreadCrumbs {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+        float: right;
+    }
+    
+    #BreadCrumbs a {
+        color:#09569d;
+    }
+    
+    #BreadCrumbs a:visited, #BreadCrumbs a:link {
+        text-decoration: none;
+    }
+    
+    #BreadCrumbs a:hover, #BreadCrumbs a:active {
+        text-decoration: underline;
+    }
+    
+    #PageTitle {
+        margin: 0 5px 0.5em 0;
+        color: #F90000;
+    }
+    
+    #PageContent{
+        margin: 0 5px 0 20px;
+    }
+    
+    .LeftBar_shown {
+        width: 13em;
+        float: left;
+    }
+    
+    @media print {
+        .LeftBar_shown {
+            display: none;
+        }
+    }
+    
+    .LeftBar_hidden {
+        display: none;
+    }
+    
+    #Footer {
+        padding-top: 10px;
+        padding-left: 10px;
+        margin-right: 10px;       
+    }
+    
+    .footertext {
+        font-size: 10px;
+        font-family: sans-serif; 
+        margin-top: 1px;
+    }
+
+    .NavBit  {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+    }
+    
+    @media print {
+        .NavBit {
+            display: none;
+        }
+    }
+    
+    #TagNotes {
+        text-align: right;        
+    }
+    
+    @media print {
+        #TagNotes a:visited, #TagNotes a:link {
+            color: #35556B;
+            text-decoration: none;
+        }
+    }
+    
+    #Contents a, .NavBit a, #TagNotes a {
+        color:#09569d;
+    }
+    
+    #TagNotes a:visited, #TagNotes a:link,
+    #Contents a:visited, #Contents a:link,
+    .NavBit a:visited, .NavBit a:link {
+        text-decoration: none;
+    }
+    
+    #TagNotes a:hover, #TagNotes a:active,   
+    #Contents a:hover, #Contents a:active,   
+    .NavBit a:hover, .NavBit a:active {  
+        text-decoration: underline;
+    }
+    
+    #Contents {
+        float: left;
+        font-family: sans-serif; 
+    }
+    @media print {
+        #Contents {
+            display: none;
+        }
+    }
+    @media screen {
+        div.PrintHeaders {
+            display: none;
+        }
+    }
+    .linkLESSON, .nolinkLESSON {
+        margin-left: 0.5em;
+        text-indent: -0.5em;
+    }
+    .linkAHEAD, .nolinkAHEAD, .linkQUESTIONS, .nolinkQUESTIONS   {
+        margin-left: 1.5em; 
+        text-indent: -0.5em
+    }
+    .linkBHEAD, .nolinkBHEAD   {
+        margin-left: 2.5em;
+        text-indent: -0.5em
+    }
+    .linkCHEAD, .nolinkCHEAD   {
+        margin-left: 3.5em;
+        text-indent: -0.5em
+    }
+    .nolinkLESSON, .nolinkAHEAD, .nolinkBHEAD, .nolinkCHEAD,
+    .nolinkQUESTIONS {
+        font-weight: bold;
+        color: #333;
+		
+		
+    }
+    .MainFlow_indented {
+        margin-right: 10px;
+        margin-left: 15em;
+        margin-bottom: 2em;
+
+    }
+    .MainFlow_wide {
+	
+        margin-right: 10px;
+        margin-left: 10px;
+        margin-bottom: 2em;
+
+    }
+    @media print {
+        .MainFlow_indented, .MainFlow_wide {
+            padding-top: 0;
+            margin-top: 10px;
+            margin-right: 10px;
+            margin-left: 0;
+        }
+    }
+    h1, h2, h3, h4, h5 {
+        color: #333;
+        
+    }
+
+    h1 {
+        font-weight: bold;
+        font-size: 20px;
+    }
+
+    h2 {
+        font-weight: bold;
+        font-size: 17px;
+    }
+
+    h3 {
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    h4 {
+        font-size: 15px;
+    }
+
+    h5 {
+        font-size: 12px;
+    }
+
+
+    #ToggleLeft {
+        display: none;
+    }
+    
+    .note {
+        margin: 0 30px 0px 30px;
+    }
+    
+    .codeblock {
+        margin: 0 30px 0px 30px;
+		font-size:12px;
+		font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .tocli {
+        list-style-type:none;
+    }
+
+    .betadraft {
+        color: red;
+    }
+
+</style>
+<script type="text/javascript">
+/* <![CDATA[ */
+    function leftBar() {
+        var nameq = 'tutorial_showLeftBar='
+        var cookies = document.cookie.split(';');
+        for (var i = 0; i < cookies.length; i++) {
+            var cookieString = cookies[i];
+            while (cookieString.charAt(0) == ' ') {
+                cookieString = cookieString.substring(1, cookieString.length);
+            }
+            if (cookieString.indexOf(nameq) == 0) {
+                cookieValue =  cookieString.substring(nameq.length,
+                        cookieString.length);
+                return cookieValue == 'yes';
+            }
+        }
+        return true;
+    }
+
+    function showLeft(b) {
+        var contents = document.getElementById("LeftBar");
+        var main = document.getElementById("MainFlow");
+        var toggle = document.getElementById("ToggleLeft");
+        if (b) {
+            contents.className = "LeftBar_shown";
+            main.className = "MainFlow_indented";
+            toggle.innerHTML = "Hide TOC";
+            document.cookie = 'tutorial_showLeftBar=yes; path=/';
+        } else {
+            contents.className = "LeftBar_hidden";
+            main.className = "MainFlow_wide";
+            toggle.innerHTML = "Show the TOC";
+            document.cookie = 'tutorial_showLeftBar=no; path=/';
+        }
+    }
+
+    function toggleLeft() {
+        showLeft(document.getElementById("LeftBar").className ==
+                "LeftBar_hidden");
+        document.getElementById("ToggleLeft").blur();
+    }
+
+    function load() {
+        showLeft(leftBar());
+        document.getElementById("ToggleLeft").style.display="inline";
+    }
+
+    function showCode(displayCodePage, codePath) {
+        var codePathEls = codePath.split("/");
+        var currDocPathEls = location.href.split("/");
+        //alert ("codePathEls = " + codePathEls + "\n" + "currDocPathEls = " + currDocPathEls);
+        currDocPathEls.pop(); // remove file name at the end
+        while (codePathEls.length > 0) {
+            if (codePathEls[0] == "..") {
+                codePathEls.shift();
+                currDocPathEls.pop();
+            } else {
+                break;
+            }
+        }
+        var fullCodePath = currDocPathEls.join("/") + "/" + codePathEls.join("/");
+        //alert ("fullCodePath = " + fullCodePath );
+        if (codePath.indexOf(".java") != -1 || codePath.indexOf(".jnlp") != -1) {
+            window.location.href = displayCodePage + "?code=" + encodeURI(fullCodePath);
+        } else {
+            window.location.href = fullCodePath;
+        }
+    }
+/* ]]> */    
+</script>
+
+
+    </head>
+<body onload="load()">
+    <noscript>
+        A browser with JavaScript enabled is required for this page to operate properly.
+    </noscript>
+        <!-- header -->
+    <div class="header-container">
+        <div class="bookwrapper clearfix">       
+            <div id="brandProdName">
+                <div id="logocover"></div>
+                <div id="productName">Documentation</div>
+            </div> 
+            <br class="clearfloat"/>
+        </div>
+    </div>
+    
+    <div id="TopBar">
+        <div id="TopBar_tr">
+            <div id="TopBar_tl">
+                <div id="TopBar_br"> <div id="TopBar_bl"> 
+                    <div id="TopBar_left">Java™ 教程</div>
+                        <div id="TopBar_right"><!--
+                            <a href="URL" target="_blank">外部链接</a><br/>
+                            -->
+<script type="text/javascript">function search() { var sform = document.getElementById("searchForm"); var srchelem = document.getElementById("searchField"); var srchelemreal = document.getElementById("keywordreal"); var srchval = srchelem.value; if (srchval.length == 0) { return false; } srchelemreal.value = srchval; sform.action = "http://docs.oracle.com/apps/search/search.jsp"; sform.method = "get"; sform.target = "_blank"; sform.submit(); }</script><form id="searchForm" onsubmit="return search()"><input name="category" type="hidden" value="java"/><input name="product" type="hidden" value="e25407-01"/><input id="keywordreal" name="q" type="hidden" value=""/><label for="searchField"><input id="searchField" onclick="this.value='';" size="30" type="text"/></label><input type="submit" value="搜索"/></form>
+<a href="javascript:toggleLeft()" id="ToggleLeft">隐藏目录</a></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="LeftBar_shown" id="LeftBar">
+        <div id="Contents">
+            <div class="linkLESSON"><a href="index.html">数字和字符串</a></div>
+<div class="linkAHEAD"><a href="numbers.html">Numbers</a></div>
+<div class="linkBHEAD"><a href="numberclasses.html">数值类</a></div>
+<div class="linkBHEAD"><a href="numberformat.html">格式化数值打印输出</a></div>
+<div class="nolinkBHEAD">基础算术之外</div>
+<div class="linkBHEAD"><a href="numbersummary.html">数字概要</a></div>
+<div class="linkQUESTIONS"><a href="QandE/numbers-questions.html">问题与练习</a></div>
+<div class="linkAHEAD"><a href="characters.html">Characters</a></div>
+<div class="linkAHEAD"><a href="strings.html">Strings</a></div>
+<div class="linkBHEAD"><a href="converting.html">数字与字符串之间的转换</a></div>
+<div class="linkBHEAD"><a href="manipstrings.html">操作字符串中的字符</a></div>
+<div class="linkBHEAD"><a href="comparestrings.html">比较字符串和字符串的一部分</a></div>
+<div class="linkBHEAD"><a href="buffers.html">StringBuilder 类</a></div>
+<div class="linkBHEAD"><a href="stringsummary.html">字符和字符串摘要</a></div>
+<div class="linkAHEAD"><a href="autoboxing.html">自动装箱和拆箱</a></div>
+<div class="linkQUESTIONS"><a href="QandE/characters-questions.html">问题与练习</a></div>
+</div>
+    </div>
+    <div class="MainFlow_indented" id="MainFlow">
+    <div class="PrintHeaders"><b>路径：</b> 学习 Java 语言
+        <br/><b>课程：</b> 数字和字符串
+        <br/><b>小节：</b> 数字</div>
+            <div id="BreadCrumbs"><a href="../../index.html" target="_top">首页</a>
+&gt;
+<a href="../index.html" target="_top">学习 Java 语言</a>
+&gt;
+<a href="index.html" target="_top">数字与字符串</a></div>
+            <div class="NavBit">
+                <a href="numberformat.html" target="_top">« Previous</a> • <a href="../TOC.html" target="_top">Trail</a> • <a href="numbersummary.html" target="_top">Next »</a>
+            </div>
+            <div class="Banner"><p style="background-color: rgb(247, 248, 249); border-width: 1px; padding: 10px; font-style: italic; border-style: solid; border-color: rgb(64, 74, 91);">Java 教程是为 JDK 8 编写的。本页面中描述的示例和实践未利用后续版本引入的改进，可能使用了现已不可用的技术。<br/>有关 Java SE 9 及后续版本中更新的语言特性的摘要，请参见<a href="https://docs.oracle.com/pls/topic/lookup?ctx=en/java/javase&amp;id=java_language_changes">Java 语言变更</a>。<br/>有关所有 JDK 版本的新功能、增强功能以及已移除或已弃用选项的信息，请参见<a href="https://www.oracle.com/technetwork/java/javase/jdk-relnotes-index-2162236.html">JDK 版本说明</a>。</p></div>
+            <div id="PageTitle"><h1>超越基本算术</h1></div>
+            <div id="PageContent">
+
+<!-- Beyond Basic Arithmetic -->
+<p>Java 编程语言支持使用其算术运算符进行基本算术运算：+、-、*、/ 和 %。<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/lang/Math.html" target="_blank"><code>Math</code></a> 类位于 <code>java.lang</code> 包中，提供了用于执行更高级数学计算的方法和常量。</p>
+<p><code>Math</code> 类中的方法都是静态的，因此你可以直接从类中调用它们，如下所示：</p>
+<div class="codeblock"><pre>Math.cos(angle);
+</pre></div>
+<div class="note"><hr/><strong>Note:</strong>使用<a class="TutorialLink" href="../package/usepkgs.html#staticimport" target="_top"><code>static import</code> </a>语言特性，你不必编写<code>Math</code>在每个数学函数前面：<div class="codeblock"><pre>import static java.lang.Math.*;
+</pre></div>
+<p>这允许你通过简单名称调用 <code>Math</code> 类的方法。例如：</p>
+<div class="codeblock"><pre>cos(angle);
+</pre></div>
+<hr/></div>
+<h2>常量和基本方法</h2>
+<p><code>Math</code> 类包含两个常量：</p>
+<ul>
+<li><code>Math.E</code>，即自然对数的底数，以及</li>
+<li><code>Math.PI</code>，即圆的周长与其直径的比值。</li>
+</ul>
+<p><code>Math</code> 类还包含 40 多个静态方法。下表列出了其中一些基本方法。</p>
+<table border="1" cellpadding="4" cellspacing="3" summary="This table lists the basic math methods" width="100%">
+<caption style="font-weight: bold">基本数学方法</caption>
+<thead>
+<tr>
+<th id="h1">Method</th>
+<th id="h2" width="50%">Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td headers="h1"><code>double abs(double d)<br/>
+float abs(float f)<br/>
+int abs(int i)<br/>
+long abs(long lng)</code></td>
+<td headers="h2">返回参数的绝对值。</td>
+</tr>
+<tr>
+<td headers="h1"><code>double ceil(double d)</code></td>
+<td headers="h2">返回大于或等于参数的最小整数。以 double 形式返回。</td>
+</tr>
+<tr>
+<td headers="h1"><code>double floor(double d)</code></td>
+<td headers="h2">返回小于或等于参数的最大整数。以 double 形式返回。</td>
+</tr>
+<tr>
+<td headers="h1"><code>double rint(double d)</code></td>
+<td headers="h2">返回与参数最接近的整数值。以 double 形式返回。</td>
+</tr>
+<tr>
+<td headers="h1"><code>long round(double d)<br/>
+int round(float f)</code></td>
+<td headers="h2">返回最接近参数的 long 或 int，具体取决于方法的返回类型。</td>
+</tr>
+<tr>
+<td headers="h1"><code>double min(double arg1, double arg2)<br/>
+float min(float arg1, float arg2)<br/>
+int min(int arg1, int arg2)<br/>
+long min(long arg1, long arg2)</code></td>
+<td headers="h2">返回两个参数中较小的一个。</td>
+</tr>
+<tr>
+<td headers="h1"><code>double max(double arg1, double arg2)<br/>
+float max(float arg1, float arg2)<br/>
+int max(int arg1, int arg2)<br/>
+long max(long arg1, long arg2)</code></td>
+<td headers="h2">返回两个参数中较大的一个。</td>
+</tr>
+</tbody></table>
+<p>以下程序，  
+<a class="SourceLink" href="examples/BasicMathDemo.java" onclick="showCode('../../displayCode.html', 'examples/BasicMathDemo.java'); return false;" target="_blank"><code>BasicMathDemo</code></a>，展示了如何使用其中一些方法：</p>
+<div class="codeblock"><pre>
+public class BasicMathDemo {
+    public static void main(String[] args) {
+        double a = -191.635;
+        double b = 43.74;
+        int c = 16, d = 45;
+
+        System.out.printf("The absolute value " + "of %.3f is %.3f%n", 
+                          a, Math.abs(a));
+
+        System.out.printf("The ceiling of " + "%.2f is %.0f%n", 
+                          b, Math.ceil(b));
+
+        System.out.printf("The floor of " + "%.2f is %.0f%n", 
+                          b, Math.floor(b));
+
+        System.out.printf("The rint of %.2f " + "is %.0f%n", 
+                          b, Math.rint(b));
+
+        System.out.printf("The max of %d and " + "%d is %d%n",
+                          c, d, Math.max(c, d));
+
+        System.out.printf("The min of of %d " + "and %d is %d%n",
+                          c, d, Math.min(c, d));
+    }
+}
+</pre></div>
+<p>这是该程序的输出：</p>
+<div class="codeblock"><pre>The absolute value of -191.635 is 191.635
+The ceiling of 43.74 is 44
+The floor of 43.74 is 43
+The rint of 43.74 is 44
+The max of 16 and 45 is 45
+The min of 16 and 45 is 16
+</pre></div>
+<h2>指数和对数方法</h2>
+<p>下表列出了 <code>Math</code> 类的指数和对数方法。</p>
+<table border="1" cellpadding="4" cellspacing="3" summary="This table lists the exponential and logarithmic math methods" width="100%">
+<caption style="font-weight: bold">指数和对数方法</caption>
+<tbody><tr>
+<th id="h101">Method</th>
+<th id="h102" width="50%">Description</th>
+</tr>
+<tr>
+<td headers="h101"><code>double exp(double d)</code></td>
+<td headers="h102">返回自然对数的底数 e 的指定次幂。</td>
+</tr>
+<tr>
+<td headers="h101"><code>double log(double d)</code></td>
+<td headers="h102">返回参数的自然对数。</td>
+</tr>
+<tr>
+<td headers="h101"><code>double pow(double base, double exponent)</code></td>
+<td headers="h102">返回第一个参数的值乘以第二个参数的幂。</td>
+</tr>
+<tr>
+<td headers="h101"><code>double sqrt(double d)</code></td>
+<td headers="h102">返回参数的平方根。</td>
+</tr>
+</tbody></table>
+<p>以下程序，  
+<a class="SourceLink" href="examples/ExponentialDemo.java" onclick="showCode('../../displayCode.html', 'examples/ExponentialDemo.java'); return false;" target="_blank"><code>ExponentialDemo</code></a>，显示 <code>e</code> 的值，然后对任意选择的数字调用前表中列出的每个方法：</p>
+<div class="codeblock"><pre>
+public class ExponentialDemo {
+    public static void main(String[] args) {
+        double x = 11.635;
+        double y = 2.76;
+
+        System.out.printf("The value of " + "e is %.4f%n",
+                          Math.E);
+
+        System.out.printf("exp(%.3f) " + "is %.3f%n",
+                          x, Math.exp(x));
+
+        System.out.printf("log(%.3f) is " + "%.3f%n",
+                          x, Math.log(x));
+
+        System.out.printf("pow(%.3f, %.3f) " + "is %.3f%n",
+                          x, y, Math.pow(x, y));
+
+        System.out.printf("sqrt(%.3f) is " + "%.3f%n",
+                          x, Math.sqrt(x));
+    }
+}
+</pre></div>
+<p>当你运行 <code>ExponentialDemo</code> 时，你会看到以下输出：</p>
+<div class="codeblock"><pre>The value of e is 2.7183
+exp(11.635) is 112983.831
+log(11.635) is 2.454
+pow(11.635, 2.760) is 874.008
+sqrt(11.635) is 3.411
+</pre></div>
+<h2>三角函数方法</h2>
+<p><code>Math</code> 类还提供了一组三角函数，其总结如下表所示。这些方法接收的值均为以弧度表示的角度。您可以使用 <code>toRadians</code> 方法将角度从度数转换为弧度。</p>
+<table border="1" cellpadding="4" cellspacing="3" summary="This table lists trigonometric math methods" width="100%">
+<caption style="font-weight: bold">三角函数方法</caption>
+<tbody><tr>
+<th id="h201">Method</th>
+<th id="h202" width="50%">Description</th>
+</tr>
+<tr>
+<td headers="h201"><code>double sin(double d)</code></td>
+<td headers="h202">返回指定 double 值的正弦值。</td>
+</tr>
+<tr>
+<td headers="h201"><code>double cos(double d)</code></td>
+<td headers="h202">返回指定 double 值的余弦值。</td>
+</tr>
+<tr>
+<td headers="h201"><code>double tan(double d)</code></td>
+<td headers="h202">返回指定 double 值的正切值。</td>
+</tr>
+<tr>
+<td headers="h201"><code>double asin(double d)</code></td>
+<td headers="h202">返回指定 double 值的反正弦值。</td>
+</tr>
+<tr>
+<td headers="h201"><code>double acos(double d)</code></td>
+<td headers="h202">返回指定 double 值的反余弦。</td>
+</tr>
+<tr>
+<td headers="h201"><code>double atan(double d)</code></td>
+<td headers="h202">返回指定 double 值的反正切值。</td>
+</tr>
+<tr>
+<td headers="h201"><code>double atan2(double y, double x)</code></td>
+<td headers="h202">转换矩形坐标<code>(x, y)</code>转换为极坐标<code>(r, theta)</code>并返回<code>theta</code>.</td>
+</tr>
+<tr>
+<td headers="h201"><code>double toDegrees(double d)<br/>
+double toRadians(double d)</code></td>
+<td headers="h202">将参数转换为度或弧度。</td>
+</tr>
+</tbody></table>
+<p>这是一个程序，  
+<a class="SourceLink" href="examples/TrigonometricDemo.java" onclick="showCode('../../displayCode.html', 'examples/TrigonometricDemo.java'); return false;" target="_blank"><code>TrigonometricDemo</code></a>，它使用这些方法计算 45 度角的各种三角函数值：</p>
+<div class="codeblock"><pre>
+public class TrigonometricDemo {
+    public static void main(String[] args) {
+        double degrees = 45.0;
+        double radians = Math.toRadians(degrees);
+        
+        System.out.format("The value of pi " + "is %.4f%n",
+                           Math.PI);
+
+        System.out.format("The sine of %.1f " + "degrees is %.4f%n",
+                          degrees, Math.sin(radians));
+
+        System.out.format("The cosine of %.1f " + "degrees is %.4f%n",
+                          degrees, Math.cos(radians));
+
+        System.out.format("The tangent of %.1f " + "degrees is %.4f%n",
+                          degrees, Math.tan(radians));
+
+        System.out.format("The arcsine of %.4f " + "is %.4f degrees %n", 
+                          Math.sin(radians), 
+                          Math.toDegrees(Math.asin(Math.sin(radians))));
+
+        System.out.format("The arccosine of %.4f " + "is %.4f degrees %n", 
+                          Math.cos(radians),  
+                          Math.toDegrees(Math.acos(Math.cos(radians))));
+
+        System.out.format("The arctangent of %.4f " + "is %.4f degrees %n", 
+                          Math.tan(radians), 
+                          Math.toDegrees(Math.atan(Math.tan(radians))));
+    }
+}
+</pre></div>
+<p>该程序的输出如下：</p>
+<div class="codeblock"><pre>The value of pi is 3.1416
+The sine of 45.0 degrees is 0.7071
+The cosine of 45.0 degrees is 0.7071
+The tangent of 45.0 degrees is 1.0000
+The arcsine of 0.7071 is 45.0000 degrees
+The arccosine of 0.7071 is 45.0000 degrees
+The arctangent of 1.0000 is 45.0000 degrees
+</pre></div>
+<h2>随机数</h2>
+<p><code>random()</code> 方法返回一个介于 0.0 和 1.0 之间的伪随机数。该范围包含 0.0 但不包含 1.0。换句话说：<code>0.0 &lt;= Math.random() &lt; 1.0</code>。要获取其他范围的数字，可以对 <code>random()</code> 方法返回的值进行算术运算。例如，要生成一个介于 0 到 9 之间的整数，可以这样写：</p>
+<div class="codeblock"><pre>int number = (int)(Math.random() * 10);
+</pre></div>
+<p>通过将值乘以 10，可能的值范围变为 <code>0.0 &lt;= number &lt; 10.0</code>。</p>
+<p>使用 <code>Math.random</code> 在需要生成单个随机数时效果很好。如果需要生成一系列随机数，你应该创建 <code>java.util.Random</code> 的实例并通过该对象的方法来生成数字。</p>
+
+
+        </div>
+        <div class="NavBit">
+            <a href="numberformat.html" target="_top">« Previous</a>
+            •
+            <a href="../TOC.html" target="_top">Trail</a>
+            •
+            <a href="numbersummary.html" target="_top">Next »</a>
+        </div>
+    </div>
+    
+<hr class="clearfloat"/>
+
+<div id="Footer">
+
+<p class="footertext"><a href="https://www.oracle.com/corporate/">关于 Oracle</a> | 
+<a href="https://www.oracle.com/corporate/contact/">联系我们</a> | 
+<a href="https://www.oracle.com/legal/">法律声明</a> | 
+<a href="https://www.oracle.com/legal/terms.html">使用条款</a> | 
+<a href="https://www.oracle.com/legal/privacy/">您的隐私权</a></p>
+
+<p class="footertext"><a href="http://www.oracle.com/pls/topic/lookup?ctx=cpyr&amp;id=en-US">
+版权所有 © 1995, 2022  Oracle 和/或其附属公司。保留所有权利。</a></p>
+       
+</div>    
+    <div class="PrintHeaders"><b>上一页：</b> 格式化数字打印输出
+        <br/><b>下一页：</b> 数字总结</div>
+
+ 
+</body></html>

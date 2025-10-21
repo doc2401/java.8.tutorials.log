@@ -1,0 +1,1183 @@
+<!--?xml version="1.0" encoding="utf-8"?--><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en-US" xmlns="http://www.w3.org/1999/xhtml"><head>
+        <title>如何使用焦点子系统（Java™ 教程 &gt; 使用 Swing 创建 GUI &gt; 使用其他 Swing 功能）</title>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+     <meta content="This Swing Java Tutorial describes developing graphical user interfaces (GUIs) for applications and applets using Swing components" name="description"/>
+     <meta content="java programming, learn java, java sample code, java swing, java ui, java user interface, swing components, swing events, swing layout, jfc, look and feel" name="keywords"/>
+        
+<style type="text/css">
+    body {
+        margin-left:10px;
+        margin-right:10px;
+        line-height: 1.5;
+        FONT-FAMILY: Arial, Helvetica, sans-serif; 
+        font-size: 0.8em;
+    }
+    
+    a:link{text-decoration:none; color:#09569d;}
+    a:visited{text-decoration:none; color: #3a87cf;}
+    a:hover{text-decoration:underline; }
+        
+    code{
+        font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .header-container {
+        background-color: #fff;
+        border-bottom: 1px solid #C1CFDA;
+        -webkit-box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+        box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+    }
+    
+    .bookwrapper {
+        width: auto;
+        margin: auto;
+    }
+    
+    .clearfix {
+    }
+    
+    .clearfloat {
+        clear: both;
+        overflow: auto;
+        height: 0px;
+        font-size: 1px;
+        line-height: 0px;
+    }
+    
+    #brandProdName {
+        width: auto;
+        height: auto;
+    }
+    
+    #logocover {
+        display: block;
+        background: transparent url(../../images/oracle-java-logo.png) 0px 0px no-repeat;
+        height: 50px;
+        width: 229px;
+        float: left;
+    }
+    
+    #productName {
+        font-size: 16px;
+        position: relative;
+        top: 19px;
+        padding-left: 3px;
+        color: #457798;
+        white-space: nowrap;
+        width: 340px;
+    }
+
+
+    .FigureCaption   { 
+        font-family: sans-serif; 
+        text-align: center;
+    }
+    
+    #TopBar_bl {        
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_br {
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_tl {
+        margin-left: -110px;
+        margin-right: -100px;       
+		align: left;
+        height: 60px;
+    }
+    #TopBar_tr {
+        width: 100%;
+        height: 60px;
+    }
+    
+    #TopBar {
+        min-width:700px;
+        padding:25px 100px 10px;
+        margin-bottom:25px;
+        clear:both;
+        
+        border-bottom:1px solid #d2dde5;
+        border-radius: 3px;
+    
+        background:#efefef; /* Old browsers */
+        /* IE9 SVG, needs conditional override of 'filter' to 'none' */
+        background: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiA/Pgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgdmlld0JveD0iMCAwIDEgMSIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJncmFkLXVjZ2ctZ2VuZXJhdGVkIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjAlIiB5MT0iMCUiIHgyPSIwJSIgeTI9IjEwMCUiPgogICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIgc3RvcC1vcGFjaXR5PSIxIi8+CiAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNlMmVmZjkiIHN0b3Atb3BhY2l0eT0iMSIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0idXJsKCNncmFkLXVjZ2ctZ2VuZXJhdGVkKSIgLz4KPC9zdmc+);
+        background: -moz-linear-gradient(top,  #ffffff 0%, #e2eff9 100%); /* FF3.6+ */
+        background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#ffffff), color-stop(100%,#e2eff9)); /* Chrome,Safari4+ */
+        background: -webkit-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Chrome10+,Safari5.1+ */
+        background: -o-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Opera 11.10+ */
+        background: -ms-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* IE10+ */
+        background: linear-gradient(to bottom,  #ffffff 0%,#e2eff9 100%); /* W3C */
+        filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ffffff', endColorstr='#e2eff9',GradientType=0 ); /* IE6-8 */
+        
+    }
+    
+    #TopBar_left {
+        line-height: 14px;
+        position: absolute;
+        padding-top: 30px;
+        padding-right: 30px;
+        padding-left: 30px;
+        text-align: left;
+        font: 13px/20px Arial, Helvetica, sans-serif;
+        font-weight: bold;
+        font-size: 20px;
+        color: #333;
+    }
+    
+    #TopBar_right {
+        line-height: 12px;
+        float: right;
+        padding-top: 10px;
+        padding-right: 30px;
+        text-align: left;
+    }
+    
+
+    @media print {
+        #BreadCrumbs, #Download {
+            display: none;
+        }
+    }
+    
+     
+    @media print {
+        #TopBar_right {
+            display: none;
+        }
+    }
+    #TopBar_right a {
+        font-size: 10px;
+        margin: 3px;
+        padding: 0;
+    }
+ 
+    #BreadCrumbs {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+        float: right;
+    }
+    
+    #BreadCrumbs a {
+        color:#09569d;
+    }
+    
+    #BreadCrumbs a:visited, #BreadCrumbs a:link {
+        text-decoration: none;
+    }
+    
+    #BreadCrumbs a:hover, #BreadCrumbs a:active {
+        text-decoration: underline;
+    }
+    
+    #PageTitle {
+        margin: 0 5px 0.5em 0;
+        color: #F90000;
+    }
+    
+    #PageContent{
+        margin: 0 5px 0 20px;
+    }
+    
+    .LeftBar_shown {
+        width: 13em;
+        float: left;
+    }
+    
+    @media print {
+        .LeftBar_shown {
+            display: none;
+        }
+    }
+    
+    .LeftBar_hidden {
+        display: none;
+    }
+    
+    #Footer {
+        padding-top: 10px;
+        padding-left: 10px;
+        margin-right: 10px;       
+    }
+    
+    .footertext {
+        font-size: 10px;
+        font-family: sans-serif; 
+        margin-top: 1px;
+    }
+
+    .NavBit  {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+    }
+    
+    @media print {
+        .NavBit {
+            display: none;
+        }
+    }
+    
+    #TagNotes {
+        text-align: right;        
+    }
+    
+    @media print {
+        #TagNotes a:visited, #TagNotes a:link {
+            color: #35556B;
+            text-decoration: none;
+        }
+    }
+    
+    #Contents a, .NavBit a, #TagNotes a {
+        color:#09569d;
+    }
+    
+    #TagNotes a:visited, #TagNotes a:link,
+    #Contents a:visited, #Contents a:link,
+    .NavBit a:visited, .NavBit a:link {
+        text-decoration: none;
+    }
+    
+    #TagNotes a:hover, #TagNotes a:active,   
+    #Contents a:hover, #Contents a:active,   
+    .NavBit a:hover, .NavBit a:active {  
+        text-decoration: underline;
+    }
+    
+    #Contents {
+        float: left;
+        font-family: sans-serif; 
+    }
+    @media print {
+        #Contents {
+            display: none;
+        }
+    }
+    @media screen {
+        div.PrintHeaders {
+            display: none;
+        }
+    }
+    .linkLESSON, .nolinkLESSON {
+        margin-left: 0.5em;
+        text-indent: -0.5em;
+    }
+    .linkAHEAD, .nolinkAHEAD, .linkQUESTIONS, .nolinkQUESTIONS   {
+        margin-left: 1.5em; 
+        text-indent: -0.5em
+    }
+    .linkBHEAD, .nolinkBHEAD   {
+        margin-left: 2.5em;
+        text-indent: -0.5em
+    }
+    .linkCHEAD, .nolinkCHEAD   {
+        margin-left: 3.5em;
+        text-indent: -0.5em
+    }
+    .nolinkLESSON, .nolinkAHEAD, .nolinkBHEAD, .nolinkCHEAD,
+    .nolinkQUESTIONS {
+        font-weight: bold;
+        color: #333;
+		
+		
+    }
+    .MainFlow_indented {
+        margin-right: 10px;
+        margin-left: 15em;
+        margin-bottom: 2em;
+
+    }
+    .MainFlow_wide {
+	
+        margin-right: 10px;
+        margin-left: 10px;
+        margin-bottom: 2em;
+
+    }
+    @media print {
+        .MainFlow_indented, .MainFlow_wide {
+            padding-top: 0;
+            margin-top: 10px;
+            margin-right: 10px;
+            margin-left: 0;
+        }
+    }
+    h1, h2, h3, h4, h5 {
+        color: #333;
+        
+    }
+
+    h1 {
+        font-weight: bold;
+        font-size: 20px;
+    }
+
+    h2 {
+        font-weight: bold;
+        font-size: 17px;
+    }
+
+    h3 {
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    h4 {
+        font-size: 15px;
+    }
+
+    h5 {
+        font-size: 12px;
+    }
+
+
+    #ToggleLeft {
+        display: none;
+    }
+    
+    .note {
+        margin: 0 30px 0px 30px;
+    }
+    
+    .codeblock {
+        margin: 0 30px 0px 30px;
+		font-size:12px;
+		font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .tocli {
+        list-style-type:none;
+    }
+
+    .betadraft {
+        color: red;
+    }
+
+</style>
+<script type="text/javascript">
+/* <![CDATA[ */
+    function leftBar() {
+        var nameq = 'tutorial_showLeftBar='
+        var cookies = document.cookie.split(';');
+        for (var i = 0; i < cookies.length; i++) {
+            var cookieString = cookies[i];
+            while (cookieString.charAt(0) == ' ') {
+                cookieString = cookieString.substring(1, cookieString.length);
+            }
+            if (cookieString.indexOf(nameq) == 0) {
+                cookieValue =  cookieString.substring(nameq.length,
+                        cookieString.length);
+                return cookieValue == 'yes';
+            }
+        }
+        return true;
+    }
+
+    function showLeft(b) {
+        var contents = document.getElementById("LeftBar");
+        var main = document.getElementById("MainFlow");
+        var toggle = document.getElementById("ToggleLeft");
+        if (b) {
+            contents.className = "LeftBar_shown";
+            main.className = "MainFlow_indented";
+            toggle.innerHTML = "Hide TOC";
+            document.cookie = 'tutorial_showLeftBar=yes; path=/';
+        } else {
+            contents.className = "LeftBar_hidden";
+            main.className = "MainFlow_wide";
+            toggle.innerHTML = "Show the TOC";
+            document.cookie = 'tutorial_showLeftBar=no; path=/';
+        }
+    }
+
+    function toggleLeft() {
+        showLeft(document.getElementById("LeftBar").className ==
+                "LeftBar_hidden");
+        document.getElementById("ToggleLeft").blur();
+    }
+
+    function load() {
+        showLeft(leftBar());
+        document.getElementById("ToggleLeft").style.display="inline";
+    }
+
+    function showCode(displayCodePage, codePath) {
+        var codePathEls = codePath.split("/");
+        var currDocPathEls = location.href.split("/");
+        //alert ("codePathEls = " + codePathEls + "\n" + "currDocPathEls = " + currDocPathEls);
+        currDocPathEls.pop(); // remove file name at the end
+        while (codePathEls.length > 0) {
+            if (codePathEls[0] == "..") {
+                codePathEls.shift();
+                currDocPathEls.pop();
+            } else {
+                break;
+            }
+        }
+        var fullCodePath = currDocPathEls.join("/") + "/" + codePathEls.join("/");
+        //alert ("fullCodePath = " + fullCodePath );
+        if (codePath.indexOf(".java") != -1 || codePath.indexOf(".jnlp") != -1) {
+            window.location.href = displayCodePage + "?code=" + encodeURI(fullCodePath);
+        } else {
+            window.location.href = fullCodePath;
+        }
+    }
+/* ]]> */    
+</script>
+
+
+    </head>
+<body onload="load()">
+    <noscript>
+        A browser with JavaScript enabled is required for this page to operate properly.
+    </noscript>
+        <!-- header -->
+    <div class="header-container">
+        <div class="bookwrapper clearfix">       
+            <div id="brandProdName">
+                <div id="logocover"></div>
+                <div id="productName">Documentation</div>
+            </div> 
+            <br class="clearfloat"/>
+        </div>
+    </div>
+    
+    <div id="TopBar">
+        <div id="TopBar_tr">
+            <div id="TopBar_tl">
+                <div id="TopBar_br"> <div id="TopBar_bl"> 
+                    <div id="TopBar_left">Java™ 教程</div>
+                        <div id="TopBar_right"><!--
+                            <a href="URL" target="_blank">外部链接</a><br/>
+                            -->
+<script type="text/javascript">function search() { var sform = document.getElementById("searchForm"); var srchelem = document.getElementById("searchField"); var srchelemreal = document.getElementById("keywordreal"); var srchval = srchelem.value; if (srchval.length == 0) { return false; } srchelemreal.value = srchval; sform.action = "http://docs.oracle.com/apps/search/search.jsp"; sform.method = "get"; sform.target = "_blank"; sform.submit(); }</script><form id="searchForm" onsubmit="return search()"><input name="category" type="hidden" value="java"/><input name="product" type="hidden" value="e25407-01"/><input id="keywordreal" name="q" type="hidden" value=""/><label for="searchField"><input id="searchField" onclick="this.value='';" size="30" type="text"/></label><input type="submit" value="搜索"/></form>
+<a href="javascript:toggleLeft()" id="ToggleLeft">隐藏目录</a></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="LeftBar_shown" id="LeftBar">
+        <div id="Contents">
+            <div class="linkLESSON"><a href="index.html">使用其他 Swing 功能</a></div>
+<div class="linkAHEAD"><a href="desktop.html">如何与 Desktop 类集成</a></div>
+<div class="linkAHEAD"><a href="trans_shaped_windows.html">如何创建透明和异形窗口</a></div>
+<div class="linkAHEAD"><a href="jlayer.html">如何使用 JLayer 类装饰组件</a></div>
+<div class="linkAHEAD"><a href="action.html">如何使用操作</a></div>
+<div class="linkAHEAD"><a href="timer.html">如何使用 Swing 定时器</a></div>
+<div class="linkAHEAD"><a href="access.html">如何支持辅助技术</a></div>
+<div class="nolinkAHEAD">如何使用焦点子系统</div>
+<div class="linkAHEAD"><a href="keybinding.html">如何使用快捷键</a></div>
+<div class="linkAHEAD"><a href="modality.html">对话框中如何使用模态</a></div>
+<div class="linkAHEAD"><a href="printtable.html">如何打印表格</a></div>
+<div class="linkAHEAD"><a href="printtext.html">如何打印文本</a></div>
+<div class="linkAHEAD"><a href="splashscreen.html">如何创建启动画面</a></div>
+<div class="linkAHEAD"><a href="systemtray.html">如何使用系统托盘</a></div>
+<div class="linkAHEAD"><a href="problems.html">使用其他 Swing 功能解决常见问题</a></div>
+</div>
+    </div>
+    <div class="MainFlow_indented" id="MainFlow">
+    <div class="PrintHeaders"><b>路径：</b> 使用 Swing 创建 GUI  
+        <br/><b>课程：</b> 使用其他 Swing 功能</div>
+            <div id="BreadCrumbs"><a href="../../index.html" target="_top">主页</a>
+                &gt;
+                <a href="../index.html" target="_top">使用 Swing 创建 GUI</a>
+                &gt;
+                <a href="index.html" target="_top">使用其他 Swing 功能</a></div>
+            <div class="NavBit">
+                <a href="access.html" target="_top">« Previous</a> • <a href="../TOC.html" target="_top">Trail</a> • <a href="keybinding.html" target="_top">Next »</a>
+            </div>
+            <div class="Banner"><p style="background-color: rgb(247, 248, 249); border-width: 1px; padding: 10px; font-style: italic; border-style: solid; border-color: rgb(64, 74, 91);">Java 教程是为 JDK 8 编写的。本页面中描述的示例和实践未利用后续版本引入的改进，可能使用了现已不可用的技术。<br/>有关 Java SE 9 及后续版本中更新的语言特性的概要，请参见<a href="https://docs.oracle.com/pls/topic/lookup?ctx=en/java/javase&amp;id=java_language_changes">Java 语言变更</a>。<br/>有关所有 JDK 版本的新功能、增强功能以及已移除或已弃用选项的信息，请参见<a href="https://www.oracle.com/technetwork/java/javase/jdk-relnotes-index-2162236.html">JDK 版本说明</a>。</p></div>
+            <div id="PageTitle"><h1>如何使用焦点子系统</h1></div>
+            <div id="PageContent">
+
+<p>许多组件——即使主要是用鼠标操作的组件，如按钮——也可以通过键盘进行操作。要使按键影响某个组件，该组件必须具有键盘焦点。</p>
+<p>从用户的角度来看，具有键盘焦点的组件通常比较突出——例如带有虚线或黑色边框。包含该组件的窗口在屏幕上也比其他窗口更显眼。这些视觉提示让用户知道输入的文本将与哪个组件相关联。在窗口系统中，一次只能有一个组件拥有键盘焦点。</p>
+<p>窗口获得焦点的具体方式取决于窗口系统。在所有平台上，都无法保证窗口一定能获得焦点。在某些操作系统中，例如 Microsoft Windows，最前面的窗口通常会成为焦点窗口。在这种情况下，<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/awt/Window.html#toFront--" target="_blank"><code>Window.toFront</code></a> 方法会将窗口移到最前面，从而使其获得焦点。然而，在其他操作系统中，例如 Solaris™ 操作系统，窗口管理器可能会根据光标位置来选择焦点窗口，因此 <code>Window.toFront</code> 方法的行为会有所不同。</p>
+<p>组件通常在用户点击它时获得焦点，或在用户在组件之间按 Tab 键切换时获得焦点，或以其他方式与组件交互时获得焦点。组件也可以通过编程方式获得焦点，例如当其包含的窗口或对话框变得可见时。此代码片段展示了如何每次窗口获得焦点时都让特定组件获得焦点：</p>
+<div class="codeblock"><pre>//Make textField get the focus whenever frame is activated.
+frame.addWindowFocusListener(new WindowAdapter() {
+    public void windowGainedFocus(WindowEvent e) {
+        textField.requestFocusInWindow();
+    }
+});
+</pre></div>
+<p>如果希望确保在窗口首次激活时某个特定组件获得焦点，可以在组件被实例化之后、窗口显示之前调用该组件的 
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/awt/Component.html#requestFocusInWindow--" target="_blank"><code>requestFocusInWindow</code></a> 方法。以下示例代码展示了如何执行此操作：</p>
+<div class="codeblock"><pre>    <em>//...Where initialization occurs...</em>
+    JFrame frame = new JFrame("Test");
+    JPanel panel = new JPanel(new BorderLayout());
+
+    <em>//...Create a variety of components here...</em>
+
+    //Create the component that will have the initial focus.
+    JButton button = new JButton("I am first");
+    panel.add(button);
+    frame.getContentPane().add(panel);  //Add it to the panel
+
+    frame.pack();  //Realize the components.
+    <b>//This button will have the initial focus.
+    button.requestFocusInWindow();</b> 
+    frame.setVisible(true); //Display the window.
+</pre></div>
+<p>或者，您可以向框架应用自定义的 <code>FocusTraversalPolicy</code>，并调用 <code>getDefaultComponent</code> 方法来确定哪个组件将获得焦点。</p>
+<p>本节其余部分涵盖以下主题：</p>
+<ul>
+<li><a href="#intro">聚焦子系统的介绍</a></li>
+<li><a href="#inputVerification">验证输入</a></li>
+<li><a href="#focusable">使自定义组件可聚焦</a></li>
+<li><a href="#customFocusTraversal">自定义焦点遍历</a></li>
+<li><a href="#trackingFocus">跟踪多个组件的焦点变化</a></li>
+<li><a href="#transferTiming">定时焦点转移</a></li>
+<li><a href="#api">焦点 API</a></li>
+<li><a href="#eg">焦点示例</a></li>
+</ul>
+<h2><a id="intro" name="intro">聚焦子系统的介绍</a></h2>
+<p>焦点子系统的设计目标是在尽可能不显眼的情况下正确地执行操作。在大多数情况下，它会以合理的方式运行，如果行为不符合预期，您可以通过多种方式对其进行调整。一些常见场景可能包括：</p>
+<ul>
+<li>顺序是正确的但未设置具有焦点的第一个组件。如前一节中的代码片段所示，可以使用<code>requestFocusInWindow</code>当窗口变为可见时，将焦点设置到组件上的方法。</li>
+<li>顺序不正确。要解决此问题，您可以更改包含层次结构，更改组件添加到容器中的顺序，或者创建自定义焦点遍历策略。详细信息请参见<a href="#customFocusTraversal">自定义焦点遍历</a>.</li>
+<li>必须防止组件失去焦点，或者在组件失去焦点之前需要检查组件中的某个值。<a href="#inputVerification">输入验证</a>是这个问题的解决方案。</li>
+<li>自定义组件未获得焦点。要解决此问题，需要确保其满足以下所有要求<a href="#focusable">使自定义组件可聚焦</a>.</li>
+</ul>
+<p><code>FocusConceptsDemo</code> 示例说明了一些概念。</p>
+<center><img align="bottom" alt="The FocusConceptsDemo example" height="360" src="../../figures/uiswing/misc/FocusConceptsDemo.png" width="488"/></center><div class="note"><hr/><strong>试试看：</strong> <ol>
+<li>点击启动按钮，使用<a class="OutsideLink" href="http://www.oracle.com/technetwork/java/javase/javawebstart/index.html" target="_blank">Java™ Web Start</a>运行 FocusConceptsDemo（<a href="http://www.oracle.com/technetwork/java/javase/downloads/index.html">下载 JDK 7 或更高版本</a>）。或者，若要自行编译和运行该示例，请参阅<a href="../examples/misc/index.html#FocusConceptsDemo">示例索引</a>。<a href="https://docs.oracle.com/javase/tutorialJWS/samples/uiswing/FocusConceptsDemoProject/FocusConceptsDemo.jnlp"><img align="bottom" alt="启动 FocusConceptsDemo 应用程序" src="../../images/jws-launch-button.png" width="88"/></a><br/></li>
+<li>如有必要，点击窗口以使其获得焦点。</li>
+<li>使用 Tab 键在组件之间移动焦点。<br/>
+您会注意到当焦点进入文本区域时它会停留在文本区域中。</li>
+<li>使用 Control-Tab 将焦点从文本区域移出。</li>
+<li>使用 Shift-Tab 以相反方向移动焦点。</li>
+<li>使用 Control-Shift-Tab 以相反方向将焦点从文本区域移出。</li>
+</ol>
+<hr/></div>
+<p><code>KeyboardFocusManager</code> 是焦点子系统中的关键组件。它负责管理状态并启动变更。键盘管理器会跟踪 <i>焦点拥有者</i> —— 即接收来自键盘输入的组件。<i>获得焦点的窗口</i> 是包含焦点拥有者的窗口。</p>
+<div class="note"><hr/><strong>JWindow 和焦点：</strong> 要在您的 GUI 中使用 <code>JWindow</code> 组件，您需要知道，<code>JWindow</code> 组件的拥有窗口必须可见，才能使窗口中的任何组件获得焦点。默认情况下，如果您未为 <code>JWindow</code> 组件指定拥有窗口，则会为其创建一个不可见的拥有窗口。结果是，<code>JWindow</code> 组件中的组件可能无法获得焦点。解决方案是在创建 
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JWindow.html" target="_blank"><code>JWindow</code></a> 组件时指定一个可见的拥有窗口，或者改用无装饰的 
+<a class="TutorialLink" href="../components/frame.html" target="_top"><code>JFrame</code></a> 组件。</div>
+<p>一个 <i>焦点循环</i>（或 <i>焦点遍历循环</i>）是一组在包含层次结构中共享一个共同祖先的组件。 <i>焦点循环根</i> 是特定焦点遍历循环的容器根。默认情况下，每个 <code>JWindow</code> 和 <code>JInternalFrame</code> 组件都可以是焦点循环根。一个焦点循环根本身可以包含一个或多个焦点循环根。以下 Swing 对象可以是焦点循环根：<code>JApplet</code>、<code>JDesktopPane</code>、<code>JDialog</code>、<code>JEditorPane</code>、<code>JFrame</code>、<code>JInternalFrame</code> 和 <code>JWindow</code>。虽然看起来 <code>JTable</code> 和 <code>JTree</code> 对象像是焦点循环根，但实际上它们不是。</p>
+<p>一个 <i>焦点遍历策略</i> 决定了组件组的导航顺序。Swing 提供了  
+<a class="SourceLink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/LayoutFocusTraversalPolicy.html" onclick="showCode('../../displayCode.html', 'https://docs.oracle.com/javase/8/docs/api/javax/swing/LayoutFocusTraversalPolicy.html'); return false;" target="_blank"><code><code>LayoutFocusTraversalPolicy</code></code></a> 类，该类根据布局管理器相关的因素（如组件的大小、位置和方向）决定导航顺序。在焦点循环中，组件可以向前或向后进行导航。在焦点循环的层次结构中，向上遍历会将焦点从当前循环转移到父循环。<a id="addreturn" name="addreturn"></a></p>
+<p>在大多数外观模型中，组件通过 Tab 键和 Shift-Tab 键进行导航。这些键是默认的 <i>焦点遍历键</i>，可以编程更改。例如，您可以使用以下四行代码将 Enter 键添加为向前焦点遍历键：</p>
+<div class="codeblock"><pre>Set forwardKeys = getFocusTraversalKeys(
+    KeyboardFocusManager.FORWARD_TRAVERSAL_KEYS);
+Set newForwardKeys = new HashSet(forwardKeys);
+newForwardKeys.add(KeyStroke.getKeyStroke(KeyEvent.VK_ENTER, 0));
+setFocusTraversalKeys(KeyboardFocusManager.FORWARD_TRAVERSAL_KEYS,
+    newForwardKeys);
+</pre></div>
+<p>Tab 键将焦点向前移动。Shift-Tab 键将焦点向后移动。例如，在 FocusConceptsDemo 中，第一个按钮具有初始焦点。按 Tab 键会将焦点依次通过按钮移动到文本区域。继续按 Tab 键会在文本区域内移动光标，但不会移出文本区域，因为在文本区域内部，Tab 键 <em>不是</em> 焦点遍历键。然而，Control-Tab 键会将焦点移出文本区域，进入第一个文本字段。同样地，Control-Shift-Tab 键会将焦点移出文本区域，进入前一个组件。按照惯例，使用 Control 键来将焦点移出任何以特殊方式处理 Tab 键的组件，例如 <code>JTable</code>。</p>
+<p>您刚刚获得了焦点架构的简要介绍。如需更多详细信息，请参阅 
+<a class="OutsideLink" href="https://docs.oracle.com/javase/8/docs/api/java/awt/doc-files/FocusSpec.html" target="_blank">焦点子系统</a> 的规范。</p>
+<h2><a id="inputVerification" name="inputVerification">验证输入</a></h2>
+<p>GUI设计中的一个常见需求是限制用户输入的组件——例如，只允许输入十进制格式数字的文本字段（如金额），或只允许输入5位数字的邮政编码文本字段。一个易于使用的<a class="TutorialLink" href="../components/formattedtextfield.html" target="_top">格式化文本字段</a>组件，可将输入限制为多种可本地化的格式。您还可以为文本字段指定一个<a class="TutorialLink" href="../components/formattedtextfield.html" target="_top">自定义格式器</a>，该格式器可执行特殊检查，例如判断数值不仅格式正确，而且合理。</p>
+<p>您可以使用输入验证器作为自定义格式化程序的替代方案，或者在您有一个非文本字段的组件时使用。输入验证器允许您拒绝特定值，例如格式正确但无效的邮政编码，或超出期望范围的值，比如体温高于110°F的情况。要使用输入验证器，您需要创建一个继承自<a class="SourceLink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/InputVerifier.html" onclick="showCode('../../displayCode.html', 'https://docs.oracle.com/javase/8/docs/api/javax/swing/InputVerifier.html'); return false;" target="_blank"><code><code>InputVerifier</code></code></a>的子类，创建该子类的实例，并将该实例设置为一个或多个组件的输入验证器。</p>
+<p>当组件即将失去焦点时，会调用该组件的输入验证器。如果组件的值不可接受，输入验证器可以采取适当的措施，例如拒绝让组件失去焦点，或用上一个有效值替换用户的输入，然后允许焦点转移到下一个组件。然而，当焦点转移到另一个顶级组件时，不会调用 <code>InputVerifier</code>。</p>
+<p>以下两个示例展示了抵押贷款计算器。一个使用格式化文本字段，另一个使用标准文本字段的输入验证。</p>
+<center><img align="bottom" alt="The InputVerificationDemo and example, which demonstrates" height="155" src="../../figures/uiswing/misc/InputVerificationDemo.png" width="623"/></center><div class="note"><hr/><strong>试试看：</strong> <ol>
+<li>点击启动按钮，使用<a class="OutsideLink" href="http://www.oracle.com/technetwork/java/javase/javawebstart/index.html" target="_blank">Java™ Web Start</a>运行格式化文本字段演示程序（<a href="http://www.oracle.com/technetwork/java/javase/downloads/index.html">下载 JDK 7 或更高版本</a>）。或者，若要自行编译和运行该示例，请参阅<a href="../examples/components/index.html#FormattedTextFieldDemo">示例索引</a>。<a href="https://docs.oracle.com/javase/tutorialJWS/samples/uiswing/FormattedTextFieldDemoProject/FormattedTextFieldDemo.jnlp"><img align="bottom" alt="启动 FormattedTextFieldDemo 应用程序" src="../../images/jws-launch-button.png" width="88"/></a><br/></li>
+<li>点击启动按钮，使用<a class="OutsideLink" href="http://www.oracle.com/technetwork/java/javase/javawebstart/index.html" target="_blank">Java™ Web Start</a>运行输入验证演示程序（<a href="http://www.oracle.com/technetwork/java/javase/downloads/index.html">下载 JDK 7 或更高版本</a>）。或者，若要自行编译和运行该示例，请参阅<a href="../examples/misc/index.html#InputVerificationDemo">示例索引</a>。<a href="https://docs.oracle.com/javase/tutorialJWS/samples/uiswing/InputVerificationDemoProject/InputVerificationDemo.jnlp"><img align="bottom" alt="启动 InputVerificationDemo 应用程序" src="../../images/jws-launch-button.png" width="88"/></a><br/></li>
+<li>将两个抵押贷款计算器并排比较。您会发现输入验证演示程序在每个可编辑文本字段的关联标签中指定了有效的输入值。尝试在这两个示例中输入格式错误的值以观察其行为。然后尝试输入格式正确但不被接受的值。</li>
+</ol>
+<hr/></div>
+<p>您可以在  
+<a class="SourceLink" href="../examples/misc/InputVerificationDemoProject/src/misc/InputVerificationDemo.java" onclick="showCode('../../displayCode.html', '../examples/misc/InputVerificationDemoProject/src/misc/InputVerificationDemo.java'); return false;" target="_blank"><code>InputVerificationDemo.java</code></a>  
+中找到输入验证演示的代码。以下是 <code>InputVerifier</code> 子类 <code>MyVerifier</code> 的代码：</p>
+<div class="codeblock"><pre>class MyVerifier extends InputVerifier
+                 implements ActionListener {
+    double MIN_AMOUNT = 10000.0;
+    double MAX_AMOUNT = 10000000.0;
+    double MIN_RATE = 0.0;
+    int MIN_PERIOD = 1;
+    int MAX_PERIOD = 40;
+
+   public boolean shouldYieldFocus(JComponent input) {
+        boolean inputOK = verify(input);
+        makeItPretty(input);
+        updatePayment();
+
+        if (inputOK) {
+            return true;
+        } else {
+            Toolkit.getDefaultToolkit().beep();
+            return false;
+        }
+    }
+
+    protected void updatePayment() {
+        double amount = DEFAULT_AMOUNT;
+        double rate = DEFAULT_RATE;
+        int numPeriods = DEFAULT_PERIOD;
+        double payment = 0.0;
+
+        //Parse the values.
+        try {
+            amount = moneyFormat.parse(amountField.getText()).
+                              doubleValue();
+        } catch (ParseException pe) {pe.printStackTrace();}
+        try {
+            rate = percentFormat.parse(rateField.getText()).
+                                 doubleValue();
+        } catch (ParseException pe) {pe.printStackTrace();}
+        try {
+            numPeriods = decimalFormat.parse(numPeriodsField.getText()).
+                              intValue();
+        } catch (ParseException pe) {pe.printStackTrace();}
+
+        //Calculate the result and update the GUI.
+        payment = computePayment(amount, rate, numPeriods);
+        paymentField.setText(paymentFormat.format(payment));
+    }
+
+    //This method checks input, but should cause no side effects.
+    public boolean verify(JComponent input) {
+        return checkField(input, false);
+    }
+
+    protected void makeItPretty(JComponent input) {
+        checkField(input, true);
+    }
+
+    protected boolean checkField(JComponent input, boolean changeIt) {
+        if (input == amountField) {
+            return checkAmountField(changeIt);
+        } else if (input == rateField) {
+            return checkRateField(changeIt);
+        } else if (input == numPeriodsField) {
+            return checkNumPeriodsField(changeIt);
+        } else {
+            return true; //should not happen
+        }
+    }
+
+    //Checks that the amount field is valid.  If it is valid,
+    //it returns true; otherwise, returns false.  If the
+    //change argument is true, this method sets the
+    //value to the minimum or maximum value if necessary and
+    // (even if not) sets it to the parsed number so that it
+    // looks good -- no letters, for example.
+    protected boolean checkAmountField(boolean change) {
+        boolean wasValid = true;
+        double amount = DEFAULT_AMOUNT;
+
+        //Parse the value.
+        try {
+            amount = moneyFormat.parse(amountField.getText()).
+                              doubleValue();
+        } catch (ParseException pe) {
+            pe.printStackTrace();
+            wasValid = false;
+        }
+
+        //Value was invalid.
+        if ((amount &lt; MIN_AMOUNT) || (amount &gt; MAX_AMOUNT)) {
+            wasValid = false;
+            if (change) {
+                if (amount &lt; MIN_AMOUNT) {
+                    amount = MIN_AMOUNT;
+                } else { // amount is greater than MAX_AMOUNT
+                    amount = MAX_AMOUNT;
+                }
+            }
+        }
+
+        //Whether value was valid or not, format it nicely.
+        if (change) {
+            amountField.setText(moneyFormat.format(amount));
+            amountField.selectAll();
+        }
+
+        return wasValid;
+    }
+
+    //Checks that the rate field is valid.  If it is valid,
+    //it returns true; otherwise, returns false.  If the
+    //change argument is true, this method reigns in the
+    //value if necessary and (even if not) sets it to the
+    //parsed number so that it looks good -- no letters,
+    //for example.
+    protected boolean checkRateField(boolean change) {
+        <em>...//Similar to checkAmountField...</em>
+    }
+
+    //Checks that the numPeriods field is valid.  If it is valid,
+    //it returns true; otherwise, returns false.  If the
+    //change argument is true, this method reigns in the
+    //value if necessary and (even if not) sets it to the
+    //parsed number so that it looks good -- no letters,
+    //for example.
+    protected boolean checkNumPeriodsField(boolean change) {
+        <em>...//Similar to checkAmountField...</em>
+    }
+
+    public void actionPerformed(ActionEvent e) {
+        JTextField source = (JTextField)e.getSource();
+        shouldYieldFocus(source); //ignore return value
+        source.selectAll();
+    }
+}
+</pre></div>
+<p>请注意，<code>verify</code> 方法仅用于检测无效值，除此之外不做任何其他操作。<code>verify</code> 方法仅用于判断输入是否有效——它绝不应弹出对话框或引发任何其他副作用。<code>shouldYieldFocus</code> 方法调用 <code>verify</code>，如果值无效则将其设置为最小值或最大值。<code>shouldYieldFocus</code> 方法允许产生副作用，在此情况下，它始终格式化文本字段，也可能更改其值。在我们的示例中，<code>shouldYieldFocus</code> 方法始终返回 true，因此焦点的转移从未被实际阻止。这只是实现验证的一种方式。请查找另一个名为 <a href="../examples/misc/index.html#InputVerificationDialogDemo"><code>InputVerificationDialogDemo</code></a> 的版本，该版本在用户输入无效时会弹出对话框，并要求用户输入合法值。</p>
+<p>输入验证器通过 <code>JComponent</code> 类的 <code>setInputVerifier</code> 方法进行安装。例如，<code>InputVerificationDemo</code> 包含以下代码：</p>
+<div class="codeblock"><pre>private MyVerifier verifier = new MyVerifier();
+...
+amountField.setInputVerifier(verifier);
+</pre></div>
+<h2><a id="focusable" name="focusable">使自定义组件可聚焦</a></h2>
+<p>要使一个组件获得焦点，必须满足三个条件：它必须是可见的、启用的且可获取焦点的。还可以提供一个输入映射。有关输入映射的更多信息，请阅读<a class="TutorialLink" href="../misc/keybinding.html" target="_top">如何使用快捷键</a>。</p>
+<p><a href="#trackfocusdemo">TrackFocusDemo</a> 示例定义了简单的组件 <code>Picture</code>。其构造函数如下所示：</p>
+<div class="codeblock"><pre>public Picture(Image image) {
+    this.image = image;
+    setFocusable(true);
+    addMouseListener(this);
+    addFocusListener(this);
+}
+</pre></div>
+<p>对 <code>setFocusable(true)</code> 方法的调用使组件可获得焦点。如果你在组件的 <code>WHEN_FOCUSED</code> 输入映射中显式地为其设置了键盘绑定则无需调用 <code>setFocusable</code> 方法。</p>
+<p>为了视觉上显示焦点的变化（仅在组件获得焦点时绘制红色边框），<code>Picture</code> 包含一个 
+<a class="TutorialLink" href="../events/focuslistener.html" target="_top">焦点监听器</a>。</p>
+<p>当用户点击图片时，该组件会获得焦点，这是通过一个<a class="TutorialLink" href="../events/mouselistener.html" target="_top">鼠标监听器</a>实现的。该监听器的<code>mouseClicked</code>方法请求将焦点转移到图片上。以下是代码：</p>
+<div class="codeblock"><pre>public void mouseClicked(MouseEvent e) {
+    //Since the user clicked on us, let us get focus!
+    requestFocusInWindow();
+}
+</pre></div>
+<p>有关 TrackFocusDemo 示例的更多讨论，请参见<a href="#trackingFocus">跟踪多个组件的焦点变化</a>。</p>
+<h2><a id="customFocusTraversal" name="customFocusTraversal">自定义焦点遍历</a></h2>
+<p>焦点子系统确定了使用焦点遍历键（如 Tab 键）进行导航时的默认顺序。Swing 应用程序的策略由  
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/LayoutFocusTraversalPolicy.html" target="_blank"><code>LayoutFocusTraversalPolicy</code></a> 决定。您可以通过使用  
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/awt/Container.html#setFocusCycleRoot-boolean-" target="_blank"><code>setFocusCycleRoot</code></a> 方法在任何 <code>Container</code> 上设置焦点遍历策略。然而，如果容器不是焦点循环根，则可能没有明显效果。或者，您可以将焦点遍历策略提供者传递给 <code>FocusTraversalPolicy</code> 方法，而不是焦点循环根。使用  
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/awt/Container.html#isFocusTraversalPolicyProvider--" target="_blank"><code>isFocusTraversalPolicyProvider()</code></a> 方法来判断一个 <code>Container</code> 是否为焦点遍历策略提供者。使用  
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/awt/Container.html#setFocusTraversalPolicyProvider-boolean-" target="_blank"><code>setFocusTraversalPolicyProvider()</code></a> 方法来设置一个容器作为焦点遍历策略提供者。</p>
+<p><code>FocusTraversalDemo</code> 示例演示了如何自定义焦点行为。</p>
+<center><img align="bottom" alt="The Focus Traversal Demo, which demonstrates a custom FocusTraversalPolicy." height="234" src="../../figures/uiswing/misc/FocusTraversalDemo.png" width="449"/></center><p><a id="focustraversaldemo" name="focustraversaldemo"></a></p>
+<div class="note"><hr/><strong>试试看：</strong> <ol>
+<li>点击启动按钮，使用<a class="OutsideLink" href="http://www.oracle.com/technetwork/java/javase/javawebstart/index.html" target="_blank">Java™ Web Start</a>运行 FocusTraversalDemo（<a href="http://www.oracle.com/technetwork/java/javase/downloads/index.html">下载 JDK 7 或更高版本</a>）。或者，若要自行编译和运行该示例，请参阅<a href="../examples/misc/index.html#FocusTraversalDemo">示例索引</a>。<a href="https://docs.oracle.com/javase/tutorialJWS/samples/uiswing/FocusTraversalDemoProject/FocusTraversalDemo.jnlp"><img align="bottom" alt="启动 FocusTraversalDemo 应用程序" src="../../images/jws-launch-button.png" width="88"/></a><br/></li>
+<li>如有必要，点击窗口以使其获得焦点。</li>
+<li>在通过组件进行制表时注意焦点顺序。焦点顺序是由组件添加到内容窗格的顺序决定的。同时请注意复选框从未获得焦点；我们已将其从焦点循环中移除。</li>
+<li>要将焦点移出表格，请使用 Control-Tab 或 Control-Shift-Tab。</li>
+<li>点击<b>自定义焦点遍历策略</b>复选框。此复选框将在框架上安装自定义焦点遍历策略。</li>
+<li>再次尝试通过组件进行制表。注意焦点顺序现在为从左到右、从上到下的顺序。</li>
+</ol>
+<hr/></div>
+<p>您可以在<a class="SourceLink" href="../examples/misc/FocusTraversalDemoProject/src/misc/FocusTraversalDemo.java" onclick="showCode('../../displayCode.html', '../examples/misc/FocusTraversalDemoProject/src/misc/FocusTraversalDemo.java'); return false;" target="_blank"><code>FocusTraversalDemo.java</code></a>中找到演示代码。</p>
+<p>此行代码将复选框从焦点循环中移除了：</p>
+<div class="codeblock"><pre>togglePolicy.setFocusable(false);
+</pre></div>
+<p>这是应用程序自定义的 <code>FocusTraversalPolicy</code>：</p>
+<div class="codeblock"><pre>...
+JTextField tf1 = new JTextField("Field 1");
+JTextField tf2 = new JTextField("A Bigger Field 2");
+JTextField tf3 = new JTextField("Field 3");
+JTextField tf4 = new JTextField("A Bigger Field 4");
+JTextField tf5 = new JTextField("Field 5");
+JTextField tf6 = new JTextField("A Bigger Field 6");
+JTable table = new JTable(4,3);
+...
+public FocusTraversalDemo() {
+    super(new BorderLayout());
+
+    JTextField tf1 = new JTextField("Field 1");
+    JTextField tf2 = new JTextField("A Bigger Field 2");
+    JTextField tf3 = new JTextField("Field 3");
+    JTextField tf4 = new JTextField("A Bigger Field 4");
+    JTextField tf5 = new JTextField("Field 5");
+    JTextField tf6 = new JTextField("A Bigger Field 6");
+    JTable table = new JTable(4,3);
+    togglePolicy = new JCheckBox("Custom FocusTraversalPolicy");
+    togglePolicy.setActionCommand("toggle");
+    togglePolicy.addActionListener(this);
+    togglePolicy.setFocusable(false);  //Remove it from the focus cycle.
+    //Note that HTML is allowed and will break this run of text
+    //across two lines.
+    label = new JLabel("&lt;html&gt;Use Tab (or Shift-Tab) to navigate from component to component.&lt;p&gt;Control-Tab 
+    (or Control-Shift-Tab) allows you to break out of the JTable.&lt;/html&gt;");
+
+    JPanel leftTextPanel = new JPanel(new GridLayout(3,2));
+    leftTextPanel.add(tf1, BorderLayout.PAGE_START);
+    leftTextPanel.add(tf3, BorderLayout.CENTER);
+    leftTextPanel.add(tf5, BorderLayout.PAGE_END);
+    leftTextPanel.setBorder(BorderFactory.createEmptyBorder(0,0,5,5));
+    JPanel rightTextPanel = new JPanel(new GridLayout(3,2));
+    rightTextPanel.add(tf2, BorderLayout.PAGE_START);
+    rightTextPanel.add(tf4, BorderLayout.CENTER);
+    rightTextPanel.add(tf6, BorderLayout.PAGE_END);
+    rightTextPanel.setBorder(BorderFactory.createEmptyBorder(0,0,5,5));
+    JPanel tablePanel = new JPanel(new GridLayout(0,1));
+    tablePanel.add(table, BorderLayout.CENTER);
+    tablePanel.setBorder(BorderFactory.createEtchedBorder());
+    JPanel bottomPanel = new JPanel(new GridLayout(2,1));
+    bottomPanel.add(togglePolicy, BorderLayout.PAGE_START);
+    bottomPanel.add(label, BorderLayout.PAGE_END);
+
+    add(leftTextPanel, BorderLayout.LINE_START);
+    add(rightTextPanel, BorderLayout.CENTER);
+    add(tablePanel, BorderLayout.LINE_END);
+    add(bottomPanel, BorderLayout.PAGE_END);
+    setBorder(BorderFactory.createEmptyBorder(20,20,20,20));
+    Vector&lt;Component&gt; order = new Vector&lt;Component&gt;(7);
+    order.add(tf1);
+    order.add(tf2);
+    order.add(tf3);
+    order.add(tf4);
+    order.add(tf5);
+    order.add(tf6);
+    order.add(table);
+    newPolicy = new MyOwnFocusTraversalPolicy(order);
+}
+</pre></div>
+<p>要使用自定义的 <code>FocusTraversalPolicy</code>，请在任意焦点循环根上实现以下代码。</p>
+<div class="codeblock"><pre>    MyOwnFocusTraversalPolicy newPolicy = new MyOwnFocusTraversalPolicy();
+    frame.setFocusTraversalPolicy(newPolicy);
+</pre></div>
+<p>可以通过将 <code>FocusTraversalPolicy</code> 设置为 <code>null</code> 来移除自定义的焦点遍历策略，这将恢复默认策略。</p>
+<h2><a id="trackingFocus" name="trackingFocus">跟踪多个组件的焦点变化</a></h2>
+<p>在某些情况下，应用程序可能需要跟踪哪个组件具有焦点。此信息可用于动态更新菜单或状态栏。如果只需要在特定组件上跟踪焦点，则实现<a class="TutorialLink" href="../events/focuslistener.html" target="_top">焦点事件监听器</a>可能是合理的做法。</p>
+<p>如果焦点监听器不合适，您可以改为在 <code>KeyboardFocusManager</code> 上注册一个 <code>PropertyChangeListener</code>。属性更改监听器会收到所有与焦点相关的变更通知，包括焦点拥有者、焦点窗口以及默认焦点遍历策略的变更。有关完整列表，请参阅<a href="#properties">KeyboardFocusManager 属性</a>表格。</p>
+<p><a id="trackfocusdemo" name="trackfocusdemo">以下</a>示例演示了通过在键盘焦点管理器上安装属性更改监听器来跟踪焦点所有者。</p>
+<center><img align="bottom" alt="The TrackFocusDemo example, which demonstrates tracking the focus owner." height="384" src="../../figures/uiswing/misc/TrackFocusDemo.png" width="458"/></center><div class="note"><hr/><strong>试试看：</strong> <ol>
+<li>点击启动按钮，使用<a class="OutsideLink" href="http://www.oracle.com/technetwork/java/javase/javawebstart/index.html" target="_blank">Java™ Web Start</a>运行 TrackFocusDemo（<a href="http://www.oracle.com/technetwork/java/javase/downloads/index.html">下载 JDK 7 或更高版本</a>）。或者，若要自行编译和运行该示例，请参阅<a href="../examples/misc/index.html#TrackFocusDemo">示例索引</a>。<a href="https://docs.oracle.com/javase/tutorialJWS/samples/uiswing/TrackFocusDemoProject/TrackFocusDemo.jnlp"><img align="bottom" alt="启动 TrackFocusDemo 应用程序" src="../../images/jws-launch-button.png" width="88"/></a><br/></li>
+<li>如有必要，点击窗口以将其获取焦点。</li>
+<li>窗口显示六个图像，每个图像均由一个 <code>Picture</code> 组件显示。具有焦点的 <code>Picture</code> 会以红色边框标示。窗口底部的标签会描述当前具有焦点的 <code>Picture</code>。</li>
+<li>通过按 Tab 或 Shift-Tab，或点击图像来将焦点移动到另一个 <code>Picture</code>。由于已为键盘焦点管理器注册了属性更改监听器，因此可以检测到焦点的变化并相应地更新标签。</li>
+</ol>
+<hr/></div>
+<p>您可以查看演示代码的源码  
+<a class="SourceLink" href="../examples/misc/TrackFocusDemoProject/src/misc/TrackFocusDemo.java" onclick="showCode('../../displayCode.html', '../examples/misc/TrackFocusDemoProject/src/misc/TrackFocusDemo.java'); return false;" target="_blank"><code>TrackFocusDemo.java</code></a>。用于绘制图像的自定义组件可在  
+<a class="SourceLink" href="../examples/misc/TrackFocusDemoProject/src/misc/Picture.java" onclick="showCode('../../displayCode.html', '../examples/misc/TrackFocusDemoProject/src/misc/Picture.java'); return false;" target="_blank"><code>Picture.java</code></a> 中找到。以下是定义并安装属性更改监听器的代码：</p>
+<div class="codeblock"><pre>KeyboardFocusManager focusManager =
+    KeyboardFocusManager.getCurrentKeyboardFocusManager();
+focusManager.addPropertyChangeListener(
+    new PropertyChangeListener() {
+        public void propertyChange(PropertyChangeEvent e) {
+            String prop = e.getPropertyName();
+            if (("focusOwner".equals(prop)) &amp;&amp;
+                  ((e.getNewValue()) instanceof Picture)) {
+                Component comp = (Component)e.getNewValue();
+                String name = comp.getName();
+                Integer num = new Integer(name);
+                int index = num.intValue();
+                if (index &lt; 0 || index &gt; comments.length) {
+                    index = 0;
+                }
+                info.setText(comments[index]);
+            }
+        }
+    }
+);
+</pre></div>
+<p>自定义组件 <code>Picture</code> 负责绘制图像。所有六个组件均以这种方式定义：</p>
+<div class="codeblock"><pre>pic1 = new Picture(createImageIcon("images/" +
+            mayaString + ".gif", mayaString).getImage());
+pic1.setName("1");
+</pre></div>
+<h2><a id="transferTiming" name="transferTiming">定时焦点转移</a></h2>
+<p>焦点转移是异步的。这种特性可能导致一些奇怪的时间相关问题和假设，尤其是在自动转移焦点时。例如，设想一个包含开始按钮、取消按钮和文本字段的窗口的应用程序。这些组件按以下顺序添加：</p>
+<ol>
+<li>开始按钮</li>
+<li>文本字段</li>
+<li>取消按钮</li>
+</ol>
+<p>应用程序启动时，<code>LayoutFocusTraversalPolicy</code> 确定焦点遍历策略——在这种情况下，就是组件被添加到容器中的顺序。在此示例中，期望的行为是 Start 按钮具有初始焦点，当点击 Start 按钮时，它将被禁用，然后 Cancel 按钮获得焦点。实现此行为的正确方法是按所需顺序将组件添加到容器中，或者创建自定义焦点遍历策略。如果由于某种原因无法做到这一点，那么可以使用以下代码片段来实现此行为：</p>
+<div class="codeblock"><pre>public void actionPerformed(ActionEvent e) {
+    //This works.
+    start.setEnabled(false);
+    cancel.requestFocusInWindow();
+}
+</pre></div>
+<p>如预期，焦点从“开始”按钮转移到“取消”按钮，而不是文本字段。但如果以相反的顺序调用相同的方法，结果将不同，如下所示：</p>
+<div class="codeblock"><pre>public void actionPerformed(ActionEvent e) {
+    //This does not work.
+    cancel.requestFocusInWindow();
+    start.setEnabled(false);
+}
+</pre></div>
+<p>在这种情况下，焦点在 Start 按钮离开之前被请求到 Cancel 按钮上。对 <code>requestFocusInWindow</code> 方法的调用启动了焦点转移，但并不会立即把焦点转移到 Cancel 按钮上。当 Start 按钮被禁用时，焦点会转移到下一个组件（因此总有一个组件具有焦点），在这种情况下，焦点将转移到文本字段，<em>而不是</em> Cancel 按钮。</p>
+<p>在几种情况下，您需要在所有可能影响焦点的更改应用之后再发出焦点请求：</p>
+<ul>
+<li>隐藏焦点拥有者。</li>
+<li>使焦点拥有者不可获取焦点。</li>
+<li>调用<code>removeNotify</code>焦点拥有者上的方法。</li>
+<li>对焦点拥有者的容器执行上述任何操作，或导致焦点策略发生变化，使得容器不再接受该组件作为焦点拥有者。</li>
+<li>释放包含焦点拥有者的顶层窗口。</li>
+</ul>
+<h3><a id="api" name="api">焦点 API</a></h3>
+<p>下表列出了与焦点相关的常用构造函数和方法。焦点 API 分为四类：</p>
+<ul>
+<li><a href="#focusMethods">组件的有用方法</a></li>
+<li><a href="#focustraversal">创建和使用自定义 FocusTraversalPolicy</a></li>
+<li><a href="#inputverificationapi">输入验证 API</a></li>
+<li><a href="#properties">键盘焦点管理器属性</a></li>
+</ul>
+<p>有关焦点架构的更详细信息，请参阅 
+<a class="OutsideLink" href="https://docs.oracle.com/javase/8/docs/api/java/awt/doc-files/FocusSpec.html" target="_blank">焦点子系统</a> 规范。您可能还会发现 
+<a class="TutorialLink" href="../events/focuslistener.html" target="_top">如何编写焦点监听器</a> 一文很有用。</p>
+<p style="text-align: center"><a id="focusMethods" name="focusMethods">组件的有用方法</a></p>
+<table border="1" summary="Component methods that support focus">
+<tbody><tr>
+<th align="left" id="h1">Method (in <code>Component</code>)</th>
+<th align="left" id="h2">Purpose</th>
+</tr>
+<tr>
+<td headers="h1">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/awt/Component.html#isFocusOwner--" target="_blank">isFocusOwner()</a></td>
+<td headers="h2">Returns <code>true</code>如果该组件是焦点拥有者。</td>
+</tr>
+<tr>
+<td headers="h1">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JComponent.html#setRequestFocusEnabled-boolean-" target="_blank">setRequestFocusEnabled(boolean)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JComponent.html#isRequestFocusEnabled--" target="_blank">isRequestFocusEnabled()</a><br/>
+(<em>in <code>JComponent</code>)</em></td>
+<td headers="h2">设置或检查此组件是否应获得焦点。设置<code>setRequestFocusEnabled</code> to <code>false</code>通常会阻止鼠标点击使组件获得焦点，但仍允许键盘导航使组件获得焦点。此方法仅适用于接收鼠标事件的组件。例如，您可以在一个<code>JButton</code>，但不在<code>JPanel</code>. 如果你编写了一个自定义组件，则由你自行负责遵守此属性。与之相比，推荐使用此方法。<code>setFocusable</code>方法并将使您的程序在用户使用时表现更佳<a href="access.html">辅助技术</a>.</td>
+</tr>
+<tr>
+<td headers="h1">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/awt/Component.html#setFocusable-boolean-" target="_blank">setFocusable(boolean)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/awt/Component.html#isFocusable--" target="_blank">isFocusable()</a></td>
+<td headers="h2">设置或获取组件的可聚焦状态。组件必须处于可聚焦状态才能获得焦点。当组件已被从焦点循环中移除时<code>setFocusable(false)</code>，就无法再用键盘进行导航了。该<code>setRequestFocusEnabled</code>建议使用该方法，以便您的程序能够被使用<a href="access.html">辅助技术</a>.</td>
+</tr>
+<tr>
+<td headers="h1">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/awt/Component.html#requestFocusInWindow--" target="_blank">requestFocusInWindow()</a></td>
+<td headers="h2">请求此组件获取焦点。该组件的窗口必须是当前聚焦的窗口。要授予此请求，子类必须实现<code>JComponent</code>必须可见、启用且可获取焦点，并为此请求拥有输入映射，才能授予该请求。在组件触发之前，不应假定该组件已获得焦点。<code>FOCUS_GAINED</code>事件。此方法优于<code>requestFocus</code>方法，与平台相关。</td>
+</tr>
+<tr>
+<td headers="h1">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/awt/Container.html#setFocusTraversalKeys-int-java.util.Set-" target="_blank">setFocusTraversalKeys(int, Set)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/awt/Container.html#getFocusTraversalKeys-int-" target="_blank">getFocusTraversalKeys(int)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/awt/Container.html#areFocusTraversalKeysSet-int-" target="_blank">areFocusTraversalKeysSet(int)</a><br/>
+(<em>in <code>java.awt.Container</code></em>)</td>
+<td headers="h2">设置或获取特定方向的焦点遍历键，或确定是否已在此容器上显式设置任何焦点遍历键。如果没有设置焦点遍历键，则会从祖先容器或键盘焦点管理器继承。可以为以下方向设置焦点遍历键：<code>KeyboardFocusManager.FORWARD_TRAVERSAL_KEYS</code>, <code>KeyboardFocusManager.BACKWARD_TRAVERSAL_KEYS</code> <code>KeyboardFocusManager.UP_CYCLE_TRAVERSAL_KEYS</code>, or <code>KeyboardFocusManager.DOWN_CYCLE_TRAVERSAL_KEYS</code>。如果您设置<code>UP_CYCLE_TRAVERSAL_KEYS</code>或<code>DOWN_CYCLE_TRAVERSAL_KEYS</code>，你还必须调用<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/SortingFocusTraversalPolicy.html#setImplicitDownCycleTraversal-boolean-" target="_blank"><code>setImplicitDownCycleTraversal(false)</code></a>关于焦点遍历策略。</td>
+</tr>
+</tbody></table>
+<p style="text-align: center"><a id="focustraversal" name="focustraversal">创建和使用自定义 FocusTraversalPolicy</a></p>
+<table border="1" summary="Methods for creating and using a Custom focus traversal policy">
+<tbody><tr>
+<th align="left" id="h101">类或方法</th>
+<th align="left" id="h102">Purpose</th>
+</tr>
+<tr>
+<td headers="h101">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/LayoutFocusTraversalPolicy.html" target="_blank">LayoutFocusTraversalPolicy</a></td>
+<td headers="h102">默认情况下，确定 Swing 组件焦点遍历策略的类。</td>
+</tr>
+<tr>
+<td headers="h101">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/LayoutFocusTraversalPolicy.html#getComponentAfter-java.awt.Container-java.awt.Component-" target="_blank">getComponentAfter(Container, Component)</a></td>
+<td headers="h102">给定作为输入的组件，返回应获得焦点的下一个组件。</td>
+</tr>
+<tr>
+<td headers="h101">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/LayoutFocusTraversalPolicy.html#getComponentBefore-java.awt.Container-java.awt.Component-" target="_blank">getComponentBefore(Container, Component)</a></td>
+<td headers="h102">给定作为输入的组件，返回应在该组件之前获得焦点的组件。此方法用于向后切换标签。</td>
+</tr>
+<tr>
+<td headers="h101">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/SortingFocusTraversalPolicy.html#getDefaultComponent-java.awt.Container-" target="_blank">getDefaultComponent(Container)</a><br/>
+(<em>in <code>javax.swing.SortingFocusTraversalPolicy</code>)</em></td>
+<td headers="h102">返回应具有默认焦点的组件。</td>
+</tr>
+<tr>
+<td headers="h101">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/LayoutFocusTraversalPolicy.html#getFirstComponent-java.awt.Container-" target="_blank">getFirstComponent(Container)</a></td>
+<td headers="h102">返回遍历循环中的第一个组件。</td>
+</tr>
+<tr>
+<td headers="h101">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/InternalFrameFocusTraversalPolicy.html#getInitialComponent-java.awt.Container-" target="_blank">getInitialComponent(Container)</a></td>
+<td headers="h102">返回在窗口首次变为可见时应接收焦点的组件。</td>
+</tr>
+<tr>
+<td headers="h101">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/LayoutFocusTraversalPolicy.html#getLastComponent-java.awt.Container-" target="_blank">getLastComponent(Container)</a></td>
+<td headers="h102">返回遍历周期中的最后一个组件。</td>
+</tr>
+<tr>
+<td headers="h101">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/awt/Container.html#setFocusTraversalPolicy-java.awt.FocusTraversalPolicy-" target="_blank">setFocusTraversalPolicy(FocusTraversalPolicy)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/awt/Container.html#getFocusTraversalPolicy--" target="_blank">getFocusTraversalPolicy(FocusTraversalPolicy)</a><br/>
+(<em>in <code>java.awt.Container</code></em>)</td>
+<td headers="h102">设置或获取焦点遍历策略，或确定是否已设置策略。请注意，在非焦点循环根的容器上设置焦点遍历策略可能不会产生明显效果。值为<code>null</code>表示未显式设置策略。如果没有设置策略，则从父级焦点循环根继承策略。</td>
+</tr>
+<tr>
+<td headers="h101">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/awt/Container.html#isFocusCycleRoot--" target="_blank">isFocusCycleRoot()</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/awt/Container.html#setFocusCycleRoot-boolean-" target="_blank">setFocusCycleRoot(boolean)</a><br/>
+(<em>in <code>java.awt.Container</code></em>)</td>
+<td headers="h102">检查或设置容器是否为焦点遍历循环的根。</td>
+</tr>
+<tr>
+<td headers="h101">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/awt/Container.html#isFocusTraversalPolicyProvider--" target="_blank">isFocusTraversalPolicyProvider()</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/awt/Container.html#setFocusTraversalPolicyProvider-boolean-" target="_blank">setFocusTraversalPolicyProvider(boolean)</a><br/>
+(<em>in <code>java.awt.Container</code></em>)</td>
+<td headers="h102">检查或设置是否使用容器来提供焦点遍历策略。</td>
+</tr>
+</tbody></table>
+<p style="text-align: center"><a id="inputverificationapi" name="inputverificationapi">输入验证 API</a></p>
+<table border="1" summary="methods that support Input Verification">
+<tbody><tr>
+<th align="left" id="h201">类或方法</th>
+<th align="left" id="h202">Purpose</th>
+</tr>
+<tr>
+<td headers="h201">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/InputVerifier.html" target="_blank">InputVerifier</a></td>
+<td headers="h202">允许通过焦点机制进行输入验证的抽象类。当尝试从包含输入验证器的组件转移焦点时，直到验证器满足条件之前，焦点不会被放弃。</td>
+</tr>
+<tr>
+<td headers="h201">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/InputVerifier.html#shouldYieldFocus-javax.swing.JComponent-" target="_blank">shouldYieldFocus(JComponent)</a><br/>
+<em>(in <code>InputVerifier</code>)</em></td>
+<td headers="h202">当一个组件具有输入验证器时，系统会调用此方法来确定焦点是否可以离开该组件。此方法可能会产生副作用，例如弹出对话框。如果此方法返回<code>false</code>，焦点仍保留在传入方法的组件上。</td>
+</tr>
+<tr>
+<td headers="h201">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/InputVerifier.html#verify-javax.swing.JComponent-" target="_blank">verify(JComponent)</a><br/>
+<em>(in <code>InputVerifier</code>)</em></td>
+<td headers="h202">您需要重写此方法以检查组件的输入是否有效。它应返回<code>true</code>如果有效，否则返回<code>false</code>. 此方法不应引起任何副作用，例如弹出对话框。此方法由<code>shouldYieldFocus</code>.</td>
+</tr>
+<tr>
+<td headers="h201">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JComponent.html#setInputVerifier-javax.swing.InputVerifier-" target="_blank">setInputVerifier(inputVerifier)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JComponent.html#getInputVerifier--" target="_blank">getInputVerifier()</a><br/>
+<em>(in <code>JComponent</code>)</em></td>
+<td headers="h202">设置或获取分配给组件的输入验证器。默认情况下，组件没有输入验证器。</td>
+</tr>
+<tr>
+<td headers="h201">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JComponent.html#setVerifyInputWhenFocusTarget-boolean-" target="_blank">setVerifyInputWhenFocusTarget(boolean)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JComponent.html#getVerifyInputWhenFocusTarget--" target="_blank">getVerifyInputWhenFocusTarget()</a><br/>
+<em>(in <code>JComponent</code>)</em></td>
+<td headers="h202">设置或获取是否在当前焦点拥有者请求焦点之前调用输入验证器。默认值为<code>true</code>。此方法应设置为<code>false</code>对于组件（例如取消按钮或滚动条），即使输入无效也应接收焦点。</td>
+</tr>
+</tbody></table>
+<p style="text-align: center"><a id="properties" name="properties">KeyboardFocusManager 属性</a></p>
+<p>此表格定义了  
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/awt/KeyboardFocusManager.html" target="_blank"><code>KeyboardFocusManager</code></a> 的绑定属性。可以通过调用  
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/awt/KeyboardFocusManager.html#addPropertyChangeListener-java.beans.PropertyChangeListener-" target="_blank"><code>addPropertyChangeListener</code></a> 来为这些属性注册监听器。</p>
+<table border="1" summary="Methods that support KeyboardFocusManager properties">
+<tbody><tr>
+<th align="left" id="h301">Property</th>
+<th align="left" id="h302">Purpose</th>
+</tr>
+<tr>
+<td headers="h301">focusOwner</td>
+<td headers="h302">当前接收键事件的组件。</td>
+</tr>
+<tr>
+<td headers="h301">permanentFocusOwner</td>
+<td headers="h302">最近接收了永久的组件<code>FOCUS_GAINED</code>事件。通常与<code>focusOwner</code>，除非当前正在生效临时焦点更改。</td>
+</tr>
+<tr>
+<td headers="h301">focusedWindow</td>
+<td headers="h302">拥有焦点或包含焦点拥有者的窗口。</td>
+</tr>
+<tr>
+<td headers="h301">activeWindow</td>
+<td headers="h302">该组件必须始终是或<code>Frame</code>或一个<code>Dialog</code>当前活动窗口是焦点窗口，或者是焦点窗口的所有者中的第一个框架或对话框。</td>
+</tr>
+<tr>
+<td headers="h301">defaultFocusTraversalPolicy</td>
+<td headers="h302">默认的焦点遍历策略，可通过设置<code>setFocusTraversalPolicy</code>方法的<code>Container</code> class.</td>
+</tr>
+<tr>
+<td headers="h301">forwardDefaultFocusTraversalKeys</td>
+<td headers="h302">前向遍历的默认焦点键集合。对于多行文本组件，这些键默认为 Control-Tab。对于所有其他组件，这些键默认为 Tab 和 Control-Tab。</td>
+</tr>
+<tr>
+<td headers="h301">backwardDefaultFocusTraversalKeys</td>
+<td headers="h302">向后遍历的默认焦点键集合。对于多行文本组件，这些键默认为 Control-Shift-Tab。对于所有其他组件，这些键默认为 Shift-Tab 和 Control-Shift-Tab。</td>
+</tr>
+<tr>
+<td headers="h301">upCycleDefaultFocusTraversalKeys</td>
+<td headers="h302">一个向上循环的默认焦点键集合。这些键默认情况下对于 Swing 组件为 null。如果您在<code>KeyboardFocusManager</code>，或者如果你设置了<code>downCycleFocusTraversalKeys</code>在焦点循环根上，你还必须调用<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/SortingFocusTraversalPolicy.html#setImplicitDownCycleTraversal-boolean-" target="_blank"><code>setImplicitDownCycleTraversal(false)</code></a>焦点遍历策略上的方法。</td>
+</tr>
+<tr>
+<td headers="h301">downCycleDefaultFocusTraversalKeys</td>
+<td headers="h302">一个向下循环的默认焦点键集合。这些键默认情况下对于 Swing 组件为 null。如果您在<code>KeyboardFocusManager</code>，或者如果你设置了<code>upCycleFocusTraversalKeys</code>在焦点循环根上，你还必须调用<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/SortingFocusTraversalPolicy.html#setImplicitDownCycleTraversal-boolean-" target="_blank"><code>setImplicitDownCycleTraversal(false)</code></a>焦点遍历策略上的方法。</td>
+</tr>
+<tr>
+<td headers="h301">currentFocusCycleRoot</td>
+<td headers="h302">当前焦点循环根的容器。</td>
+</tr>
+</tbody></table>
+<h3><a id="eg" name="eg">使用焦点的示例</a></h3>
+<p>下表列出了操纵焦点的示例：</p>
+<table summary="list of examples that manipulate the focus">
+<tbody><tr valign="top">
+<th align="left" id="h401">Example</th>
+<th align="left" id="h402">在哪里描述</th>
+<th align="left" id="h403">Notes</th>
+</tr>
+<tr valign="top">
+<td headers="h401"><a href="../examples/misc/index.html#FocusConceptsDemo"><code>FocusConceptsDemo</code></a></td>
+<td headers="h402">本节</td>
+<td headers="h403">演示基本默认焦点行为。</td>
+</tr>
+<tr valign="top">
+<td headers="h401"><a href="../examples/misc/index.html#FocusTraversalDemo"><code>FocusTraversalDemo</code></a></td>
+<td headers="h402">本节</td>
+<td headers="h403">演示如何覆盖默认的焦点顺序。</td>
+</tr>
+<tr valign="top">
+<td headers="h401"><a href="../examples/misc/index.html#TrackFocusDemo"><code>TrackFocusDemo</code></a></td>
+<td headers="h402">本节</td>
+<td headers="h403">演示如何使用<code>PropertyChangeListener</code>用于跟踪焦点拥有者。还实现了一个自定义的可聚焦组件。</td>
+</tr>
+<tr valign="top">
+<td headers="h401"><a href="../examples/misc/index.html#InputVerificationDemo"><code>InputVerificationDemo</code></a></td>
+<td headers="h402">本节</td>
+<td headers="h403">演示如何实现<code>InputVerifier</code>用于验证用户输入。</td>
+</tr>
+<tr valign="top">
+<td headers="h401"><a href="../examples/misc/index.html#InputVerificationDialogDemo"><code>InputVerificationDialogDemo</code></a></td>
+<td headers="h402">本节</td>
+<td headers="h403">演示如何实现<code>InputVerifier</code>当用户输入无效时，会弹出一个对话框。</td>
+</tr>
+<tr valign="top">
+<td headers="h401">
+<a class="TutorialLink" href="../examples/events/index.html#FocusEventDemo" target="_top"><code>FocusEventDemo</code></a></td>
+<td headers="h402">
+<a class="TutorialLink" href="../events/focuslistener.html" target="_top">如何编写焦点监听器</a></td>
+<td headers="h403">报告在多个组件上发生的焦点事件，以演示焦点事件被触发的条件。</td>
+</tr>
+</tbody></table>
+<p>
+</p>
+
+
+        </div>
+        <div class="NavBit">
+            <a href="access.html" target="_top">« Previous</a>
+            •
+            <a href="../TOC.html" target="_top">Trail</a>
+            •
+            <a href="keybinding.html" target="_top">Next »</a>
+        </div>
+    </div>
+    
+<hr class="clearfloat"/>
+
+<div id="Footer">
+
+<p class="footertext"><a href="https://www.oracle.com/corporate/">关于 Oracle</a> | 
+<a href="https://www.oracle.com/corporate/contact/">联系我们</a> | 
+<a href="https://www.oracle.com/legal/">法律声明</a> | 
+<a href="https://www.oracle.com/legal/terms.html">使用条款</a> | 
+<a href="https://www.oracle.com/legal/privacy/">您的隐私权利</a></p>
+
+<p class="footertext"><a href="http://www.oracle.com/pls/topic/lookup?ctx=cpyr&amp;id=en-US">
+版权所有 © 1995, 2022  Oracle 及其附属公司。保留所有权利。</a></p>
+       
+</div>    
+    <div class="PrintHeaders"><b>上一页：</b>如何支持辅助技术
+        <br/><b>下一页：</b>如何使用快捷键</div>
+
+ 
+</body></html>

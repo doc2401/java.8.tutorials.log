@@ -1,0 +1,871 @@
+<!--?xml version="1.0" encoding="utf-8"?--><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en-US" xmlns="http://www.w3.org/1999/xhtml"><head>
+        <title>如何编写窗口监听器（Java™ 教程 &gt; 使用 Swing 创建 GUI &gt; 编写事件监听器）</title>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+     <meta content="This Swing Java Tutorial describes developing graphical user interfaces (GUIs) for applications and applets using Swing components" name="description"/>
+     <meta content="java programming, learn java, java sample code, java swing, java ui, java user interface, swing components, swing events, swing layout, jfc, look and feel" name="keywords"/>
+        
+<style type="text/css">
+    body {
+        margin-left:10px;
+        margin-right:10px;
+        line-height: 1.5;
+        FONT-FAMILY: Arial, Helvetica, sans-serif; 
+        font-size: 0.8em;
+    }
+    
+    a:link{text-decoration:none; color:#09569d;}
+    a:visited{text-decoration:none; color: #3a87cf;}
+    a:hover{text-decoration:underline; }
+        
+    code{
+        font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .header-container {
+        background-color: #fff;
+        border-bottom: 1px solid #C1CFDA;
+        -webkit-box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+        box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+    }
+    
+    .bookwrapper {
+        width: auto;
+        margin: auto;
+    }
+    
+    .clearfix {
+    }
+    
+    .clearfloat {
+        clear: both;
+        overflow: auto;
+        height: 0px;
+        font-size: 1px;
+        line-height: 0px;
+    }
+    
+    #brandProdName {
+        width: auto;
+        height: auto;
+    }
+    
+    #logocover {
+        display: block;
+        background: transparent url(../../images/oracle-java-logo.png) 0px 0px no-repeat;
+        height: 50px;
+        width: 229px;
+        float: left;
+    }
+    
+    #productName {
+        font-size: 16px;
+        position: relative;
+        top: 19px;
+        padding-left: 3px;
+        color: #457798;
+        white-space: nowrap;
+        width: 340px;
+    }
+
+
+    .FigureCaption   { 
+        font-family: sans-serif; 
+        text-align: center;
+    }
+    
+    #TopBar_bl {        
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_br {
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_tl {
+        margin-left: -110px;
+        margin-right: -100px;       
+		align: left;
+        height: 60px;
+    }
+    #TopBar_tr {
+        width: 100%;
+        height: 60px;
+    }
+    
+    #TopBar {
+        min-width:700px;
+        padding:25px 100px 10px;
+        margin-bottom:25px;
+        clear:both;
+        
+        border-bottom:1px solid #d2dde5;
+        border-radius: 3px;
+    
+        background:#efefef; /* Old browsers */
+        /* IE9 SVG, needs conditional override of 'filter' to 'none' */
+        background: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiA/Pgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgdmlld0JveD0iMCAwIDEgMSIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJncmFkLXVjZ2ctZ2VuZXJhdGVkIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjAlIiB5MT0iMCUiIHgyPSIwJSIgeTI9IjEwMCUiPgogICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIgc3RvcC1vcGFjaXR5PSIxIi8+CiAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNlMmVmZjkiIHN0b3Atb3BhY2l0eT0iMSIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0idXJsKCNncmFkLXVjZ2ctZ2VuZXJhdGVkKSIgLz4KPC9zdmc+);
+        background: -moz-linear-gradient(top,  #ffffff 0%, #e2eff9 100%); /* FF3.6+ */
+        background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#ffffff), color-stop(100%,#e2eff9)); /* Chrome,Safari4+ */
+        background: -webkit-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Chrome10+,Safari5.1+ */
+        background: -o-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Opera 11.10+ */
+        background: -ms-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* IE10+ */
+        background: linear-gradient(to bottom,  #ffffff 0%,#e2eff9 100%); /* W3C */
+        filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ffffff', endColorstr='#e2eff9',GradientType=0 ); /* IE6-8 */
+        
+    }
+    
+    #TopBar_left {
+        line-height: 14px;
+        position: absolute;
+        padding-top: 30px;
+        padding-right: 30px;
+        padding-left: 30px;
+        text-align: left;
+        font: 13px/20px Arial, Helvetica, sans-serif;
+        font-weight: bold;
+        font-size: 20px;
+        color: #333;
+    }
+    
+    #TopBar_right {
+        line-height: 12px;
+        float: right;
+        padding-top: 10px;
+        padding-right: 30px;
+        text-align: left;
+    }
+    
+
+    @media print {
+        #BreadCrumbs, #Download {
+            display: none;
+        }
+    }
+    
+     
+    @media print {
+        #TopBar_right {
+            display: none;
+        }
+    }
+    #TopBar_right a {
+        font-size: 10px;
+        margin: 3px;
+        padding: 0;
+    }
+ 
+    #BreadCrumbs {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+        float: right;
+    }
+    
+    #BreadCrumbs a {
+        color:#09569d;
+    }
+    
+    #BreadCrumbs a:visited, #BreadCrumbs a:link {
+        text-decoration: none;
+    }
+    
+    #BreadCrumbs a:hover, #BreadCrumbs a:active {
+        text-decoration: underline;
+    }
+    
+    #PageTitle {
+        margin: 0 5px 0.5em 0;
+        color: #F90000;
+    }
+    
+    #PageContent{
+        margin: 0 5px 0 20px;
+    }
+    
+    .LeftBar_shown {
+        width: 13em;
+        float: left;
+    }
+    
+    @media print {
+        .LeftBar_shown {
+            display: none;
+        }
+    }
+    
+    .LeftBar_hidden {
+        display: none;
+    }
+    
+    #Footer {
+        padding-top: 10px;
+        padding-left: 10px;
+        margin-right: 10px;       
+    }
+    
+    .footertext {
+        font-size: 10px;
+        font-family: sans-serif; 
+        margin-top: 1px;
+    }
+
+    .NavBit  {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+    }
+    
+    @media print {
+        .NavBit {
+            display: none;
+        }
+    }
+    
+    #TagNotes {
+        text-align: right;        
+    }
+    
+    @media print {
+        #TagNotes a:visited, #TagNotes a:link {
+            color: #35556B;
+            text-decoration: none;
+        }
+    }
+    
+    #Contents a, .NavBit a, #TagNotes a {
+        color:#09569d;
+    }
+    
+    #TagNotes a:visited, #TagNotes a:link,
+    #Contents a:visited, #Contents a:link,
+    .NavBit a:visited, .NavBit a:link {
+        text-decoration: none;
+    }
+    
+    #TagNotes a:hover, #TagNotes a:active,   
+    #Contents a:hover, #Contents a:active,   
+    .NavBit a:hover, .NavBit a:active {  
+        text-decoration: underline;
+    }
+    
+    #Contents {
+        float: left;
+        font-family: sans-serif; 
+    }
+    @media print {
+        #Contents {
+            display: none;
+        }
+    }
+    @media screen {
+        div.PrintHeaders {
+            display: none;
+        }
+    }
+    .linkLESSON, .nolinkLESSON {
+        margin-left: 0.5em;
+        text-indent: -0.5em;
+    }
+    .linkAHEAD, .nolinkAHEAD, .linkQUESTIONS, .nolinkQUESTIONS   {
+        margin-left: 1.5em; 
+        text-indent: -0.5em
+    }
+    .linkBHEAD, .nolinkBHEAD   {
+        margin-left: 2.5em;
+        text-indent: -0.5em
+    }
+    .linkCHEAD, .nolinkCHEAD   {
+        margin-left: 3.5em;
+        text-indent: -0.5em
+    }
+    .nolinkLESSON, .nolinkAHEAD, .nolinkBHEAD, .nolinkCHEAD,
+    .nolinkQUESTIONS {
+        font-weight: bold;
+        color: #333;
+		
+		
+    }
+    .MainFlow_indented {
+        margin-right: 10px;
+        margin-left: 15em;
+        margin-bottom: 2em;
+
+    }
+    .MainFlow_wide {
+	
+        margin-right: 10px;
+        margin-left: 10px;
+        margin-bottom: 2em;
+
+    }
+    @media print {
+        .MainFlow_indented, .MainFlow_wide {
+            padding-top: 0;
+            margin-top: 10px;
+            margin-right: 10px;
+            margin-left: 0;
+        }
+    }
+    h1, h2, h3, h4, h5 {
+        color: #333;
+        
+    }
+
+    h1 {
+        font-weight: bold;
+        font-size: 20px;
+    }
+
+    h2 {
+        font-weight: bold;
+        font-size: 17px;
+    }
+
+    h3 {
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    h4 {
+        font-size: 15px;
+    }
+
+    h5 {
+        font-size: 12px;
+    }
+
+
+    #ToggleLeft {
+        display: none;
+    }
+    
+    .note {
+        margin: 0 30px 0px 30px;
+    }
+    
+    .codeblock {
+        margin: 0 30px 0px 30px;
+		font-size:12px;
+		font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .tocli {
+        list-style-type:none;
+    }
+
+    .betadraft {
+        color: red;
+    }
+
+</style>
+<script type="text/javascript">
+/* <![CDATA[ */
+    function leftBar() {
+        var nameq = 'tutorial_showLeftBar='
+        var cookies = document.cookie.split(';');
+        for (var i = 0; i < cookies.length; i++) {
+            var cookieString = cookies[i];
+            while (cookieString.charAt(0) == ' ') {
+                cookieString = cookieString.substring(1, cookieString.length);
+            }
+            if (cookieString.indexOf(nameq) == 0) {
+                cookieValue =  cookieString.substring(nameq.length,
+                        cookieString.length);
+                return cookieValue == 'yes';
+            }
+        }
+        return true;
+    }
+
+    function showLeft(b) {
+        var contents = document.getElementById("LeftBar");
+        var main = document.getElementById("MainFlow");
+        var toggle = document.getElementById("ToggleLeft");
+        if (b) {
+            contents.className = "LeftBar_shown";
+            main.className = "MainFlow_indented";
+            toggle.innerHTML = "Hide TOC";
+            document.cookie = 'tutorial_showLeftBar=yes; path=/';
+        } else {
+            contents.className = "LeftBar_hidden";
+            main.className = "MainFlow_wide";
+            toggle.innerHTML = "Show the TOC";
+            document.cookie = 'tutorial_showLeftBar=no; path=/';
+        }
+    }
+
+    function toggleLeft() {
+        showLeft(document.getElementById("LeftBar").className ==
+                "LeftBar_hidden");
+        document.getElementById("ToggleLeft").blur();
+    }
+
+    function load() {
+        showLeft(leftBar());
+        document.getElementById("ToggleLeft").style.display="inline";
+    }
+
+    function showCode(displayCodePage, codePath) {
+        var codePathEls = codePath.split("/");
+        var currDocPathEls = location.href.split("/");
+        //alert ("codePathEls = " + codePathEls + "\n" + "currDocPathEls = " + currDocPathEls);
+        currDocPathEls.pop(); // remove file name at the end
+        while (codePathEls.length > 0) {
+            if (codePathEls[0] == "..") {
+                codePathEls.shift();
+                currDocPathEls.pop();
+            } else {
+                break;
+            }
+        }
+        var fullCodePath = currDocPathEls.join("/") + "/" + codePathEls.join("/");
+        //alert ("fullCodePath = " + fullCodePath );
+        if (codePath.indexOf(".java") != -1 || codePath.indexOf(".jnlp") != -1) {
+            window.location.href = displayCodePage + "?code=" + encodeURI(fullCodePath);
+        } else {
+            window.location.href = fullCodePath;
+        }
+    }
+/* ]]> */    
+</script>
+
+
+    </head>
+<body onload="load()">
+    <noscript>
+        A browser with JavaScript enabled is required for this page to operate properly.
+    </noscript>
+        <!-- header -->
+    <div class="header-container">
+        <div class="bookwrapper clearfix">       
+            <div id="brandProdName">
+                <div id="logocover"></div>
+                <div id="productName">Documentation</div>
+            </div> 
+            <br class="clearfloat"/>
+        </div>
+    </div>
+    
+    <div id="TopBar">
+        <div id="TopBar_tr">
+            <div id="TopBar_tl">
+                <div id="TopBar_br"> <div id="TopBar_bl"> 
+                    <div id="TopBar_left">Java™ 教程</div>
+                        <div id="TopBar_right"><!--
+                            <a href="URL" target="_blank">外部链接</a><br/>
+                            -->
+<script type="text/javascript">function search() { var sform = document.getElementById("searchForm"); var srchelem = document.getElementById("searchField"); var srchelemreal = document.getElementById("keywordreal"); var srchval = srchelem.value; if (srchval.length == 0) { return false; } srchelemreal.value = srchval; sform.action = "http://docs.oracle.com/apps/search/search.jsp"; sform.method = "get"; sform.target = "_blank"; sform.submit(); }</script><form id="searchForm" onsubmit="return search()"><input name="category" type="hidden" value="java"/><input name="product" type="hidden" value="e25407-01"/><input id="keywordreal" name="q" type="hidden" value=""/><label for="searchField"><input id="searchField" onclick="this.value='';" size="30" type="text"/></label><input type="submit" value="搜索"/></form>
+<a href="javascript:toggleLeft()" id="ToggleLeft">隐藏目录</a></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="LeftBar_shown" id="LeftBar">
+        <div id="Contents">
+            <div class="linkLESSON"><a href="index.html">编写事件监听器</a></div>
+<div class="linkAHEAD"><a href="intro.html">事件监听器简介</a></div>
+<div class="linkAHEAD"><a href="generalrules.html">编写事件监听器的一般信息</a></div>
+<div class="linkAHEAD"><a href="eventsandcomponents.html">Swing 组件支持的监听器</a></div>
+<div class="linkAHEAD"><a href="handling.html">实现用于处理常见事件的监听器</a></div>
+<div class="linkBHEAD"><a href="actionlistener.html">如何编写操作监听器</a></div>
+<div class="linkBHEAD"><a href="caretlistener.html">如何编写光标监听器</a></div>
+<div class="linkBHEAD"><a href="changelistener.html">如何编写更改监听器</a></div>
+<div class="linkBHEAD"><a href="componentlistener.html">如何编写组件监听器</a></div>
+<div class="linkBHEAD"><a href="containerlistener.html">如何编写容器监听器</a></div>
+<div class="linkBHEAD"><a href="documentlistener.html">如何编写文档监听器</a></div>
+<div class="linkBHEAD"><a href="focuslistener.html">如何编写焦点监听器</a></div>
+<div class="linkBHEAD"><a href="internalframelistener.html">如何编写内部框架监听器</a></div>
+<div class="linkBHEAD"><a href="itemlistener.html">如何编写项目监听器</a></div>
+<div class="linkBHEAD"><a href="keylistener.html">如何编写键盘监听器</a></div>
+<div class="linkBHEAD"><a href="listdatalistener.html">如何编写列表数据监听器</a></div>
+<div class="linkBHEAD"><a href="listselectionlistener.html">如何编写列表选择监听器</a></div>
+<div class="linkBHEAD"><a href="mouselistener.html">如何编写鼠标监听器</a></div>
+<div class="linkBHEAD"><a href="mousemotionlistener.html">如何编写鼠标移动监听器</a></div>
+<div class="linkBHEAD"><a href="mousewheellistener.html">如何编写鼠标滚轮监听器</a></div>
+<div class="linkBHEAD"><a href="propertychangelistener.html">如何编写属性更改监听器</a></div>
+<div class="linkBHEAD"><a href="tablemodellistener.html">如何编写表格模型监听器</a></div>
+<div class="linkBHEAD"><a href="treeexpansionlistener.html">如何编写树展开监听器</a></div>
+<div class="linkBHEAD"><a href="treemodellistener.html">如何编写树模型监听器</a></div>
+<div class="linkBHEAD"><a href="treeselectionlistener.html">如何编写树选择监听器</a></div>
+<div class="linkBHEAD"><a href="treewillexpandlistener.html">如何编写 Tree-Will-Expand 监听器</a></div>
+<div class="linkBHEAD"><a href="undoableeditlistener.html">如何编写撤销编辑监听器</a></div>
+<div class="nolinkBHEAD">如何编写窗口监听器</div>
+<div class="linkAHEAD"><a href="api.html">监听器 API 表</a></div>
+<div class="linkAHEAD"><a href="problems.html">解决常见的事件处理问题</a></div>
+</div>
+    </div>
+    <div class="MainFlow_indented" id="MainFlow">
+    <div class="PrintHeaders"><b>路径：</b>使用 Swing 创建 GUI  
+        <br/><b>课程：</b>编写事件监听器  
+        <br/><b>小节：</b>实现常见事件的监听器</div>
+            <div id="BreadCrumbs"><a href="../../index.html" target="_top">首页</a>
+&gt;
+<a href="../index.html" target="_top">使用 Swing 创建 GUI</a>
+&gt;
+<a href="index.html" target="_top">编写事件监听器</a></div>
+            <div class="NavBit">
+                <a href="undoableeditlistener.html" target="_top">« Previous</a> • <a href="../TOC.html" target="_top">Trail</a> • <a href="api.html" target="_top">Next »</a>
+            </div>
+            <div class="Banner"><p style="background-color: rgb(247, 248, 249); border-width: 1px; padding: 10px; font-style: italic; border-style: solid; border-color: rgb(64, 74, 91);">Java 教程是为 JDK 8 编写的。本页面中描述的示例和实践并未利用后续版本引入的改进，可能使用了现已不可用的技术。<br/>有关 Java SE 9 及后续版本中更新的语言特性的摘要，请参阅<a href="https://docs.oracle.com/pls/topic/lookup?ctx=en/java/javase&amp;id=java_language_changes">Java 语言变更</a>。<br/>有关所有 JDK 版本的新功能、改进以及已移除或已弃用选项的信息，请参阅<a href="https://www.oracle.com/technetwork/java/javase/jdk-relnotes-index-2162236.html">JDK 版本说明</a>。</p></div>
+            <div id="PageTitle"><h1>如何编写窗口监听器</h1></div>
+            <div id="PageContent">
+
+<p>本节将介绍如何实现三种与窗口相关的事件处理器：`WindowListener`、`WindowFocusListener` 和 `WindowStateListener`。这三种监听器均处理 `WindowEvent` 对象。所有三种事件处理器中的方法均由抽象类 `WindowAdapter` 实现。</p>
+<p>当已在窗口（如<a class="TutorialLink" href="../components/frame.html" target="_top">框架</a>或<a class="TutorialLink" href="../components/dialog.html" target="_top">对话框</a>）上注册了适当的监听器后，窗口事件会在窗口活动或状态发生后立即触发。如果该窗口接收键盘输入，则认为该窗口是“焦点拥有者”。</p>
+<p>以下窗口活动或状态可以先于窗口事件发生：</p>
+<ul>
+<li>打开窗口 — 首次显示窗口。</li>
+<li>关闭窗口 — 将窗口从屏幕上移除。</li>
+<li>将窗口图标化——将窗口缩小为桌面上的图标。</li>
+<li>还原窗口 — 恢复窗口到其原始大小。</li>
+<li>聚焦窗口 — 包含“焦点拥有者”的窗口。</li>
+<li>激活的窗口（框架或对话框）—— 该窗口要么是获得焦点的窗口，要么拥有获得焦点的窗口。</li>
+<li>已停用窗口 — 此窗口已失去焦点。有关焦点的更多信息，请参阅<a class="APILink" href="https://docs.oracle.com/javase/6/docs/api/java/awt/doc-files/FocusSpec.html" target="_blank">AWT 焦点子系统</a> specification.</li>
+<li>最大化窗口 — 将窗口大小增加到允许的最大值，可以是垂直方向、水平方向或两个方向同时。<p><code>WindowListener</code> 接口定义了处理大多数窗口事件的方法，例如打开和关闭窗口的事件、窗口激活和去激活的事件，以及窗口最小化和还原的事件。</p>
+<p>另外两个窗口监听器接口是 <code>WindowFocusListener</code> 和 <code>WindowStateListener</code>。<code>WindowFocusListener</code> 包含用于检测窗口是否成为焦点拥有者或失去焦点拥有者状态的方法。<code>WindowStateListener</code> 有一个方法用于检测窗口状态的变化，例如窗口最小化、恢复、最大化或还原到正常状态时。</p>
+<p>虽然您可以使用 <code>WindowListener</code> 方法来检测某些窗口状态例如最小化但有两个原因使得 <code>WindowStateListener</code> 更为可取：它只需要您实现一个方法并且支持最大化。</p>
+<div class="note"><hr/><strong>注意：</strong> 并非所有窗口管理器/原生平台都支持所有窗口状态。可以使用 <code>java.awt.Toolkit</code> 方法 
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/awt/Toolkit.html#isFrameStateSupported-int-" target="_blank"><code>isFrameStateSupported(int)</code></a> 来确定特定窗口管理器是否支持某个特定的窗口状态。本节稍后描述的 WindowEventDemo 示例展示了如何使用此方法。
+<hr/></div>
+<p>窗口监听器常用于实现自定义的窗口关闭行为。例如，使用窗口监听器在关闭窗口前保存数据，或在最后一个窗口关闭时退出程序。</p>
+<p>用户不一定需要实现窗口监听器来指定用户关闭窗口时窗口应执行的操作。默认情况下，当用户关闭窗口时，窗口将变为不可见。若要指定其他行为，请使用 <code>JFrame</code> 或 <code>JDialog</code> 类的 <code>setDefaultCloseOperation</code> 方法。若要实现窗口关闭处理程序，请使用 <code>setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE)</code> 方法，以便窗口监听器负责所有窗口关闭任务。有关如何使用 <code>setDefaultCloseOperation</code> 的详细信息，请参阅 
+<a class="TutorialLink" href="../components/frame.html#windowevents" target="_top">响应窗口关闭事件</a>。</p>当 Java 虚拟机（VM）内的最后一个可显示窗口被释放时，虚拟机可能会终止。不过请注意，程序自动退出之前可能有延迟，并且在某些情况下程序可能会继续运行。使用<code>System.exit(int)</code>. See 
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/awt/doc-files/AWTThreadIssues.html#Autoshutdown" target="_blank">AWT 线程问题</a>获取更多信息。<p>窗口监听器也常用于在窗口最小化时停止线程并释放资源，并在窗口恢复时重新启动。这可以避免不必要的处理器或其他资源占用。例如，当包含动画的窗口被最小化时，应停止其动画线程并释放任何大型缓冲区。当窗口恢复时，可以重新启动线程并重建缓冲区。</p>
+<p>以下示例演示了窗口事件。一个不可编辑的文本区域会报告其窗口触发的所有窗口事件。此示例实现了 <code>WindowListener</code>、<code>WindowFocusListener</code> 以及 <code>WindowStateListener</code> 接口中的所有方法。您可以在 
+<a class="SourceLink" href="../examples/events/WindowEventDemoProject/src/events/WindowEventDemo.java" onclick="showCode('../../displayCode.html', '../examples/events/WindowEventDemoProject/src/events/WindowEventDemo.java'); return false;" target="_blank"><code>WindowEventDemo.java</code></a> 中找到该示例的代码。</p>
+<center><img align="bottom" alt="WindowEventDemo.html" height="484" src="../../figures/uiswing/events/WindowEventDemo.png" width="508"/></center><div class="note"><hr/><strong>试试看：</strong> <ol>
+<li>点击启动按钮，使用 <a class="OutsideLink" href="http://www.oracle.com/technetwork/java/javase/javawebstart/index.html" target="_blank">Java™ Web Start</a> 运行 WindowEventDemo（<a href="http://www.oracle.com/technetwork/java/javase/downloads/index.html">下载 JDK 7 或更高版本</a>）。或者，若要自行编译和运行该示例，请参阅 <a href="../examples/events/index.html#WindowEventDemo">示例索引</a>。<a href="https://docs.oracle.com/javase/tutorialJWS/samples/uiswing/WindowEventDemoProject/WindowEventDemo.jnlp"><img align="bottom" alt="启动 WindowEventDemo 应用程序" src="../../images/jws-launch-button.png" width="88"/></a><br/></li>
+<li>当窗口出现时，已显示多条消息。其中一行报告你的窗口管理器是否支持 MAXIMIZED_BOTH。如果窗口管理器不支持其他窗口状态，也会报告此情况。接下来，显示若干行消息，说明窗口的 window listener 已收到 window-opened、activated 和 gained-focus 事件。窗口中显示的所有消息也会发送到标准输出。</li>
+<li>点击另一个窗口。将显示“window lost focus”和“window deactivated”消息。如果此窗口不是框架或对话框，则会收到 activated 或 deactivated 事件。</li>
+<li>点击 WindowEventDemo 窗口。你会看到“window activated”和“window gained focus”消息。</li>
+<li>使用窗口控件最小化窗口。将显示两条最小化消息，一条来自 window listener，另一条来自 window state listener。除非你正在查看标准输出，否则这些消息直到窗口恢复之前都不会显示。还会报告 window-deactivation 和 window-lost-focus 事件。</li>
+<li>恢复窗口。将显示两条恢复消息，一条来自 window listener，另一条来自 window state listener。<code>windowStateChanged</code> 方法在 <code>WindowStateListener</code> 类中提供的信息与使用 <code>windowIconified</code> 和 <code>windowDeiconified</code> 方法在 <code>WindowListener</code> 类中获得的信息相同。还会报告 window-activation 和 window-gained-focus 事件。</li>
+<li>如果您的外观和感觉提供了最大化窗口的方式，请尝试最大化窗口。请注意，某些外观和感觉在某些窗口管理器上（例如 dtwm 上的 Java 外观）虽然可以实现窗口最大化，但不会报告任何事件。这是因为 dtwm 通过调整窗口大小来模拟最大化，但这并非真正的最大化事件。某些外观和感觉仅提供垂直或水平方向的窗口最大化方式 <em>仅限</em>。请尝试使用您的窗口控件，查看可用选项。</li>
+<li>使用窗口控件关闭窗口。将显示窗口关闭消息。窗口关闭后，会向标准输出发送窗口已关闭消息。</li>
+</ol>
+<hr/></div>
+<p>这是演示程序的窗口事件处理代码：</p>
+<div class="codeblock"><pre>public class WindowEventDemo extends JFrame implements WindowListener,
+                                            WindowFocusListener,
+                                            WindowStateListener {
+    ...
+    static WindowEventDemo frame = new WindowEventDemo("WindowEventDemo");
+    JTextArea display;
+    ...
+
+    private void addComponentsToPane() {
+        display = new JTextArea();
+        display.setEditable(false);
+        JScrollPane scrollPane = new JScrollPane(display);
+        scrollPane.setPreferredSize(new Dimension(500, 450));
+        getContentPane().add(scrollPane, BorderLayout.CENTER);
+        
+        addWindowListener(this);
+        addWindowFocusListener(this);
+        addWindowStateListener(this);
+        
+        checkWM();
+    }
+    
+    public WindowEventDemo(String name) {
+        super(name);
+    }
+
+    //Some window managers don't support all window states.
+  
+    public void checkWM() {
+        Toolkit tk = frame.getToolkit();
+        if (!(tk.isFrameStateSupported(Frame.ICONIFIED))) {
+            displayMessage(
+                    "Your window manager doesn't support ICONIFIED.");
+        }  else displayMessage(
+                "Your window manager supports ICONIFIED.");
+        if (!(tk.isFrameStateSupported(Frame.MAXIMIZED_VERT))) {
+            displayMessage(
+                    "Your window manager doesn't support MAXIMIZED_VERT.");
+        }  else displayMessage(
+                "Your window manager supports MAXIMIZED_VERT.");
+        if (!(tk.isFrameStateSupported(Frame.MAXIMIZED_HORIZ))) {
+            displayMessage(
+                    "Your window manager doesn't support MAXIMIZED_HORIZ.");
+        } else displayMessage(
+                "Your window manager supports MAXIMIZED_HORIZ.");
+        if (!(tk.isFrameStateSupported(Frame.MAXIMIZED_BOTH))) {
+            displayMessage(
+                    "Your window manager doesn't support MAXIMIZED_BOTH.");
+        } else {
+            displayMessage(
+                    "Your window manager supports MAXIMIZED_BOTH.");
+        }
+    }
+
+    public void windowClosing(WindowEvent e) {
+        displayMessage("WindowListener method called: windowClosing.");
+        //A pause so user can see the message before
+        //the window actually closes.
+        ActionListener task = new ActionListener() {
+            boolean alreadyDisposed = false;
+            public void actionPerformed(ActionEvent e) {
+                if (frame.isDisplayable()) {
+                    alreadyDisposed = true;
+                    frame.dispose();
+                }
+            }
+        };
+        Timer timer = new Timer(500, task); //fire every half second
+        timer.setInitialDelay(2000);        //first delay 2 seconds
+        timer.setRepeats(false);
+        timer.start();
+    }
+
+    public void windowClosed(WindowEvent e) {
+        //This will only be seen on standard output.
+        displayMessage("WindowListener method called: windowClosed.");
+    }
+
+    public void windowOpened(WindowEvent e) {
+        displayMessage("WindowListener method called: windowOpened.");
+    }
+
+    public void windowIconified(WindowEvent e) {
+        displayMessage("WindowListener method called: windowIconified.");
+    }
+
+    public void windowDeiconified(WindowEvent e) {
+        displayMessage("WindowListener method called: windowDeiconified.");
+    }
+
+    public void windowActivated(WindowEvent e) {
+        displayMessage("WindowListener method called: windowActivated.");
+    }
+
+    public void windowDeactivated(WindowEvent e) {
+        displayMessage("WindowListener method called: windowDeactivated.");
+    }
+
+    public void windowGainedFocus(WindowEvent e) {
+        displayMessage("WindowFocusListener method called: windowGainedFocus.");
+    }
+
+    public void windowLostFocus(WindowEvent e) {
+        displayMessage("WindowFocusListener method called: windowLostFocus.");
+    }
+
+    public void windowStateChanged(WindowEvent e) {
+        displayStateMessage(
+          "WindowStateListener method called: windowStateChanged.", e);
+    }
+
+    void displayMessage(String msg) {
+        display.append(msg + newline);
+        System.out.println(msg);
+    }
+
+    void displayStateMessage(String prefix, WindowEvent e) {
+        int state = e.getNewState();
+        int oldState = e.getOldState();
+        String msg = prefix
+                   + newline + space
+                   + "New state: "
+                   + convertStateToString(state)
+                   + newline + space
+                   + "Old state: "
+                   + convertStateToString(oldState);
+        displayMessage(msg);
+    }
+
+    String convertStateToString(int state) {
+        if (state == Frame.NORMAL) {
+            return "NORMAL";
+        }
+        String strState = " ";
+        if ((state &amp; Frame.ICONIFIED) != 0) {
+            strState += "ICONIFIED";
+        }
+        //MAXIMIZED_BOTH is a concatenation of two bits, so
+        //we need to test for an exact match.
+        if ((state &amp; Frame.MAXIMIZED_BOTH) == Frame.MAXIMIZED_BOTH) {
+            strState += "MAXIMIZED_BOTH";
+        } else {
+            if ((state &amp; Frame.MAXIMIZED_VERT) != 0) {
+                strState += "MAXIMIZED_VERT";
+            }
+            if ((state &amp; Frame.MAXIMIZED_HORIZ) != 0) {
+                strState += "MAXIMIZED_HORIZ";
+            }
+            if (" ".equals(strState)){
+                strState = "UNKNOWN";
+            }
+        }
+        return strState.trim();
+    }
+}
+</pre></div>
+<h2><a id="api" name="api">窗口监听器 API</a></h2>窗口监听器 API 包含三个窗口监听器接口和<code>WindowEvent</code>类。它们的方法列在下面的表格中：<ul>
+<li><a href="#windowlistener">WindowListener 接口</a></li>
+<li><a href="#windowfocuslistener">WindowFocusListener 接口</a></li>
+<li><a href="#windowstatelistener">WindowStateListener 接口</a></li>
+<li><a href="#windowevent">WindowEvent 类</a></li>
+</ul>所有三个接口的方法均可通过<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/awt/event/WindowAdapter.html" target="_blank"><code>WindowAdapter</code></a> class.
+<p style="text-align: center"><a id="windowlistener" name="windowlistener">WindowListener 接口</a></p>
+<table border="1" summary="The WindowListener Interface">
+<tbody><tr>
+<th align="left" id="h1">Method</th>
+<th align="left" id="h2">Purpose</th>
+</tr>
+<tr>
+<td headers="h1">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/awt/event/WindowListener.html#windowOpened-java.awt.event.WindowEvent-" target="_blank">windowOpened(WindowEvent)</a></td>
+<td headers="h2">在监听的窗口第一次显示后立即调用。</td>
+</tr>
+<tr>
+<td headers="h1">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/awt/event/WindowListener.html#windowClosing-java.awt.event.WindowEvent-" target="_blank">windowClosing(WindowEvent)</a></td>
+<td headers="h2">在响应用户请求关闭监听窗口时被调用。要实际关闭窗口，监听器应调用窗口的<code>dispose</code> or <code>setVisible(false)</code> method.</td>
+</tr>
+<tr>
+<td headers="h1">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/awt/event/WindowListener.html#windowClosed-java.awt.event.WindowEvent-" target="_blank">windowClosed(WindowEvent)</a></td>
+<td headers="h2">在监听的窗口关闭后立即调用。</td>
+</tr>
+<tr>
+<td headers="h1">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/awt/event/WindowListener.html#windowIconified-java.awt.event.WindowEvent-" target="_blank">windowIconified(WindowEvent)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/awt/event/WindowListener.html#windowDeiconified-java.awt.event.WindowEvent-" target="_blank">windowDeiconified(WindowEvent)</a></td>
+<td headers="h2">在监听的窗口分别被最小化或还原后立即调用。</td>
+</tr>
+<tr>
+<td headers="h1">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/awt/event/WindowListener.html#windowActivated-java.awt.event.WindowEvent-" target="_blank">windowActivated(WindowEvent)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/awt/event/WindowListener.html#windowDeactivated-java.awt.event.WindowEvent-" target="_blank">windowDeactivated(WindowEvent)</a></td>
+<td headers="h2">在被监听的窗口分别被激活或去激活后立即调用。这些方法不会发送给非框架或对话框的窗口。因此，这个<code>windowGainedFocus</code> and <code>windowLostFocus</code>建议使用方法来确定窗口何时获得或失去焦点。</td>
+</tr>
+</tbody></table>
+<p style="text-align: center"><a id="windowfocuslistener" name="windowfocuslistener">WindowFocusListener 接口</a></p>
+<table border="1" summary="The WindowFocusListener Interface">
+<tbody><tr>
+<th align="left" id="h101">Method</th>
+<th align="left" id="h102">Purpose</th>
+</tr>
+<tr>
+<td headers="h101">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/awt/event/WindowFocusListener.html#windowGainedFocus-java.awt.event.WindowEvent-" target="_blank">windowGainedFocus(WindowEvent)</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/awt/event/WindowFocusListener.html#windowLostFocus-java.awt.event.WindowEvent-" target="_blank">windowLostFocus(WindowEvent)</a></td>
+<td headers="h102">在监听的窗口获得或失去焦点后立即调用。</td>
+</tr>
+</tbody></table>
+<p style="text-align: center"><a id="windowstatelistener" name="windowstatelistener">WindowStateListener 接口</a></p>
+<table border="1" summary="The WindowStateListener Interface">
+<tbody><tr>
+<th align="left" id="h201">Method</th>
+<th align="left" id="h202">Purpose</th>
+</tr>
+<tr>
+<td headers="h201">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/awt/event/WindowStateListener.html#windowStateChanged-java.awt.event.WindowEvent-" target="_blank">windowStateChanged(WindowEvent)</a></td>
+<td headers="h202">在被监听的窗口通过最小化、恢复、最大化或返回正常状态后立即调用。该状态可通过以下方式获取<code>WindowEvent</code>作为位掩码。可能的值，定义在<code>java.awt.Frame</code>, are:
+<ul>
+<li>NORMAL。表示未设置任何状态位。</li>
+<li>ICONIFIED.</li>
+<li>MAXIMIZED_HORIZ.</li>
+<li>MAXIMIZED_VERT.</li>
+<li>MAXIMIZED_BOTH. Concatenates <code>MAXIMIZED_HORIZ</code> and <code>MAXIMIZED_VERT</code>. 窗口管理器可能支持<code>MAXIMIZED_BOTH</code>，虽然不支持<code>MAXIMIZED_HORIZ</code> or <code>MAXIMIZED_VERT</code>. The 
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/awt/Toolkit.html" target="_blank"><code>java.awt.Toolkit</code></a> method 
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/awt/Toolkit.html#isFrameStateSupported-int-" target="_blank"><code>isFrameStateSupported(int)</code></a>可用于确定窗口管理器支持哪些状态。</li>
+</ul>
+</td>
+</tr>
+</tbody></table>
+<p style="text-align: center"><a id="windowevent" name="windowevent">WindowEvent 类</a></p>
+<table border="1" summary="The WindowEvent Class">
+<tbody><tr>
+<th align="left" id="h301">Method</th>
+<th align="left" id="h302">Purpose</th>
+</tr>
+<tr>
+<td headers="h301">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/awt/event/WindowEvent.html#getWindow--" target="_blank">`getWindow` 方法返回 `Window` 对象。</a></td>
+<td headers="h302">返回触发事件的窗口。您可以使用此方法代替<code>getSource</code> method.</td>
+</tr>
+<tr>
+<td headers="h301">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/awt/event/WindowEvent.html#getOppositeWindow--" target="_blank">Window getOppositeWindow()</a></td>
+<td headers="h302">返回此焦点或激活更改中涉及的另一个窗口。对于一个<code>WINDOW_ACTIVATED</code> or <code>WINDOW_GAINED_FOCUS</code>事件，此返回失去激活或焦点的窗口。对于<code>WINDOW_DEACTIVATED</code> or <code>WINDOW_LOST_FOCUS</code>事件，此方法返回获得激活或焦点的窗口。对于其他类型的事件<code>WindowEvent</code>在不同的虚拟机或上下文中使用 Java 应用程序，或者没有其他窗口时，<code>null</code>被返回。</td>
+</tr>
+<tr>
+<td headers="h301">
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/awt/event/WindowEvent.html#getOldState--" target="_blank">int getOldState()</a><br/>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/awt/event/WindowEvent.html#getNewState--" target="_blank">int getNewState()</a></td>
+<td headers="h302">For <code>WINDOW_STATE_CHANGED</code>事件中，这些方法将窗口的先前状态或新状态作为位掩码返回。</td>
+</tr>
+</tbody></table>
+<h2><a id="eg" name="eg">使用窗口监听器的示例</a></h2>下表列出了使用窗口监听器的示例。<table summary="Examples that Use WindowListener">
+<tbody><tr valign="top">
+<th align="left" id="h401">Example</th>
+<th align="left" id="h402">在哪里描述</th>
+<th align="left" id="h403">Notes</th>
+</tr>
+<tr valign="top">
+<td headers="h401"><a href="../examples/events/index.html#WindowEventDemo"><code>WindowEventDemo</code></a></td>
+<td headers="h402">本节</td>
+<td headers="h403">报告在一个窗口上发生的全部窗口事件，以演示窗口事件被触发的条件。</td>
+</tr>
+<tr valign="top">
+<td headers="h401"><a href="../examples/components/index.html#SliderDemo"><code>SliderDemo</code></a></td>
+<td headers="h402">
+<a class="TutorialLink" href="../components/slider.html" target="_top">如何使用滑块</a></td>
+<td headers="h403">监听窗口最小化和恢复事件，以便在窗口不可见时停止动画。</td>
+</tr>
+<tr valign="top">
+<td headers="h401"><a href="../examples/events/index.html#InternalFrameEventDemo"><code>InternalFrameEventDemo</code></a></td>
+<td headers="h402"><a href="internalframelistener.html">如何编写内部框架监听器</a></td>
+<td headers="h403">报告在一个内部框架上发生的全部内部框架事件以演示内部框架事件被触发的条件。内部框架事件与窗口事件类似。</td>
+</tr>
+<tr valign="top">
+<td headers="h401"><a href="../examples/components/index.html#DialogDemo"><code>DialogDemo</code></a></td>
+<td headers="h402">
+<a class="TutorialLink" href="../components/generaltext.html" target="_top">文本组件功能</a></td>
+<td headers="h403">
+<a class="SourceLink" href="../examples/components/DialogDemoProject/src/components/CustomDialog.java" onclick="showCode('../../displayCode.html', '../examples/components/DialogDemoProject/src/components/CustomDialog.java'); return false;" target="_blank"><code>CustomDialog.java</code></a> uses <code>setDefaultCloseOperation</code>而不是使用窗口监听器来确定用户关闭窗口时采取什么操作。</td>
+</tr>
+<tr valign="top">
+<td headers="h401"><a href="../examples/components/index.html#Framework"><code>Framework</code></a></td>
+<td headers="h402">—</td>
+<td headers="h403">一个演示程序，允许创建和销毁多个窗口。</td>
+</tr>
+</tbody></table>
+</li>
+</ul>
+
+
+        </div>
+        <div class="NavBit">
+            <a href="undoableeditlistener.html" target="_top">« Previous</a>
+            •
+            <a href="../TOC.html" target="_top">Trail</a>
+            •
+            <a href="api.html" target="_top">Next »</a>
+        </div>
+    </div>
+    
+<hr class="clearfloat"/>
+
+<div id="Footer">
+
+<p class="footertext"><a href="https://www.oracle.com/corporate/">关于 Oracle</a> | 
+<a href="https://www.oracle.com/corporate/contact/">联系我们</a> | 
+<a href="https://www.oracle.com/legal/">法律声明</a> | 
+<a href="https://www.oracle.com/legal/terms.html">使用条款</a> | 
+<a href="https://www.oracle.com/legal/privacy/">您的隐私权利</a></p>
+
+<p class="footertext"><a href="http://www.oracle.com/pls/topic/lookup?ctx=cpyr&amp;id=en-US">
+版权所有 © 1995, 2022  Oracle 及其附属公司。保留所有权利。</a></p>
+       
+</div>    
+    <div class="PrintHeaders"><b>上一页：</b>如何编写可撤销的编辑监听器
+        <br/><b>下一页：</b>监听器 API 表</div>
+
+ 
+</body></html>

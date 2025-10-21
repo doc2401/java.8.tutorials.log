@@ -1,0 +1,869 @@
+<!--?xml version="1.0" encoding="utf-8"?--><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en-US" xmlns="http://www.w3.org/1999/xhtml"><head>
+        <title>使用过滤行集对象（Java™ 教程 &gt; JDBC 数据库访问 &gt; JDBC 基础）</title>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+     <meta content="This JDBC Java tutorial describes how to use JDBC API to create, insert into, update, and query tables. You will also learn how to use simple and prepared statements, stored procedures and perform transactions" name="description"/>
+     <meta content="java programming, learn java, java sample code, jdbc, prepared statement, result set, database, sql, transaction" name="keywords"/>
+        
+<style type="text/css">
+    body {
+        margin-left:10px;
+        margin-right:10px;
+        line-height: 1.5;
+        FONT-FAMILY: Arial, Helvetica, sans-serif; 
+        font-size: 0.8em;
+    }
+    
+    a:link{text-decoration:none; color:#09569d;}
+    a:visited{text-decoration:none; color: #3a87cf;}
+    a:hover{text-decoration:underline; }
+        
+    code{
+        font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .header-container {
+        background-color: #fff;
+        border-bottom: 1px solid #C1CFDA;
+        -webkit-box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+        box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+    }
+    
+    .bookwrapper {
+        width: auto;
+        margin: auto;
+    }
+    
+    .clearfix {
+    }
+    
+    .clearfloat {
+        clear: both;
+        overflow: auto;
+        height: 0px;
+        font-size: 1px;
+        line-height: 0px;
+    }
+    
+    #brandProdName {
+        width: auto;
+        height: auto;
+    }
+    
+    #logocover {
+        display: block;
+        background: transparent url(../../images/oracle-java-logo.png) 0px 0px no-repeat;
+        height: 50px;
+        width: 229px;
+        float: left;
+    }
+    
+    #productName {
+        font-size: 16px;
+        position: relative;
+        top: 19px;
+        padding-left: 3px;
+        color: #457798;
+        white-space: nowrap;
+        width: 340px;
+    }
+
+
+    .FigureCaption   { 
+        font-family: sans-serif; 
+        text-align: center;
+    }
+    
+    #TopBar_bl {        
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_br {
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_tl {
+        margin-left: -110px;
+        margin-right: -100px;       
+		align: left;
+        height: 60px;
+    }
+    #TopBar_tr {
+        width: 100%;
+        height: 60px;
+    }
+    
+    #TopBar {
+        min-width:700px;
+        padding:25px 100px 10px;
+        margin-bottom:25px;
+        clear:both;
+        
+        border-bottom:1px solid #d2dde5;
+        border-radius: 3px;
+    
+        background:#efefef; /* Old browsers */
+        /* IE9 SVG, needs conditional override of 'filter' to 'none' */
+        background: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiA/Pgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgdmlld0JveD0iMCAwIDEgMSIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJncmFkLXVjZ2ctZ2VuZXJhdGVkIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjAlIiB5MT0iMCUiIHgyPSIwJSIgeTI9IjEwMCUiPgogICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIgc3RvcC1vcGFjaXR5PSIxIi8+CiAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNlMmVmZjkiIHN0b3Atb3BhY2l0eT0iMSIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0idXJsKCNncmFkLXVjZ2ctZ2VuZXJhdGVkKSIgLz4KPC9zdmc+);
+        background: -moz-linear-gradient(top,  #ffffff 0%, #e2eff9 100%); /* FF3.6+ */
+        background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#ffffff), color-stop(100%,#e2eff9)); /* Chrome,Safari4+ */
+        background: -webkit-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Chrome10+,Safari5.1+ */
+        background: -o-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Opera 11.10+ */
+        background: -ms-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* IE10+ */
+        background: linear-gradient(to bottom,  #ffffff 0%,#e2eff9 100%); /* W3C */
+        filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ffffff', endColorstr='#e2eff9',GradientType=0 ); /* IE6-8 */
+        
+    }
+    
+    #TopBar_left {
+        line-height: 14px;
+        position: absolute;
+        padding-top: 30px;
+        padding-right: 30px;
+        padding-left: 30px;
+        text-align: left;
+        font: 13px/20px Arial, Helvetica, sans-serif;
+        font-weight: bold;
+        font-size: 20px;
+        color: #333;
+    }
+    
+    #TopBar_right {
+        line-height: 12px;
+        float: right;
+        padding-top: 10px;
+        padding-right: 30px;
+        text-align: left;
+    }
+    
+
+    @media print {
+        #BreadCrumbs, #Download {
+            display: none;
+        }
+    }
+    
+     
+    @media print {
+        #TopBar_right {
+            display: none;
+        }
+    }
+    #TopBar_right a {
+        font-size: 10px;
+        margin: 3px;
+        padding: 0;
+    }
+ 
+    #BreadCrumbs {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+        float: right;
+    }
+    
+    #BreadCrumbs a {
+        color:#09569d;
+    }
+    
+    #BreadCrumbs a:visited, #BreadCrumbs a:link {
+        text-decoration: none;
+    }
+    
+    #BreadCrumbs a:hover, #BreadCrumbs a:active {
+        text-decoration: underline;
+    }
+    
+    #PageTitle {
+        margin: 0 5px 0.5em 0;
+        color: #F90000;
+    }
+    
+    #PageContent{
+        margin: 0 5px 0 20px;
+    }
+    
+    .LeftBar_shown {
+        width: 13em;
+        float: left;
+    }
+    
+    @media print {
+        .LeftBar_shown {
+            display: none;
+        }
+    }
+    
+    .LeftBar_hidden {
+        display: none;
+    }
+    
+    #Footer {
+        padding-top: 10px;
+        padding-left: 10px;
+        margin-right: 10px;       
+    }
+    
+    .footertext {
+        font-size: 10px;
+        font-family: sans-serif; 
+        margin-top: 1px;
+    }
+
+    .NavBit  {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+    }
+    
+    @media print {
+        .NavBit {
+            display: none;
+        }
+    }
+    
+    #TagNotes {
+        text-align: right;        
+    }
+    
+    @media print {
+        #TagNotes a:visited, #TagNotes a:link {
+            color: #35556B;
+            text-decoration: none;
+        }
+    }
+    
+    #Contents a, .NavBit a, #TagNotes a {
+        color:#09569d;
+    }
+    
+    #TagNotes a:visited, #TagNotes a:link,
+    #Contents a:visited, #Contents a:link,
+    .NavBit a:visited, .NavBit a:link {
+        text-decoration: none;
+    }
+    
+    #TagNotes a:hover, #TagNotes a:active,   
+    #Contents a:hover, #Contents a:active,   
+    .NavBit a:hover, .NavBit a:active {  
+        text-decoration: underline;
+    }
+    
+    #Contents {
+        float: left;
+        font-family: sans-serif; 
+    }
+    @media print {
+        #Contents {
+            display: none;
+        }
+    }
+    @media screen {
+        div.PrintHeaders {
+            display: none;
+        }
+    }
+    .linkLESSON, .nolinkLESSON {
+        margin-left: 0.5em;
+        text-indent: -0.5em;
+    }
+    .linkAHEAD, .nolinkAHEAD, .linkQUESTIONS, .nolinkQUESTIONS   {
+        margin-left: 1.5em; 
+        text-indent: -0.5em
+    }
+    .linkBHEAD, .nolinkBHEAD   {
+        margin-left: 2.5em;
+        text-indent: -0.5em
+    }
+    .linkCHEAD, .nolinkCHEAD   {
+        margin-left: 3.5em;
+        text-indent: -0.5em
+    }
+    .nolinkLESSON, .nolinkAHEAD, .nolinkBHEAD, .nolinkCHEAD,
+    .nolinkQUESTIONS {
+        font-weight: bold;
+        color: #333;
+		
+		
+    }
+    .MainFlow_indented {
+        margin-right: 10px;
+        margin-left: 15em;
+        margin-bottom: 2em;
+
+    }
+    .MainFlow_wide {
+	
+        margin-right: 10px;
+        margin-left: 10px;
+        margin-bottom: 2em;
+
+    }
+    @media print {
+        .MainFlow_indented, .MainFlow_wide {
+            padding-top: 0;
+            margin-top: 10px;
+            margin-right: 10px;
+            margin-left: 0;
+        }
+    }
+    h1, h2, h3, h4, h5 {
+        color: #333;
+        
+    }
+
+    h1 {
+        font-weight: bold;
+        font-size: 20px;
+    }
+
+    h2 {
+        font-weight: bold;
+        font-size: 17px;
+    }
+
+    h3 {
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    h4 {
+        font-size: 15px;
+    }
+
+    h5 {
+        font-size: 12px;
+    }
+
+
+    #ToggleLeft {
+        display: none;
+    }
+    
+    .note {
+        margin: 0 30px 0px 30px;
+    }
+    
+    .codeblock {
+        margin: 0 30px 0px 30px;
+		font-size:12px;
+		font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .tocli {
+        list-style-type:none;
+    }
+
+    .betadraft {
+        color: red;
+    }
+
+</style>
+<script type="text/javascript">
+/* <![CDATA[ */
+    function leftBar() {
+        var nameq = 'tutorial_showLeftBar='
+        var cookies = document.cookie.split(';');
+        for (var i = 0; i < cookies.length; i++) {
+            var cookieString = cookies[i];
+            while (cookieString.charAt(0) == ' ') {
+                cookieString = cookieString.substring(1, cookieString.length);
+            }
+            if (cookieString.indexOf(nameq) == 0) {
+                cookieValue =  cookieString.substring(nameq.length,
+                        cookieString.length);
+                return cookieValue == 'yes';
+            }
+        }
+        return true;
+    }
+
+    function showLeft(b) {
+        var contents = document.getElementById("LeftBar");
+        var main = document.getElementById("MainFlow");
+        var toggle = document.getElementById("ToggleLeft");
+        if (b) {
+            contents.className = "LeftBar_shown";
+            main.className = "MainFlow_indented";
+            toggle.innerHTML = "Hide TOC";
+            document.cookie = 'tutorial_showLeftBar=yes; path=/';
+        } else {
+            contents.className = "LeftBar_hidden";
+            main.className = "MainFlow_wide";
+            toggle.innerHTML = "Show the TOC";
+            document.cookie = 'tutorial_showLeftBar=no; path=/';
+        }
+    }
+
+    function toggleLeft() {
+        showLeft(document.getElementById("LeftBar").className ==
+                "LeftBar_hidden");
+        document.getElementById("ToggleLeft").blur();
+    }
+
+    function load() {
+        showLeft(leftBar());
+        document.getElementById("ToggleLeft").style.display="inline";
+    }
+
+    function showCode(displayCodePage, codePath) {
+        var codePathEls = codePath.split("/");
+        var currDocPathEls = location.href.split("/");
+        //alert ("codePathEls = " + codePathEls + "\n" + "currDocPathEls = " + currDocPathEls);
+        currDocPathEls.pop(); // remove file name at the end
+        while (codePathEls.length > 0) {
+            if (codePathEls[0] == "..") {
+                codePathEls.shift();
+                currDocPathEls.pop();
+            } else {
+                break;
+            }
+        }
+        var fullCodePath = currDocPathEls.join("/") + "/" + codePathEls.join("/");
+        //alert ("fullCodePath = " + fullCodePath );
+        if (codePath.indexOf(".java") != -1 || codePath.indexOf(".jnlp") != -1) {
+            window.location.href = displayCodePage + "?code=" + encodeURI(fullCodePath);
+        } else {
+            window.location.href = fullCodePath;
+        }
+    }
+/* ]]> */    
+</script>
+
+
+    </head>
+<body onload="load()">
+    <noscript>
+        A browser with JavaScript enabled is required for this page to operate properly.
+    </noscript>
+        <!-- header -->
+    <div class="header-container">
+        <div class="bookwrapper clearfix">       
+            <div id="brandProdName">
+                <div id="logocover"></div>
+                <div id="productName">Documentation</div>
+            </div> 
+            <br class="clearfloat"/>
+        </div>
+    </div>
+    
+    <div id="TopBar">
+        <div id="TopBar_tr">
+            <div id="TopBar_tl">
+                <div id="TopBar_br"> <div id="TopBar_bl"> 
+                    <div id="TopBar_left">Java™ 教程</div>
+                        <div id="TopBar_right"><!--
+                            <a href="URL" target="_blank">外部链接</a><br/>
+                            -->
+<script type="text/javascript">function search() { var sform = document.getElementById("searchForm"); var srchelem = document.getElementById("searchField"); var srchelemreal = document.getElementById("keywordreal"); var srchval = srchelem.value; if (srchval.length == 0) { return false; } srchelemreal.value = srchval; sform.action = "http://docs.oracle.com/apps/search/search.jsp"; sform.method = "get"; sform.target = "_blank"; sform.submit(); }</script><form id="searchForm" onsubmit="return search()"><input name="category" type="hidden" value="java"/><input name="product" type="hidden" value="e25407-01"/><input id="keywordreal" name="q" type="hidden" value=""/><label for="searchField"><input id="searchField" onclick="this.value='';" size="30" type="text"/></label><input type="submit" value="搜索"/></form>
+<a href="javascript:toggleLeft()" id="ToggleLeft">隐藏目录</a></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="LeftBar_shown" id="LeftBar">
+        <div id="Contents">
+            <div class="linkLESSON"><a href="index.html">JDBC 基础</a></div>
+<div class="linkAHEAD"><a href="gettingstarted.html">入门指南</a></div>
+<div class="linkAHEAD"><a href="processingsqlstatements.html">使用 JDBC 处理 SQL 语句</a></div>
+<div class="linkAHEAD"><a href="connecting.html">建立连接</a></div>
+<div class="linkAHEAD"><a href="sqldatasources.html">使用 DataSource 对象连接</a></div>
+<div class="linkAHEAD"><a href="sqlexception.html">处理 SQLException</a></div>
+<div class="linkAHEAD"><a href="tables.html">设置表格</a></div>
+<div class="linkAHEAD"><a href="retrieving.html">从结果集中检索和修改值</a></div>
+<div class="linkAHEAD"><a href="prepared.html">使用预处理语句</a></div>
+<div class="linkAHEAD"><a href="transactions.html">使用事务</a></div>
+<div class="linkAHEAD"><a href="rowset.html">使用 RowSet 对象</a></div>
+<div class="linkAHEAD"><a href="jdbcrowset.html">使用 JdbcRowSet 对象</a></div>
+<div class="linkAHEAD"><a href="cachedrowset.html">使用 CachedRowSet 对象</a></div>
+<div class="linkAHEAD"><a href="joinrowset.html">使用 JoinRowSet 对象</a></div>
+<div class="nolinkAHEAD">使用 FilteredRowSet 对象</div>
+<div class="linkAHEAD"><a href="webrowset.html">使用 WebRowSet 对象</a></div>
+<div class="linkAHEAD"><a href="sqltypes.html">使用高级数据类型</a></div>
+<div class="linkAHEAD"><a href="blob.html">使用大对象</a></div>
+<div class="linkAHEAD"><a href="sqlxml.html">使用 SQLXML 对象</a></div>
+<div class="linkAHEAD"><a href="array.html">使用数组对象</a></div>
+<div class="linkAHEAD"><a href="distinct.html">使用 DISTINCT 数据类型</a></div>
+<div class="linkAHEAD"><a href="sqlstructured.html">使用结构化对象</a></div>
+<div class="linkAHEAD"><a href="sqlcustommapping.html">使用自定义类型映射</a></div>
+<div class="linkAHEAD"><a href="sqldatalink.html">使用 Datalink 对象</a></div>
+<div class="linkAHEAD"><a href="sqlrowid.html">使用 RowId 对象</a></div>
+<div class="linkAHEAD"><a href="storedprocedures.html">使用存储过程</a></div>
+<div class="linkAHEAD"><a href="jdbcswing.html">使用 JDBC 与 GUI API</a></div>
+</div>
+    </div>
+    <div class="MainFlow_indented" id="MainFlow">
+    <div class="PrintHeaders"><b>路径：</b> JDBC 数据库访问  
+        <br/><b>课程：</b> JDBC 基础</div>
+            <div id="BreadCrumbs"><a href="../../index.html" target="_top">首页</a>
+                &gt;
+                <a href="../index.html" target="_top">JDBC 数据库访问</a>
+                &gt;
+                <a href="index.html" target="_top">JDBC 基础</a></div>
+            <div class="NavBit">
+                <a href="joinrowset.html" target="_top">« Previous</a> • <a href="../TOC.html" target="_top">Trail</a> • <a href="webrowset.html" target="_top">Next »</a>
+            </div>
+            <div class="Banner"><p style="background-color: rgb(247, 248, 249); border-width: 1px; padding: 10px; font-style: italic; border-style: solid; border-color: rgb(64, 74, 91);">Java 教程是为 JDK 8 编写的。本页面中描述的示例和实践未利用后续版本引入的改进，可能使用了现已不可用的技术。<br/>有关 Java SE 9 及后续版本中更新的语言特性的概要，请参见<a href="https://docs.oracle.com/pls/topic/lookup?ctx=en/java/javase&amp;id=java_language_changes">Java 语言变更</a>。<br/>有关所有 JDK 版本的新功能、改进以及已移除或已弃用选项的信息，请参见<a href="https://www.oracle.com/technetwork/java/javase/jdk-relnotes-index-2162236.html">JDK 版本说明</a>。</p></div>
+            <div id="PageTitle"><h1>使用 FilteredRowSet 对象</h1></div>
+            <div id="PageContent">
+
+<p>一个 <code>FilteredRowSet</code> 对象可让您减少 <code>RowSet</code> 对象中可见的行数，以便您仅处理与当前操作相关联的数据。您决定希望对数据设置哪些限制（即希望如何“过滤”数据），然后将该过滤条件应用于 <code>FilteredRowSet</code> 对象。换句话说，<code>FilteredRowSet</code> 对象仅显示符合您设定限制的数据行。一个始终与其数据源保持连接的 <code>JdbcRowSet</code> 对象可以通过向数据源发送查询来实现这种过滤，该查询仅选择您希望看到的列和行。查询中的 <code>WHERE</code> 子句定义了过滤条件。<code>FilteredRowSet</code> 对象为断开连接的 <code>RowSet</code> 对象提供了一种无需在数据源上执行查询即可实现此过滤的方法，从而避免了获取数据源连接并发送查询的需要。</p>
+<p>例如，假设咖啡休息连锁咖啡馆已经发展到遍布美国各地的数百家门店，并且所有门店都列在一个名为 <code>COFFEE_HOUSES</code> 的表中。店主希望仅通过一款不需要与数据库系统保持持久连接的咖啡馆对比应用程序来衡量加利福尼亚州门店的成功程度。这种对比将考察销售商品与销售咖啡饮品的盈利能力，以及其他各种成功指标，并按咖啡饮品销售额、商品销售额和总销售额对加利福尼亚州的门店进行排名。由于 <code>COFFEE_HOUSES</code> 表包含数百行数据，如果将搜索的数据量缩小到仅包含 <code>STORE_ID</code> 列值表示加利福尼亚州的行，这些对比将会更快更简便。</p>
+<p>这正是 <code>FilteredRowSet</code> 对象通过提供以下功能所解决的问题：</p>
+<ul>
+<li>根据设定的条件限制可见行数的能力</li>
+<li>无需连接到数据源即可选择可见数据的能力</li>
+</ul>
+<p>以下主题已涵盖：</p>
+<ul>
+<li><a href="#defining-filtering-criteria-in-predicate-object">在 Predicate 对象中定义筛选条件</a></li>
+<li><a href="#creating-filteredrowset-object">创建 FilteredRowSet 对象</a></li>
+<li><a href="#creating-and-setting-predicate-object">创建和设置谓词对象</a></li>
+<li><a href="#filter-data-further">使用新的 Predicate 对象设置 FilteredRowSet 对象以进一步过滤数据</a></li>
+<li><a href="#updating-filteredrowset-object">更新 FilteredRowSet 对象</a></li>
+<li><a href="#inserting-or-updating-row">插入或更新行</a></li>
+<li><a href="#removing-all-filters">删除所有筛选条件以显示所有行</a></li>
+<li><a href="#deleting-row">删除行</a></li>
+</ul>
+<!-- **************************** -->
+<h2><a id="defining-filtering-criteria-in-predicate-object" name="defining-filtering-criteria-in-predicate-object">在 Predicate 对象中定义筛选条件</a></h2>
+<p>要设置 <code>FilteredRowSet</code> 对象中哪些行可见的条件，您需要定义一个实现 <code>Predicate</code> 接口的类。使用该类创建的对象将被初始化为以下内容：</p>
+<ul>
+<li>值必须落入的范围的高端</li>
+<li>值必须落入的范围的低端</li>
+<li>必须位于由高低边界设定的值范围内的列的列名或列号</li>
+</ul>
+<p>请注意，值的范围是包含边界的，这意味着边界上的值也包含在范围内。例如，如果范围的上限是 100 下限是 50 那么值 50 被认为在范围内。值 49 不在范围内。同样地，100 在范围内但 101 不在。</p>
+<p>在所有者希望比较加利福尼亚州门店的情景下，必须编写一个实现 <code>Predicate</code> 接口的类，该类用于筛选位于加利福尼亚州的 Coffee Break 咖啡店。实现方式没有唯一正确的方法，这意味着在编写实现时有较大的自由度。例如，你可以随意命名类及其成员，并以任何能够实现预期结果的方式实现构造函数和三个 evaluate 方法。</p>
+<p>列出所有咖啡馆的表格，名为 <code>COFFEE_HOUSES</code>，包含数百行数据。为了使操作更易于管理，本示例使用了一张行数少得多的表格，这已足够演示过滤操作的实现方式。</p>
+<p><code>STORE_ID</code> 列中的一个值是一个 <code>int</code> 值，用于指示咖啡馆所在州的多种信息。例如，以 10 开头的值表示该州是加利福尼亚州。<code>STORE_ID</code> 值以 32 开头的表示俄勒冈州，以 33 开头的表示华盛顿州。</p>
+<p>以下类，
+<a class="SourceLink" href="examples/JDBCTutorial/src/com/oracle/tutorial/jdbc/StateFilter.java" onclick="showCode('../../displayCode.html', 'examples/JDBCTutorial/src/com/oracle/tutorial/jdbc/StateFilter.java'); return false;" target="_blank"><code>StateFilter</code></a>，实现了 <code>Predicate</code> 接口：</p>
+<div class="codeblock"><pre>public class StateFilter implements Predicate {
+
+    private int lo;
+    private int hi;
+    private String colName = null;
+    private int colNumber = -1;
+
+    public StateFilter(int lo, int hi, int colNumber) {
+        this.lo = lo;
+        this.hi = hi;
+        this.colNumber = colNumber;
+    }
+
+    public StateFilter(int lo, int hi, String colName) {
+        this.lo = lo;
+        this.hi = hi;
+        this.colName = colName;
+    }
+
+    public boolean evaluate(Object value, String columnName) {
+        boolean evaluation = true;
+        if (columnName.equalsIgnoreCase(this.colName)) {
+            int columnValue = ((Integer)value).intValue();
+            if ((columnValue &gt;= this.lo)
+                &amp;&amp;
+                (columnValue &lt;= this.hi)) {
+                evaluation = true;
+            } else {
+                evaluation = false;
+            }
+        }
+        return evaluation;
+    }
+
+    public boolean evaluate(Object value, int columnNumber) {
+
+        boolean evaluation = true;
+
+        if (this.colNumber == columnNumber) {
+            int columnValue = ((Integer)value).intValue();
+            if ((columnValue &gt;= this.lo)
+                &amp;&amp;
+                (columnValue &lt;= this.hi)) {
+                evaluation = true;
+            } else {
+                evaluation = false;
+            }
+        }
+        return evaluation;
+    }
+
+
+    public boolean evaluate(RowSet rs) {
+    
+        CachedRowSet frs = (CachedRowSet)rs;
+        boolean evaluation = false;
+
+        try {
+            int columnValue = -1;
+
+            if (this.colNumber &gt; 0) {
+                columnValue = frs.getInt(this.colNumber);
+            } else if (this.colName != null) {
+                columnValue = frs.getInt(this.colName);
+            } else {
+                return false;
+            }
+
+            if ((columnValue &gt;= this.lo)
+                &amp;&amp;
+                (columnValue &lt;= this.hi)) {
+                evaluation = true;
+            }
+        } catch (SQLException e) {
+            JDBCTutorialUtilities.printSQLException(e);
+            return false;
+        } catch (NullPointerException npe) {
+            System.err.println("NullPointerException caught");
+            return false;
+        }
+        return evaluation;
+    }
+}
+</pre></div>
+<p>这是一个非常简单的实现，它检查由 <code>colName</code> 或 <code>colNumber</code> 指定的列中的值，以确定该值是否在 <code>lo</code> 到 <code>hi</code> 的范围内（包含边界）。以下代码行来自
+<a class="SourceLink" href="examples/JDBCTutorial/src/com/oracle/tutorial/jdbc/FilteredRowSetSample.java" onclick="showCode('../../displayCode.html', 'examples/JDBCTutorial/src/com/oracle/tutorial/jdbc/FilteredRowSetSample.java'); return false;" target="_blank"><code>FilteredRowSetSample.java</code></a>，创建了一个筛选器，仅允许 <code>STORE_ID</code> 列值介于 10000 到 10999 之间的行，这表示位于加利福尼亚州的位置：</p>
+<div class="codeblock"><pre>StateFilter myStateFilter = new StateFilter(10000, 10999, 1);
+</pre></div>
+<p>请注意，刚才定义的 <code>StateFilter</code> 类仅适用于一列。可以通过将每个参数改为数组而非单个值，使其适用于两列或更多列。例如，<code>Filter</code> 对象的构造函数可能如下所示：</p>
+<div class="codeblock"><pre>public Filter2(Object [] lo, Object [] hi, Object [] colNumber) {
+    this.lo = lo;
+    this.hi = hi;
+    this.colNumber = colNumber;
+}
+</pre></div>
+<p><code>colNumber</code> 对象中的第一个元素指定了将值与 <code>lo</code> 和 <code>hi</code> 的第一个元素进行比较的第一个列。由 <code>colNumber</code> 指示的第二列中的值将与 <code>lo</code> 和 <code>hi</code> 的第二个元素进行比较，依此类推。因此，这三个数组的元素数量应相同。以下代码是 <code>Filter2</code> 对象的 <code>evaluate(RowSet rs)</code> 方法实现可能的样子，其中参数为数组：</p>
+<div class="codeblock"><pre>public boolean evaluate(RowSet rs) {
+    CachedRowSet crs = (CachedRowSet)rs;
+    boolean bool1;
+    boolean bool2;
+    for (int i = 0; i &lt; colNumber.length; i++) {
+
+        if ((rs.getObject(colNumber[i] &gt;= lo [i]) &amp;&amp;
+            (rs.getObject(colNumber[i] &lt;= hi[i]) {
+            bool1 = true;
+        } else {
+            bool2 = true;
+        }
+
+        if (bool2) {
+            return false;
+        } else {
+            return true;
+        }
+    }
+}
+</pre></div>
+<p>使用 <code>Filter2</code> 实现的优势在于，您可以使用任意 <code>Object</code> 类型的参数，并且可以检查单个列或多列而无需编写另一个实现。然而，您必须传递一个 <code>Object</code> 类型，这意味着必须将基本类型转换为其对应的 <code>Object</code> 类型。例如，如果您对 <code>lo</code> 和 <code>hi</code> 使用 <code>int</code> 值，则必须在将其传递给构造函数之前将 <code>int</code> 值转换为 <code>Integer</code> 对象。而 <code>String</code> 对象本身就是 <code>Object</code> 类型，因此无需进行转换。</p>
+<!-- *************************** -->
+<h2><a id="creating-filteredrowset-object" name="creating-filteredrowset-object">创建 FilteredRowSet 对象</a></h2>
+<p>使用从类 <code>RowSetProvider</code> 创建的 <code>RowSetFactory</code> 实例来创建一个 <code>FilteredRowSet</code> 对象。以下是来自
+<a class="SourceLink" href="examples/JDBCTutorial/src/com/oracle/tutorial/jdbc/FilteredRowSetSample.java" onclick="showCode('../../displayCode.html', 'examples/JDBCTutorial/src/com/oracle/tutorial/jdbc/FilteredRowSetSample.java'); return false;" target="_blank"><code>FilteredRowSetSample.java</code></a> 的内容：</p>
+
+<div class="codeblock"><pre>    RowSetFactory factory = RowSetProvider.newFactory();
+    try (FilteredRowSet frs = factory.createFilteredRowSet()) {
+      // ...
+</pre></div>
+
+<p>与其他断开连接的 <code>RowSet</code> 对象一样，<code>frs</code> 对象必须从一个表格数据源获取数据，而在参考实现中，该数据源是一个关系型数据库。以下来自 <code>FilteredRowSetSample.java</code> 的代码片段设置了连接数据库以执行其命令所需的属性。请注意，这段代码使用了 <code>DriverManager</code> 类来建立连接，这样做是为了方便。通常情况下，最好使用已注册到实现了 Java 命名和目录接口（JNDI）的命名服务的 <code>DataSource</code> 对象。</p>
+
+<div class="codeblock"><pre>    RowSetFactory factory = RowSetProvider.newFactory();
+    try (FilteredRowSet frs = factory.createFilteredRowSet()){
+      frs.setCommand("SELECT * FROM COFFEE_HOUSES");
+      frs.setUsername(settings.userName);
+      frs.setPassword(settings.password);
+      frs.setUrl(settings.urlString);
+      frs.execute();
+      // ...
+</pre></div>
+
+<p>以下代码行将存储在 <code>COFFEE_HOUSE</code> 表中的数据填充到 <code>frs</code> 对象中：</p>
+
+<div class="codeblock"><pre>frs.execute();
+</pre></div>
+
+<p>方法 <code>execute</code> 通过调用 <code>frs</code> 的 <code>RowSetReader</code> 对象在后台执行各种操作，包括创建连接、执行 <code>frs</code> 的命令、将从生成的 <code>ResultSet</code> 对象中获取的数据填充到 <code>frs</code>，并关闭连接。请注意，如果表 <code>COFFEE_HOUSES</code> 的行数超过 <code>frs</code> 对象一次可容纳的内存容量，则会使用 <code>CachedRowSet</code> 的分页方法。</p>
+<p>在该场景中，咖啡休息室的老板会在办公室完成前述各项任务，然后将存储在 <code>frs</code> 对象中的信息导入或下载到咖啡馆对比应用程序中。从现在起，<code>frs</code> 对象将独立运行，不再依赖与数据源的连接。</p>
+
+<h2><a id="creating-and-setting-predicate-object" name="creating-and-setting-predicate-object">创建和设置谓词对象</a></h2>
+<p>现在 <code>FilteredRowSet</code> 对象 <code>frs</code> 包含了咖啡休息场所的列表，您可以设置选择条件以缩小 <code>frs</code> 对象中可见的行数。</p>
+<p>以下代码行使用前面定义的 <code>StateFilter</code> 类创建了对象 <code>myStateFilter</code>，该对象用于检查列 <code>STORE_ID</code>，以确定哪些商店位于加利福尼亚州（如果商店的 ID 号在 10000 到 10999 之间，包含边界，则该商店位于加利福尼亚州）：</p>
+<div class="codeblock"><pre>StateFilter myStateFilter = new StateFilter(10000, 10999, 1);
+</pre></div>
+<p>下一行将 <code>myStateFilter</code> 设置为 <code>frs</code> 的过滤器。</p>
+<div class="codeblock"><pre>frs.setFilter(myStateFilter);
+</pre></div>
+<p>要执行实际的过滤，您需要调用 <code>next</code> 方法，该方法在参考实现中会调用您之前实现的 <code>Predicate.evaluate</code> 方法的相应版本。</p>
+<p>如果返回值为 <code>true</code>，该行将可见；如果返回值为 <code>false</code>，该行将不可见。</p>
+<h2><a id="filter-data-further" name="filter-data-further">使用新的 Predicate 对象设置 FilteredRowSet 对象以进一步过滤数据</a></h2>
+<p>你按顺序设置多个过滤器。第一次调用方法 <code>setFilter</code> 并传入一个 <code>Predicate</code> 对象时，你就应用了该过滤器中的筛选条件。在对每一行调用方法 <code>next</code> 之后，只有满足过滤条件的行才会显示，此时你可以再次调用 <code>setFilter</code>，传入另一个不同的 <code>Predicate</code> 对象。尽管一次只设置一个过滤器，但效果是两个过滤器会累积应用。</p>
+<p>例如，店主通过将 <code>stateFilter</code> 设置为 <code>frs</code> 的 <code>Predicate</code> 对象，已检索到加利福尼亚州的咖啡休息店列表。现在店主希望比较加利福尼亚州两个城市中的店铺：旧金山（表 <code>COFFEE_HOUSES</code> 中的 SF）和洛杉矶（表中的 LA）。首先需要编写一个 <code>Predicate</code> 实现，用于筛选出位于 SF 或 LA 的店铺：</p>
+<div class="codeblock"><pre>public class CityFilter implements Predicate {
+
+    private String[] cities;
+    private String colName = null;
+    private int colNumber = -1;
+
+    public CityFilter(String[] citiesArg, String colNameArg) {
+        this.cities = citiesArg;
+        this.colNumber = -1;
+        this.colName = colNameArg;
+    }
+
+    public CityFilter(String[] citiesArg, int colNumberArg) {
+        this.cities = citiesArg;
+        this.colNumber = colNumberArg;
+        this.colName = null;
+    }
+
+    public boolean evaluate Object valueArg, String colNameArg) {
+
+        if (colNameArg.equalsIgnoreCase(this.colName)) {
+            for (int i = 0; i &lt; this.cities.length; i++) {
+                if (this.cities[i].equalsIgnoreCase((String)valueArg)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    public boolean evaluate(Object valueArg, int colNumberArg) {
+
+        if (colNumberArg == this.colNumber) {
+            for (int i = 0; i &lt; this.cities.length; i++) {
+                if (this.cities[i].equalsIgnoreCase((String)valueArg)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+
+    public boolean evaluate(RowSet rs) {
+
+        if (rs == null) return false;
+
+        try {
+            for (int i = 0; i &lt; this.cities.length; i++) {
+
+                String cityName = null;
+
+                if (this.colNumber &gt; 0) {
+                    cityName = (String)rs.getObject(this.colNumber);
+                } else if (this.colName != null) {
+                    cityName = (String)rs.getObject(this.colName);
+                } else {
+                    return false;
+                }
+
+                if (cityName.equalsIgnoreCase(cities[i])) {
+                    return true;
+                }
+            }
+        } catch (SQLException e) {
+            return false;
+        }
+        return false;
+    }
+}
+</pre></div>
+<p>以下来自 <code>FilteredRowSetSample.java</code> 的代码片段设置了新过滤器，并遍历 <code>frs</code> 中的行，打印出 <code>CITY</code> 列包含 SF 或 LA 的行。请注意，<code>frs</code> 当前仅包含位于加利福尼亚州的行，因此当过滤器更改为另一个 <code>Predicate</code> 对象时，<code>Predicate</code> 对象 <code>state</code> 的条件仍然有效。接下来的代码将过滤器设置为 <code>CityFilter</code> 对象 <code>city</code>。<code>CityFilter</code> 的实现使用数组作为构造函数参数，以说明如何做到这一点：</p>
+<div class="codeblock"><pre>  public void testFilteredRowSet() throws SQLException {
+    
+    StateFilter myStateFilter = new StateFilter(10000, 10999, 1);
+    String[] cityArray = { "SF", "LA" };
+
+    CityFilter myCityFilter = new CityFilter(cityArray, 2);
+	
+	RowSetFactory factory = RowSetProvider.newFactory();
+
+    try (FilteredRowSet frs = factory.createFilteredRowSet()){
+      frs.setCommand("SELECT * FROM COFFEE_HOUSES");
+      frs.setUsername(settings.userName);
+      frs.setPassword(settings.password);
+      frs.setUrl(settings.urlString);
+      frs.execute();
+
+      System.out.println("\nBefore filter:");
+      FilteredRowSetSample.viewTable(this.con);
+
+      System.out.println("\nSetting state filter:");
+      frs.beforeFirst();
+      frs.setFilter(myStateFilter);
+      this.viewFilteredRowSet(frs);
+
+      System.out.println("\nSetting city filter:");
+      frs.beforeFirst();
+      frs.setFilter(myCityFilter);
+      this.viewFilteredRowSet(frs);
+    } catch (SQLException e) {
+      JDBCTutorialUtilities.printSQLException(e);
+    }
+  }
+</pre></div>
+<p>输出应包含每家位于加利福尼亚州旧金山或加利福尼亚州洛杉矶的商店的一行。如果有一行中 <code>CITY</code> 列包含 LA 且 <code>STORE_ID</code> 列包含 40003，该行将不会被包含在列表中，因为它在过滤器设置为 <code>state</code> 时已被过滤掉。（40003 不在 10000 到 10999 的范围内。）</p>
+<h2><a id="updating-filteredrowset-object" name="updating-filteredrowset-object">更新 FilteredRowSet 对象</a></h2>
+<p>您可以对 <code>FilteredRowSet</code> 对象进行更改，但前提是该更改不会违反当前生效的任何筛选条件。例如，如果新值在筛选条件范围内，您可以插入新行或更改现有行的一个或多个值。</p>
+<h2><a id="inserting-or-updating-row" name="inserting-or-updating-row">插入或更新行</a></h2>
+<p>假设两家新的 Coffee Break 咖啡馆刚刚开业，店主希望将它们添加到所有咖啡馆的列表中。如果要插入的行不符合当前生效的累计筛选条件，该行将被阻止添加。</p>
+<p>当前 <code>frs</code> 对象的状态是：已设置 <code>StateFilter</code> 对象，然后设置了 <code>CityFilter</code> 对象。结果是，<code>frs</code> 当前仅显示同时满足两个过滤器条件的行。同样重要的是，除非某行同时满足两个过滤器的条件，否则无法向 <code>frs</code> 对象添加新行。下面的代码片段尝试向 <code>frs</code> 对象插入两行新数据，其中一行的 <code>STORE_ID</code> 和 <code>CITY</code> 列值均符合筛选条件，另一行的 <code>STORE_ID</code> 列值不符合筛选条件但 <code>CITY</code> 列值符合筛选条件：</p>
+<div class="codeblock"><pre>frs.moveToInsertRow();
+frs.updateInt("STORE_ID", 10101);
+frs.updateString("CITY", "SF");
+frs.updateLong("COF_SALES", 0);
+frs.updateLong("MERCH_SALES", 0);
+frs.updateLong("TOTAL_SALES", 0);
+frs.insertRow();
+
+frs.updateInt("STORE_ID", 33101);
+frs.updateString("CITY", "SF");
+frs.updateLong("COF_SALES", 0);
+frs.updateLong("MERCH_SALES", 0);
+frs.updateLong("TOTAL_SALES", 0);
+frs.insertRow();
+frs.moveToCurrentRow();
+</pre></div>
+<p>如果你使用方法 <code>next</code> 遍历 <code>frs</code> 对象，你会找到位于加利福尼亚州旧金山的新咖啡馆的记录，但找不到位于华盛顿州旧金山的商店的记录。</p>
+<h2><a id="removing-all-filters" name="removing-all-filters">删除所有筛选条件以显示所有行</a></h2>
+<p>所有者可以通过取消筛选条件来添加位于华盛顿的商店。当没有设置筛选条件时，<code>frs</code> 对象中的所有行再次变得可见，此时可以将任何位置的商店添加到商店列表中。以下代码行会清除当前的筛选条件，从而有效地取消之前在 <code>frs</code> 对象上设置的两个 <code>Predicate</code> 实现。</p>
+<div class="codeblock"><pre>frs.setFilter(null);
+</pre></div>
+<h2><a id="deleting-row" name="deleting-row">删除行</a></h2>
+<p>如果店主决定关闭或出售某家 Coffee Break 咖啡馆，店主将希望从 <code>COFFEE_HOUSES</code> 表中删除它。只要该行数据可见，店主就可以删除业绩不佳的咖啡馆的记录。</p>
+<p>例如，假设方法 <code>setFilter</code> 刚刚以 null 作为参数被调用，那么 <code>frs</code> 对象上就没有设置任何筛选器。这意味着所有行都是可见的，因此都可以被删除。然而，在设置了 <code>StateFilter</code> 对象 <code>myStateFilter</code> 之后，只有加利福尼亚州的状态才会被保留，其他状态都被过滤掉，因此只有位于加利福尼亚州的店铺可以被删除。当为 <code>frs</code> 对象设置了 <code>CityFilter</code> 对象 <code>myCityFilter</code> 之后，只有位于加利福尼亚州旧金山或洛杉矶的咖啡馆可以被删除，因为它们是唯一可见的行。</p>
+
+
+        </div>
+        <div class="NavBit">
+            <a href="joinrowset.html" target="_top">« Previous</a>
+            •
+            <a href="../TOC.html" target="_top">Trail</a>
+            •
+            <a href="webrowset.html" target="_top">Next »</a>
+        </div>
+    </div>
+    
+<hr class="clearfloat"/>
+
+<div id="Footer">
+
+<p class="footertext"><a href="https://www.oracle.com/corporate/">关于 Oracle</a> | 
+<a href="https://www.oracle.com/corporate/contact/">联系我们</a> | 
+<a href="https://www.oracle.com/legal/">法律声明</a> | 
+<a href="https://www.oracle.com/legal/terms.html">使用条款</a> | 
+<a href="https://www.oracle.com/legal/privacy/">您的隐私权</a></p>
+
+<p class="footertext"><a href="http://www.oracle.com/pls/topic/lookup?ctx=cpyr&amp;id=en-US">
+版权所有 © 1995, 2022  Oracle 和/或其附属公司。保留所有权利。</a></p>
+       
+</div>    
+    <div class="PrintHeaders"><b>上一页：</b>使用 JoinRowSet 对象
+        <br/><b>下一页：</b>使用 WebRowSet 对象</div>
+
+ 
+</body></html>

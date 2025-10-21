@@ -1,0 +1,597 @@
+<!--?xml version="1.0" encoding="utf-8"?--><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en-US" xmlns="http://www.w3.org/1999/xhtml"><head>
+        <title>BufferStrategy 和 BufferCapabilities（Java™ 教程 &gt; 附加内容 &gt; 全屏独占模式 API）</title>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+     <meta content="This Java tutorial describes generics, full screen mode API, and Java certification related resources" name="description"/>
+     <meta content="java programming, learn java, java sample code, java generics, full screen mode API, certification" name="keywords"/>
+        
+<style type="text/css">
+    body {
+        margin-left:10px;
+        margin-right:10px;
+        line-height: 1.5;
+        FONT-FAMILY: Arial, Helvetica, sans-serif; 
+        font-size: 0.8em;
+    }
+    
+    a:link{text-decoration:none; color:#09569d;}
+    a:visited{text-decoration:none; color: #3a87cf;}
+    a:hover{text-decoration:underline; }
+        
+    code{
+        font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .header-container {
+        background-color: #fff;
+        border-bottom: 1px solid #C1CFDA;
+        -webkit-box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+        box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+    }
+    
+    .bookwrapper {
+        width: auto;
+        margin: auto;
+    }
+    
+    .clearfix {
+    }
+    
+    .clearfloat {
+        clear: both;
+        overflow: auto;
+        height: 0px;
+        font-size: 1px;
+        line-height: 0px;
+    }
+    
+    #brandProdName {
+        width: auto;
+        height: auto;
+    }
+    
+    #logocover {
+        display: block;
+        background: transparent url(../../images/oracle-java-logo.png) 0px 0px no-repeat;
+        height: 50px;
+        width: 229px;
+        float: left;
+    }
+    
+    #productName {
+        font-size: 16px;
+        position: relative;
+        top: 19px;
+        padding-left: 3px;
+        color: #457798;
+        white-space: nowrap;
+        width: 340px;
+    }
+
+
+    .FigureCaption   { 
+        font-family: sans-serif; 
+        text-align: center;
+    }
+    
+    #TopBar_bl {        
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_br {
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_tl {
+        margin-left: -110px;
+        margin-right: -100px;       
+		align: left;
+        height: 60px;
+    }
+    #TopBar_tr {
+        width: 100%;
+        height: 60px;
+    }
+    
+    #TopBar {
+        min-width:700px;
+        padding:25px 100px 10px;
+        margin-bottom:25px;
+        clear:both;
+        
+        border-bottom:1px solid #d2dde5;
+        border-radius: 3px;
+    
+        background:#efefef; /* Old browsers */
+        /* IE9 SVG, needs conditional override of 'filter' to 'none' */
+        background: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiA/Pgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgdmlld0JveD0iMCAwIDEgMSIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJncmFkLXVjZ2ctZ2VuZXJhdGVkIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjAlIiB5MT0iMCUiIHgyPSIwJSIgeTI9IjEwMCUiPgogICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIgc3RvcC1vcGFjaXR5PSIxIi8+CiAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNlMmVmZjkiIHN0b3Atb3BhY2l0eT0iMSIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0idXJsKCNncmFkLXVjZ2ctZ2VuZXJhdGVkKSIgLz4KPC9zdmc+);
+        background: -moz-linear-gradient(top,  #ffffff 0%, #e2eff9 100%); /* FF3.6+ */
+        background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#ffffff), color-stop(100%,#e2eff9)); /* Chrome,Safari4+ */
+        background: -webkit-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Chrome10+,Safari5.1+ */
+        background: -o-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Opera 11.10+ */
+        background: -ms-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* IE10+ */
+        background: linear-gradient(to bottom,  #ffffff 0%,#e2eff9 100%); /* W3C */
+        filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ffffff', endColorstr='#e2eff9',GradientType=0 ); /* IE6-8 */
+        
+    }
+    
+    #TopBar_left {
+        line-height: 14px;
+        position: absolute;
+        padding-top: 30px;
+        padding-right: 30px;
+        padding-left: 30px;
+        text-align: left;
+        font: 13px/20px Arial, Helvetica, sans-serif;
+        font-weight: bold;
+        font-size: 20px;
+        color: #333;
+    }
+    
+    #TopBar_right {
+        line-height: 12px;
+        float: right;
+        padding-top: 10px;
+        padding-right: 30px;
+        text-align: left;
+    }
+    
+
+    @media print {
+        #BreadCrumbs, #Download {
+            display: none;
+        }
+    }
+    
+     
+    @media print {
+        #TopBar_right {
+            display: none;
+        }
+    }
+    #TopBar_right a {
+        font-size: 10px;
+        margin: 3px;
+        padding: 0;
+    }
+ 
+    #BreadCrumbs {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+        float: right;
+    }
+    
+    #BreadCrumbs a {
+        color:#09569d;
+    }
+    
+    #BreadCrumbs a:visited, #BreadCrumbs a:link {
+        text-decoration: none;
+    }
+    
+    #BreadCrumbs a:hover, #BreadCrumbs a:active {
+        text-decoration: underline;
+    }
+    
+    #PageTitle {
+        margin: 0 5px 0.5em 0;
+        color: #F90000;
+    }
+    
+    #PageContent{
+        margin: 0 5px 0 20px;
+    }
+    
+    .LeftBar_shown {
+        width: 13em;
+        float: left;
+    }
+    
+    @media print {
+        .LeftBar_shown {
+            display: none;
+        }
+    }
+    
+    .LeftBar_hidden {
+        display: none;
+    }
+    
+    #Footer {
+        padding-top: 10px;
+        padding-left: 10px;
+        margin-right: 10px;       
+    }
+    
+    .footertext {
+        font-size: 10px;
+        font-family: sans-serif; 
+        margin-top: 1px;
+    }
+
+    .NavBit  {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+    }
+    
+    @media print {
+        .NavBit {
+            display: none;
+        }
+    }
+    
+    #TagNotes {
+        text-align: right;        
+    }
+    
+    @media print {
+        #TagNotes a:visited, #TagNotes a:link {
+            color: #35556B;
+            text-decoration: none;
+        }
+    }
+    
+    #Contents a, .NavBit a, #TagNotes a {
+        color:#09569d;
+    }
+    
+    #TagNotes a:visited, #TagNotes a:link,
+    #Contents a:visited, #Contents a:link,
+    .NavBit a:visited, .NavBit a:link {
+        text-decoration: none;
+    }
+    
+    #TagNotes a:hover, #TagNotes a:active,   
+    #Contents a:hover, #Contents a:active,   
+    .NavBit a:hover, .NavBit a:active {  
+        text-decoration: underline;
+    }
+    
+    #Contents {
+        float: left;
+        font-family: sans-serif; 
+    }
+    @media print {
+        #Contents {
+            display: none;
+        }
+    }
+    @media screen {
+        div.PrintHeaders {
+            display: none;
+        }
+    }
+    .linkLESSON, .nolinkLESSON {
+        margin-left: 0.5em;
+        text-indent: -0.5em;
+    }
+    .linkAHEAD, .nolinkAHEAD, .linkQUESTIONS, .nolinkQUESTIONS   {
+        margin-left: 1.5em; 
+        text-indent: -0.5em
+    }
+    .linkBHEAD, .nolinkBHEAD   {
+        margin-left: 2.5em;
+        text-indent: -0.5em
+    }
+    .linkCHEAD, .nolinkCHEAD   {
+        margin-left: 3.5em;
+        text-indent: -0.5em
+    }
+    .nolinkLESSON, .nolinkAHEAD, .nolinkBHEAD, .nolinkCHEAD,
+    .nolinkQUESTIONS {
+        font-weight: bold;
+        color: #333;
+		
+		
+    }
+    .MainFlow_indented {
+        margin-right: 10px;
+        margin-left: 15em;
+        margin-bottom: 2em;
+
+    }
+    .MainFlow_wide {
+	
+        margin-right: 10px;
+        margin-left: 10px;
+        margin-bottom: 2em;
+
+    }
+    @media print {
+        .MainFlow_indented, .MainFlow_wide {
+            padding-top: 0;
+            margin-top: 10px;
+            margin-right: 10px;
+            margin-left: 0;
+        }
+    }
+    h1, h2, h3, h4, h5 {
+        color: #333;
+        
+    }
+
+    h1 {
+        font-weight: bold;
+        font-size: 20px;
+    }
+
+    h2 {
+        font-weight: bold;
+        font-size: 17px;
+    }
+
+    h3 {
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    h4 {
+        font-size: 15px;
+    }
+
+    h5 {
+        font-size: 12px;
+    }
+
+
+    #ToggleLeft {
+        display: none;
+    }
+    
+    .note {
+        margin: 0 30px 0px 30px;
+    }
+    
+    .codeblock {
+        margin: 0 30px 0px 30px;
+		font-size:12px;
+		font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .tocli {
+        list-style-type:none;
+    }
+
+    .betadraft {
+        color: red;
+    }
+
+</style>
+<script type="text/javascript">
+/* <![CDATA[ */
+    function leftBar() {
+        var nameq = 'tutorial_showLeftBar='
+        var cookies = document.cookie.split(';');
+        for (var i = 0; i < cookies.length; i++) {
+            var cookieString = cookies[i];
+            while (cookieString.charAt(0) == ' ') {
+                cookieString = cookieString.substring(1, cookieString.length);
+            }
+            if (cookieString.indexOf(nameq) == 0) {
+                cookieValue =  cookieString.substring(nameq.length,
+                        cookieString.length);
+                return cookieValue == 'yes';
+            }
+        }
+        return true;
+    }
+
+    function showLeft(b) {
+        var contents = document.getElementById("LeftBar");
+        var main = document.getElementById("MainFlow");
+        var toggle = document.getElementById("ToggleLeft");
+        if (b) {
+            contents.className = "LeftBar_shown";
+            main.className = "MainFlow_indented";
+            toggle.innerHTML = "Hide TOC";
+            document.cookie = 'tutorial_showLeftBar=yes; path=/';
+        } else {
+            contents.className = "LeftBar_hidden";
+            main.className = "MainFlow_wide";
+            toggle.innerHTML = "Show the TOC";
+            document.cookie = 'tutorial_showLeftBar=no; path=/';
+        }
+    }
+
+    function toggleLeft() {
+        showLeft(document.getElementById("LeftBar").className ==
+                "LeftBar_hidden");
+        document.getElementById("ToggleLeft").blur();
+    }
+
+    function load() {
+        showLeft(leftBar());
+        document.getElementById("ToggleLeft").style.display="inline";
+    }
+
+    function showCode(displayCodePage, codePath) {
+        var codePathEls = codePath.split("/");
+        var currDocPathEls = location.href.split("/");
+        //alert ("codePathEls = " + codePathEls + "\n" + "currDocPathEls = " + currDocPathEls);
+        currDocPathEls.pop(); // remove file name at the end
+        while (codePathEls.length > 0) {
+            if (codePathEls[0] == "..") {
+                codePathEls.shift();
+                currDocPathEls.pop();
+            } else {
+                break;
+            }
+        }
+        var fullCodePath = currDocPathEls.join("/") + "/" + codePathEls.join("/");
+        //alert ("fullCodePath = " + fullCodePath );
+        if (codePath.indexOf(".java") != -1 || codePath.indexOf(".jnlp") != -1) {
+            window.location.href = displayCodePage + "?code=" + encodeURI(fullCodePath);
+        } else {
+            window.location.href = fullCodePath;
+        }
+    }
+/* ]]> */    
+</script>
+
+
+    </head>
+<body onload="load()">
+    <noscript>
+        A browser with JavaScript enabled is required for this page to operate properly.
+    </noscript>
+        <!-- header -->
+    <div class="header-container">
+        <div class="bookwrapper clearfix">       
+            <div id="brandProdName">
+                <div id="logocover"></div>
+                <div id="productName">Documentation</div>
+            </div> 
+            <br class="clearfloat"/>
+        </div>
+    </div>
+    
+    <div id="TopBar">
+        <div id="TopBar_tr">
+            <div id="TopBar_tl">
+                <div id="TopBar_br"> <div id="TopBar_bl"> 
+                    <div id="TopBar_left">Java™ 教程</div>
+                        <div id="TopBar_right"><!--
+                            <a href="URL" target="_blank">外部链接</a><br/>
+                            -->
+<script type="text/javascript">function search() { var sform = document.getElementById("searchForm"); var srchelem = document.getElementById("searchField"); var srchelemreal = document.getElementById("keywordreal"); var srchval = srchelem.value; if (srchval.length == 0) { return false; } srchelemreal.value = srchval; sform.action = "http://docs.oracle.com/apps/search/search.jsp"; sform.method = "get"; sform.target = "_blank"; sform.submit(); }</script><form id="searchForm" onsubmit="return search()"><input name="category" type="hidden" value="java"/><input name="product" type="hidden" value="e25407-01"/><input id="keywordreal" name="q" type="hidden" value=""/><label for="searchField"><input id="searchField" onclick="this.value='';" size="30" type="text"/></label><input type="submit" value="搜索"/></form>
+<a href="javascript:toggleLeft()" id="ToggleLeft">隐藏目录</a></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="LeftBar_shown" id="LeftBar">
+        <div id="Contents">
+            <div class="linkLESSON"><a href="index.html">全屏独占模式 API</a></div>
+<div class="linkAHEAD"><a href="exclusivemode.html">全屏独占模式</a></div>
+<div class="linkAHEAD"><a href="displaymode.html">显示模式</a></div>
+<div class="linkAHEAD"><a href="rendering.html">被动渲染与主动渲染</a></div>
+<div class="linkAHEAD"><a href="doublebuf.html">双缓冲和页面翻转</a></div>
+<div class="nolinkAHEAD">BufferStrategy 和 BufferCapabilities</div>
+<div class="linkAHEAD"><a href="example.html">Examples</a></div>
+</div>
+    </div>
+    <div class="MainFlow_indented" id="MainFlow">
+    <div class="PrintHeaders"><b>路径：</b> 奖励
+        <br/><b>课程：</b> 全屏独占模式 API</div>
+            <div id="BreadCrumbs"><a href="../../index.html" target="_top">首页</a>
+                &gt;
+                <a href="../index.html" target="_top">附加功能</a>
+                &gt;
+                <a href="index.html" target="_top">全屏独占模式 API</a></div>
+            <div class="NavBit">
+                <a href="doublebuf.html" target="_top">« Previous</a> • <a href="../TOC.html" target="_top">Trail</a> • <a href="example.html" target="_top">Next »</a>
+            </div>
+            <div class="Banner"><p style="background-color: rgb(247, 248, 249); border-width: 1px; padding: 10px; font-style: italic; border-style: solid; border-color: rgb(64, 74, 91);">Java 教程是为 JDK 8 编写的。本页面中描述的示例和实践未利用后续版本引入的改进，可能使用了现已不可用的技术。<br/>有关 Java SE 9 及后续版本中更新的语言特性的摘要，请参见<a href="https://docs.oracle.com/pls/topic/lookup?ctx=en/java/javase&amp;id=java_language_changes">Java 语言变更</a>。<br/>有关所有 JDK 版本的新功能、改进以及已移除或已弃用选项的信息，请参见<a href="https://www.oracle.com/technetwork/java/javase/jdk-relnotes-index-2162236.html">JDK 版本说明</a>。</p></div>
+            <div id="PageTitle"><h1>BufferStrategy 和 BufferCapabilities</h1></div>
+            <div id="PageContent">
+
+<!--BufferStrategy and BufferCapabilities-->
+<h2><code>BufferStrategy</code></h2>
+<p>在 Java 2 标准版中，您无需担心视频指针或视频内存，即可充分利用双缓冲或页面翻转功能。为了方便以通用方式处理向表面和组件绘制图形，无论使用多少个缓冲区或采用何种显示技术，都新增了类 <tt>java.awt.image.BufferStrategy</tt>。</p>
+<p>缓冲区策略为您提供两种通用的绘图方法：<tt>getDrawGraphics</tt> 和 <tt>show</tt>。当您想要开始绘图时，获取一个绘图图形并使用它。当您完成绘图并希望将信息呈现到屏幕上时，调用 <tt>show</tt>。这两个方法被设计得能够很好地融入渲染循环中：</p>
+<div class="codeblock"><pre>BufferStrategy myStrategy;
+
+while (!done) {
+    Graphics g = myStrategy.getDrawGraphics();
+    render(g);
+    g.dispose();
+    myStrategy.show();
+}
+</pre></div>
+    <p>缓冲区策略也已设置，以帮助您监控 <tt>VolatileImage</tt> 问题。在全屏独占模式下，<tt>VolatileImage</tt> 问题尤其重要，因为窗口系统有时会收回它分配给您的视频内存。一个重要的例子是当用户在 Windows 中按下 <tt>ALT+TAB</tt> 组合键时——您的全屏程序突然运行在后台，您的视频内存就丢失了。您可以调用 <tt>contentsLost</tt> 方法来判断是否发生了这种情况。同样，当窗口系统将内存归还给您时，您也可以使用 <tt>contentsRestored</tt> 方法来得知。</p>
+<h2><code>BufferCapabilities</code></h2>
+<p>如前所述，不同的操作系统，甚至在同一操作系统上的不同显卡，都有各自可用的不同技术。这些<i>功能</i>对您开放，以便您可以为您的应用程序选择最佳技术。</p>
+<p>类 <tt>java.awt.BufferCapabilities</tt> 封装了这些功能。每个缓冲策略都由其缓冲功能控制，因此为您的应用程序选择合适的功能至关重要。要了解可用的功能，请调用您图形设备上可用的 <tt>GraphicsConfiguration</tt> 对象的 <tt>getBufferCapabilities</tt> 方法。</p>
+<p>Java 2 标准版版本 1.4 中可用的功能包括：</p>
+<!--
+<dl>
+<dt><code>isPageFlipping</code></dt>
+<dd>This capability returns whether or not hardware page-flipping is available on this graphics configuration.</dd>
+<dt><code>isFullScreenRequired</code></dt>
+<dd>This capability returns whether or not full-screen exclusive mode is required before hardware page-flipping should be attempted.</dd>
+<dt><code>isMultiBufferAvailable</code></dt>
+<dd>This capability returns whether or not multiple buffering (two or more back buffers plus the primary surface) in hardware is available.</dd>
+<dt><code>getFlipContents</code></dt>
+<dd>This capability returns a hint of the technique used to do hardware page-flipping. This is important because the contents of the back buffer after a <tt>show</tt> are different depending on the technique used. The value returned can be null (if <tt>isPageFlipping</tt> returns <tt>false</tt>) or one of the following values. Any value can be specified for a buffer strategy so long as the <tt>isPageFlipping</tt> method returns true, though performance will vary depending on the available capabilities.</dd>
+<dt><code>FlipContents.COPIED</code></dt>
+<dd>This value means that the contents of the back buffer are copied to the primary surface. A &quot;flip&quot; is probably performed as a hardware blt, which means that hardware double-buffering is probably done using blitting instead of true page-flipping. This should (in theory) be faster, or at least as fast, as blitting from a <tt>VolatileImage</tt> to the primary surface, though your mileage may vary. The contents of the back buffer are the same as the primary surface after a flip.</dd>
+<dt><code>FlipContents.BACKGROUND</code></dt>
+<dd>This value means that the contents of the back buffer have been cleared with the background color. Either a true page-flip or a blt has occurred.</dd>
+<dt><code>FlipContents.PRIOR</code></dt>
+<dd>This value means that the contents of the back buffer are now the contents of the old primary surface, and vice versa. Generally this value indicates that true page-flipping occurs, though this is not guaranteed and, once again, your mileage on this operation may vary.</dd>
+<dt><code>FlipContents.UNKNOWN</code></dt>
+<dd>This value means that the contents of the back buffer are undefined after a flip. You may have to experiment to find which technique works best for you (or you may not care), and you will definitely have to set up the contents of the back buffer yourself each time you draw.</dd>
+</dl>
+-->
+<ul>
+<li><code>isPageFlipping</code><br/>此功能返回当前图形配置是否支持硬件页面翻转。</li>
+<li><code>isFullScreenRequired</code><br/>此功能返回是否需要在尝试硬件页面翻转之前进入全屏独占模式。</li>
+<li><code>isMultiBufferAvailable</code><br/>此功能返回硬件是否支持多重缓冲（两个或更多后备缓冲区加上主表面）。</li>
+<li><code>getFlipContents</code><br/>此功能返回用于执行硬件页面翻转的技术提示。这一点很重要，因为页面翻转后后备缓冲区的内容<tt>show</tt>根据所使用的技术而有所不同。返回的值可能为 null（如果<tt>isPageFlipping</tt> returns <tt>false</tt>）或以下值之一。只要缓冲区策略满足要求，就可以指定任意值。<tt>isPageFlipping</tt>方法返回 true，尽管性能会因可用功能而异。</li>
+<li><code>FlipContents.COPIED</code><br/>此值表示后台缓冲区的内容被复制到主表面。"翻转"操作可能通过硬件位块传输（blt）执行，这意味着硬件双缓冲可能使用位块传输而非真正的页面翻转来实现。理论上，这应该比从...位块传输更快，或至少一样快。<tt>VolatileImage</tt>到主表面，尽管具体情况可能有所不同。翻转之后，后备缓冲区的内容与主表面相同。</li>
+<li><code>FlipContents.BACKGROUND</code><br/>此值表示后台缓冲区的内容已用背景色清除。发生了真正的页面翻转或位块传输。</li>
+<li><code>FlipContents.PRIOR</code><br/>此值表示后缓冲区的内容现在是旧的主表面内容，反之亦然。通常情况下，此值表示发生了真正的页面翻转，但并不能保证如此，而且再次强调，此操作的效果可能因情况而异。</li>
+<li><code>FlipContents.UNKNOWN</code><br/>此值表示翻转后后台缓冲区的内容是未定义的。您可能需要进行试验以找出最适合您的技术（或者您可能并不在意），并且每次绘制时都必须自行设置后台缓冲区的内容。</li>
+</ul>
+<p>要为组件创建缓冲策略，请调用 <tt>createBufferStrategy</tt> 方法，并提供所需的缓冲区数量（该数量包括主表面）。如果需要特定的缓冲技术，请提供相应的 <tt>BufferCapabilities</tt> 对象。请注意，使用此版本的方法时，必须捕获可能出现的 <tt>AWTException</tt>，以防您的选择不可用。还请注意，这些方法仅在 <tt>Canvas</tt> 和 <tt>Window</tt> 上可用。</p>
+<p>一旦为某个组件创建了特定的缓冲区策略，就可以使用 <tt>getBufferStrategy</tt> 方法对其进行操作。请注意，此方法仅对画布和窗口可用。</p>
+<h2>编程技巧</h2>
+<p>关于使用缓冲区功能和缓冲区策略的一些提示：</p>
+<ul>
+<li>获取、使用和释放图形对象在一种情况下更加稳健<tt>try...finally</tt> clause:
+<div class="codeblock"><pre>BufferStrategy myStrategy;
+
+while (!done) {
+    Graphics g;
+    try {
+        g = myStrategy.getDrawGraphics();
+        render(g);
+    } finally {
+        g.dispose();
+    }
+    myStrategy.show();
+}
+</pre></div>
+</li>
+<li>使用缓冲区策略之前，请检查可用的功能。</li>
+<li>为了获得最佳效果，请在全屏独占窗口上创建您的缓冲区策略。确保您检查<tt>isFullScreenRequired</tt> and <tt>isPageFlipping</tt>使用页面翻转之前的能力。</li>
+<li>不要对性能做任何假设。根据需要调整代码，但请记住不同的操作系统和显卡具有不同的能力。对你的应用程序进行性能分析！</li>
+<li>您可能希望继承您的组件以重写<tt>createBufferStrategy</tt>方法。使用一种算法来选择最适合您应用程序的策略。该<tt>FlipBufferStrategy</tt> and  <tt>BltBufferStrategy</tt>内部类受到保护，可以被继承。</li>
+<li>别忘了你可能会丢失你的绘图表面！请务必检查<tt>contentsLost</tt> and <tt>contentsRestored</tt>绘制之前。所有已丢失的缓冲区在恢复时都必须重新绘制。</li>
+<li>如果在 Swing 应用程序中使用缓冲区策略进行双缓冲，那么你可能希望关闭 Swing 组件的双缓冲功能，因为它们本身已经进行了双缓冲。视频内存相对宝贵，应仅在绝对必要时才使用。</li>
+<li>使用超过一个后备缓冲区可能会造成浪费。只有当绘图时间超过执行一次的耗时，多缓冲才会有用。<tt>show</tt>. 对您的应用程序进行性能分析！</li>
+</ul>
+
+
+        </div>
+        <div class="NavBit">
+            <a href="doublebuf.html" target="_top">« Previous</a>
+            •
+            <a href="../TOC.html" target="_top">Trail</a>
+            •
+            <a href="example.html" target="_top">Next »</a>
+        </div>
+    </div>
+    
+<hr class="clearfloat"/>
+
+<div id="Footer">
+
+<p class="footertext"><a href="https://www.oracle.com/corporate/">关于 Oracle</a> | 
+<a href="https://www.oracle.com/corporate/contact/">联系我们</a> | 
+<a href="https://www.oracle.com/legal/">法律声明</a> | 
+<a href="https://www.oracle.com/legal/terms.html">使用条款</a> | 
+<a href="https://www.oracle.com/legal/privacy/">您的隐私权</a></p>
+
+<p class="footertext"><a href="http://www.oracle.com/pls/topic/lookup?ctx=cpyr&amp;id=en-US">
+版权所有 © 1995, 2022  Oracle 及其附属公司。保留所有权利。</a></p>
+       
+</div>    
+    <div class="PrintHeaders"><b>上一页：</b> 双缓冲和页面翻转
+        <br/><b>下一页：</b> 示例</div>
+
+ 
+</body></html>

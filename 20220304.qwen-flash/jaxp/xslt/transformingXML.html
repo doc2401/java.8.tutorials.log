@@ -1,0 +1,1345 @@
+<!--?xml version="1.0" encoding="utf-8"?--><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en-US" xmlns="http://www.w3.org/1999/xhtml"><head>
+        <title>使用 XSLT 转换 XML 数据（Java™ 教程 &gt; XML 处理 API (JAXP) &gt; 可扩展样式表语言转换）</title>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+     <meta content="This JAXP Java tutorial describes Java API for XML Processing (jaxp), XSLT, SAX, and related XML topics" name="description"/>
+     <meta content="java programming, learn java, java sample code, jaxp, xml, xslt, sax, stax, xpath" name="keywords"/>
+        
+<style type="text/css">
+    body {
+        margin-left:10px;
+        margin-right:10px;
+        line-height: 1.5;
+        FONT-FAMILY: Arial, Helvetica, sans-serif; 
+        font-size: 0.8em;
+    }
+    
+    a:link{text-decoration:none; color:#09569d;}
+    a:visited{text-decoration:none; color: #3a87cf;}
+    a:hover{text-decoration:underline; }
+        
+    code{
+        font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .header-container {
+        background-color: #fff;
+        border-bottom: 1px solid #C1CFDA;
+        -webkit-box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+        box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+    }
+    
+    .bookwrapper {
+        width: auto;
+        margin: auto;
+    }
+    
+    .clearfix {
+    }
+    
+    .clearfloat {
+        clear: both;
+        overflow: auto;
+        height: 0px;
+        font-size: 1px;
+        line-height: 0px;
+    }
+    
+    #brandProdName {
+        width: auto;
+        height: auto;
+    }
+    
+    #logocover {
+        display: block;
+        background: transparent url(../../images/oracle-java-logo.png) 0px 0px no-repeat;
+        height: 50px;
+        width: 229px;
+        float: left;
+    }
+    
+    #productName {
+        font-size: 16px;
+        position: relative;
+        top: 19px;
+        padding-left: 3px;
+        color: #457798;
+        white-space: nowrap;
+        width: 340px;
+    }
+
+
+    .FigureCaption   { 
+        font-family: sans-serif; 
+        text-align: center;
+    }
+    
+    #TopBar_bl {        
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_br {
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_tl {
+        margin-left: -110px;
+        margin-right: -100px;       
+		align: left;
+        height: 60px;
+    }
+    #TopBar_tr {
+        width: 100%;
+        height: 60px;
+    }
+    
+    #TopBar {
+        min-width:700px;
+        padding:25px 100px 10px;
+        margin-bottom:25px;
+        clear:both;
+        
+        border-bottom:1px solid #d2dde5;
+        border-radius: 3px;
+    
+        background:#efefef; /* Old browsers */
+        /* IE9 SVG, needs conditional override of 'filter' to 'none' */
+        background: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiA/Pgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgdmlld0JveD0iMCAwIDEgMSIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJncmFkLXVjZ2ctZ2VuZXJhdGVkIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjAlIiB5MT0iMCUiIHgyPSIwJSIgeTI9IjEwMCUiPgogICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIgc3RvcC1vcGFjaXR5PSIxIi8+CiAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNlMmVmZjkiIHN0b3Atb3BhY2l0eT0iMSIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0idXJsKCNncmFkLXVjZ2ctZ2VuZXJhdGVkKSIgLz4KPC9zdmc+);
+        background: -moz-linear-gradient(top,  #ffffff 0%, #e2eff9 100%); /* FF3.6+ */
+        background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#ffffff), color-stop(100%,#e2eff9)); /* Chrome,Safari4+ */
+        background: -webkit-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Chrome10+,Safari5.1+ */
+        background: -o-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Opera 11.10+ */
+        background: -ms-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* IE10+ */
+        background: linear-gradient(to bottom,  #ffffff 0%,#e2eff9 100%); /* W3C */
+        filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ffffff', endColorstr='#e2eff9',GradientType=0 ); /* IE6-8 */
+        
+    }
+    
+    #TopBar_left {
+        line-height: 14px;
+        position: absolute;
+        padding-top: 30px;
+        padding-right: 30px;
+        padding-left: 30px;
+        text-align: left;
+        font: 13px/20px Arial, Helvetica, sans-serif;
+        font-weight: bold;
+        font-size: 20px;
+        color: #333;
+    }
+    
+    #TopBar_right {
+        line-height: 12px;
+        float: right;
+        padding-top: 10px;
+        padding-right: 30px;
+        text-align: left;
+    }
+    
+
+    @media print {
+        #BreadCrumbs, #Download {
+            display: none;
+        }
+    }
+    
+     
+    @media print {
+        #TopBar_right {
+            display: none;
+        }
+    }
+    #TopBar_right a {
+        font-size: 10px;
+        margin: 3px;
+        padding: 0;
+    }
+ 
+    #BreadCrumbs {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+        float: right;
+    }
+    
+    #BreadCrumbs a {
+        color:#09569d;
+    }
+    
+    #BreadCrumbs a:visited, #BreadCrumbs a:link {
+        text-decoration: none;
+    }
+    
+    #BreadCrumbs a:hover, #BreadCrumbs a:active {
+        text-decoration: underline;
+    }
+    
+    #PageTitle {
+        margin: 0 5px 0.5em 0;
+        color: #F90000;
+    }
+    
+    #PageContent{
+        margin: 0 5px 0 20px;
+    }
+    
+    .LeftBar_shown {
+        width: 13em;
+        float: left;
+    }
+    
+    @media print {
+        .LeftBar_shown {
+            display: none;
+        }
+    }
+    
+    .LeftBar_hidden {
+        display: none;
+    }
+    
+    #Footer {
+        padding-top: 10px;
+        padding-left: 10px;
+        margin-right: 10px;       
+    }
+    
+    .footertext {
+        font-size: 10px;
+        font-family: sans-serif; 
+        margin-top: 1px;
+    }
+
+    .NavBit  {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+    }
+    
+    @media print {
+        .NavBit {
+            display: none;
+        }
+    }
+    
+    #TagNotes {
+        text-align: right;        
+    }
+    
+    @media print {
+        #TagNotes a:visited, #TagNotes a:link {
+            color: #35556B;
+            text-decoration: none;
+        }
+    }
+    
+    #Contents a, .NavBit a, #TagNotes a {
+        color:#09569d;
+    }
+    
+    #TagNotes a:visited, #TagNotes a:link,
+    #Contents a:visited, #Contents a:link,
+    .NavBit a:visited, .NavBit a:link {
+        text-decoration: none;
+    }
+    
+    #TagNotes a:hover, #TagNotes a:active,   
+    #Contents a:hover, #Contents a:active,   
+    .NavBit a:hover, .NavBit a:active {  
+        text-decoration: underline;
+    }
+    
+    #Contents {
+        float: left;
+        font-family: sans-serif; 
+    }
+    @media print {
+        #Contents {
+            display: none;
+        }
+    }
+    @media screen {
+        div.PrintHeaders {
+            display: none;
+        }
+    }
+    .linkLESSON, .nolinkLESSON {
+        margin-left: 0.5em;
+        text-indent: -0.5em;
+    }
+    .linkAHEAD, .nolinkAHEAD, .linkQUESTIONS, .nolinkQUESTIONS   {
+        margin-left: 1.5em; 
+        text-indent: -0.5em
+    }
+    .linkBHEAD, .nolinkBHEAD   {
+        margin-left: 2.5em;
+        text-indent: -0.5em
+    }
+    .linkCHEAD, .nolinkCHEAD   {
+        margin-left: 3.5em;
+        text-indent: -0.5em
+    }
+    .nolinkLESSON, .nolinkAHEAD, .nolinkBHEAD, .nolinkCHEAD,
+    .nolinkQUESTIONS {
+        font-weight: bold;
+        color: #333;
+		
+		
+    }
+    .MainFlow_indented {
+        margin-right: 10px;
+        margin-left: 15em;
+        margin-bottom: 2em;
+
+    }
+    .MainFlow_wide {
+	
+        margin-right: 10px;
+        margin-left: 10px;
+        margin-bottom: 2em;
+
+    }
+    @media print {
+        .MainFlow_indented, .MainFlow_wide {
+            padding-top: 0;
+            margin-top: 10px;
+            margin-right: 10px;
+            margin-left: 0;
+        }
+    }
+    h1, h2, h3, h4, h5 {
+        color: #333;
+        
+    }
+
+    h1 {
+        font-weight: bold;
+        font-size: 20px;
+    }
+
+    h2 {
+        font-weight: bold;
+        font-size: 17px;
+    }
+
+    h3 {
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    h4 {
+        font-size: 15px;
+    }
+
+    h5 {
+        font-size: 12px;
+    }
+
+
+    #ToggleLeft {
+        display: none;
+    }
+    
+    .note {
+        margin: 0 30px 0px 30px;
+    }
+    
+    .codeblock {
+        margin: 0 30px 0px 30px;
+		font-size:12px;
+		font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .tocli {
+        list-style-type:none;
+    }
+
+    .betadraft {
+        color: red;
+    }
+
+</style>
+<script type="text/javascript">
+/* <![CDATA[ */
+    function leftBar() {
+        var nameq = 'tutorial_showLeftBar='
+        var cookies = document.cookie.split(';');
+        for (var i = 0; i < cookies.length; i++) {
+            var cookieString = cookies[i];
+            while (cookieString.charAt(0) == ' ') {
+                cookieString = cookieString.substring(1, cookieString.length);
+            }
+            if (cookieString.indexOf(nameq) == 0) {
+                cookieValue =  cookieString.substring(nameq.length,
+                        cookieString.length);
+                return cookieValue == 'yes';
+            }
+        }
+        return true;
+    }
+
+    function showLeft(b) {
+        var contents = document.getElementById("LeftBar");
+        var main = document.getElementById("MainFlow");
+        var toggle = document.getElementById("ToggleLeft");
+        if (b) {
+            contents.className = "LeftBar_shown";
+            main.className = "MainFlow_indented";
+            toggle.innerHTML = "Hide TOC";
+            document.cookie = 'tutorial_showLeftBar=yes; path=/';
+        } else {
+            contents.className = "LeftBar_hidden";
+            main.className = "MainFlow_wide";
+            toggle.innerHTML = "Show the TOC";
+            document.cookie = 'tutorial_showLeftBar=no; path=/';
+        }
+    }
+
+    function toggleLeft() {
+        showLeft(document.getElementById("LeftBar").className ==
+                "LeftBar_hidden");
+        document.getElementById("ToggleLeft").blur();
+    }
+
+    function load() {
+        showLeft(leftBar());
+        document.getElementById("ToggleLeft").style.display="inline";
+    }
+
+    function showCode(displayCodePage, codePath) {
+        var codePathEls = codePath.split("/");
+        var currDocPathEls = location.href.split("/");
+        //alert ("codePathEls = " + codePathEls + "\n" + "currDocPathEls = " + currDocPathEls);
+        currDocPathEls.pop(); // remove file name at the end
+        while (codePathEls.length > 0) {
+            if (codePathEls[0] == "..") {
+                codePathEls.shift();
+                currDocPathEls.pop();
+            } else {
+                break;
+            }
+        }
+        var fullCodePath = currDocPathEls.join("/") + "/" + codePathEls.join("/");
+        //alert ("fullCodePath = " + fullCodePath );
+        if (codePath.indexOf(".java") != -1 || codePath.indexOf(".jnlp") != -1) {
+            window.location.href = displayCodePage + "?code=" + encodeURI(fullCodePath);
+        } else {
+            window.location.href = fullCodePath;
+        }
+    }
+/* ]]> */    
+</script>
+
+
+    </head>
+<body onload="load()">
+    <noscript>
+        A browser with JavaScript enabled is required for this page to operate properly.
+    </noscript>
+        <!-- header -->
+    <div class="header-container">
+        <div class="bookwrapper clearfix">       
+            <div id="brandProdName">
+                <div id="logocover"></div>
+                <div id="productName">Documentation</div>
+            </div> 
+            <br class="clearfloat"/>
+        </div>
+    </div>
+    
+    <div id="TopBar">
+        <div id="TopBar_tr">
+            <div id="TopBar_tl">
+                <div id="TopBar_br"> <div id="TopBar_bl"> 
+                    <div id="TopBar_left">Java™ 教程</div>
+                        <div id="TopBar_right"><!--
+                            <a href="URL" target="_blank">外部链接</a><br/>
+                            -->
+<script type="text/javascript">function search() { var sform = document.getElementById("searchForm"); var srchelem = document.getElementById("searchField"); var srchelemreal = document.getElementById("keywordreal"); var srchval = srchelem.value; if (srchval.length == 0) { return false; } srchelemreal.value = srchval; sform.action = "http://docs.oracle.com/apps/search/search.jsp"; sform.method = "get"; sform.target = "_blank"; sform.submit(); }</script><form id="searchForm" onsubmit="return search()"><input name="category" type="hidden" value="java"/><input name="product" type="hidden" value="e25407-01"/><input id="keywordreal" name="q" type="hidden" value=""/><label for="searchField"><input id="searchField" onclick="this.value='';" size="30" type="text"/></label><input type="submit" value="搜索"/></form>
+<a href="javascript:toggleLeft()" id="ToggleLeft">隐藏目录</a></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="LeftBar_shown" id="LeftBar">
+        <div id="Contents">
+            <div class="linkLESSON"><a href="index.html">可扩展样式表语言转换</a></div>
+<div class="linkAHEAD"><a href="intro.html">介绍 XSL、XSLT 和 XPath</a></div>
+<div class="linkAHEAD"><a href="xpath.html">XPath 的工作原理</a></div>
+<div class="linkAHEAD"><a href="writingDom.html">将 DOM 写入 XML 文件</a></div>
+<div class="linkAHEAD"><a href="generatingXML.html">从任意数据结构生成 XML</a></div>
+<div class="nolinkAHEAD">使用 XSLT 转换 XML 数据</div>
+</div>
+    </div>
+    <div class="MainFlow_indented" id="MainFlow">
+    <div class="PrintHeaders"><b>路径：</b> Java API for XML Processing (JAXP)  
+<br/><b>课程：</b> 可扩展样式表语言转换</div>
+            <div id="BreadCrumbs"><a href="../../index.html" target="_top">首页</a>
+                &gt;
+                <a href="../index.html" target="_top">XML 处理的 Java API (JAXP)</a>
+                &gt;
+                <a href="index.html" target="_top">可扩展样式表语言转换</a></div>
+            <div class="NavBit">
+                <a href="generatingXML.html" target="_top">« Previous</a> • <a href="../TOC.html" target="_top">Trail</a> • <a href="../stax/index.html" target="_top">Next »</a>
+            </div>
+            <div class="Banner"><p style="background-color: rgb(247, 248, 249); border-width: 1px; padding: 10px; font-style: italic; border-style: solid; border-color: rgb(64, 74, 91);">Java 教程是为 JDK 8 编写的。本页面中描述的示例和实践并未利用后续版本引入的改进，可能使用了现已不可用的技术。<br/>有关 Java SE 9 及后续版本中更新的语言特性的概要，请参见<a href="https://docs.oracle.com/pls/topic/lookup?ctx=en/java/javase&amp;id=java_language_changes">Java 语言变更</a>。<br/>有关所有 JDK 版本的新功能、增强功能以及已移除或已弃用选项的信息，请参见<a href="https://www.oracle.com/technetwork/java/javase/jdk-relnotes-index-2162236.html">JDK 版本说明</a>。</p></div>
+            <div id="PageTitle"><h1>XSLT 用于转换 XML 数据</h1></div>
+            <div id="PageContent">
+
+<!-- Transforming XML Data with XSLT -->
+<p>可扩展样式表语言转换（XSLT）API 可用于多种用途。例如，通过一个足够智能的样式表，您可以从 XML 数据生成 PDF 或 PostScript 输出。但通常情况下，XSLT 用于生成格式化的 HTML 输出，或创建数据的另一种 XML 表示形式。</p>
+<p>在本节中，使用 XSLT 转换将 XML 输入数据转换为 HTML 输出。</p>
+<hr/>
+<p><b>注意 -</b> <a class="OutsideLink" href="http://www.w3.org/TR/xslt20/" target="_blank">XSLT 规范</a> 内容庞大且复杂，因此本教程只能浅尝辄止。它将为您提供一些背景知识，帮助您理解简单的 XSLT 处理任务，但不会详细探讨如何编写 XSLT 转换，而是专注于如何使用 JAXP 的 XSLT 转换 API。若想更深入地学习 XSLT，请参考一本优秀的参考手册，例如 Michael Kay 的《<i>XSLT 2.0 and XPath 2.0: Programmer's Reference</i>》（Wrox，2008）。</p>
+<hr/>
+<p><a id="ggyvk" name="ggyvk"></a></p>
+<h2>定义一个简单的文档类型</h2>
+<p>首先定义一个非常简单的文档类型，可用于撰写文章。我们的 <tt>article</tt> 文档将包含以下结构标签：</p>
+<ul>
+<li>
+<p><tt>&lt;TITLE&gt;</tt>：文章标题</p>
+</li>
+<li>
+<p><tt>&lt;SECT&gt;</tt>：一个章节，由标题和正文组成</p>
+</li>
+<li>
+<p><tt>&lt;PARA&gt;</tt>：段落</p>
+</li>
+<li>
+<p><tt>&lt;LIST&gt;</tt>：列表</p>
+</li>
+<li>
+<p><tt>&lt;ITEM&gt;</tt>：列表中的一个条目</p>
+</li>
+<li>
+<p><tt>&lt;NOTE&gt;</tt>: 一个旁注，与正文有所偏移</p>
+</li>
+</ul>
+<p>这种结构的一个不太寻常之处在于，我们不会为章节标题创建单独的元素标签。通常会创建这样的元素，以将标题文本（以及其中包含的任何标签）与章节正文（即标题之下的任何结构元素）区分开来。</p>
+<p>相反，我们将允许标题与章节正文无缝融合。这种布局虽然使样式表更加复杂，但为我们提供了探索 XSLT 模板选择机制的机会。它也符合我们对文档结构的直觉预期，即标题文本后直接跟随结构元素，这种安排可以简化基于大纲的编辑。</p>
+<hr/>
+<p><b>注意 -</b> 这种结构不容易验证，因为 XML 的混合内容模型允许在某个部分中的任何位置出现文本，而我们希望将文本和内联元素限制在部分正文中的第一个结构元素之前。基于断言的验证器可以做到这一点，但大多数其他模式机制无法做到。因此，我们将不为文档类型定义 DTD。</p>
+<hr/>
+<p>在此结构中，部分可以嵌套。嵌套的深度将决定用于章节标题的 HTML 格式（例如 <tt>h1</tt> 或 <tt>h2</tt>）。使用普通的 <tt>SECT</tt> 标签（而不是编号的部分）在基于提纲的编辑中也很有用，因为它允许你随意移动部分而无需担心更改受影响部分的编号。</p>
+<p>对于列表，我们将使用 type 属性来指定列表项是无序（项目符号）还是有序（小写字母编号、大写字母编号或数字编号）。</p>
+<p>我们还将允许使用一些内联标签来改变文本的外观。</p>
+<ul>
+<li>
+<p><tt>&lt;B&gt;</tt>: Bold</p>
+</li>
+<li>
+<p><tt>&lt;I&gt;</tt>: Italics</p>
+</li>
+<li>
+<p><tt>&lt;U&gt;</tt>: Underline</p>
+</li>
+<li>
+<p><tt>&lt;DEF&gt;</tt>: Definition</p>
+</li>
+<li>
+<p><tt>&lt;LINK&gt;</tt>：链接到一个URL</p>
+</li>
+</ul>
+<hr/>
+<p><b>注意 -</b> 内联标签不会产生换行，因此由内联标签引起样式变化不会影响页面上文本的流动（尽管会影响该文本的外观）。另一方面，结构标签标记了文本的新段落，因此至少会生成一个换行符，此外还会进行其他格式更改。</p>
+<hr/>
+<p><tt>&lt;DEF&gt;</tt> 标签将用于文中定义的术语。这些术语将以斜体显示，就像文档中通常的做法一样。但在 XML 中使用特殊标签，可以让索引程序找到这些定义，并将其加入索引，同时包括标题中的关键词。例如，在前面的注释中，内联标签和结构标签的定义就可以用 <tt>&lt;DEF&gt;</tt> 标签标记，以便将来进行索引。</p>
+<p>最后，<tt>LINK</tt> 标签有两个用途。首先，它让我们可以在不重复输入 URL 的情况下创建一个链接；因此我们可以编写 <tt>&lt;link&gt;http//...&lt;/link&gt;</tt> 而不是 <tt>&lt;a href="http//..."&gt;http//...&lt;/a&gt;</tt>。当然，我们还希望支持类似 <tt>&lt;link target="..."&gt;...name...&lt;/link&gt;</tt> 的形式。这引出了 <tt>&lt;link&gt;</tt> 标签的第二个用途。它将为我们提供一个机会来尝试在 XSLT 中使用条件表达式。</p>
+<hr/>
+<p><b>注意 -</b> 尽管本文结构极为简单（仅包含十一个标签），但仍提出了足够多有趣的问题，使我们能够很好地了解 XSLT 的基本功能。但我们仍会忽略规范中的许多方面。在<a href="#ggyut">XSLT 还能做些什么？</a>一节中，我们将指出我们跳过的几个主要特性。</p>
+<hr/>
+<p><a id="gghmv" name="gghmv"></a></p>
+<h2>创建测试文档</h2>
+<p>在这里，您将使用嵌套的 <tt>&lt;SECT&gt;</tt> 元素、几个 &lt;PARA&gt; 元素、一个 <tt>&lt;NOTE&gt;</tt> 元素、一个 <tt>&lt;LINK&gt;</tt> 以及一个 <tt>&lt;LIST type="unordered"&gt;</tt> 创建一个简单的测试文档。目的是创建一个包含每种元素各一个的文档，以便我们探索更有趣的转换机制。</p>
+<hr/>
+<!--
+<p><b>Note -</b> The code discussed in this section is in <tt>article1.xml</tt>, which is found in the <tt>xslt/data</tt> directory after you unzip <a href="../examples/xslt_samples.zip">XSLT examples</a> into the <i>install-dir</i><tt>/jaxp-1_4_2-</tt><i>release-date</i><tt>/samples</tt> directory.</p>
+-->
+<p><b>注意 -</b> 本节讨论的代码位于 <tt>article1.xml</tt> 中，该文件在将
+<a class="SourceLink" href="../examples/xslt_samples.zip" onclick="showCode('../../displayCode.html', '../examples/xslt_samples.zip'); return false;" target="_blank"><code>XSLT 示例</code></a> 解压到 <i>install-dir</i><tt>/jaxp-1_4_2-</tt><i>release-date</i><tt>/samples</tt> 目录后，位于 <tt>xslt/data</tt> 目录中。</p>
+<hr/>
+<p>要创建测试文档，请创建一个名为 <tt>article.xml</tt> 的文件并输入以下 XML 数据。</p>
+<div class="codeblock"><pre>&lt;?xml version="1.0"?&gt;
+&lt;ARTICLE&gt;
+   &lt;TITLE&gt;A Sample Article&lt;/TITLE&gt;
+   &lt;SECT&gt;The First Major Section
+      &lt;PARA&gt;This section will introduce a subsection.&lt;/PARA&gt;
+      &lt;SECT&gt;The Subsection Heading
+         &lt;PARA&gt;This is the text of the subsection.
+         &lt;/PARA&gt;
+      &lt;/SECT&gt;
+   &lt;/SECT&gt;
+&lt;/ARTICLE&gt;
+</pre></div>
+<p>请注意，在 XML 文件中，子节完全包含在主节之内。（而在 HTML 中，标题并不包含节的正文内容。）结果是生成了一个在纯文本形式下更难编辑的提纲结构，但使用面向提纲的编辑器进行编辑则要容易得多。</p>
+<p>有一天，如果有一个理解内联标签如<tt>&lt;B&gt;</tt>和<tt>&lt;I&gt;</tt>的树状XML编辑器，就有可能以大纲形式编辑此类文章，而无需复杂的样式表。（这样的编辑器将使作者能够专注于文章的结构，将布局留到过程后期再处理）。在这种编辑器中，文章片段看起来会像这样：</p>
+<div class="codeblock"><pre>&lt;ARTICLE&gt; 
+ &lt;TITLE&gt;A Sample Article 
+  &lt;SECT&gt;The First Major Section 
+   &lt;PARA&gt;This section will 
+            introduce a subsection.
+    &lt;SECT&gt;The Subheading 
+     &lt;PARA&gt;This is the text of the subsection. 
+         Note that ...
+</pre></div>
+<hr/>
+<p><b>注意 -</b> 目前存在树状结构的编辑器，但它们将内联标签如 <tt>&lt;B&gt;</tt> 和 <tt>&lt;I&gt;</tt> 与结构标签一视同仁，这可能会使“大纲”略显难以阅读。</p>
+<hr/>
+<p><a id="gghnb" name="gghnb"></a></p>
+<h2>编写 XSLT 转换</h2>
+<p>现在是时候开始编写一个 XSLT 转换，将 XML 文章转换并渲染为 HTML。</p>
+<hr/>
+<!--
+<p><b>Note -</b> The code discussed in this section is in <tt>article1a.xsl</tt>, which is found in the <tt>xslt/data</tt> directory after you unzip <a href="../examples/xslt_samples.zip">XSLT examples</a> into the <i>install-dir</i><tt>/jaxp-1_4_2-</tt><i>release-date</i><tt>/samples</tt> directory.</p>
+-->
+<p><b>注意 -</b> 本节讨论的代码位于 <tt>article1a.xsl</tt> 中，该文件在您将 <a class="SourceLink" href="../examples/xslt_samples.zip" onclick="showCode('../../displayCode.html', '../examples/xslt_samples.zip'); return false;" target="_blank"><code>XSLT 示例</code></a> 解压到 <i>install-dir</i><tt>/jaxp-1_4_2-</tt><i>release-date</i><tt>/samples</tt> 目录后，位于 <tt>xslt/data</tt> 目录中。</p>
+<hr/>
+<p>首先创建一个普通的 XML 文档：</p>
+<div class="codeblock"><pre>&lt;?xml version="1.0" encoding="ISO-8859-1"?&gt;
+</pre></div>
+<p>然后添加以下高亮的行以创建一个 XSL 样式表：</p>
+<div class="codeblock"><pre>&lt;?xml version="1.0" encoding="ISO-8859-1"?&gt;
+<b>&lt;xsl:stylesheet </b>
+<b> xmlns:xsl=
+    "http://www.w3.org/1999/XSL/Transform" </b>
+<b> version="1.0"</b>
+<b> &gt;</b>
+<b></b>
+<b>&lt;/xsl:stylesheet&gt;</b>
+</pre></div>
+<p>现在将其设置为生成兼容 HTML 的输出。</p>
+<div class="codeblock"><pre>&lt;xsl:stylesheet 
+[...]
+
+   &gt;
+<b>&lt;xsl:output method="html"/&gt;</b>
+
+[...]
+
+&lt;/xsl:stylesheet&gt;
+</pre></div>
+<p>我们将在本节稍后详细讨论该条目的原因。目前请注意，如果您想输出非良好格式的 XML，则需要像所示那样使用 <tt>&lt;xsl:output&gt;</tt> 标签，并指定 <tt>text</tt> 或 <tt>html</tt>。（默认值是 <tt>xml</tt>）。</p>
+<hr/>
+<p><b>注意 -</b> 指定 XML 输出时，可以添加 indent 属性以生成格式良好的缩进 XML 输出。该规范如下所示：<tt>&lt;xsl:output method="xml" indent="yes"/&gt;</tt>。</p>
+<hr/>
+<p><a id="ggyvc" name="ggyvc"></a></p>
+<h2>处理基本结构元素</h2>
+<p>您将通过处理创建目录所需元素来开始填写样式表：根元素、标题元素和各级标题。您还将处理测试文档中定义的 `<tt>PARA</tt> 元素。</p>
+<hr/>
+<p><b>注意 -</b> 如果你第一次阅读时跳过了讨论 XPath 定位机制的章节，  
+<a class="TutorialLink" href="xpath.html" target="_top">XPath 如何工作</a>，现在是回去复习该章节的好时机。</p>
+<hr/>
+<p>首先添加处理根元素的主要指令：</p>
+<div class="codeblock"><pre><b> &lt;xsl:template match="/"&gt;</b>
+      &lt;html&gt;&lt;body&gt;
+         <b>&lt;xsl:apply-templates/&gt;</b>
+      &lt;/body&gt;&lt;/html&gt;
+   <b>&lt;/xsl:template&gt;</b>
+
+&lt;/xsl:stylesheet&gt;
+</pre></div>
+<p>新的 XSL 命令以粗体显示。（请注意，它们定义在 <tt>xsl</tt> 命名空间中）。指令 <tt>&lt;xsl:apply-templates&gt;</tt> 会处理当前节点的子节点。在这种情况下，当前节点是根节点。</p>
+<p>尽管这个示例很简单，但它说明了许多重要概念，因此值得彻底理解。第一个概念是样式表包含多个模板，这些模板使用 <tt>&lt;xsl:template&gt;</tt> 标签定义。每个模板都包含一个 match 属性，该属性使用在 
+<a class="TutorialLink" href="xpath.html" target="_top">如何使用 XPath</a> 中描述的 XPath 定位机制来选择将应用该模板的元素。</p>
+<p>在模板中，以 <tt>xsl: 命名空间</tt> 前缀开头的标签以外的标签会被直接复制。它们后面的换行符和空白字符也会被复制，这有助于使生成的输出更易读。</p>
+<hr/>
+<p><b>注意 -</b> 当没有换行符时，空格通常会被忽略。若要在这种情况下包含空格或其他文本，可以使用 <tt>&lt;xsl:text&gt;</tt> 标签。基本上，XSLT 样式表期望处理标签。因此，它看到的每一项都必须是 <tt>&lt;xsl:..&gt;</tt> 标签、其他标签或空格。</p>
+<hr/>
+<p>在这种情况下，非 XSL 标签是 HTML 标签。因此，当匹配到根标签时，XSLT 会输出 HTML 的开始标签，处理适用于根元素子元素的任何模板，然后输出 HTML 的结束标签。</p>
+<p><a id="ggyxi" name="ggyxi"></a></p>
+<h2>处理<tt>&lt;TITLE&gt;</tt> Element</h2>
+<p>接下来，添加一个模板来处理文章标题：</p>
+<div class="codeblock"><pre><b> &lt;xsl:template match="/ARTICLE/TITLE"&gt;</b>
+<b> &lt;h1 align="center"&gt; 
+    &lt;xsl:apply-templates/&gt; &lt;/h1&gt;</b>
+<b> &lt;/xsl:template&gt;</b>
+
+&lt;/xsl:stylesheet&gt;
+</pre></div>
+<p>在这种情况下，您指定到 TITLE 元素的完整路径并输出一些 HTML，将标题文本转换为大号居中的标题。在这种情况下，<tt>apply-templates</tt> 标签确保如果标题包含任何内联标签（如斜体、链接或下划线），它们也会被处理。</p>
+<p>更重要的是，`apply-templates` 指令导致标题的文本被处理。与 DOM 数据模型一样，XSLT 数据模型基于元素节点中包含的文本节点的概念（这些元素节点又可以包含在其他元素节点中，依此类推）。这种层次结构构成了源树。此外，还存在一个结果树，其中包含输出。</p>
+<p>XSLT 通过将源树转换为结果树来工作。为了直观地理解 XSLT 操作的结果，了解这些树的结构及其内容是有帮助的。（有关此主题的更多信息，请参见<a class="TutorialLink" href="xpath.html#gchlm" target="_top">XSLT/XPath 数据模型</a>）。</p>
+<p><a id="ggyuk" name="ggyuk"></a></p>
+<h2>处理标题</h2>
+<p>继续处理基本结构元素，添加一个模板来处理顶级标题：</p>
+<div class="codeblock"><pre><b> &lt;xsl:template match=
+    "/ARTICLE/SECT"&gt;</b>
+<b> &lt;h2&gt; &lt;xsl:apply-templates</b>
+<b> select="text()|B|I|U|DEF|LINK"/&gt; 
+&lt;/h2&gt;</b>
+<b> &lt;xsl:apply-templates select=
+    "SECT|PARA|LIST|NOTE"/&gt;</b>
+<b> &lt;/xsl:template&gt;</b>
+
+&lt;/xsl:stylesheet&gt;
+</pre></div>
+<p>此处，您指定到最顶层 `<tt>SECT</tt>` 元素的路径。但这次，您使用 `<tt>select</tt>` 属性分两个阶段应用模板。第一阶段，您使用 XPath 的 `<tt>text()</tt>` 函数选择文本节点以及粗体、斜体等内联标签。（竖线 `<tt>|</tt>` 用于匹配多个项目：文本或粗体标签或斜体标签等）。第二阶段，您选择文件中包含的其他结构元素，如章节、段落、列表和注释。</p>
+<p>使用 select 属性可以在 <tt>&lt;h2&gt;...&lt;/h2&gt;</tt> 标签之间放置文本和内联元素，同时确保该部分的所有结构标签随后被处理。换句话说，您确保 XML 文档中的标题嵌套结构不会反映在 HTML 格式中，这一点对于 HTML 输出非常重要。</p>
+<p>通常情况下，使用 select 子句可让你将所有模板应用于当前上下文中可用信息的一个子集。作为另一个例子，此模板选择当前节点的所有属性：</p>
+<div class="codeblock"><pre>&lt;xsl:apply-templates select="@*"/&gt;&lt;/attributes&gt;
+</pre></div>
+<p>接下来，添加几乎相同的模板来处理嵌套层级更深一级的副标题：</p>
+<div class="codeblock"><pre><b> &lt;xsl:template match=
+    "/ARTICLE/SECT/SECT"&gt;</b>
+<b> &lt;h3&gt; &lt;xsl:apply-templates</b>
+<b> select="text()|B|I|U|DEF|LINK"/&gt; 
+&lt;/h3&gt;</b>
+<b> &lt;xsl:apply-templates select=
+    "SECT|PARA|LIST|NOTE"/&gt;</b>
+<b> &lt;/xsl:template&gt;</b>
+
+&lt;/xsl:stylesheet&gt;
+</pre></div>
+<p><a id="ggyuo" name="ggyuo"></a></p>
+<h2>生成运行时消息</h2>
+<p>你也可以为更深层的标题添加模板，但最终必须停止，至少是因为HTML最多只能支持五级标题。在这个示例中，你将只停在两级节标题。但如果XML输入中恰好包含第三级标题，你将希望向用户发送一条错误消息。本节将向你展示如何实现这一点。</p>
+<hr/>
+<p><b>注意 -</b> 我们可以继续处理更深层的 <tt>SECT</tt> 元素，通过表达式 <tt>/SECT/SECT//SECT</tt> 选择它们。<tt>//</tt> 会根据 XPath 地址机制选择任意深度的 <tt>SECT</tt> 元素。但我们将借此机会尝试一下消息传递。</p>
+<hr/>
+<p>将以下模板添加到当遇到嵌套过深的章节时生成错误：</p>
+<div class="codeblock"><pre><b> &lt;xsl:template match=
+    "/ARTICLE/SECT/SECT/SECT"&gt;</b>
+<b> &lt;xsl:message terminate="yes"&gt;</b>
+<b> Error: Sections can only be nested 2 deep.</b>
+<b> &lt;/xsl:message&gt;</b>
+<b> &lt;/xsl:template&gt;</b>
+
+&lt;/xsl:stylesheet&gt;
+</pre></div>
+<p><tt>terminate="yes"</tt> 子句会导致在生成消息后停止转换过程。如果没有它，处理仍可能继续进行，该部分的所有内容都将被忽略。</p>
+<p>作为额外练习，你可以扩展样式表以处理嵌套深度最多为四层的章节，生成 <tt>&lt;h2&gt;...&lt;h5&gt;</tt> 标签。对于任何嵌套深度达到五层的章节，生成错误。</p>
+<p>最后，通过添加一个模板来处理 <tt>PARA</tt> 标签来完成样式表：</p>
+<div class="codeblock"><pre><b> &lt;xsl:template match="PARA"&gt;</b>
+<b> &lt;p&gt;&lt;xsl:apply-templates/&gt;&lt;/p&gt;</b>
+<b> &lt;/xsl:template&gt;</b>
+&lt;/xsl:stylesheet&gt;
+</pre></div>
+<p><a id="ggyvn" name="ggyvn"></a></p>
+<h2>编写基本程序</h2>
+<p>现在，您将修改使用 XSLT 以原样回显 XML 文件的程序，使其改用您的样式表。</p>
+<hr/>
+<!--
+<p><b>Note -</b> The code discussed in this section is in <tt>Stylizer.java</tt>, which is found in the <tt>xslt</tt> directory after you unzip <a href="../examples/xslt_samples.zip">XSLT examples</a> into the <i>install-dir</i><tt>/jaxp-1_4_2-</tt><i>release-date</i><tt>/samples</tt> directory. The result is <tt>stylizer1a.html</tt>, found in <tt>xslt/data</tt>.</p>
+-->
+<p><b>注意 -</b> 本节讨论的代码位于 <tt>Stylizer.java</tt> 中，该文件在您将
+<a class="SourceLink" href="../examples/xslt_samples.zip" onclick="showCode('../../displayCode.html', '../examples/xslt_samples.zip'); return false;" target="_blank"><code>XSLT 示例</code></a> 解压到 <i>install-dir</i><tt>/jaxp-1_4_2-</tt><i>release-date</i><tt>/samples</tt> 目录后，位于 <tt>xslt</tt> 目录中。结果是位于 <tt>xslt/data</tt> 中的 <tt>stylizer1a.html</tt>。</p>
+<hr/>
+<p><tt>Stylizer</tt> 示例改编自 <tt>TransformationApp02</tt>，后者解析一个 XML 文件并写入 <tt>System.out</tt>。这两个程序之间的主要区别如下所述。</p>
+<p>首先，<tt>Stylizer</tt> 在创建 <tt>Transformer</tt> 对象时使用样式表。</p>
+<div class="codeblock"><pre>// ...
+import javax.xml.transform.dom.DOMSource; 
+<b>import javax.xml.transform.stream.StreamSource;</b> 
+import javax.xml.transform.stream.StreamResult; 
+// ... 
+
+public class Stylizer {
+    // ...
+    public static void main (String argv[]) {
+        // ...
+        try {
+            <b>File stylesheet = new File(argv[0]);</b>
+            <b>File datafile = new File(argv[1]);</b>
+
+            DocumentBuilder builder = factory.newDocumentBuilder();
+            document = builder.parse(<b>datafile</b>);
+            // ...
+            <b>StreamSource stylesource = new StreamSource(stylesheet); </b>
+            Transformer transformer = Factory.newTransformer(<b>stylesource</b>);
+        }
+    }
+}
+</pre></div>
+<p>这段代码使用文件创建一个 <tt>StreamSource</tt> 对象，然后将该源对象传递给工厂类以获取转换器。</p>
+<hr/>
+<p><b>注意 -</b> 您可以通过消除 <tt>DOMSource</tt> 类来简化代码。无需为 XML 文件创建 <tt>DOMSource</tt> 对象，而是为其创建一个 <tt>StreamSource</tt> 对象，同时为样式表也创建一个 <tt>StreamSource</tt> 对象。</p>
+<hr/>
+<p><a id="ghbeu" name="ghbeu"></a></p>
+<h3>运行<tt>Stylizer</tt> Sample</h3>
+<ol>
+<li><b>转到<tt>samples</tt> directory.</b>
+<div class="codeblock"><pre>% cd <i>install-dir</i><tt>/jaxp-1_4_2-</tt><i>release-date</i><tt>/samples</tt>.
+</pre></div>
+</li>
+<!--
+<li><b><a href="../examples/xslt_samples.zip">Download the XSLT examples by clicking this link</a> and unzip them into the <i>install-dir</i><tt>/jaxp-1_4_2-</tt><i>release-date</i><tt>/samples</tt> directory.</b></li>
+-->
+<li><b>
+<a class="SourceLink" href="../examples/xslt_samples.zip" onclick="showCode('../../displayCode.html', '../examples/xslt_samples.zip'); return false;" target="_blank"><code>Download the XSLT examples by clicking this link</code></a>并将其解压缩到<i>install-dir</i><tt>/jaxp-1_4_2-</tt><i>release-date</i><tt>/samples</tt> directory.</b></li>
+<li><b>转到<tt>xslt</tt> directory.</b>
+<div class="codeblock"><pre>cd xslt
+</pre></div>
+</li>
+<li><b>编译<tt>Stylizer</tt> sample.</b>
+<p>输入以下命令：</p>
+<div class="codeblock"><pre>% javac Stylizer.java
+</pre></div>
+</li>
+<li><b>运行<tt>Stylizer</tt>示例<tt>article1.xml</tt>使用样式表<tt>article1a.xsl</tt>.</b>
+<div class="codeblock"><pre>% java Stylizer data/article1a.xsl  data/article1.xml
+</pre></div>
+<p>您将看到以下输出：</p>
+<div class="codeblock"><pre>&lt;html&gt;
+&lt;body&gt;
+
+&lt;h1 align="center"&gt;A Sample Article&lt;/h1&gt;
+&lt;h2&gt;The First Major Section
+
+&lt;/h2&gt;
+&lt;p&gt;This section will introduce a subsection.&lt;/p&gt;
+&lt;h3&gt;The Subsection Heading
+
+&lt;/h3&gt;
+&lt;p&gt;This is the text of the subsection.
+&lt;/p&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+</pre></div>
+<p>此时，输出中存在大量多余的空白字符。在下一节中，您将看到如何消除其中大部分。</p>
+</li>
+</ol>
+<p><a id="ggyxa" name="ggyxa"></a></p>
+<h2>去除空白字符</h2>
+<p>回想一下，当你查看 DOM 的结构时，会发现有许多文本节点仅包含可忽略的空白字符。输出中大部分多余的空白字符都来自这些节点。幸运的是，XSL 提供了一种方法来消除它们。（有关节点结构的更多信息，请参见<a class="TutorialLink" href="xpath.html#gchlm" target="_top">XSLT/XPath 数据模型</a>）。</p>
+<hr/>
+<!--
+<p><b>Note -</b> The stylesheet discussed in this section is in <tt>article1b.xsl</tt>, which is found in the <tt>xslt/data</tt> directory after you unzip <a href="../examples/xslt_samples.zip">XSLT examples</a> into the <i>install-dir</i><tt>/jaxp-1_4_2-</tt><i>release-date</i><tt>/samples</tt> directory. The result is <tt>stylizer1b.html</tt>, found in <tt>xslt/data</tt>.</p>
+-->
+<p><b>注意 -</b> 本节讨论的样式表位于 <tt>article1b.xsl</tt>，在您将 <a class="SourceLink" href="../examples/xslt_samples.zip" onclick="showCode('../../displayCode.html', '../examples/xslt_samples.zip'); return false;" target="_blank"><code>XSLT 示例</code></a> 解压到 <i>install-dir</i><tt>/jaxp-1_4_2-</tt><i>release-date</i><tt>/samples</tt> 目录后，可在 <tt>xslt/data</tt> 目录中找到。结果为 <tt>stylizer1b.html</tt>，同样位于 <tt>xslt/data</tt> 目录中。</p>
+<hr/>
+<p>为了去除部分多余的空白区域，请在样式表中添加以下高亮的行。</p>
+<div class="codeblock"><pre>&lt;xsl:stylesheet ...
+   &gt;
+&lt;xsl:output method="html"/&gt; 
+<b>&lt;xsl:strip-space elements="SECT"/&gt;</b>
+
+[...]
+</pre></div>
+<p>此指令告诉 XSL 删除 <tt>SECT</tt> 元素下仅包含空白字符的任何文本节点。包含非空白字符文本的节点不会受到影响，其他类型的节点也不会受影响。</p>
+<p><a id="ghbaw" name="ghbaw"></a></p>
+<h3>运行<tt>Stylizer</tt>带修剪空白符的示例</h3>
+<ol>
+<li><b>转到<tt>samples</tt> directory.</b>
+<div class="codeblock"><pre>% cd <i>install-dir</i><tt>/jaxp-1_4_2-</tt><i>release-date</i><tt>/samples</tt>.
+</pre></div>
+</li>
+<!--
+<li><b><a href="../examples/xslt_samples.zip">Download the XSLT examples by clicking this link</a> and unzip them into the <i>install-dir</i><tt>/jaxp-1_4_2-</tt><i>release-date</i><tt>/samples</tt> directory.</b></li>
+-->
+<li><b>
+<a class="SourceLink" href="../examples/xslt_samples.zip" onclick="showCode('../../displayCode.html', '../examples/xslt_samples.zip'); return false;" target="_blank"><code>Download the XSLT examples by clicking this link</code></a>并将其解压缩到<i>install-dir</i><tt>/jaxp-1_4_2-</tt><i>release-date</i><tt>/samples</tt> directory.</b></li>
+<li><b>转到<tt>xslt</tt> directory.</b>
+<div class="codeblock"><pre>cd xslt
+</pre></div>
+</li>
+<li><b>编译<tt>Stylizer</tt> sample.</b>
+<p>输入以下命令：</p>
+<div class="codeblock"><pre>% javac Stylizer.java
+</pre></div>
+</li>
+<li><b>运行<tt>Stylizer</tt>示例<tt>article1.xml</tt>使用样式表<tt>article1b.xsl</tt>.</b>
+<div class="codeblock"><pre>% java Stylizer 
+  data/article1b.xsl  
+  data/article1.xml
+</pre></div>
+<p>您将看到以下输出：</p>
+<div class="codeblock"><pre>&lt;html&gt;
+&lt;body&gt;
+
+&lt;h1 align="center"&gt;A Sample Article&lt;/h1&gt;
+
+&lt;h2&gt;The First Major Section
+   &lt;/h2&gt;
+&lt;p&gt;This section will introduce a subsection.&lt;/p&gt;
+&lt;h3&gt;The Subsection Heading
+      &lt;/h3&gt;
+&lt;p&gt;This is the text of the subsection.
+      &lt;/p&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+</pre></div>
+<p>这已经是一个很大的改进了。虽然标题后面仍然存在换行符和空白字符，但这是由 XML 的编写方式造成的：</p>
+<div class="codeblock"><pre>&lt;SECT&gt;The First Major Section
+____&lt;PARA&gt;This section will introduce a subsection.&lt;/PARA&gt;
+^^^^
+</pre></div>
+<p>在这里，您可以看到章节标题以换行符和缩进空格结束，在 PARA 条目开始之前。这并不是什么大问题，因为处理 HTML 的浏览器通常会压缩并忽略多余的空格。但我们仍然还有另一种格式化工具可用。</p>
+</li>
+</ol>
+<p><a id="ghbbz" name="ghbbz"></a></p>
+<h2>删除最后一个空白字符</h2>
+<hr/>
+<!--
+<p><b>Note -</b> The stylesheet discussed in this section is in <tt>article1c.xsl</tt>, which is found in the <tt>xslt/data</tt> directory after you unzip <a href="../examples/xslt_samples.zip">XSLT examples</a> into the <i>install-dir</i><tt>/jaxp-1_4_2-</tt><i>release-date</i><tt>/samples</tt> directory. The result is <tt>stylizer1c.html</tt>, found in <tt>xslt/data</tt>.</p>
+-->
+<p><b>注意 -</b> 本节讨论的样式表位于 <tt>article1c.xsl</tt>，在将 <a class="SourceLink" href="../examples/xslt_samples.zip" onclick="showCode('../../displayCode.html', '../examples/xslt_samples.zip'); return false;" target="_blank"><code>XSLT 示例</code></a> 解压到 <i>install-dir</i><tt>/jaxp-1_4_2-</tt><i>release-date</i><tt>/samples</tt> 目录后，可在 <tt>xslt/data</tt> 目录中找到。结果为 <tt>stylizer1c.html</tt>，同样位于 <tt>xslt/data</tt> 目录中。</p>
+<hr/>
+<p>最后一段空白通过向样式表中添加以下内容来消除：</p>
+<div class="codeblock"><pre>   <b>&lt;xsl:template match="text()"&gt;</b>
+<b> &lt;xsl:value-of select="normalize-space()"/&gt;</b>
+<b> &lt;/xsl:template&gt;</b>
+
+&lt;/xsl:stylesheet&gt;
+</pre></div>
+<p>使用此样式表运行 <tt>Stylizer</tt> 将删除所有剩余的空白字符。</p>
+<p><a id="ghbah" name="ghbah"></a></p>
+<h3>运行<tt>Stylizer</tt>带所有空白字符删除的示例</h3>
+<ol>
+<li><b>转到<tt>samples</tt> directory.</b>
+<div class="codeblock"><pre>% cd <i>install-dir</i><tt>/jaxp-1_4_2-</tt><i>release-date</i><tt>/samples</tt>.
+</pre></div>
+</li>
+<!--
+<li><b><a href="../examples/xslt_samples.zip">Download the XSLT examples by clicking this link</a> and unzip them into the <i>install-dir</i><tt>/jaxp-1_4_2-</tt><i>release-date</i><tt>/samples</tt> directory.</b></li>
+-->
+<li><b>
+<a class="SourceLink" href="../examples/xslt_samples.zip" onclick="showCode('../../displayCode.html', '../examples/xslt_samples.zip'); return false;" target="_blank"><code>Download the XSLT examples by clicking this link</code></a>并将其解压缩到<i>install-dir</i><tt>/jaxp-1_4_2-</tt><i>release-date</i><tt>/samples</tt> directory.</b></li>
+<li><b>转到<tt>xslt</tt> directory.</b>
+<div class="codeblock"><pre>cd xslt
+</pre></div>
+</li>
+<li><b>编译<tt>Stylizer</tt> sample.</b>
+<p>输入以下命令：</p>
+<div class="codeblock"><pre>% javac Stylizer.java
+</pre></div>
+</li>
+<li><b>运行<tt>Stylizer</tt>示例<tt>article1.xml</tt>使用样式表<tt>article1c.xsl</tt>.</b>
+<div class="codeblock"><pre>% java Stylizer 
+  data/article1c.xsl  
+  data/article1.xml
+</pre></div>
+<p>输出现在看起来像这样：</p>
+<div class="codeblock"><pre>&lt;html&gt;
+&lt;body&gt;
+&lt;h1 align="center"&gt;A Sample Article
+&lt;/h1&gt;
+&lt;h2&gt;The First Major Section&lt;/h2&gt;
+&lt;p&gt;This section will introduce a subsection.
+&lt;/p&gt;
+&lt;h3&gt;The Subsection Heading&lt;/h3&gt;
+&lt;p&gt;This is the text of the subsection.
+&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre></div>
+<p>这要好得多。当然，如果能缩进会更好，但事实证明这比预期的要难一些。以下是几种可能的解决方法及其困难之处：</p>
+<dl>
+<dt>缩进选项</dt>
+<dd>
+<p>很遗憾，<tt>indent="yes"</tt> 选项虽然可以应用于 XML 输出，但对 HTML 输出不可用。即使该选项可用，也无济于事，因为 HTML 元素很少嵌套！尽管 HTML 源代码经常通过缩进来显示隐含的结构，但 HTML 标签本身并未以形成真实结构的方式嵌套。</p>
+</dd>
+<dt>缩进变量</dt>
+<dd>
+<p><tt>&lt;xsl:text&gt;</tt> 函数可让你添加任意文本，包括空格。因此它有可能被用来输出缩进空格。但问题是需要改变缩进空格的数量。XSLT 变量看起来是个好主意，但在这里并不适用。原因是当你在模板中为变量赋值时，该值仅在该模板内有效（静态地，在编译时确定）。即使变量是全局定义的，赋给它的值也不会以一种能让其他模板在运行时动态获取的方式存储。当 <tt>&lt;apply-templates/&gt;</tt> 调用其他模板时，那些模板并不知道其他地方所做的任何变量设置。</p>
+</dd>
+<dt>参数化模板</dt>
+<dd>
+<p>使用参数化模板是另一种修改模板行为的方法。但确定要作为参数传递的缩进空格数量仍然是问题的关键。</p>
+</dd>
+</dl>
+<p>目前看来，似乎没有很好的方法来控制HTML格式化输出的缩进。如果你需要以纯文本形式显示或编辑HTML，这会很不方便。但如果你在XML形式下进行编辑，仅将HTML版本用于浏览器中的显示，那就不是问题了。（例如，查看 <tt>stylizer1c.html</tt> 时，你就能看到预期的结果）。</p>
+</li>
+</ol>
+<p><a id="ghbam" name="ghbam"></a></p>
+<h2>处理剩余的结构元素</h2>
+<p>在本节中，您将处理 <tt>LIST</tt> 和 <tt>NOTE</tt> 元素，它们为文章添加了更多结构。</p>
+<hr/>
+<!--
+<p><b>Note -</b> The sample document described in this section is <tt>article2.xml</tt>, and the stylesheet used to manipulate it is <tt>article2.xsl</tt>. The result is <tt>stylizer2.html</tt>. These files are found in the <tt>xslt/data</tt> directory after you unzip <a href="../examples/xslt_samples.zip">XSLT examples</a> into the <i>install-dir</i><tt>/jaxp-1_4_2-</tt><i>release-date</i><tt>/samples</tt> directory.</p>
+-->
+<p><b>注意 -</b> 本节所述的示例文档是 <tt>article2.xml</tt>，用于操作它的样式表是 <tt>article2.xsl</tt>。结果文件是 <tt>stylizer2.html</tt>。在将
+<a class="SourceLink" href="../examples/xslt_samples.zip" onclick="showCode('../../displayCode.html', '../examples/xslt_samples.zip'); return false;" target="_blank"><code>XSLT 示例</code></a> 解压到 <i>install-dir</i><tt>/jaxp-1_4_2-</tt><i>release-date</i><tt>/samples</tt> 目录后，这些文件位于 <tt>xslt/data</tt> 目录中。</p>
+<hr/>
+<p>首先向示例文档中添加一些测试数据：</p>
+<div class="codeblock"><pre>&lt;?xml version="1.0"?&gt;
+&lt;ARTICLE&gt;
+&lt;TITLE&gt;A Sample Article&lt;/TITLE&gt;
+ &lt;SECT&gt;The First Major Section
+    ...
+  &lt;/SECT&gt;
+  &lt;SECT&gt;The Second Major Section
+  &lt;PARA&gt;This section adds a LIST and a NOTE.
+    &lt;PARA&gt;Here is the LIST:
+      &lt;LIST type="ordered"&gt;
+        &lt;ITEM&gt;Pears&lt;/ITEM&gt;
+        &lt;ITEM&gt;Grapes&lt;/ITEM&gt;
+      &lt;/LIST&gt;
+  &lt;/PARA&gt;
+  &lt;PARA&gt;And here is the NOTE:
+  &lt;NOTE&gt;Don't forget to go to the 
+           hardware store on your way
+           to the grocery!
+  &lt;/NOTE&gt;
+  &lt;/PARA&gt;
+ &lt;/SECT&gt; 
+&lt;/ARTICLE&gt;
+</pre></div>
+<hr/>
+<p><b>注意 -</b> 尽管 XML 文件中的 <tt>list</tt> 和 <tt>note</tt> 分别包含在各自的段落中，但它们是否被包含实际上并无差别；生成的 HTML 将完全相同。不过，将它们包含起来会使它们在以大纲为导向的编辑器中更易于处理。</p>
+<hr/>
+<p><a id="ggywf" name="ggywf"></a></p>
+<h2>Modify <tt>&lt;PARA&gt;</tt> Handling</h2>
+<p>接下来，修改 <tt>PARA</tt> 模板以考虑我们现在允许部分结构元素嵌入段落中的情况：</p>
+<div class="codeblock"><pre>&lt;xsl:template match="PARA"&gt;
+<b>&lt;p&gt; &lt;xsl:apply-templates select=
+    "text()|B|I|U|DEF|LINK"/&gt;</b>
+<b> &lt;/p&gt;</b>
+<b> &lt;xsl:apply-templates select=
+    "PARA|LIST|NOTE"/&gt;</b>
+&lt;/xsl:template&gt;
+</pre></div>
+<p>此修改使用了你用于章节标题的技术。唯一的区别是，段落中不期望包含 <tt>SECT</tt> 元素。（然而，段落中可以包含另一个段落——例如，作为引用内容）。</p>
+<p><a id="ggyua" name="ggyua"></a></p>
+<h2>Process <tt>&lt;LIST&gt;</tt> and <tt>&lt;ITEM&gt;</tt> Elements</h2>
+<p>现在，你已经准备好添加一个模板来处理 <tt>LIST</tt> 元素：</p>
+<div class="codeblock"><pre>&lt;xsl:template match="LIST"&gt;
+ &lt;xsl:if test="@type='ordered'"&gt; 
+  &lt;ol&gt;
+   &lt;xsl:apply-templates/&gt;
+    &lt;/ol&gt;
+    &lt;/xsl:if&gt;
+    &lt;xsl:if test="@type='unordered'"&gt;
+     &lt;ul&gt;
+      &lt;xsl:apply-templates/&gt;
+     &lt;/ul&gt;
+ &lt;/xsl:if&gt;
+&lt;/xsl:template&gt;
+
+&lt;/xsl:stylesheet&gt;
+</pre></div>
+<p><tt>&lt;xsl:if&gt;</tt> 标签使用 <tt>test=""</tt> 属性来指定一个布尔条件。在此情况下，将测试 type 属性的值，生成的列表会根据该值是有序还是无序而变化。</p>
+<p>请注意此示例中的两点重要事项：</p>
+<ul>
+<li>
+<p>没有 else 子句，也没有 return 或 exit 语句，因此需要使用两个 <tt>&lt;xsl:if&gt;</tt> 标签来覆盖两种情况。（或者可以使用 <tt>&lt;xsl:choose&gt;</tt> 标签，它提供了类似 case 语句的功能）。</p>
+</li>
+<li>
+<p>属性值必须用单引号括起来。否则，XSLT 处理器会尝试将单词 ordered 解释为 XPath 函数而不是字符串。</p>
+</li>
+</ul>
+<p>现在通过处理 ITEM 元素来完成 LIST 处理：</p>
+<div class="codeblock"><pre><b> &lt;xsl:template match="ITEM"&gt;</b>
+<b> &lt;li&gt;&lt;xsl:apply-templates/&gt;</b>
+<b> &lt;/li&gt;</b>
+<b> &lt;/xsl:template&gt;</b>
+
+&lt;/xsl:stylesheet&gt;
+</pre></div>
+<p><a id="ggyvs" name="ggyvs"></a></p>
+<h2>在样式表中排序模板</h2>
+<p>到现在为止，你应该已经明白模板彼此独立，因此它们在文件中出现的位置通常并不重要。从这一点开始，我们只展示你需要添加的模板。（为了便于比较，它们始终被添加到示例样式表的末尾）。</p>
+<p>当两个模板都适用于同一个节点时，顺序确实会产生影响。在这种情况下，最后定义的模板会被找到并处理。例如，要将缩进列表的排序方式更改为使用小写字母，可以指定如下模板模式：<tt>//LIST//LIST</tt>。在该模板中，您将使用 HTML 选项来生成字母编号，而不是数字编号。</p>
+<p>但这种元素也可以通过模式 <tt>//LIST</tt> 来识别。为了确保执行正确的处理，指定 <tt>//LIST</tt> 的模板必须出现在指定 <tt>//LIST//LIST</tt> 的模板之前。</p>
+<p><a id="ggywm" name="ggywm"></a></p>
+<h2>Process <tt>&lt;NOTE&gt;</tt> Elements</h2>
+<p>最后一个剩余的结构元素是 <tt>NOTE</tt> 元素。添加以下模板来处理该元素。</p>
+<div class="codeblock"><pre><b> &lt;xsl:template match="NOTE"&gt;</b>
+<b> &lt;blockquote&gt;&lt;b&gt;Note:&lt;/b&gt;&lt;br/&gt;</b>
+<b> &lt;xsl:apply-templates/&gt;</b>
+<b> &lt;/p&gt;&lt;/blockquote&gt;</b>
+<b> &lt;/xsl:template&gt;</b>
+
+&lt;/xsl:stylesheet&gt;
+</pre></div>
+<p>这段代码引发了一个有趣的问题，这是由于包含了 <tt>&lt;br/&gt;</tt> 标签所致。为了使文件符合良好的 XML 格式，该标签必须在样式表中指定为 <tt>&lt;br/&gt;</tt>，但许多浏览器并不识别该标签。尽管大多数浏览器能识别序列 <tt>&lt;br&gt;&lt;/br&gt;</tt>，但它们都将其视为段落分隔符，而不是单个换行符。</p>
+<p>换句话说，转换必须生成一个 <tt>&lt;br&gt;</tt> 标签，但样式表必须指定 <tt>&lt;br/&gt;</tt>。这引出了我们早期在样式表中添加这种特殊输出标签的主要原因：</p>
+<div class="codeblock"><pre>&lt;xsl:stylesheet ... &gt;
+   <b>&lt;xsl:output method="html"/&gt;</b>
+   [...]
+&lt;/xsl:stylesheet&gt;
+</pre></div>
+<p>该输出规范会将诸如 <tt>&lt;br/&gt;</tt> 这样的空标签转换为它们的 HTML 形式 <tt>&lt;br&gt;</tt>。这种转换很重要，因为大多数浏览器不识别空标签。以下是受影响的标签列表：</p>
+<div class="codeblock"><pre>area      frame   isindex
+base      hr      link
+basefont  img     meta
+br        input   param
+col
+</pre></div>
+<p>总之，默认情况下 XSLT 在输出时生成格式良好的 XML。由于 XSL 样式表本身是格式良好的 XML，因此你很难在其中间插入像 <tt>&lt;br&gt;</tt> 这样的标签。而使用 <tt>&lt;xsl:output method="html"/&gt;</tt> 标签可以解决这个问题，这样你就可以在样式表中编写 <tt>&lt;br/&gt;</tt>，但输出结果却是 <tt>&lt;br&gt;</tt>。</p>
+<p>指定 <tt>&lt;xsl:output method="html"/&gt;</tt> 的另一个主要原因在于，与指定 <tt>&lt;xsl:output method="text"/&gt;</tt> 的情况类似，生成的文本不会被转义。例如，如果样式表中包含 <tt>&lt;</tt> 实体引用，它在生成的文本中将显示为 <tt>&lt;</tt> 字符。而当生成 XML 时，样式表中的 <tt>&lt;</tt> 实体引用将保持不变，因此在生成的文本中会显示为 <tt>&lt;</tt>。</p>
+<hr/>
+<p><b>注意 -</b> 如果你确实希望在 HTML 输出中生成 <tt>&lt;</tt>，你需要将其编码为 <tt>&amp;lt;</tt>。输出时该序列会变成 <tt>&lt;</tt>，因为只有 <tt>&amp;</tt> 会被转换为 <tt>&amp;</tt> 字符。</p>
+<hr/>
+<p><a id="ghbeb" name="ghbeb"></a></p>
+<h3>运行<tt>Stylizer</tt>示例带<tt>LIST</tt> and <tt>NOTE</tt>定义的元素</h3>
+<ol>
+<li><b>转到<tt>samples</tt> directory.</b>
+<div class="codeblock"><pre>% cd <i>install-dir</i><tt>/jaxp-1_4_2-</tt><i>release-date</i><tt>/samples</tt>.
+</pre></div>
+</li>
+<!--
+<li><b><a href="../examples/xslt_samples.zip">Download the XSLT examples by clicking this link</a> and unzip them into the <i>install-dir</i><tt>/jaxp-1_4_2-</tt><i>release-date</i><tt>/samples</tt> directory.</b></li>
+-->
+<li><b>
+<a class="SourceLink" href="../examples/xslt_samples.zip" onclick="showCode('../../displayCode.html', '../examples/xslt_samples.zip'); return false;" target="_blank"><code>Download the XSLT examples by clicking this link</code></a>并将其解压缩到<i>install-dir</i><tt>/jaxp-1_4_2-</tt><i>release-date</i><tt>/samples</tt> directory.</b></li>
+<li><b>转到<tt>xslt</tt> directory.</b>
+<div class="codeblock"><pre>cd xslt
+</pre></div>
+</li>
+<li><b>编译<tt>Stylizer</tt> sample.</b>
+<p>输入以下命令：</p>
+<div class="codeblock"><pre>% javac Stylizer.java
+</pre></div>
+</li>
+<li><b>运行<tt>Stylizer</tt>示例<tt>article2.xml</tt>使用样式表<tt>article2.xsl</tt>.</b>
+<div class="codeblock"><pre>% java Stylizer data/article2.xsl  data/article2.xml
+</pre></div>
+<p>现在运行程序时，生成的第二部分的 HTML 如下：</p>
+<div class="codeblock"><pre>...
+&lt;h2&gt;The Second Major Section
+&lt;/h2&gt;
+&lt;p&gt;This section adds a LIST and a NOTE.
+&lt;/p&gt;
+&lt;p&gt;Here is the LIST:
+&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;Pears&lt;/li&gt;
+&lt;li&gt;Grapes&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;And here is the NOTE:
+&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;b&gt;Note:&lt;/b&gt;
+&lt;br&gt;Do not forget to go to the hardware store on your way to the grocery!
+&lt;/blockquote&gt;
+</pre></div>
+</li>
+</ol>
+<p><a id="ggywl" name="ggywl"></a></p>
+<h2>处理内联（内容）元素</h2>
+<p><tt>ARTICLE</tt> 类型中剩下的唯一标签是内联标签——这些标签在输出中不会产生换行，而是融入到它们所在的文本流中。</p>
+<p>内联元素与结构元素的不同之处在于，内联元素是标签内容的一部分。如果你将一个元素视为文档树中的一个节点，那么每个节点都包含内容和结构。内容由该节点所包含的文本和内联标签组成，而结构则由该标签下的其他元素（结构元素）构成。</p>
+<hr/>
+<p><b>注意 -</b> 本节所述的示例文档是 <tt>article3.xml</tt>，用于操作它的样式表是 <tt>article3.xsl</tt>。结果是 <tt>stylizer3.html</tt>。</p>
+<hr/>
+<p>首先向示例文档中添加更多测试数据：</p>
+<div class="codeblock"><pre>&lt;?xml version="1.0"?&gt;
+&lt;ARTICLE&gt;
+ &lt;TITLE&gt;A Sample Article&lt;/TITLE&gt;
+  &lt;SECT&gt;The First Major Section
+      [...]
+  &lt;/SECT&gt;
+  &lt;SECT&gt;The Second Major Section
+      [...]
+  &lt;/SECT&gt; 
+<b>&lt;SECT&gt;The &lt;i&gt;Third&lt;/i&gt; 
+    Major Section</b>
+<b> &lt;PARA&gt;In addition to the inline tag
+    in the heading, </b>
+<b> this section defines the term  
+    &lt;DEF&gt;inline&lt;/DEF&gt;,</b>
+<b> which literally means "no line break". </b>
+<b> It also adds a simple link to the main page 
+    for the Java platform </b>
+<b>(&lt;LINK&gt;http://java.sun.com&lt;/LINK&gt;),</b>
+<b> as well as a link to the </b>
+<b> &lt;LINK target="http://java.sun.com/xml"&gt;
+   XML &lt;/LINK&gt;</b> 
+<b> page.</b>
+<b> &lt;/PARA&gt;</b>
+<b> &lt;/SECT&gt;</b> 
+&lt;/ARTICLE&gt;
+</pre></div>
+<p>现在处理段落中的内联 <tt>&lt;DEF&gt;</tt> 元素，将其重命名为 HTML 斜体标签：</p>
+<div class="codeblock"><pre><b>&lt;xsl:template match="DEF"&gt;</b>
+<b> &lt;i&gt; &lt;xsl:apply-templates/&gt; &lt;/i&gt; </b>
+<b>&lt;/xsl:template&gt;</b>
+</pre></div>
+<p>接下来，注释掉文本节点的规范化。它已经完成了它的任务，现在你处于需要保留重要空格的阶段：</p>
+<div class="codeblock"><pre><b>&lt;!--</b>  
+&lt;xsl:template match="text()"&gt;
+  &lt;xsl:value-of select="normalize-space()"/&gt;
+   &lt;/xsl:template&gt;
+<b>--&gt;</b>
+</pre></div>
+<p>此修改可防止我们在 <tt>&lt;I&gt;</tt> 和 <tt>&lt;DEF&gt;</tt> 等标签前丢失空格。（尝试不使用此修改运行程序以查看结果）。</p>
+<p>现在处理基本的内联 HTML 元素，例如 <tt>&lt;B&gt;</tt>、<tt>&lt;I&gt;</tt> 和 <tt>&lt;U&gt;</tt>，用于加粗、斜体和下划线。</p>
+<div class="codeblock"><pre><b>&lt;xsl:template match="B|I|U"&gt;</b>
+<b> &lt;xsl:element name="{name()}"&gt;</b>
+<b> &lt;xsl:apply-templates/&gt;</b>
+<b> &lt;/xsl:element&gt; </b>
+<b>&lt;/xsl:template&gt;</b>
+</pre></div>
+<p><tt>&lt;xsl:element&gt;</tt> 标签允许你计算要生成的元素。此处，你使用当前元素的名称来生成适当的内联标签。特别要注意的是 <tt>name=".."</tt> 表达式中大括号 (<tt>{}</tt>) 的使用。这些大括号使得引号内的文本被当作 XPath 表达式处理，而不是被解释为字面字符串。在这里，它们导致 XPath <tt>name()</tt> 函数返回当前节点的名称。</p>
+<p>大括号在任何可以出现属性值模板的位置都会被识别。（属性值模板在 XSLT 规范的第 7.6.2 节中有定义，并且在模板定义中多次出现。）在这些表达式中，大括号还可用于引用属性的值 <tt>{@foo}</tt>，或元素的内容 <tt>{foo}</tt>。</p>
+<hr/>
+<p><b>注意 -</b> 您还可以使用 <tt>&lt;xsl:attribute&gt;</tt> 生成属性。有关更多信息，请参阅 XSLT 规范的第 7.1.3 节。</p>
+<hr/>
+<p>最后一个剩余的元素是 <tt>LINK</tt> 标签。处理该标签最简单的方法是设置一个命名模板，我们可以使用参数来驱动它：</p>
+<div class="codeblock"><pre><b>&lt;xsl:template name="htmLink"&gt;</b>
+<b> &lt;xsl:param name="dest" 
+    select="UNDEFINED"/&gt; </b>
+<b> &lt;xsl:element name="a"&gt;</b>
+<b> &lt;xsl:attribute name="href"&gt;</b>
+<b> &lt;xsl:value-of select=""/&gt;</b>
+<b> &lt;/xsl:attribute&gt;</b>
+<b> &lt;xsl:apply-templates/&gt; </b>
+<b> &lt;/xsl:element&gt; </b>
+<b>&lt;/xsl:template&gt;</b>
+</pre></div>
+<p>此模板的主要区别在于，您不再指定匹配子句，而是使用 <tt>name=""</tt> 子句为模板命名。因此，只有在调用该模板时才会执行它。</p>
+<p>在模板中，你还使用 <tt>&lt;xsl:param&gt;</tt> 标签指定一个名为 <tt>dest</tt> 的参数。为了进行一些错误检查，你使用 select 子句为该参数提供默认值 <tt>UNDEFINED</tt>。要在 <tt>&lt;xsl:value-of&gt;</tt> 标签中引用该变量，你指定 <tt></tt>。</p>
+<hr/>
+<p><b>注意 -</b> 请注意，用引号括起来的条目会被解释为表达式，除非它被单引号进一步包围。这就是为什么在 <tt>"@type='ordered'"</tt> 中需要单引号，以确保 "ordered" 被解释为一个字符串。</p>
+<hr/>
+<p><tt>&lt;xsl:element&gt;</tt> 标签用于生成一个元素。之前，你可以通过编写类似 <tt>&lt;html&gt;</tt> 的代码直接指定所需的元素。但在这里，你是在 <tt>&lt;xsl:element&gt;</tt> 标签的主体中动态生成 HTML 锚点（<tt>&lt;a&gt;</tt>）的内容。同时，你使用 <tt>&lt;xsl:attribute&gt;</tt> 标签动态生成锚点的 <tt>href</tt> 属性。</p>
+<p>模板的最后一个重要部分是 <tt>&lt;apply-templates&gt;</tt> 标签，它会插入 <tt>LINK</tt> 元素下的文本节点中的文本。如果没有它，生成的 HTML 链接中将没有任何文本。</p>
+<p>接下来，为 <tt>LINK</tt> 标签添加模板，并在其中调用命名模板：</p>
+<div class="codeblock"><pre><b>&lt;xsl:template match="LINK"&gt;</b>
+<b> &lt;xsl:if test="@target"&gt;</b>
+<b> &lt;!--Target attribute specified.--&gt;</b>
+<b> &lt;xsl:call-template 
+    name="htmLink"&gt;</b>
+<b> &lt;xsl:with-param name="dest" 
+    select="@target"/&gt; </b>
+<b> &lt;/xsl:call-template&gt;</b>
+<b> &lt;/xsl:if&gt;</b>
+<b>&lt;/xsl:template&gt;</b>
+&lt;xsl:template name="htmLink"&gt;
+
+[...]
+</pre></div>
+<p><tt>test="@target"</tt> 条件在 LINK 标签中存在 target 属性时返回 true。因此，这个 <tt>&lt;xsl-if&gt;</tt> 标签会在链接文本与其定义的目标不同时生成 HTML 链接。</p>
+<p><tt>&lt;xsl:call-template&gt;</tt> 标签调用命名模板，而 <tt>&lt;xsl:with-param&gt;</tt> 标签使用 name 子句指定参数，并使用 select 子句指定其值。</p>
+<p>在样式表构建过程的最后一步，添加 <tt>&lt;xsl-if&gt;</tt> 标签来处理没有 target 属性的 <tt>LINK</tt> 标签。</p>
+<div class="codeblock"><pre>&lt;xsl:template match="LINK"&gt;
+   &lt;xsl:if test="@target"&gt;
+      [...]
+   &lt;/xsl:if&gt;
+
+   <b>&lt;xsl:if test="not(@target)"&gt;</b>
+<b> &lt;xsl:call-template name="htmLink"&gt;</b>
+<b> &lt;xsl:with-param name="dest"&gt;</b>
+<b> &lt;xsl:apply-templates/&gt;</b>
+<b> &lt;/xsl:with-param&gt;</b>
+<b> &lt;/xsl:call-template&gt;</b>
+<b> &lt;/xsl:if&gt;</b>
+&lt;/xsl:template&gt;
+</pre></div>
+<p><tt>not(...)</tt> 子句会反转前面的测试（记住，这里没有 else 子句）。因此，当未指定目标属性时，将解释模板的这一部分。这一次，参数值不是来自 select 子句，而是来自 <tt>&lt;xsl:with-param&gt;</tt> 元素的内容。</p>
+<hr/>
+<p><b>注意 -</b> 为了明确说明：参数和变量（将在稍后<a href="#ggyut">XSLT 还能做什么？</a>中讨论）的值可以通过 select 子句指定，这允许您使用 XPath 表达式，也可以通过元素的内容指定，这允许您使用 XSLT 标签。</p>
+<hr/>
+<p>在这种情况下，参数的内容由 <tt>&lt;xsl:apply-templates/&gt;</tt> 标签生成，该标签插入了 <tt>LINK</tt> 元素下文本节点的内容。</p>
+<p><a id="ghbdo" name="ghbdo"></a></p>
+<h3>运行<tt>Stylizer</tt>带内联元素定义的示例</h3>
+<ol>
+<li><b>转到<tt>samples</tt> directory.</b>
+<div class="codeblock"><pre>% cd <i>install-dir</i><tt>/jaxp-1_4_2-</tt><i>release-date</i><tt>/samples</tt>.
+</pre></div>
+</li>
+<!--
+<li><b><a href="../examples/xslt_samples.zip">Download the XSLT examples by clicking this link</a> and unzip them into the <i>install-dir</i><tt>/jaxp-1_4_2-</tt><i>release-date</i><tt>/samples</tt> directory.</b></li>
+-->
+<li><b>
+<a class="SourceLink" href="../examples/xslt_samples.zip" onclick="showCode('../../displayCode.html', '../examples/xslt_samples.zip'); return false;" target="_blank"><code>Download the XSLT examples by clicking this link</code></a>并将其解压缩到<i>install-dir</i><tt>/jaxp-1_4_2-</tt><i>release-date</i><tt>/samples</tt> directory.</b></li>
+<li><b>转到<tt>xslt</tt> directory.</b>&lt;
+<div class="codeblock"><pre>cd xslt
+</pre></div>
+</li>
+<li><b>编译<tt>Stylizer</tt> sample.</b>
+<p>输入以下命令：</p>
+<div class="codeblock"><pre>% javac Stylizer.java
+</pre></div>
+</li>
+<li><b>运行<tt>Stylizer</tt>示例<tt>article3.xml</tt>使用样式表<tt>article3.xsl</tt>.</b>
+<div class="codeblock"><pre>% java Stylizer data/article3.xsl  data/article3.xml
+</pre></div>
+<p>现在运行程序时，结果应该类似于这样：</p>
+<div class="codeblock"><pre>[...]
+&lt;h2&gt;The &lt;i&gt;Third&lt;/i&gt; Major Section&lt;/h2&gt;
+&lt;p&gt;In addition to the inline tag in the heading, this section  defines the term &lt;i&gt;inline&lt;/i&gt;, which literally means "no line break". It also adds a simple link to the main page for the Java platform (&lt;a href="http://java.sun.com"&gt;http://java.sun.com&lt;/a&gt;),  as well as a link to the &lt;a href="http://java.sun.com/xml"&gt;XML&lt;/a&gt; page.&lt;/p&gt;
+</pre></div>
+<p>做得好！你现在已将一个相当复杂的 XML 文件转换为 HTML。（虽然一开始看起来很简单，但它确实提供了大量的探索机会）。</p>
+</li>
+</ol>
+<p><a id="ggywy" name="ggywy"></a></p>
+<h2>打印 HTML</h2>
+<p>您现在已经将一个 XML 文件转换为 HTML。有一天，有人会开发出一种能够识别 HTML 的打印引擎，您将能够通过 Java 打印服务 API 找到并使用它。届时，您只需生成 HTML 就能打印任意的 XML 文件。您所需要做的就是设置好样式表并使用您的浏览器。</p>
+<p><a id="ggyut" name="ggyut"></a></p>
+<h2>XSLT 还能做些什么？</h2>
+<p>尽管本节内容已经相当详尽，但它仅仅触及了 XSLT 功能的冰山一角。XSLT 规范中还有许多其他可能性等待你去探索。以下是一些值得留意的内容：</p>
+<dl>
+<dt><tt>import</tt>（第 2.6.2 节）和<tt>include</tt>（第 2.6.1 节）</dt>
+<dd>
+<p><tt>rt</tt>（第 2.6.2 节）和 include（第 2.6.1 节）使用这些语句来模块化并组合 XSLT 样式表。include 语句仅将包含文件中的任何定义插入进来。import 语句允许您使用自己样式表中的定义覆盖导入文件中的定义。</p>
+</dd>
+<dt><tt>for-each</tt>循环（第 8 节）</dt>
+<dd>
+<p>遍历一个项目集合并依次处理每个项目。</p>
+</dd>
+<dt><tt>choose</tt>(case 语句) 用于条件处理（第 9.2 节）</dt>
+<dd>
+<p>根据输入值分支到多个处理路径之一。</p>
+</dd>
+<dt>生成数字（第 7.7 节）</dt>
+<dd>
+<p>动态生成编号的章节、编号的元素和数值字面量。XSLT 提供了三种编号模式：</p>
+<ul>
+<li>
+<p>单个：在单一标题下对项目进行编号，类似于 HTML 中的有序列表</p>
+</li>
+<li>
+<p>多重：生成多级编号，例如“A.1.3”</p>
+</li>
+<li>
+<p>任意：在出现的任何位置连续编号项目，如同课程中的脚注。</p>
+</li>
+</ul>
+</dd>
+<dt>格式化数字（第 12.3 节）</dt>
+<dd>
+<p>控制枚举格式化，以便获得数字（<tt>format="1"</tt>）、大写字母（<tt>format="A"</tt>）、小写字母（<tt>format="a"</tt>）或复合编号，如“A.1”，以及适合特定国际区域的数字和货币金额。</p>
+</dd>
+<dt>排序输出（第10节）</dt>
+<dd>
+<p>按所需的排序顺序生成输出。</p>
+</dd>
+<dt>基于模式的模板（第 5.7 节）</dt>
+<dd>
+<p>多次处理一个元素，每次在不同的“模式”下进行。您可以在模板中添加 mode 属性，然后使用 <tt>&lt;apply-templates mode="..."&gt;</tt> 仅应用匹配该模式的模板。结合使用 <tt>&lt;apply-templates select="..."&gt;</tt> 属性，可对输入数据的一个子集应用基于模式的处理。</p>
+</dd>
+<dt>变量（第 11 节）</dt>
+<dd>
+<p>变量类似于方法参数，它们让你能够控制模板的行为。但它们的价值可能没有你想象的那么高。变量的值仅在定义它的当前模板或 `<tt>&lt;xsl:if&gt;</tt>` 标签（例如）的作用域内有效。你无法将一个模板中的值传递给另一个模板，甚至无法将模板中某个嵌套部分的值传递给同一模板的另一部分。</p>
+<p>即使对于“全局”变量也是如此。你可以在模板中更改其值，但该更改仅适用于该模板。当计算用于定义全局变量的表达式时，该计算是在结构根节点的上下文中进行的。换句话说，全局变量本质上是运行时常量。这些常量在结合使用 include 和 import 语句时，对于改变模板的行为非常有用。但变量并不是通用的数据管理机制。</p>
+</dd>
+</dl>
+<p><a id="ggyuy" name="ggyuy"></a></p>
+<h2>变量的麻烦</h2>
+<p>人们很容易想要创建一个单一模板，并为链接的目标位置设置一个变量，而不是费心去设置一个带参数的模板并以两种不同方式调用它。其思路是将该变量设为默认值（例如 <tt>LINK</tt> 标签的文本），然后如果存在 target 属性，则将目标变量设置为 target 属性的值。</p>
+<p>那是个好主意——如果它能工作的话。但问题在于，变量仅在其定义的作用域内才有效。因此，当你编写一个 <tt>&lt;xsl:if&gt;</tt> 标签来改变变量的值时，该值仅在 <tt>&lt;xsl:if&gt;</tt> 标签的上下文中有效。一旦遇到 <tt>&lt;/xsl:if&gt;</tt>，对变量设置的任何更改都会丢失。</p>
+<p>一个同样具有诱惑力的想法是用变量（<tt></tt>）替换 <tt>text()|B|I|U|DEF|LINK</tt> 规范。但由于变量的值取决于其定义位置，全局内联变量的值由位于根级别的文本节点、<tt>&lt;B&gt;</tt> 节点等组成。换句话说，这种情况下该变量的值为 null。</p>
+
+
+        </div>
+        <div class="NavBit">
+            <a href="generatingXML.html" target="_top">« Previous</a>
+            •
+            <a href="../TOC.html" target="_top">Trail</a>
+            •
+            <a href="../stax/index.html" target="_top">Next »</a>
+        </div>
+    </div>
+    
+<hr class="clearfloat"/>
+
+<div id="Footer">
+
+<p class="footertext"><a href="https://www.oracle.com/corporate/">关于 Oracle</a> | 
+<a href="https://www.oracle.com/corporate/contact/">联系我们</a> | 
+<a href="https://www.oracle.com/legal/">法律声明</a> | 
+<a href="https://www.oracle.com/legal/terms.html">使用条款</a> | 
+<a href="https://www.oracle.com/legal/privacy/">您的隐私权</a></p>
+
+<p class="footertext"><a href="http://www.oracle.com/pls/topic/lookup?ctx=cpyr&amp;id=en-US">
+版权所有 © 1995, 2022  Oracle 和/或其附属公司。保留所有权利。</a></p>
+       
+</div>    
+    <div class="PrintHeaders"><b>上一页：</b>从任意数据结构生成 XML
+        <br/><b>下一页：</b>XML 的流式 API</div>
+
+ 
+</body></html>

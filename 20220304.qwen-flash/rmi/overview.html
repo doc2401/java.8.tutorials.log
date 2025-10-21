@@ -1,0 +1,569 @@
+<!--?xml version="1.0" encoding="utf-8"?--><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en-US" xmlns="http://www.w3.org/1999/xhtml"><head>
+        <title>RMI 应用程序概述（Java™ 教程 &gt; RMI）</title>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+     <meta content="This RMI Java tutorial describes the Java RMI system. It walks through a complete client/server example" name="description"/>
+     <meta content="java programming, learn java, java sample code, java rmi, java client server, remote" name="keywords"/>
+        
+<style type="text/css">
+    body {
+        margin-left:10px;
+        margin-right:10px;
+        line-height: 1.5;
+        FONT-FAMILY: Arial, Helvetica, sans-serif; 
+        font-size: 0.8em;
+    }
+    
+    a:link{text-decoration:none; color:#09569d;}
+    a:visited{text-decoration:none; color: #3a87cf;}
+    a:hover{text-decoration:underline; }
+        
+    code{
+        font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .header-container {
+        background-color: #fff;
+        border-bottom: 1px solid #C1CFDA;
+        -webkit-box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+        box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+    }
+    
+    .bookwrapper {
+        width: auto;
+        margin: auto;
+    }
+    
+    .clearfix {
+    }
+    
+    .clearfloat {
+        clear: both;
+        overflow: auto;
+        height: 0px;
+        font-size: 1px;
+        line-height: 0px;
+    }
+    
+    #brandProdName {
+        width: auto;
+        height: auto;
+    }
+    
+    #logocover {
+        display: block;
+        background: transparent url(../images/oracle-java-logo.png) 0px 0px no-repeat;
+        height: 50px;
+        width: 229px;
+        float: left;
+    }
+    
+    #productName {
+        font-size: 16px;
+        position: relative;
+        top: 19px;
+        padding-left: 3px;
+        color: #457798;
+        white-space: nowrap;
+        width: 340px;
+    }
+
+
+    .FigureCaption   { 
+        font-family: sans-serif; 
+        text-align: center;
+    }
+    
+    #TopBar_bl {        
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_br {
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_tl {
+        margin-left: -110px;
+        margin-right: -100px;       
+		align: left;
+        height: 60px;
+    }
+    #TopBar_tr {
+        width: 100%;
+        height: 60px;
+    }
+    
+    #TopBar {
+        min-width:700px;
+        padding:25px 100px 10px;
+        margin-bottom:25px;
+        clear:both;
+        
+        border-bottom:1px solid #d2dde5;
+        border-radius: 3px;
+    
+        background:#efefef; /* Old browsers */
+        /* IE9 SVG, needs conditional override of 'filter' to 'none' */
+        background: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiA/Pgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgdmlld0JveD0iMCAwIDEgMSIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJncmFkLXVjZ2ctZ2VuZXJhdGVkIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjAlIiB5MT0iMCUiIHgyPSIwJSIgeTI9IjEwMCUiPgogICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIgc3RvcC1vcGFjaXR5PSIxIi8+CiAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNlMmVmZjkiIHN0b3Atb3BhY2l0eT0iMSIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0idXJsKCNncmFkLXVjZ2ctZ2VuZXJhdGVkKSIgLz4KPC9zdmc+);
+        background: -moz-linear-gradient(top,  #ffffff 0%, #e2eff9 100%); /* FF3.6+ */
+        background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#ffffff), color-stop(100%,#e2eff9)); /* Chrome,Safari4+ */
+        background: -webkit-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Chrome10+,Safari5.1+ */
+        background: -o-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Opera 11.10+ */
+        background: -ms-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* IE10+ */
+        background: linear-gradient(to bottom,  #ffffff 0%,#e2eff9 100%); /* W3C */
+        filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ffffff', endColorstr='#e2eff9',GradientType=0 ); /* IE6-8 */
+        
+    }
+    
+    #TopBar_left {
+        line-height: 14px;
+        position: absolute;
+        padding-top: 30px;
+        padding-right: 30px;
+        padding-left: 30px;
+        text-align: left;
+        font: 13px/20px Arial, Helvetica, sans-serif;
+        font-weight: bold;
+        font-size: 20px;
+        color: #333;
+    }
+    
+    #TopBar_right {
+        line-height: 12px;
+        float: right;
+        padding-top: 10px;
+        padding-right: 30px;
+        text-align: left;
+    }
+    
+
+    @media print {
+        #BreadCrumbs, #Download {
+            display: none;
+        }
+    }
+    
+     
+    @media print {
+        #TopBar_right {
+            display: none;
+        }
+    }
+    #TopBar_right a {
+        font-size: 10px;
+        margin: 3px;
+        padding: 0;
+    }
+ 
+    #BreadCrumbs {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+        float: right;
+    }
+    
+    #BreadCrumbs a {
+        color:#09569d;
+    }
+    
+    #BreadCrumbs a:visited, #BreadCrumbs a:link {
+        text-decoration: none;
+    }
+    
+    #BreadCrumbs a:hover, #BreadCrumbs a:active {
+        text-decoration: underline;
+    }
+    
+    #PageTitle {
+        margin: 0 5px 0.5em 0;
+        color: #F90000;
+    }
+    
+    #PageContent{
+        margin: 0 5px 0 20px;
+    }
+    
+    .LeftBar_shown {
+        width: 13em;
+        float: left;
+    }
+    
+    @media print {
+        .LeftBar_shown {
+            display: none;
+        }
+    }
+    
+    .LeftBar_hidden {
+        display: none;
+    }
+    
+    #Footer {
+        padding-top: 10px;
+        padding-left: 10px;
+        margin-right: 10px;       
+    }
+    
+    .footertext {
+        font-size: 10px;
+        font-family: sans-serif; 
+        margin-top: 1px;
+    }
+
+    .NavBit  {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+    }
+    
+    @media print {
+        .NavBit {
+            display: none;
+        }
+    }
+    
+    #TagNotes {
+        text-align: right;        
+    }
+    
+    @media print {
+        #TagNotes a:visited, #TagNotes a:link {
+            color: #35556B;
+            text-decoration: none;
+        }
+    }
+    
+    #Contents a, .NavBit a, #TagNotes a {
+        color:#09569d;
+    }
+    
+    #TagNotes a:visited, #TagNotes a:link,
+    #Contents a:visited, #Contents a:link,
+    .NavBit a:visited, .NavBit a:link {
+        text-decoration: none;
+    }
+    
+    #TagNotes a:hover, #TagNotes a:active,   
+    #Contents a:hover, #Contents a:active,   
+    .NavBit a:hover, .NavBit a:active {  
+        text-decoration: underline;
+    }
+    
+    #Contents {
+        float: left;
+        font-family: sans-serif; 
+    }
+    @media print {
+        #Contents {
+            display: none;
+        }
+    }
+    @media screen {
+        div.PrintHeaders {
+            display: none;
+        }
+    }
+    .linkLESSON, .nolinkLESSON {
+        margin-left: 0.5em;
+        text-indent: -0.5em;
+    }
+    .linkAHEAD, .nolinkAHEAD, .linkQUESTIONS, .nolinkQUESTIONS   {
+        margin-left: 1.5em; 
+        text-indent: -0.5em
+    }
+    .linkBHEAD, .nolinkBHEAD   {
+        margin-left: 2.5em;
+        text-indent: -0.5em
+    }
+    .linkCHEAD, .nolinkCHEAD   {
+        margin-left: 3.5em;
+        text-indent: -0.5em
+    }
+    .nolinkLESSON, .nolinkAHEAD, .nolinkBHEAD, .nolinkCHEAD,
+    .nolinkQUESTIONS {
+        font-weight: bold;
+        color: #333;
+		
+		
+    }
+    .MainFlow_indented {
+        margin-right: 10px;
+        margin-left: 15em;
+        margin-bottom: 2em;
+
+    }
+    .MainFlow_wide {
+	
+        margin-right: 10px;
+        margin-left: 10px;
+        margin-bottom: 2em;
+
+    }
+    @media print {
+        .MainFlow_indented, .MainFlow_wide {
+            padding-top: 0;
+            margin-top: 10px;
+            margin-right: 10px;
+            margin-left: 0;
+        }
+    }
+    h1, h2, h3, h4, h5 {
+        color: #333;
+        
+    }
+
+    h1 {
+        font-weight: bold;
+        font-size: 20px;
+    }
+
+    h2 {
+        font-weight: bold;
+        font-size: 17px;
+    }
+
+    h3 {
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    h4 {
+        font-size: 15px;
+    }
+
+    h5 {
+        font-size: 12px;
+    }
+
+
+    #ToggleLeft {
+        display: none;
+    }
+    
+    .note {
+        margin: 0 30px 0px 30px;
+    }
+    
+    .codeblock {
+        margin: 0 30px 0px 30px;
+		font-size:12px;
+		font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .tocli {
+        list-style-type:none;
+    }
+
+    .betadraft {
+        color: red;
+    }
+
+</style>
+<script type="text/javascript">
+/* <![CDATA[ */
+    function leftBar() {
+        var nameq = 'tutorial_showLeftBar='
+        var cookies = document.cookie.split(';');
+        for (var i = 0; i < cookies.length; i++) {
+            var cookieString = cookies[i];
+            while (cookieString.charAt(0) == ' ') {
+                cookieString = cookieString.substring(1, cookieString.length);
+            }
+            if (cookieString.indexOf(nameq) == 0) {
+                cookieValue =  cookieString.substring(nameq.length,
+                        cookieString.length);
+                return cookieValue == 'yes';
+            }
+        }
+        return true;
+    }
+
+    function showLeft(b) {
+        var contents = document.getElementById("LeftBar");
+        var main = document.getElementById("MainFlow");
+        var toggle = document.getElementById("ToggleLeft");
+        if (b) {
+            contents.className = "LeftBar_shown";
+            main.className = "MainFlow_indented";
+            toggle.innerHTML = "Hide TOC";
+            document.cookie = 'tutorial_showLeftBar=yes; path=/';
+        } else {
+            contents.className = "LeftBar_hidden";
+            main.className = "MainFlow_wide";
+            toggle.innerHTML = "Show the TOC";
+            document.cookie = 'tutorial_showLeftBar=no; path=/';
+        }
+    }
+
+    function toggleLeft() {
+        showLeft(document.getElementById("LeftBar").className ==
+                "LeftBar_hidden");
+        document.getElementById("ToggleLeft").blur();
+    }
+
+    function load() {
+        showLeft(leftBar());
+        document.getElementById("ToggleLeft").style.display="inline";
+    }
+
+    function showCode(displayCodePage, codePath) {
+        var codePathEls = codePath.split("/");
+        var currDocPathEls = location.href.split("/");
+        //alert ("codePathEls = " + codePathEls + "\n" + "currDocPathEls = " + currDocPathEls);
+        currDocPathEls.pop(); // remove file name at the end
+        while (codePathEls.length > 0) {
+            if (codePathEls[0] == "..") {
+                codePathEls.shift();
+                currDocPathEls.pop();
+            } else {
+                break;
+            }
+        }
+        var fullCodePath = currDocPathEls.join("/") + "/" + codePathEls.join("/");
+        //alert ("fullCodePath = " + fullCodePath );
+        if (codePath.indexOf(".java") != -1 || codePath.indexOf(".jnlp") != -1) {
+            window.location.href = displayCodePage + "?code=" + encodeURI(fullCodePath);
+        } else {
+            window.location.href = fullCodePath;
+        }
+    }
+/* ]]> */    
+</script>
+
+
+    </head>
+<body onload="load()">
+    <noscript>
+        A browser with JavaScript enabled is required for this page to operate properly.
+    </noscript>
+        <!-- header -->
+    <div class="header-container">
+        <div class="bookwrapper clearfix">       
+            <div id="brandProdName">
+                <div id="logocover"></div>
+                <div id="productName">Documentation</div>
+            </div> 
+            <br class="clearfloat"/>
+        </div>
+    </div>
+    
+    <div id="TopBar">
+        <div id="TopBar_tr">
+            <div id="TopBar_tl">
+                <div id="TopBar_br"> <div id="TopBar_bl"> 
+                    <div id="TopBar_left">Java™ 教程</div>
+                        <div id="TopBar_right"><!--
+                            <a href="URL" target="_blank">外部链接</a><br/>
+                            -->
+<script type="text/javascript">function search() { var sform = document.getElementById("searchForm"); var srchelem = document.getElementById("searchField"); var srchelemreal = document.getElementById("keywordreal"); var srchval = srchelem.value; if (srchval.length == 0) { return false; } srchelemreal.value = srchval; sform.action = "http://docs.oracle.com/apps/search/search.jsp"; sform.method = "get"; sform.target = "_blank"; sform.submit(); }</script><form id="searchForm" onsubmit="return search()"><input name="category" type="hidden" value="java"/><input name="product" type="hidden" value="e25407-01"/><input id="keywordreal" name="q" type="hidden" value=""/><label for="searchField"><input id="searchField" onclick="this.value='';" size="30" type="text"/></label><input type="submit" value="搜索"/></form>
+<a href="javascript:toggleLeft()" id="ToggleLeft">隐藏目录</a></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="LeftBar_shown" id="LeftBar">
+        <div id="Contents">
+            <div class="nolinkAHEAD">RMI 应用程序概述</div>
+<div class="linkAHEAD"><a href="server.html">编写 RMI 服务器</a></div>
+<div class="linkBHEAD"><a href="designing.html">设计远程接口</a></div>
+<div class="linkBHEAD"><a href="implementing.html">实现远程接口</a></div>
+<div class="linkAHEAD"><a href="client.html">创建客户端程序</a></div>
+<div class="linkAHEAD"><a href="example.html">编译和运行示例</a></div>
+<div class="linkBHEAD"><a href="compiling.html">编译示例程序</a></div>
+<div class="linkBHEAD"><a href="running.html">运行示例程序</a></div>
+</div>
+    </div>
+    <div class="MainFlow_indented" id="MainFlow">
+    <div class="PrintHeaders">
+        <b>Trail:</b> RMI
+    </div>
+            <div id="BreadCrumbs"><a href="../index.html" target="_top">首页</a>
+                &gt;
+                <a href="./index.html" target="_top">RMI</a></div>
+            <div class="NavBit">
+                <a href="TOC.html" target="_top">« Previous</a> • <a href="./TOC.html" target="_top">Trail</a> • <a href="server.html" target="_top">Next »</a>
+            </div>
+            <div class="Banner"><p style="background-color: rgb(247, 248, 249); border-width: 1px; padding: 10px; font-style: italic; border-style: solid; border-color: rgb(64, 74, 91);">Java 教程是为 JDK 8 编写的。本页面中描述的示例和实践未利用后续版本引入的改进，可能使用了现已不可用的技术。<br/>有关 Java SE 9 及后续版本中更新的语言特性的摘要，请参见<a href="https://docs.oracle.com/pls/topic/lookup?ctx=en/java/javase&amp;id=java_language_changes">Java 语言变更</a>。<br/>有关所有 JDK 版本的新功能、增强功能以及已移除或已弃用选项的信息，请参见<a href="https://www.oracle.com/technetwork/java/javase/jdk-relnotes-index-2162236.html">JDK 版本说明</a>。</p></div>
+            <div id="PageTitle"><h1>RMI 应用程序概述</h1></div>
+            <div id="PageContent">
+
+<p>RMI 应用程序通常由两个独立的程序组成，即服务器和客户端。典型的服务器程序会创建一些远程对象，使这些对象的引用可被访问，然后等待客户端调用这些对象上的方法。典型的客户端程序会获取服务器上一个或多个远程对象的远程引用，然后在这些对象上调用方法。RMI 提供了服务器与客户端之间通信以及来回传递信息的机制。此类应用程序有时被称为 <i>分布式对象应用程序</i>。</p>
+<p>分布式对象应用程序需要执行以下操作：</p>
+<ul>
+<li><b>定位远程对象。</b>应用程序可以使用各种机制来获取对远程对象的引用。例如，应用程序可以将其远程对象注册到 RMI 的简单命名设施——RMI 注册表中。或者，应用程序可以在其他远程调用过程中传递和返回远程对象引用。</li>
+<li><b>与远程对象通信。</b>远程对象之间的通信细节由 RMI 处理。对程序员而言，远程通信看起来类似于普通的 Java 方法调用。</li>
+<li><b>加载在各处传递的对象的类定义。</b>由于 RMI 允许对象在各方之间传递，因此它提供了加载对象类定义的机制以及传输对象数据的机制。</li>
+</ul>
+<p>下图展示了一个使用 RMI 注册表获取远程对象引用的 RMI 分布式应用程序。服务器调用注册表，将名称与远程对象关联（或绑定）。客户端通过在服务器注册表中查找远程对象的名称，然后在其上调用方法。该图还显示，RMI 系统使用现有的 Web 服务器在需要时从服务器向客户端以及从客户端向服务器加载对象的类定义。</p>
+<center><img align="bottom" alt="the RMI system, using an existing web server, communicates from serve to client and from client to server" height="181" src="../figures/rmi/rmi-2.gif" width="355"/></center><p><a id="advantages" name="advantages"></a></p>
+<h2><a id="advantages__1" name="advantages__1">动态代码加载的优势</a></h2>
+<p>RMI 的一个核心且独特的特性是，当接收方的 Java 虚拟机中未定义某个对象的类时，它能够下载该对象类的定义。对象的所有类型和行为，此前仅限于单个 Java 虚拟机中，现在可以传输到另一个可能远程的 Java 虚拟机中。RMI 通过实际类传递对象，因此当对象被发送到另一个 Java 虚拟机时，其行为不会改变。此功能使得可以在远程 Java 虚拟机中引入新的类型和行为，从而动态扩展应用程序的行为。本教程中的计算引擎示例就利用了这一功能，为分布式程序引入新行为。</p>
+<h2><a id="remote" name="remote">远程接口、对象和方法</a></h2>
+<p>与任何其他 Java 应用程序一样，使用 Java RMI 构建的分布式应用程序由接口和类组成。接口声明方法，类实现接口中声明的方法，可能还会声明额外的方法。在分布式应用程序中，某些实现可能存在于某些 Java 虚拟机中，但不在其他虚拟机中。可以在 Java 虚拟机之间调用其方法的对象称为 <i>远程对象</i>。</p>
+<p>对象通过实现一个<i>远程接口</i>成为远程对象，该接口具有以下特征：</p>
+<ul>
+<li>远程接口扩展了接口<code>java.rmi.Remote</code>.</li>
+<li>接口的每个方法都声明<code>java.rmi.RemoteException</code>在它的<code>throws</code>子句，以及任何特定于应用程序的异常。</li>
+</ul>
+<p>RMI 在将对象从一个 Java 虚拟机传递到另一个 Java 虚拟机时，会以不同于非远程对象的方式处理远程对象。RMI 不会在接收的 Java 虚拟机中复制实现对象，而是传递一个远程对象的远程 <i>存根</i>。该存根充当远程对象的本地代表或代理，基本上就是客户端所见的远程引用。客户端在本地存根上调用方法，该存根负责在远程对象上执行方法调用。</p>
+<p>远程对象的存根实现了与远程对象相同的远程接口集。这一特性使得存根可以被强制转换为远程对象所实现的任意接口。然而，只有在远程接口中定义的方法才能从接收方的 Java 虚拟机中被调用。</p>
+<h2><a id="creating" name="creating">通过使用 RMI 创建分布式应用程序</a></h2>
+<p><a id="creating__1" name="creating__1">使用 RMI 开发分布式应用程序涉及以下一般步骤：</a></p>
+<ol>
+<li>设计和实现分布式应用程序的各个组件。</li>
+<li>编译源代码。</li>
+<li>使类可被网络访问。</li>
+<li>启动应用程序。</li>
+</ol>
+<h3>设计和实现应用程序组件</h3>
+<p>首先，确定您的应用程序架构，包括哪些组件是本地对象，哪些组件是远程可访问的。此步骤包括：</p>
+<ul>
+<li><b>定义远程接口。</b>远程接口指定了客户端可以远程调用的方法。客户端应针对远程接口编程，而不是针对这些接口的实现类。此类接口的设计包括确定将用作这些方法参数和返回值的对象类型。如果其中任何接口或类尚不存在，则也需要定义它们。</li>
+<li><b>实现远程对象。</b>远程对象必须实现一个或多个远程接口。远程对象类可以包含其他接口和仅本地可用的方法的实现。如果要将任何本地类用于这些方法的参数或返回值，则也必须实现这些类。</li>
+<li><b>实现客户端。</b>使用远程对象的客户端可以在远程接口定义之后的任何时间实现，包括远程对象部署之后。</li>
+</ul>
+<h3>编译源代码</h3>
+<p>与任何 Java 程序一样，您使用 <code>javac</code> 编译器来编译源文件。源文件包含远程接口的声明、它们的实现、任何其他服务器类以及客户端类。</p>
+<div class="note"><hr/><strong>注意：</strong> 在 Java 平台标准版 5.0 之前的版本中，需要使用 <code>rmic</code> 编译器额外生成存根类。然而，这一步现在已不再需要。
+<hr/></div>
+<h3>使类可访问网络</h3>
+<p>在此步骤中，您使某些类定义可通过网络访问，例如远程接口及其相关类型的定义，以及需要下载到客户端或服务器的类的定义。类定义通常通过 Web 服务器实现网络可访问。</p>
+<h3>启动应用程序</h3>
+<p>启动应用程序包括运行 RMI 远程对象注册表、服务器和客户端。</p>
+<p>本节的其余部分将逐步介绍创建计算引擎的过程。</p>
+<h2><a id="generic" name="generic">构建一个通用计算引擎</a></h2>
+<p><a id="generic__1" name="generic__1">本教程专注于一个简单但功能强大的分布式应用程序，称为 <i>计算引擎</i>。计算引擎是服务器上的远程对象，它从客户端接收任务，执行任务，并返回结果。这些任务在运行服务器的机器上执行。这种分布式应用程序可以让多个客户端机器利用一台特别强大的机器或配备专用硬件的机器。</a></p>
+<p><a id="generic__2" name="generic__2">计算引擎的新颖之处在于，它所运行的任务在编写或启动计算引擎时无需预先定义。可以在任何时候创建新的任务类型，然后将其交给计算引擎执行。任务的唯一要求是其类必须实现某个特定接口。完成任务所需的代码可以由 RMI 系统下载到计算引擎。然后，计算引擎将使用正在运行计算引擎的机器上的资源来执行任务。</a></p>
+<p>Java 平台的动态特性使得执行任意任务成为可能，而 RMI 通过网络扩展了这一特性。RMI 会将任务代码动态加载到计算引擎的 Java 虚拟机中，并在事先不知道实现该任务的类的情况下运行任务。这种能够动态下载代码的应用程序通常被称为 <i>基于行为的应用程序</i>。这类应用程序通常需要完整的代理启用基础设施。借助 RMI，此类应用程序已成为 Java 平台上分布式计算的基本机制之一。</p>
+
+
+        </div>
+        <div class="NavBit">
+            <a href="TOC.html" target="_top">« Previous</a>
+            •
+            <a href="./TOC.html" target="_top">Trail</a>
+            •
+            <a href="server.html" target="_top">Next »</a>
+        </div>
+    </div>
+    
+<hr class="clearfloat"/>
+
+<div id="Footer">
+
+<p class="footertext"><a href="https://www.oracle.com/corporate/">关于 Oracle</a> | 
+<a href="https://www.oracle.com/corporate/contact/">联系我们</a> |
+<a href="https://www.oracle.com/legal/">法律声明</a> | 
+<a href="https://www.oracle.com/legal/terms.html">使用条款</a> |
+<a href="https://www.oracle.com/legal/privacy/">您的隐私权益</a></p>
+
+<p class="footertext"><a href="http://www.oracle.com/pls/topic/lookup?ctx=cpyr&amp;id=en-US">
+版权所有 © 1995, 2022  Oracle 及其附属公司。保留所有权利。</a></p>
+       
+</div>    
+    <div class="PrintHeaders"><b>上一页：</b> 目录
+        <br/><b>下一页：</b> 编写 RMI 服务器</div>
+
+ 
+</body></html>

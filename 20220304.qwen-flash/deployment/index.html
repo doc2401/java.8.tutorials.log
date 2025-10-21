@@ -1,0 +1,453 @@
+<!--?xml version="1.0" encoding="utf-8"?--><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en-US" xmlns="http://www.w3.org/1999/xhtml"><head>
+        <title>路径：部署（Java™ 教程）</title>
+        <meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+        <meta content="This deployment Java tutorial describes development and deployment of applets, Java Web Start applications, rich Internet applications, and JAR related tools" name="description"/>
+        <meta content="java programming, learn java, java sample code, java applet, java web start, rich internet application, RIA, jar, plugin, plug-in, JWS, JNLP" name="keywords"/>
+<style type="text/css">
+    body {
+        margin-left:10px;
+        margin-right:10px;
+        line-height: 1.5;
+        FONT-FAMILY: Arial, Helvetica, sans-serif; 
+        font-size: 0.8em;
+    }
+    
+    a:link{text-decoration:none; color:#09569d;}
+    a:visited{text-decoration:none; color: #3a87cf;}
+    a:hover{text-decoration:underline; }
+        
+    code{
+        font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .header-container {
+        background-color: #fff;
+        border-bottom: 1px solid #C1CFDA;
+        -webkit-box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+        box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+    }
+    
+    .bookwrapper {
+        width: auto;
+        margin: auto;
+    }
+    
+    .clearfix {
+    }
+    
+    .clearfloat {
+        clear: both;
+        overflow: auto;
+        height: 0px;
+        font-size: 1px;
+        line-height: 0px;
+    }
+    
+    #brandProdName {
+        width: auto;
+        height: auto;
+    }
+    
+    #logocover {
+        display: block;
+        background: transparent url(../images/oracle-java-logo.png) 0px 0px no-repeat;
+        height: 50px;
+        width: 229px;
+        float: left;
+    }
+    
+    #productName {
+        font-size: 16px;
+        position: relative;
+        top: 19px;
+        padding-left: 3px;
+        color: #457798;
+        white-space: nowrap;
+        width: 340px;
+    }
+
+
+    .FigureCaption   { 
+        font-family: sans-serif; 
+        text-align: center;
+    }
+    
+    #TopBar_bl {        
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_br {
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_tl {
+        margin-left: -110px;
+        margin-right: -100px;       
+		align: left;
+        height: 60px;
+    }
+    #TopBar_tr {
+        width: 100%;
+        height: 60px;
+    }
+    
+    #TopBar {
+        min-width:700px;
+        padding:25px 100px 10px;
+        margin-bottom:25px;
+        clear:both;
+        
+        border-bottom:1px solid #d2dde5;
+        border-radius: 3px;
+    
+        background:#efefef; /* Old browsers */
+        /* IE9 SVG, needs conditional override of 'filter' to 'none' */
+        background: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiA/Pgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgdmlld0JveD0iMCAwIDEgMSIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJncmFkLXVjZ2ctZ2VuZXJhdGVkIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjAlIiB5MT0iMCUiIHgyPSIwJSIgeTI9IjEwMCUiPgogICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIgc3RvcC1vcGFjaXR5PSIxIi8+CiAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNlMmVmZjkiIHN0b3Atb3BhY2l0eT0iMSIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0idXJsKCNncmFkLXVjZ2ctZ2VuZXJhdGVkKSIgLz4KPC9zdmc+);
+        background: -moz-linear-gradient(top,  #ffffff 0%, #e2eff9 100%); /* FF3.6+ */
+        background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#ffffff), color-stop(100%,#e2eff9)); /* Chrome,Safari4+ */
+        background: -webkit-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Chrome10+,Safari5.1+ */
+        background: -o-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Opera 11.10+ */
+        background: -ms-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* IE10+ */
+        background: linear-gradient(to bottom,  #ffffff 0%,#e2eff9 100%); /* W3C */
+        filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ffffff', endColorstr='#e2eff9',GradientType=0 ); /* IE6-8 */
+        
+    }
+    
+    #TopBar_left {
+        line-height: 14px;
+        position: absolute;
+        padding-top: 30px;
+        padding-right: 30px;
+        padding-left: 30px;
+        text-align: left;
+        font: 13px/20px Arial, Helvetica, sans-serif;
+        font-weight: bold;
+        font-size: 20px;
+        color: #333;
+    }
+    
+    #TopBar_right {
+        line-height: 12px;
+        float: right;
+        padding-top: 10px;
+        padding-right: 30px;
+        text-align: left;
+    }
+    
+
+    @media print {
+        #BreadCrumbs, #Download {
+            display: none;
+        }
+    }
+    
+     
+    @media print {
+        #TopBar_right {
+            display: none;
+        }
+    }
+    #TopBar_right a {
+        font-size: 10px;
+        margin: 3px;
+        padding: 0;
+    }
+ 
+    #BreadCrumbs {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+        float: right;
+    }
+    
+    #BreadCrumbs a {
+        color:#09569d;
+    }
+    
+    #BreadCrumbs a:visited, #BreadCrumbs a:link {
+        text-decoration: none;
+    }
+    
+    #BreadCrumbs a:hover, #BreadCrumbs a:active {
+        text-decoration: underline;
+    }
+    
+    #PageTitle {
+        margin: 0 5px 0.5em 0;
+        color: #F90000;
+    }
+    
+    #PageContent{
+        margin: 0 5px 0 20px;
+    }
+    
+    .LeftBar_shown {
+        width: 13em;
+        float: left;
+    }
+    
+    @media print {
+        .LeftBar_shown {
+            display: none;
+        }
+    }
+    
+    .LeftBar_hidden {
+        display: none;
+    }
+    
+    #Footer {
+        padding-top: 10px;
+        padding-left: 10px;
+        margin-right: 10px;       
+    }
+    
+    .footertext {
+        font-size: 10px;
+        font-family: sans-serif; 
+        margin-top: 1px;
+    }
+
+    .NavBit  {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+    }
+    
+    @media print {
+        .NavBit {
+            display: none;
+        }
+    }
+    
+    #TagNotes {
+        text-align: right;        
+    }
+    
+    @media print {
+        #TagNotes a:visited, #TagNotes a:link {
+            color: #35556B;
+            text-decoration: none;
+        }
+    }
+    
+    #Contents a, .NavBit a, #TagNotes a {
+        color:#09569d;
+    }
+    
+    #TagNotes a:visited, #TagNotes a:link,
+    #Contents a:visited, #Contents a:link,
+    .NavBit a:visited, .NavBit a:link {
+        text-decoration: none;
+    }
+    
+    #TagNotes a:hover, #TagNotes a:active,   
+    #Contents a:hover, #Contents a:active,   
+    .NavBit a:hover, .NavBit a:active {  
+        text-decoration: underline;
+    }
+    
+    #Contents {
+        float: left;
+        font-family: sans-serif; 
+    }
+    @media print {
+        #Contents {
+            display: none;
+        }
+    }
+    @media screen {
+        div.PrintHeaders {
+            display: none;
+        }
+    }
+    .linkLESSON, .nolinkLESSON {
+        margin-left: 0.5em;
+        text-indent: -0.5em;
+    }
+    .linkAHEAD, .nolinkAHEAD, .linkQUESTIONS, .nolinkQUESTIONS   {
+        margin-left: 1.5em; 
+        text-indent: -0.5em
+    }
+    .linkBHEAD, .nolinkBHEAD   {
+        margin-left: 2.5em;
+        text-indent: -0.5em
+    }
+    .linkCHEAD, .nolinkCHEAD   {
+        margin-left: 3.5em;
+        text-indent: -0.5em
+    }
+    .nolinkLESSON, .nolinkAHEAD, .nolinkBHEAD, .nolinkCHEAD,
+    .nolinkQUESTIONS {
+        font-weight: bold;
+        color: #333;
+		
+		
+    }
+    .MainFlow_indented {
+        margin-right: 10px;
+        margin-left: 15em;
+        margin-bottom: 2em;
+
+    }
+    .MainFlow_wide {
+	
+        margin-right: 10px;
+        margin-left: 10px;
+        margin-bottom: 2em;
+
+    }
+    @media print {
+        .MainFlow_indented, .MainFlow_wide {
+            padding-top: 0;
+            margin-top: 10px;
+            margin-right: 10px;
+            margin-left: 0;
+        }
+    }
+    h1, h2, h3, h4, h5 {
+        color: #333;
+        
+    }
+
+    h1 {
+        font-weight: bold;
+        font-size: 20px;
+    }
+
+    h2 {
+        font-weight: bold;
+        font-size: 17px;
+    }
+
+    h3 {
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    h4 {
+        font-size: 15px;
+    }
+
+    h5 {
+        font-size: 12px;
+    }
+
+
+    #ToggleLeft {
+        display: none;
+    }
+    
+    .note {
+        margin: 0 30px 0px 30px;
+    }
+    
+    .codeblock {
+        margin: 0 30px 0px 30px;
+		font-size:12px;
+		font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .tocli {
+        list-style-type:none;
+    }
+
+    .betadraft {
+        color: red;
+    }
+
+</style>
+    </head>
+<body>
+    <noscript>
+        A browser with JavaScript enabled is required for this page to operate properly.
+    </noscript>
+        <!-- trailheader -->
+     <div class="header-container">
+        <div class="bookwrapper clearfix">       
+            <div id="brandProdName">
+                <div id="logocover"></div>
+                <div id="productName">Documentation</div>
+            </div> 
+            <br class="clearfloat"/>
+        </div>
+    </div>
+    
+    <div id="TopBar">
+     <div id="TopBar_tr"> <div id="TopBar_tl"> <div id="TopBar_br"> <div id="TopBar_bl"> 
+                    <div id="TopBar_left">Java™ 教程</div>
+                    <div id="TopBar_right">
+<script type="text/javascript">function search() { var sform = document.getElementById("searchForm"); var srchelem = document.getElementById("searchField"); var srchelemreal = document.getElementById("keywordreal"); var srchval = srchelem.value; if (srchval.length == 0) { return false; } srchelemreal.value = srchval; sform.action = "http://docs.oracle.com/apps/search/search.jsp"; sform.method = "get"; sform.target = "_blank"; sform.submit(); }</script><form id="searchForm" onsubmit="return search()"><input name="category" type="hidden" value="java"/><input name="product" type="hidden" value="e25407-01"/><input id="keywordreal" name="q" type="hidden" value=""/><label for="searchField"><input id="searchField" onclick="this.value='';" size="30" type="text"/></label><input type="submit" value="Search"/></form>                    
+                    </div> 
+                </div> </div> </div> </div> </div>
+
+    <div class="MainFlow_wide">
+        <div id="BreadCrumbs"><a href="../index.html" target="_top">首页</a></div>
+        <div class="NavBit">
+            <a href="../index.html">« Previous</a>
+            •
+            <a href="./TOC.html">Trail</a>
+            •
+            <a href="./applet/index.html">Next »</a>
+        </div>
+        <div class="Banner"><p style="background-color: rgb(247, 248, 249); border-width: 1px; padding: 10px; font-style: italic; border-style: solid; border-color: rgb(64, 74, 91);">Java 教程是为 JDK 8 编写的。本页面中描述的示例和实践未利用后续版本引入的改进，可能使用了现已不可用的技术。<br/>有关 Java SE 9 及后续版本中更新的语言特性的概要，请参见<a href="https://docs.oracle.com/pls/topic/lookup?ctx=en/java/javase&amp;id=java_language_changes">Java 语言变更</a>。<br/>有关所有 JDK 版本的新功能、增强功能以及已移除或已弃用选项的信息，请参见<a href="https://www.oracle.com/technetwork/java/javase/jdk-relnotes-index-2162236.html">JDK 版本说明</a>。</p></div>
+        <div id="PageTitle"><h1>Trail: Deployment</h1></div>
+        <div id="PageContent">
+
+<p>Java 富互联网应用程序（RIA）是具有类似桌面应用程序特性的应用程序，但通过互联网进行部署。Java RIA 可以作为 Java 小程序或 Java Web Start 应用程序进行开发和部署。</p>
+<ul>
+<li>小程序 - Java 小程序在浏览器的上下文中运行。Java 插件软件控制 Java 小程序的执行和生命周期。</li>
+<li>Java Web Start 应用程序 - Java Web Start 应用程序首次通过浏览器启动。之后可从桌面快捷方式启动。一旦 Java Web Start 应用程序被下载并且用户的信任证书已被接受，它就会表现得<em>almost</em>就像一个独立的应用程序。</li>
+</ul>
+<h2><a id="componentBasedArch" name="componentBasedArch">RIA 的基于组件的架构</a></h2>
+<p>在过去，决定将 Java 富互联网应用程序部署在浏览器内部作为小程序，还是在浏览器外部作为 Java Web Start 应用程序，可能会对应用程序的设计产生重大影响。借助最新的 Java 插件，这一决策已大大简化。</p>
+<p>传统上，应用程序在 <code>main</code> 方法中构建其用户界面，包括顶层的 <code>Frame</code>。这种编程风格使得应用程序难以在浏览器中轻松重新部署，因为它假设应用程序会自行创建自己的 <code>Frame</code>。当在浏览器中作为小程序运行时，小程序就是顶层容器，应包含应用程序的用户界面。此时不需要顶层的 <code>Frame</code>。</p>
+<p>在设计 Java 富互联网应用程序时，请使用 <i>基于组件的架构</i>。尝试将功能组织成一个或多个可组合的组件。在此上下文中，“组件”指的是 AWT <code>Component</code> 类、Swing <code>JComponent</code> 类或其他子类的 GUI 元素。例如，您可以有一个顶层的 <code>JPanel</code>，其中包含其他 UI 组件（如嵌套的 <code>JPanel</code>、文本字段、组合框等）。采用这种设计，将核心功能部署为小程序或 Java Web Start 应用程序将变得相对容易。</p>
+<p>要作为 Java 小程序部署，只需将核心功能封装在 <code>Applet</code> 或 <code>JApplet</code> 中，并在必要时添加浏览器特定的功能。要作为 Java Web Start 应用程序部署，请将功能封装在 <code>JFrame</code> 中。</p>
+<h2>在 Java Applets 和 Java Web Start 应用程序之间进行选择</h2>
+<p><a class="TutorialLink" href="./_riaDecisionGuide.html" target="_top">富互联网应用程序决策指南</a> 包含详细信息，帮助您决定是将代码作为 Java 小程序还是 Java Web Start 应用程序部署。</p>
+ 
+<h2>自包含应用程序的替代方案</h2>
+<p>自包含应用程序提供了一种无需浏览器的部署选项。用户可以本地安装您的应用程序并像运行原生应用程序一样运行它。自包含应用程序包含了运行应用程序所需的 JRE，因此用户始终拥有正确的 JRE。</p>
+
+<p>本路线图讨论了富互联网应用程序（RIAs）和自包含应用程序的开发与部署。请参阅<a class="OutsideLink" href="https://docs.oracle.com/javase/8/docs/technotes/guides/deploy/whatsnew_deployment.html" target="_blank">新功能</a>，了解客户端 Java 运行时环境（JRE）软件各个版本中引入的功能。</p>
+<!--    Applets    -->
+<p><a href="applet/index.html"><img align="left" alt="trail icon" border="0" height="20" src="../images/coreIcon.gif" width="20"/> <b>开发和部署 Java 小程序</b></a> <!--    Web Start    --></p>
+<p><a href="webstart/index.html"><img align="left" alt="trail icon" border="0" height="20" src="../images/coreIcon.gif" width="20"/> <b>开发和部署 Java Web Start 应用程序</b></a> <!--    用 RIA 做更多事情    --></p>
+<p><a href="doingMoreWithRIA/index.html"><img align="left" alt="trail icon" border="0" height="20" src="../images/coreIcon.gif" width="20"/> <b>使用 Java 富互联网应用程序实现更多功能</b></a> <!--    Deployment In-Depth    --></p>
+<p><a href="deploymentInDepth/index.html"><img align="left" alt="trail icon" border="0" height="20" src="../images/coreIcon.gif" width="20"/> <b>深入部署</b></a></p>
+<p><a href="selfContainedApps/index.html"><img align="left" alt="trail icon" border="0" height="20" src="../images/coreIcon.gif" width="20"/> <b>部署自包含应用程序</b></a></p>
+<p>支持工具</p>
+<!--    JAR    -->
+<p><a href="jar/index.html"><img align="left" alt="trail icon" border="0" height="20" src="../images/coreIcon.gif" width="20"/> <b>将程序打包成 JAR 文件</b></a></p>
+
+
+        </div>
+    <div class="NavBit">
+        <a href="../index.html">« Previous</a>
+        •
+        <a href="./TOC.html">TOC</a>
+        •
+        <a href="./applet/index.html">Next »</a>
+
+    </div>
+    </div>
+    
+<hr class="clearfloat"/>
+
+<div id="Footer">
+
+<p class="footertext"><a href="https://www.oracle.com/corporate/">关于 Oracle</a> | 
+<a href="https://www.oracle.com/corporate/contact/">联系我们</a> | 
+<a href="https://www.oracle.com/legal/">法律声明</a> | 
+<a href="https://www.oracle.com/legal/terms.html">使用条款</a> | 
+<a href="https://www.oracle.com/legal/privacy/">您的隐私权益</a></p>
+
+<p class="footertext"><a href="http://www.oracle.com/pls/topic/lookup?ctx=cpyr&amp;id=en-US">
+版权所有 © 1995, 2022  Oracle 及其附属公司。保留所有权利。</a></p>
+       
+</div>    
+    <div class="PrintHeaders"><b>上一页：</b> 教程开始
+        <br/><b>下一页：</b> Java 小程序</div>
+
+ 
+</body></html>

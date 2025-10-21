@@ -1,0 +1,826 @@
+<!--?xml version="1.0" encoding="utf-8"?--><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en-US" xmlns="http://www.w3.org/1999/xhtml"><head>
+        <title>使用 StAX（Java™ 教程 &gt; XML 处理的 Java API (JAXP) &gt; XML 流式 API）</title>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+     <meta content="This JAXP Java tutorial describes Java API for XML Processing (jaxp), XSLT, SAX, and related XML topics" name="description"/>
+     <meta content="java programming, learn java, java sample code, jaxp, xml, xslt, sax, stax, xpath" name="keywords"/>
+        
+<style type="text/css">
+    body {
+        margin-left:10px;
+        margin-right:10px;
+        line-height: 1.5;
+        FONT-FAMILY: Arial, Helvetica, sans-serif; 
+        font-size: 0.8em;
+    }
+    
+    a:link{text-decoration:none; color:#09569d;}
+    a:visited{text-decoration:none; color: #3a87cf;}
+    a:hover{text-decoration:underline; }
+        
+    code{
+        font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .header-container {
+        background-color: #fff;
+        border-bottom: 1px solid #C1CFDA;
+        -webkit-box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+        box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+    }
+    
+    .bookwrapper {
+        width: auto;
+        margin: auto;
+    }
+    
+    .clearfix {
+    }
+    
+    .clearfloat {
+        clear: both;
+        overflow: auto;
+        height: 0px;
+        font-size: 1px;
+        line-height: 0px;
+    }
+    
+    #brandProdName {
+        width: auto;
+        height: auto;
+    }
+    
+    #logocover {
+        display: block;
+        background: transparent url(../../images/oracle-java-logo.png) 0px 0px no-repeat;
+        height: 50px;
+        width: 229px;
+        float: left;
+    }
+    
+    #productName {
+        font-size: 16px;
+        position: relative;
+        top: 19px;
+        padding-left: 3px;
+        color: #457798;
+        white-space: nowrap;
+        width: 340px;
+    }
+
+
+    .FigureCaption   { 
+        font-family: sans-serif; 
+        text-align: center;
+    }
+    
+    #TopBar_bl {        
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_br {
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_tl {
+        margin-left: -110px;
+        margin-right: -100px;       
+		align: left;
+        height: 60px;
+    }
+    #TopBar_tr {
+        width: 100%;
+        height: 60px;
+    }
+    
+    #TopBar {
+        min-width:700px;
+        padding:25px 100px 10px;
+        margin-bottom:25px;
+        clear:both;
+        
+        border-bottom:1px solid #d2dde5;
+        border-radius: 3px;
+    
+        background:#efefef; /* Old browsers */
+        /* IE9 SVG, needs conditional override of 'filter' to 'none' */
+        background: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiA/Pgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgdmlld0JveD0iMCAwIDEgMSIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJncmFkLXVjZ2ctZ2VuZXJhdGVkIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjAlIiB5MT0iMCUiIHgyPSIwJSIgeTI9IjEwMCUiPgogICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIgc3RvcC1vcGFjaXR5PSIxIi8+CiAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNlMmVmZjkiIHN0b3Atb3BhY2l0eT0iMSIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0idXJsKCNncmFkLXVjZ2ctZ2VuZXJhdGVkKSIgLz4KPC9zdmc+);
+        background: -moz-linear-gradient(top,  #ffffff 0%, #e2eff9 100%); /* FF3.6+ */
+        background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#ffffff), color-stop(100%,#e2eff9)); /* Chrome,Safari4+ */
+        background: -webkit-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Chrome10+,Safari5.1+ */
+        background: -o-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Opera 11.10+ */
+        background: -ms-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* IE10+ */
+        background: linear-gradient(to bottom,  #ffffff 0%,#e2eff9 100%); /* W3C */
+        filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ffffff', endColorstr='#e2eff9',GradientType=0 ); /* IE6-8 */
+        
+    }
+    
+    #TopBar_left {
+        line-height: 14px;
+        position: absolute;
+        padding-top: 30px;
+        padding-right: 30px;
+        padding-left: 30px;
+        text-align: left;
+        font: 13px/20px Arial, Helvetica, sans-serif;
+        font-weight: bold;
+        font-size: 20px;
+        color: #333;
+    }
+    
+    #TopBar_right {
+        line-height: 12px;
+        float: right;
+        padding-top: 10px;
+        padding-right: 30px;
+        text-align: left;
+    }
+    
+
+    @media print {
+        #BreadCrumbs, #Download {
+            display: none;
+        }
+    }
+    
+     
+    @media print {
+        #TopBar_right {
+            display: none;
+        }
+    }
+    #TopBar_right a {
+        font-size: 10px;
+        margin: 3px;
+        padding: 0;
+    }
+ 
+    #BreadCrumbs {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+        float: right;
+    }
+    
+    #BreadCrumbs a {
+        color:#09569d;
+    }
+    
+    #BreadCrumbs a:visited, #BreadCrumbs a:link {
+        text-decoration: none;
+    }
+    
+    #BreadCrumbs a:hover, #BreadCrumbs a:active {
+        text-decoration: underline;
+    }
+    
+    #PageTitle {
+        margin: 0 5px 0.5em 0;
+        color: #F90000;
+    }
+    
+    #PageContent{
+        margin: 0 5px 0 20px;
+    }
+    
+    .LeftBar_shown {
+        width: 13em;
+        float: left;
+    }
+    
+    @media print {
+        .LeftBar_shown {
+            display: none;
+        }
+    }
+    
+    .LeftBar_hidden {
+        display: none;
+    }
+    
+    #Footer {
+        padding-top: 10px;
+        padding-left: 10px;
+        margin-right: 10px;       
+    }
+    
+    .footertext {
+        font-size: 10px;
+        font-family: sans-serif; 
+        margin-top: 1px;
+    }
+
+    .NavBit  {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+    }
+    
+    @media print {
+        .NavBit {
+            display: none;
+        }
+    }
+    
+    #TagNotes {
+        text-align: right;        
+    }
+    
+    @media print {
+        #TagNotes a:visited, #TagNotes a:link {
+            color: #35556B;
+            text-decoration: none;
+        }
+    }
+    
+    #Contents a, .NavBit a, #TagNotes a {
+        color:#09569d;
+    }
+    
+    #TagNotes a:visited, #TagNotes a:link,
+    #Contents a:visited, #Contents a:link,
+    .NavBit a:visited, .NavBit a:link {
+        text-decoration: none;
+    }
+    
+    #TagNotes a:hover, #TagNotes a:active,   
+    #Contents a:hover, #Contents a:active,   
+    .NavBit a:hover, .NavBit a:active {  
+        text-decoration: underline;
+    }
+    
+    #Contents {
+        float: left;
+        font-family: sans-serif; 
+    }
+    @media print {
+        #Contents {
+            display: none;
+        }
+    }
+    @media screen {
+        div.PrintHeaders {
+            display: none;
+        }
+    }
+    .linkLESSON, .nolinkLESSON {
+        margin-left: 0.5em;
+        text-indent: -0.5em;
+    }
+    .linkAHEAD, .nolinkAHEAD, .linkQUESTIONS, .nolinkQUESTIONS   {
+        margin-left: 1.5em; 
+        text-indent: -0.5em
+    }
+    .linkBHEAD, .nolinkBHEAD   {
+        margin-left: 2.5em;
+        text-indent: -0.5em
+    }
+    .linkCHEAD, .nolinkCHEAD   {
+        margin-left: 3.5em;
+        text-indent: -0.5em
+    }
+    .nolinkLESSON, .nolinkAHEAD, .nolinkBHEAD, .nolinkCHEAD,
+    .nolinkQUESTIONS {
+        font-weight: bold;
+        color: #333;
+		
+		
+    }
+    .MainFlow_indented {
+        margin-right: 10px;
+        margin-left: 15em;
+        margin-bottom: 2em;
+
+    }
+    .MainFlow_wide {
+	
+        margin-right: 10px;
+        margin-left: 10px;
+        margin-bottom: 2em;
+
+    }
+    @media print {
+        .MainFlow_indented, .MainFlow_wide {
+            padding-top: 0;
+            margin-top: 10px;
+            margin-right: 10px;
+            margin-left: 0;
+        }
+    }
+    h1, h2, h3, h4, h5 {
+        color: #333;
+        
+    }
+
+    h1 {
+        font-weight: bold;
+        font-size: 20px;
+    }
+
+    h2 {
+        font-weight: bold;
+        font-size: 17px;
+    }
+
+    h3 {
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    h4 {
+        font-size: 15px;
+    }
+
+    h5 {
+        font-size: 12px;
+    }
+
+
+    #ToggleLeft {
+        display: none;
+    }
+    
+    .note {
+        margin: 0 30px 0px 30px;
+    }
+    
+    .codeblock {
+        margin: 0 30px 0px 30px;
+		font-size:12px;
+		font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .tocli {
+        list-style-type:none;
+    }
+
+    .betadraft {
+        color: red;
+    }
+
+</style>
+<script type="text/javascript">
+/* <![CDATA[ */
+    function leftBar() {
+        var nameq = 'tutorial_showLeftBar='
+        var cookies = document.cookie.split(';');
+        for (var i = 0; i < cookies.length; i++) {
+            var cookieString = cookies[i];
+            while (cookieString.charAt(0) == ' ') {
+                cookieString = cookieString.substring(1, cookieString.length);
+            }
+            if (cookieString.indexOf(nameq) == 0) {
+                cookieValue =  cookieString.substring(nameq.length,
+                        cookieString.length);
+                return cookieValue == 'yes';
+            }
+        }
+        return true;
+    }
+
+    function showLeft(b) {
+        var contents = document.getElementById("LeftBar");
+        var main = document.getElementById("MainFlow");
+        var toggle = document.getElementById("ToggleLeft");
+        if (b) {
+            contents.className = "LeftBar_shown";
+            main.className = "MainFlow_indented";
+            toggle.innerHTML = "Hide TOC";
+            document.cookie = 'tutorial_showLeftBar=yes; path=/';
+        } else {
+            contents.className = "LeftBar_hidden";
+            main.className = "MainFlow_wide";
+            toggle.innerHTML = "Show the TOC";
+            document.cookie = 'tutorial_showLeftBar=no; path=/';
+        }
+    }
+
+    function toggleLeft() {
+        showLeft(document.getElementById("LeftBar").className ==
+                "LeftBar_hidden");
+        document.getElementById("ToggleLeft").blur();
+    }
+
+    function load() {
+        showLeft(leftBar());
+        document.getElementById("ToggleLeft").style.display="inline";
+    }
+
+    function showCode(displayCodePage, codePath) {
+        var codePathEls = codePath.split("/");
+        var currDocPathEls = location.href.split("/");
+        //alert ("codePathEls = " + codePathEls + "\n" + "currDocPathEls = " + currDocPathEls);
+        currDocPathEls.pop(); // remove file name at the end
+        while (codePathEls.length > 0) {
+            if (codePathEls[0] == "..") {
+                codePathEls.shift();
+                currDocPathEls.pop();
+            } else {
+                break;
+            }
+        }
+        var fullCodePath = currDocPathEls.join("/") + "/" + codePathEls.join("/");
+        //alert ("fullCodePath = " + fullCodePath );
+        if (codePath.indexOf(".java") != -1 || codePath.indexOf(".jnlp") != -1) {
+            window.location.href = displayCodePage + "?code=" + encodeURI(fullCodePath);
+        } else {
+            window.location.href = fullCodePath;
+        }
+    }
+/* ]]> */    
+</script>
+
+
+    </head>
+<body onload="load()">
+    <noscript>
+        A browser with JavaScript enabled is required for this page to operate properly.
+    </noscript>
+        <!-- header -->
+    <div class="header-container">
+        <div class="bookwrapper clearfix">       
+            <div id="brandProdName">
+                <div id="logocover"></div>
+                <div id="productName">Documentation</div>
+            </div> 
+            <br class="clearfloat"/>
+        </div>
+    </div>
+    
+    <div id="TopBar">
+        <div id="TopBar_tr">
+            <div id="TopBar_tl">
+                <div id="TopBar_br"> <div id="TopBar_bl"> 
+                    <div id="TopBar_left">Java™ 教程</div>
+                        <div id="TopBar_right"><!--
+                            <a href="URL" target="_blank">外部链接</a><br/>
+                            -->
+<script type="text/javascript">function search() { var sform = document.getElementById("searchForm"); var srchelem = document.getElementById("searchField"); var srchelemreal = document.getElementById("keywordreal"); var srchval = srchelem.value; if (srchval.length == 0) { return false; } srchelemreal.value = srchval; sform.action = "http://docs.oracle.com/apps/search/search.jsp"; sform.method = "get"; sform.target = "_blank"; sform.submit(); }</script><form id="searchForm" onsubmit="return search()"><input name="category" type="hidden" value="java"/><input name="product" type="hidden" value="e25407-01"/><input id="keywordreal" name="q" type="hidden" value=""/><label for="searchField"><input id="searchField" onclick="this.value='';" size="30" type="text"/></label><input type="submit" value="搜索"/></form>
+<a href="javascript:toggleLeft()" id="ToggleLeft">隐藏目录</a></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="LeftBar_shown" id="LeftBar">
+        <div id="Contents">
+            <div class="linkLESSON"><a href="index.html">XML 流式 API</a></div>
+<div class="linkAHEAD"><a href="why.html">为什么选择 StAX？</a></div>
+<div class="linkAHEAD"><a href="api.html">StAX API</a></div>
+<div class="nolinkAHEAD">使用 StAX</div>
+<div class="linkAHEAD"><a href="parser.html">Oracle 的流式 XML 解析器实现</a></div>
+<div class="linkAHEAD"><a href="example.html">示例代码</a></div>
+<div class="linkAHEAD"><a href="info.html">更多信息</a></div>
+</div>
+    </div>
+    <div class="MainFlow_indented" id="MainFlow">
+    <div class="PrintHeaders"><b>路径：</b> Java API for XML Processing (JAXP)  
+<br/><b>课程：</b> XML 流式处理 API</div>
+            <div id="BreadCrumbs"><a href="../../index.html" target="_top">首页</a>
+                &gt;
+                <a href="../index.html" target="_top">XML 处理的 Java API (JAXP)</a>
+                &gt;
+                <a href="index.html" target="_top">XML 流式 API</a></div>
+            <div class="NavBit">
+                <a href="api.html" target="_top">« Previous</a> • <a href="../TOC.html" target="_top">Trail</a> • <a href="parser.html" target="_top">Next »</a>
+            </div>
+            <div class="Banner"><p style="background-color: rgb(247, 248, 249); border-width: 1px; padding: 10px; font-style: italic; border-style: solid; border-color: rgb(64, 74, 91);">Java 教程是为 JDK 8 编写的。本页面中描述的示例和实践未利用后续版本引入的改进，可能使用了已不再可用的技术。<br/>有关 Java SE 9 及后续版本中更新的语言特性的概要，请参见<a href="https://docs.oracle.com/pls/topic/lookup?ctx=en/java/javase&amp;id=java_language_changes">Java 语言变更</a>。<br/>有关所有 JDK 版本的新功能、增强功能以及已移除或已弃用选项的信息，请参见<a href="https://www.oracle.com/technetwork/java/javase/jdk-relnotes-index-2162236.html">JDK 版本说明</a>。</p></div>
+            <div id="PageTitle"><h1>使用 StAX</h1></div>
+            <div id="PageContent">
+
+<!-- Using StAX -->
+<p><a id="indexterm-22" name="indexterm-22"></a></p>
+<p>通常情况下，StAX 程序员通过使用 <tt>XMLInputFactory</tt>、<tt>XMLOutputFactory</tt> 和 <tt>XMLEventFactory</tt> 类来创建 XML 流读取器、写入器和事件。配置是通过在工厂上设置属性完成的，其中特定于实现的设置可以通过工厂上的 <tt>setProperty</tt> 方法传递给底层实现。类似地，可以使用工厂方法 <tt>getProperty</tt> 查询特定于实现的设置。</p>
+<p><tt>XMLInputFactory</tt>、<tt>XMLOutputFactory</tt> 和 <tt>XMLEventFactory</tt> 类如下所述，接着讨论资源分配、命名空间和属性管理、错误处理，最后是使用光标和迭代器 API 读取和写入流。</p>
+<p><a id="bnben" name="bnben"></a></p>
+<h2>StAX 工厂类</h2>
+<p><a id="indexterm-23" name="indexterm-23"></a><a id="indexterm-24" name="indexterm-24"></a></p>
+<p>StAX 工厂类。`XMLInputFactory`、`XMLOutputFactory` 和 `XMLEventFactory`，让您能够定义和配置 XML 流读取器、流写入器以及事件类的实现实例。</p>
+<p><a id="bnbeo" name="bnbeo"></a></p>
+<h3>XMLInputFactory</h3>
+<p><a id="indexterm-25" name="indexterm-25"></a><a id="indexterm-26" name="indexterm-26"></a></p>
+<p><tt>XMLInputFactory</tt> 类让您能够配置由工厂创建的 XML 流读取器处理器的实现实例。通过在类上调用 <tt>newInstance</tt> 方法来创建抽象类 <tt>XMLInputFactory</tt> 的新实例。然后使用静态方法 <tt>XMLInputFactory.newInstance</tt> 来创建新的工厂实例。</p>
+<p>继承自 JAXP，<tt>XMLInputFactory.newInstance</tt> 方法通过以下查找过程确定要加载的特定 <tt>XMLInputFactory</tt> 实现类：</p>
+<ol>
+<li>
+<p>使用 <tt>javax.xml.stream.XMLInputFactory</tt> 系统属性。</p>
+</li>
+<li>
+<p>使用 Java SE 平台的 Java 运行时环境（JRE）目录中的 <tt>lib/xml.stream.properties</tt> 文件。</p>
+</li>
+<li>
+<p>如果可用，请使用 Services API 通过查找 JRE 可用的 JAR 文件中的 <tt>META-INF/services/javax.xml.stream.XMLInputFactory</tt> 文件来确定类名。</p>
+</li>
+<li>
+<p>使用平台默认的 <tt>XMLInputFactory</tt> 实例。</p>
+</li>
+</ol>
+<p>获得对适当 <tt>XMLInputFactory</tt> 的引用后，应用程序可以使用该工厂来配置并创建流实例。下表列出了 <tt>XMLInputFactory</tt> 支持的属性。有关更详细的列表，请参阅 StAX 规范。</p>
+<p><a id="bnbep" name="bnbep"></a></p>
+<table border="1" summary="javax.xml.stream.XMLInputFactory Properties">
+<caption><tt>javax.xml.stream.XMLInputFactory</tt> Properties</caption>
+<colgroup><col width="35%"/>
+<col width="64%"/>
+</colgroup><tbody><tr>
+<th align="left" id="h1" valign="top">
+<p>Property</p>
+</th>
+<th align="left" id="h2" valign="top">
+<p>Description</p>
+</th>
+</tr>
+<tr>
+<td align="left" headers="h1" valign="top">
+<p><tt>isValidating</tt></p>
+</td>
+<td align="left" headers="h2" valign="top">
+<p>打开特定于实现的验证。</p>
+</td>
+</tr>
+<tr>
+<td align="left" headers="h1" valign="top">
+<p><tt>isCoalescing</tt></p>
+</td>
+<td align="left" headers="h2" valign="top">
+<p><b>(必需)</b> 要求处理器合并相邻的字符数据。</p>
+</td>
+</tr>
+<tr>
+<td align="left" headers="h1" valign="top">
+<p><tt>isNamespaceAware</tt></p>
+</td>
+<td align="left" headers="h2" valign="top">
+<p>关闭命名空间支持。所有实现都必须支持命名空间。对非命名空间感知文档的支持是可选的。</p>
+</td>
+</tr>
+<tr>
+<td align="left" headers="h1" valign="top">
+<p><tt>isReplacingEntityReferences</tt></p>
+</td>
+<td align="left" headers="h2" valign="top">
+<p><b>(必需)</b> 要求处理器将内部实体引用替换为其替换值，并将其报告为字符或描述实体的一组事件。</p>
+</td>
+</tr>
+<tr>
+<td align="left" headers="h1" valign="top">
+<p><tt>isSupportingExternalEntities</tt></p>
+</td>
+<td align="left" headers="h2" valign="top">
+<p><b>(必需)</b> 要求处理器解析外部已解析实体。</p>
+</td>
+</tr>
+<tr>
+<td align="left" headers="h1" valign="top">
+<p><tt>reporter</tt></p>
+</td>
+<td align="left" headers="h2" valign="top">
+<p><b>(必需)</b> 设置和获取 <tt>XMLReporter</tt> 接口的实现。</p>
+</td>
+</tr>
+<tr>
+<td align="left" headers="h1" valign="top">
+<p><tt>resolver</tt></p>
+</td>
+<td align="left" headers="h2" valign="top">
+<p><b>(必需)</b> 设置和获取 <tt>XMLResolver</tt> 接口的实现。</p>
+</td>
+</tr>
+<tr>
+<td align="left" headers="h1" valign="top">
+<p><tt>allocator</tt></p>
+</td>
+<td align="left" headers="h2" valign="top">
+<p><b>(必需)</b> 设置和获取 <tt>XMLEventAllocator</tt> 接口的实现。</p>
+</td>
+</tr>
+</tbody></table>
+<p><a id="bnbeq" name="bnbeq"></a></p>
+<h3>XMLOutputFactory</h3>
+<p><a id="indexterm-27" name="indexterm-27"></a><a id="indexterm-28" name="indexterm-28"></a></p>
+<p>抽象类 <tt>XMLOutputFactory</tt> 的新实例通过在该类上调用 <tt>newInstance</tt> 方法来创建。随后使用静态方法 <tt>XMLOutputFactory.newInstance</tt> 创建新的工厂实例。获取实例所使用的算法与 <tt>XMLInputFactory</tt> 相同，但参考的是 <tt>javax.xml.stream.XMLOutputFactory</tt> 系统属性。</p>
+<p><tt>XMLOutputFactory</tt> 仅支持一个属性，即 <tt>javax.xml.stream.isRepairingNamespaces</tt>。此属性是必需的，其作用是创建默认前缀并将其与命名空间 URI 关联。有关更多信息，请参阅 StAX 规范。</p>
+<p><a id="bnber" name="bnber"></a></p>
+<h3>XMLEventFactory</h3>
+<p><a id="indexterm-29" name="indexterm-29"></a><a id="indexterm-30" name="indexterm-30"></a></p>
+<p>抽象类 <tt>XMLEventFactory</tt> 的新实例通过调用该类的 <tt>newInstance</tt> 方法创建。随后使用静态方法 <tt>XMLEventFactory.newInstance</tt> 创建新的工厂实例。该工厂引用 <tt>javax.xml.stream.XMLEventFactory</tt> 属性来实例化工厂。获取实例所使用的算法与 <tt>XMLInputFactory</tt> 和 <tt>XMLOutputFactory</tt> 相同，但引用的是 <tt>javax.xml.stream.XMLEventFactory</tt> 系统属性。</p>
+<p><tt>XMLEventFactory</tt> 没有默认属性。</p>
+<p><a id="bnbes" name="bnbes"></a></p>
+<h2>资源、命名空间和错误</h2>
+<p><a id="indexterm-31" name="indexterm-31"></a></p>
+<p>StAX 规范按如下所述处理资源解析、属性和命名空间，以及错误和异常。</p>
+<p><a id="bnbet" name="bnbet"></a></p>
+<h3>资源解析</h3>
+<p><tt>XMLResolver</tt> 接口提供了一种方法，用于在 XML 处理过程中解析资源。应用程序将该接口设置在 <tt>XMLInputFactory</tt> 上，然后该工厂实例创建的所有处理器都会继承此接口。</p>
+<p><a id="bnbeu" name="bnbeu"></a></p>
+<h3>属性和命名空间</h3>
+<p>属性由 StAX 处理器使用查找方法和游标接口中的字符串，以及迭代器接口中的 <tt>Attribute</tt> 和 <tt>Namespace</tt> 事件报告。请注意，命名空间被视为属性，尽管在游标和迭代器 API 中，命名空间与属性是分开报告的。还请注意，命名空间处理对 StAX 处理器来说是可选的。有关命名空间绑定和可选命名空间处理的完整信息，请参阅 StAX 规范。</p>
+<p><a id="bnbev" name="bnbev"></a></p>
+<h3>错误报告与异常处理</h3>
+<p>所有严重错误均通过 <tt>javax.xml.stream.XMLStreamException</tt> 接口报告。所有非严重错误和警告均使用 <tt>javax.xml.stream.XMLReporter</tt> 接口报告。</p>
+<p><a id="bnbew" name="bnbew"></a></p>
+<h2>读取 XML 流</h2>
+<p><a id="indexterm-32" name="indexterm-32"></a><a id="indexterm-33" name="indexterm-33"></a></p>
+<p>如本课前面所述，使用 StAX 处理器读取 XML 流的方式——更重要的是，你所获得的结果——会因使用 StAX 光标 API 还是事件迭代器 API 而有显著差异。接下来的两个小节将分别介绍如何使用这两种 API 读取 XML 流。</p>
+<p><a id="bnbex" name="bnbex"></a></p>
+<h3>使用 XMLStreamReader</h3>
+<p><a id="indexterm-34" name="indexterm-34"></a><a id="indexterm-35" name="indexterm-35"></a></p>
+<p>StAX 光标 API 中的 <tt>XMLStreamReader</tt> 接口仅允许以向前方向逐个读取信息集中的项目来读取 XML 流或文档。以下方法可用于从流中拉取数据或跳过不需要的事件：</p>
+<ul>
+<li>
+<p>获取属性的值</p>
+</li>
+<li>
+<p>读取 XML 内容</p>
+</li>
+<li>
+<p>确定元素是否有内容或为空</p>
+</li>
+<li>
+<p>获取对属性集合的索引访问</p>
+</li>
+<li>
+<p>获取对命名空间集合的索引访问</p>
+</li>
+<li>
+<p>获取当前事件的名称（如适用）</p>
+</li>
+<li>
+<p>获取当前事件的内容（如果适用）</p>
+</li>
+</ul>
+<p><tt>XMLStreamReader</tt> 的实例在任意时刻都只有一个当前事件，其方法操作的就是这个当前事件。当你在一个流上创建 <tt>XMLStreamReader</tt> 实例时，初始的当前事件是 <tt>START_DOCUMENT</tt> 状态。然后可以使用 <tt>XMLStreamReader.next</tt> 方法来移动到流中的下一个事件。</p>
+<p><a id="bnbey" name="bnbey"></a></p>
+<h3>读取属性、特性及命名空间</h3>
+<p><tt>XMLStreamReader.next</tt> 方法会加载流中下一个事件的属性。然后可以通过调用 <tt>XMLStreamReader.getLocalName</tt> 和 <tt>XMLStreamReader.getText</tt> 方法来访问这些属性。</p>
+<p>当 <tt>XMLStreamReader</tt> 光标位于 <tt>StartElement</tt> 事件上时，它会读取该事件的名称和所有属性，包括命名空间。可以通过索引值访问事件的所有属性，也可以通过命名空间 URI 和本地名称进行查找。但是请注意，只有在当前 <tt>StartEvent</tt> 上声明的命名空间才可用；之前声明的命名空间不会被保留，重新声明的命名空间也不会被移除。</p>
+<p><a id="bnbez" name="bnbez"></a></p>
+<h3>XMLStreamReader 方法</h3>
+<p><tt>XMLStreamReader</tt> 提供了以下方法用于获取有关命名空间和属性的信息：</p>
+<div class="codeblock"><pre>int getAttributeCount();
+String getAttributeNamespace(int index);
+String getAttributeLocalName(int index);
+String getAttributePrefix(int index);
+String getAttributeType(int index);
+String getAttributeValue(int index);
+String getAttributeValue(String namespaceUri, String localName);
+boolean isAttributeSpecified(int index);
+</pre></div>
+<p>命名空间还可以使用三种其他方法进行访问：</p>
+<div class="codeblock"><pre>int getNamespaceCount();
+String getNamespacePrefix(int index);
+String getNamespaceURI(int index);
+</pre></div>
+<p><a id="bnbfa" name="bnbfa"></a></p>
+<h3>实例化一个 XMLStreamReader</h3>
+<p>此示例取自 StAX 规范，展示了如何实例化输入工厂、创建读取器并遍历 XML 流中的元素：</p>
+<div class="codeblock"><pre>XMLInputFactory f = XMLInputFactory.newInstance();
+XMLStreamReader r = f.createXMLStreamReader( ... );
+while(r.hasNext()) {
+    r.next();
+}
+</pre></div>
+<p><a id="bnbfb" name="bnbfb"></a></p>
+<h3>使用 XMLEventReader</h3>
+<p><a id="indexterm-36" name="indexterm-36"></a><a id="indexterm-37" name="indexterm-37"></a></p>
+<p>StAX 事件迭代器 API 中的 <tt>XMLEventReader</tt> API 提供了将 XML 流中的事件映射到已分配的事件对象的方法这些事件对象可以自由重用，且该 API 本身可扩展以处理自定义事件。</p>
+<p><tt>XMLEventReader</tt> 提供了四种方法用于迭代解析 XML 流：</p>
+<ul>
+<li>
+<p><tt>next</tt>：返回流中的下一个事件</p>
+</li>
+<li>
+<p><tt>nextEvent</tt>：返回下一个输入的 XMLEvent</p>
+</li>
+<li>
+<p><tt>hasNext</tt>：如果流中还有更多事件需要处理，则返回 true</p>
+</li>
+<li>
+<p><tt>peek</tt>：返回事件但不移至下一个事件</p>
+</li>
+</ul>
+<p>例如，以下代码片段展示了 <tt>XMLEventReader</tt> 方法声明：</p>
+<div class="codeblock"><pre>package javax.xml.stream;
+import java.util.Iterator;
+
+public interface XMLEventReader extends Iterator {
+    public Object next();
+    public XMLEvent nextEvent() throws XMLStreamException;
+    public boolean hasNext();
+    public XMLEvent peek() throws XMLStreamException;
+    // ...
+}
+</pre></div>
+<p>要读取流上的所有事件并将其打印，可以使用以下代码：</p>
+<div class="codeblock"><pre>while(stream.hasNext()) {
+    XMLEvent event = stream.nextEvent();
+    System.out.print(event);
+}
+</pre></div>
+<p><a id="bnbfc" name="bnbfc"></a></p>
+<h3>读取属性</h3>
+<p>您可以从其关联的 <tt>javax.xml.stream.StartElement</tt> 访问属性，如下所示：</p>
+<div class="codeblock"><pre>public interface StartElement extends XMLEvent {
+    public Attribute getAttributeByName(QName name);
+    public Iterator getAttributes();
+}
+</pre></div>
+<p>您可以使用 <tt>StartElement</tt> 接口上的 <tt>getAttributes</tt> 方法，通过一个 <tt>Iterator</tt> 遍历该 <tt>StartElement</tt> 上声明的所有属性。</p>
+<p><a id="bnbfd" name="bnbfd"></a></p>
+<h3>读取命名空间</h3>
+<p>与读取属性类似，命名空间是通过调用 <tt>StartElement</tt> 接口上的 <tt>getNamespaces</tt> 方法创建的 <tt>Iterator</tt> 来读取的。仅返回当前 <tt>StartElement</tt> 的命名空间，应用程序可以通过使用 <tt>StartElement.getNamespaceContext</tt> 获取当前命名空间上下文。</p>
+<p><a id="bnbfe" name="bnbfe"></a></p>
+<h2>编写 XML 流</h2>
+<p><a id="indexterm-38" name="indexterm-38"></a><a id="indexterm-39" name="indexterm-39"></a></p>
+<p>StAX 是一个双向 API，光标和事件迭代器 API 都有各自用于编写 XML 流的接口。与读取流的接口一样，光标和事件迭代器的写入 API 之间存在显著差异。以下各节将介绍如何使用这些 API 编写 XML 流。</p>
+<p><a id="bnbff" name="bnbff"></a></p>
+<h3>使用 XMLStreamWriter</h3>
+<p><a id="indexterm-40" name="indexterm-40"></a><a id="indexterm-41" name="indexterm-41"></a></p>
+<p>StAX 游标 API 中的 <tt>XMLStreamWriter</tt> 接口使应用程序能够向 XML 流写入数据或创建全新的流。<code>XMLStreamWriter</code> 提供了多种方法，可让您：</p>
+<ul>
+<li>
+<p>编写格式良好的 XML</p>
+</li>
+<li>
+<p>刷新或关闭输出</p>
+</li>
+<li>
+<p>编写限定名称</p>
+</li>
+</ul>
+<p>请注意，<tt>XMLStreamWriter</tt> 的实现不要求对输入执行良好的格式或有效性检查。虽然某些实现可能会进行严格的错误检查，但其他实现则可能不会。您所实现的规则将应用于 <tt>XMLOutputFactory</tt> 类中定义的属性。</p>
+<p><tt>writeCharacters</tt> 方法用于转义诸如 <tt>&amp;</tt>、<tt>&lt;</tt>、<tt>&gt;</tt> 和 <tt>"</tt> 这样的字符。绑定前缀可以通过传递前缀的实际值，或使用 <tt>setPrefix</tt> 方法，或通过设置默认命名空间声明的属性来处理。</p>
+<p>以下示例取自 StAX 规范，展示了如何实例化输出工厂、创建写入器并编写 XML 输出：</p>
+<div class="codeblock"><pre>XMLOutputFactory output = XMLOutputFactory.newInstance();
+XMLStreamWriter writer = output.createXMLStreamWriter( ... );
+
+writer.writeStartDocument();
+writer.setPrefix("c","http://c");
+writer.setDefaultNamespace("http://c");
+
+writer.writeStartElement("http://c","a");
+writer.writeAttribute("b","blah");
+writer.writeNamespace("c","http://c");
+writer.writeDefaultNamespace("http://c");
+
+writer.setPrefix("d","http://c");
+writer.writeEmptyElement("http://c","d");
+writer.writeAttribute("http://c", "chris","fry");
+writer.writeNamespace("d","http://c");
+writer.writeCharacters("Jean Arp");
+writer.writeEndElement();
+
+writer.flush();
+</pre></div>
+<p>这段代码生成以下 XML（换行符为非规范性）：</p>
+<div class="codeblock"><pre>&lt;?xml version=’1.0’ encoding=’utf-8’?&gt;
+&lt;a b="blah" xmlns:c="http://c" xmlns="http://c"&gt;
+&lt;d:d d:chris="fry" xmlns:d="http://c"/&gt;Jean Arp&lt;/a&gt;
+</pre></div>
+<p><a id="bnbfg" name="bnbfg"></a></p>
+<h3>使用 XMLEventWriter</h3>
+<p><a id="indexterm-42" name="indexterm-42"></a><a id="indexterm-43" name="indexterm-43"></a></p>
+<p>StAX 事件迭代器 API 中的 <tt>XMLEventWriter</tt> 接口使应用程序能够将数据写回 XML 流或创建全新的流。该 API 可以扩展，但主要 API 如下：</p>
+<div class="codeblock"><pre>public interface XMLEventWriter {
+    public void flush() throws XMLStreamException;
+    public void close() throws XMLStreamException;
+    public void add(XMLEvent e) throws XMLStreamException;
+    // ... other methods not shown.
+}
+</pre></div>
+<p><tt>XMLEventWriter</tt> 的实例由 <tt>XMLOutputFactory</tt> 的实例创建。流事件是逐个添加的，且事件一旦添加到事件写入器实例中便无法再修改。</p>
+<p><a id="bnbfh" name="bnbfh"></a></p>
+<h3>属性、转义字符、绑定前缀</h3>
+<p>StAX 实现必须缓冲最后一个 <tt>StartElement</tt>，直到流中出现其他事件（非 <tt>Attribute</tt> 或 <tt>Namespace</tt>）。这意味着，当你向流中添加 <tt>Attribute</tt> 或 <tt>Namespace</tt> 时，它们会被附加到当前的 <tt>StartElement</tt> 事件上。</p>
+<p>您可以使用 <tt>Characters</tt> 方法来转义像 <tt>&amp;</tt>、<tt>&lt;</tt>、<tt>&gt;</tt> 和 <tt>"</tt> 这样的字符。</p>
+<p><tt>setPrefix(...)</tt> 方法可用于显式绑定用于输出的前缀，<tt>getPrefix(...)</tt> 方法可用于获取当前前缀。请注意，默认情况下，<tt>XMLEventWriter</tt> 会将其命名空间绑定添加到其内部命名空间映射中。前缀在对应的 <tt>EndElement</tt> 事件结束后即超出作用域。</p>
+
+
+        </div>
+        <div class="NavBit">
+            <a href="api.html" target="_top">« Previous</a>
+            •
+            <a href="../TOC.html" target="_top">Trail</a>
+            •
+            <a href="parser.html" target="_top">Next »</a>
+        </div>
+    </div>
+    
+<hr class="clearfloat"/>
+
+<div id="Footer">
+
+<p class="footertext"><a href="https://www.oracle.com/corporate/">关于 Oracle</a> | 
+<a href="https://www.oracle.com/corporate/contact/">联系我们</a> | 
+<a href="https://www.oracle.com/legal/">法律声明</a> | 
+<a href="https://www.oracle.com/legal/terms.html">使用条款</a> | 
+<a href="https://www.oracle.com/legal/privacy/">您的隐私权</a></p>
+
+<p class="footertext"><a href="http://www.oracle.com/pls/topic/lookup?ctx=cpyr&amp;id=en-US">
+版权所有 © 1995, 2022  Oracle 及其附属公司。保留所有权利。</a></p>
+       
+</div>    
+    <div class="PrintHeaders"><b>上一页：</b> StAX API
+        <br/><b>下一页：</b> Oracle 的流式 XML 解析器实现</div>
+
+ 
+</body></html>

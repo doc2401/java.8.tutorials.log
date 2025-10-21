@@ -1,0 +1,639 @@
+<!--?xml version="1.0" encoding="utf-8"?--><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en-US" xmlns="http://www.w3.org/1999/xhtml"><head>
+        <title>try-with-resources 语句（Java™ 教程 &gt; 核心 Java 类 &gt; 异常）</title>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+     <meta content="This Java tutorial describes exceptions, basic input/output, concurrency, regular expressions, and the platform environment" name="description"/>
+     <meta content="java programming, learn java, java sample code, java exception, java input output, java threads, java regex, regular expressions, path, classpath, environment variable, try catch, stream, path, file, directory, concurrency, pattern, regular expression" name="keywords"/>
+        
+<style type="text/css">
+    body {
+        margin-left:10px;
+        margin-right:10px;
+        line-height: 1.5;
+        FONT-FAMILY: Arial, Helvetica, sans-serif; 
+        font-size: 0.8em;
+    }
+    
+    a:link{text-decoration:none; color:#09569d;}
+    a:visited{text-decoration:none; color: #3a87cf;}
+    a:hover{text-decoration:underline; }
+        
+    code{
+        font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .header-container {
+        background-color: #fff;
+        border-bottom: 1px solid #C1CFDA;
+        -webkit-box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+        box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+    }
+    
+    .bookwrapper {
+        width: auto;
+        margin: auto;
+    }
+    
+    .clearfix {
+    }
+    
+    .clearfloat {
+        clear: both;
+        overflow: auto;
+        height: 0px;
+        font-size: 1px;
+        line-height: 0px;
+    }
+    
+    #brandProdName {
+        width: auto;
+        height: auto;
+    }
+    
+    #logocover {
+        display: block;
+        background: transparent url(../../images/oracle-java-logo.png) 0px 0px no-repeat;
+        height: 50px;
+        width: 229px;
+        float: left;
+    }
+    
+    #productName {
+        font-size: 16px;
+        position: relative;
+        top: 19px;
+        padding-left: 3px;
+        color: #457798;
+        white-space: nowrap;
+        width: 340px;
+    }
+
+
+    .FigureCaption   { 
+        font-family: sans-serif; 
+        text-align: center;
+    }
+    
+    #TopBar_bl {        
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_br {
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_tl {
+        margin-left: -110px;
+        margin-right: -100px;       
+		align: left;
+        height: 60px;
+    }
+    #TopBar_tr {
+        width: 100%;
+        height: 60px;
+    }
+    
+    #TopBar {
+        min-width:700px;
+        padding:25px 100px 10px;
+        margin-bottom:25px;
+        clear:both;
+        
+        border-bottom:1px solid #d2dde5;
+        border-radius: 3px;
+    
+        background:#efefef; /* Old browsers */
+        /* IE9 SVG, needs conditional override of 'filter' to 'none' */
+        background: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiA/Pgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgdmlld0JveD0iMCAwIDEgMSIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJncmFkLXVjZ2ctZ2VuZXJhdGVkIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjAlIiB5MT0iMCUiIHgyPSIwJSIgeTI9IjEwMCUiPgogICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIgc3RvcC1vcGFjaXR5PSIxIi8+CiAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNlMmVmZjkiIHN0b3Atb3BhY2l0eT0iMSIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0idXJsKCNncmFkLXVjZ2ctZ2VuZXJhdGVkKSIgLz4KPC9zdmc+);
+        background: -moz-linear-gradient(top,  #ffffff 0%, #e2eff9 100%); /* FF3.6+ */
+        background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#ffffff), color-stop(100%,#e2eff9)); /* Chrome,Safari4+ */
+        background: -webkit-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Chrome10+,Safari5.1+ */
+        background: -o-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Opera 11.10+ */
+        background: -ms-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* IE10+ */
+        background: linear-gradient(to bottom,  #ffffff 0%,#e2eff9 100%); /* W3C */
+        filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ffffff', endColorstr='#e2eff9',GradientType=0 ); /* IE6-8 */
+        
+    }
+    
+    #TopBar_left {
+        line-height: 14px;
+        position: absolute;
+        padding-top: 30px;
+        padding-right: 30px;
+        padding-left: 30px;
+        text-align: left;
+        font: 13px/20px Arial, Helvetica, sans-serif;
+        font-weight: bold;
+        font-size: 20px;
+        color: #333;
+    }
+    
+    #TopBar_right {
+        line-height: 12px;
+        float: right;
+        padding-top: 10px;
+        padding-right: 30px;
+        text-align: left;
+    }
+    
+
+    @media print {
+        #BreadCrumbs, #Download {
+            display: none;
+        }
+    }
+    
+     
+    @media print {
+        #TopBar_right {
+            display: none;
+        }
+    }
+    #TopBar_right a {
+        font-size: 10px;
+        margin: 3px;
+        padding: 0;
+    }
+ 
+    #BreadCrumbs {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+        float: right;
+    }
+    
+    #BreadCrumbs a {
+        color:#09569d;
+    }
+    
+    #BreadCrumbs a:visited, #BreadCrumbs a:link {
+        text-decoration: none;
+    }
+    
+    #BreadCrumbs a:hover, #BreadCrumbs a:active {
+        text-decoration: underline;
+    }
+    
+    #PageTitle {
+        margin: 0 5px 0.5em 0;
+        color: #F90000;
+    }
+    
+    #PageContent{
+        margin: 0 5px 0 20px;
+    }
+    
+    .LeftBar_shown {
+        width: 13em;
+        float: left;
+    }
+    
+    @media print {
+        .LeftBar_shown {
+            display: none;
+        }
+    }
+    
+    .LeftBar_hidden {
+        display: none;
+    }
+    
+    #Footer {
+        padding-top: 10px;
+        padding-left: 10px;
+        margin-right: 10px;       
+    }
+    
+    .footertext {
+        font-size: 10px;
+        font-family: sans-serif; 
+        margin-top: 1px;
+    }
+
+    .NavBit  {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+    }
+    
+    @media print {
+        .NavBit {
+            display: none;
+        }
+    }
+    
+    #TagNotes {
+        text-align: right;        
+    }
+    
+    @media print {
+        #TagNotes a:visited, #TagNotes a:link {
+            color: #35556B;
+            text-decoration: none;
+        }
+    }
+    
+    #Contents a, .NavBit a, #TagNotes a {
+        color:#09569d;
+    }
+    
+    #TagNotes a:visited, #TagNotes a:link,
+    #Contents a:visited, #Contents a:link,
+    .NavBit a:visited, .NavBit a:link {
+        text-decoration: none;
+    }
+    
+    #TagNotes a:hover, #TagNotes a:active,   
+    #Contents a:hover, #Contents a:active,   
+    .NavBit a:hover, .NavBit a:active {  
+        text-decoration: underline;
+    }
+    
+    #Contents {
+        float: left;
+        font-family: sans-serif; 
+    }
+    @media print {
+        #Contents {
+            display: none;
+        }
+    }
+    @media screen {
+        div.PrintHeaders {
+            display: none;
+        }
+    }
+    .linkLESSON, .nolinkLESSON {
+        margin-left: 0.5em;
+        text-indent: -0.5em;
+    }
+    .linkAHEAD, .nolinkAHEAD, .linkQUESTIONS, .nolinkQUESTIONS   {
+        margin-left: 1.5em; 
+        text-indent: -0.5em
+    }
+    .linkBHEAD, .nolinkBHEAD   {
+        margin-left: 2.5em;
+        text-indent: -0.5em
+    }
+    .linkCHEAD, .nolinkCHEAD   {
+        margin-left: 3.5em;
+        text-indent: -0.5em
+    }
+    .nolinkLESSON, .nolinkAHEAD, .nolinkBHEAD, .nolinkCHEAD,
+    .nolinkQUESTIONS {
+        font-weight: bold;
+        color: #333;
+		
+		
+    }
+    .MainFlow_indented {
+        margin-right: 10px;
+        margin-left: 15em;
+        margin-bottom: 2em;
+
+    }
+    .MainFlow_wide {
+	
+        margin-right: 10px;
+        margin-left: 10px;
+        margin-bottom: 2em;
+
+    }
+    @media print {
+        .MainFlow_indented, .MainFlow_wide {
+            padding-top: 0;
+            margin-top: 10px;
+            margin-right: 10px;
+            margin-left: 0;
+        }
+    }
+    h1, h2, h3, h4, h5 {
+        color: #333;
+        
+    }
+
+    h1 {
+        font-weight: bold;
+        font-size: 20px;
+    }
+
+    h2 {
+        font-weight: bold;
+        font-size: 17px;
+    }
+
+    h3 {
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    h4 {
+        font-size: 15px;
+    }
+
+    h5 {
+        font-size: 12px;
+    }
+
+
+    #ToggleLeft {
+        display: none;
+    }
+    
+    .note {
+        margin: 0 30px 0px 30px;
+    }
+    
+    .codeblock {
+        margin: 0 30px 0px 30px;
+		font-size:12px;
+		font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .tocli {
+        list-style-type:none;
+    }
+
+    .betadraft {
+        color: red;
+    }
+
+</style>
+<script type="text/javascript">
+/* <![CDATA[ */
+    function leftBar() {
+        var nameq = 'tutorial_showLeftBar='
+        var cookies = document.cookie.split(';');
+        for (var i = 0; i < cookies.length; i++) {
+            var cookieString = cookies[i];
+            while (cookieString.charAt(0) == ' ') {
+                cookieString = cookieString.substring(1, cookieString.length);
+            }
+            if (cookieString.indexOf(nameq) == 0) {
+                cookieValue =  cookieString.substring(nameq.length,
+                        cookieString.length);
+                return cookieValue == 'yes';
+            }
+        }
+        return true;
+    }
+
+    function showLeft(b) {
+        var contents = document.getElementById("LeftBar");
+        var main = document.getElementById("MainFlow");
+        var toggle = document.getElementById("ToggleLeft");
+        if (b) {
+            contents.className = "LeftBar_shown";
+            main.className = "MainFlow_indented";
+            toggle.innerHTML = "Hide TOC";
+            document.cookie = 'tutorial_showLeftBar=yes; path=/';
+        } else {
+            contents.className = "LeftBar_hidden";
+            main.className = "MainFlow_wide";
+            toggle.innerHTML = "Show the TOC";
+            document.cookie = 'tutorial_showLeftBar=no; path=/';
+        }
+    }
+
+    function toggleLeft() {
+        showLeft(document.getElementById("LeftBar").className ==
+                "LeftBar_hidden");
+        document.getElementById("ToggleLeft").blur();
+    }
+
+    function load() {
+        showLeft(leftBar());
+        document.getElementById("ToggleLeft").style.display="inline";
+    }
+
+    function showCode(displayCodePage, codePath) {
+        var codePathEls = codePath.split("/");
+        var currDocPathEls = location.href.split("/");
+        //alert ("codePathEls = " + codePathEls + "\n" + "currDocPathEls = " + currDocPathEls);
+        currDocPathEls.pop(); // remove file name at the end
+        while (codePathEls.length > 0) {
+            if (codePathEls[0] == "..") {
+                codePathEls.shift();
+                currDocPathEls.pop();
+            } else {
+                break;
+            }
+        }
+        var fullCodePath = currDocPathEls.join("/") + "/" + codePathEls.join("/");
+        //alert ("fullCodePath = " + fullCodePath );
+        if (codePath.indexOf(".java") != -1 || codePath.indexOf(".jnlp") != -1) {
+            window.location.href = displayCodePage + "?code=" + encodeURI(fullCodePath);
+        } else {
+            window.location.href = fullCodePath;
+        }
+    }
+/* ]]> */    
+</script>
+
+
+    </head>
+<body onload="load()">
+    <noscript>
+        A browser with JavaScript enabled is required for this page to operate properly.
+    </noscript>
+        <!-- header -->
+    <div class="header-container">
+        <div class="bookwrapper clearfix">       
+            <div id="brandProdName">
+                <div id="logocover"></div>
+                <div id="productName">Documentation</div>
+            </div> 
+            <br class="clearfloat"/>
+        </div>
+    </div>
+    
+    <div id="TopBar">
+        <div id="TopBar_tr">
+            <div id="TopBar_tl">
+                <div id="TopBar_br"> <div id="TopBar_bl"> 
+                    <div id="TopBar_left">Java™ 教程</div>
+                        <div id="TopBar_right"><!--
+                            <a href="URL" target="_blank">外部链接</a><br/>
+                            -->
+<script type="text/javascript">function search() { var sform = document.getElementById("searchForm"); var srchelem = document.getElementById("searchField"); var srchelemreal = document.getElementById("keywordreal"); var srchval = srchelem.value; if (srchval.length == 0) { return false; } srchelemreal.value = srchval; sform.action = "http://docs.oracle.com/apps/search/search.jsp"; sform.method = "get"; sform.target = "_blank"; sform.submit(); }</script><form id="searchForm" onsubmit="return search()"><input name="category" type="hidden" value="java"/><input name="product" type="hidden" value="e25407-01"/><input id="keywordreal" name="q" type="hidden" value=""/><label for="searchField"><input id="searchField" onclick="this.value='';" size="30" type="text"/></label><input type="submit" value="搜索"/></form>
+<a href="javascript:toggleLeft()" id="ToggleLeft">隐藏目录</a></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="LeftBar_shown" id="LeftBar">
+        <div id="Contents">
+            <div class="linkLESSON"><a href="index.html">Exceptions</a></div>
+<div class="linkAHEAD"><a href="definition.html">什么是异常？</a></div>
+<div class="linkAHEAD"><a href="catchOrDeclare.html">捕获或声明要求</a></div>
+<div class="linkAHEAD"><a href="handling.html">捕获和处理异常</a></div>
+<div class="linkBHEAD"><a href="try.html">try 块</a></div>
+<div class="linkBHEAD"><a href="catch.html">catch 块</a></div>
+<div class="linkBHEAD"><a href="finally.html">finally 块</a></div>
+<div class="nolinkBHEAD">try-with-resources 语句</div>
+<div class="linkBHEAD"><a href="putItTogether.html">将所有内容整合在一起</a></div>
+<div class="linkAHEAD"><a href="declaring.html">指定方法抛出的异常</a></div>
+<div class="linkAHEAD"><a href="throwing.html">如何抛出异常</a></div>
+<div class="linkBHEAD"><a href="chained.html">链式异常</a></div>
+<div class="linkBHEAD"><a href="creating.html">创建异常类</a></div>
+<div class="linkAHEAD"><a href="runtime.html">未检查异常 —— 争议</a></div>
+<div class="linkAHEAD"><a href="advantages.html">异常的优势</a></div>
+<div class="linkAHEAD"><a href="summary.html">Summary</a></div>
+<div class="linkQUESTIONS"><a href="QandE/questions.html">问题与练习</a></div>
+</div>
+    </div>
+    <div class="MainFlow_indented" id="MainFlow">
+    <div class="PrintHeaders"><b>路径：</b>核心 Java 类  
+        <br/><b>课程：</b>异常  
+        <br/><b>小节：</b>捕获和处理异常</div>
+            <div id="BreadCrumbs"><a href="../../index.html" target="_top">首页</a>
+                &gt;
+                <a href="../index.html" target="_top">Java 核心类</a>
+                &gt;
+                <a href="index.html" target="_top">异常</a></div>
+            <div class="NavBit">
+                <a href="finally.html" target="_top">« Previous</a> • <a href="../TOC.html" target="_top">Trail</a> • <a href="putItTogether.html" target="_top">Next »</a>
+            </div>
+            <div class="Banner"><p style="background-color: rgb(247, 248, 249); border-width: 1px; padding: 10px; font-style: italic; border-style: solid; border-color: rgb(64, 74, 91);">Java 教程是为 JDK 8 编写的。本页面中描述的示例和实践未利用后续版本引入的改进，可能使用了已不再可用的技术。<br/>有关 Java SE 9 及后续版本中更新的语言特性的概要，请参见<a href="https://docs.oracle.com/pls/topic/lookup?ctx=en/java/javase&amp;id=java_language_changes">Java 语言变更</a>。<br/>有关所有 JDK 版本的新功能、改进以及已移除或已弃用选项的信息，请参见<a href="https://www.oracle.com/technetwork/java/javase/jdk-relnotes-index-2162236.html">JDK 发行说明</a>。</p></div>
+            <div id="PageTitle"><h1>try-with-resources 语句</h1></div>
+            <div id="PageContent">
+
+<!-- The try-with-resources Statement -->
+<p><code>try</code>-with-resources 语句是一种声明一个或多个资源的 <code>try</code> 语句。所谓 <em>资源</em>，是指程序使用完毕后必须关闭的对象。<code>try</code>-with-resources 语句确保在语句结束时每个资源都会被关闭。任何实现了 <code>java.lang.AutoCloseable</code> 的对象（包括所有实现了 <code>java.io.Closeable</code> 的对象）都可以用作资源。</p>
+
+<p>以下示例从文件中读取第一行。它使用了 <code>FileReader</code> 和 <code>BufferedReader</code> 的实例来从文件读取数据。<code>FileReader</code> 和 <code>BufferedReader</code> 是程序使用完毕后必须关闭的资源：</p>
+<div class="codeblock"><pre>	static String readFirstLineFromFile(String path) throws IOException {
+	    <strong>try (FileReader fr = new FileReader(path);
+	         BufferedReader br = new BufferedReader(fr))</strong> {
+	        return br.readLine();
+	    }
+	}	
+</pre></div>
+
+<p>在此示例中，<code>try</code>-with-resources 语句中声明的资源是 <code>FileReader</code> 和 <code>BufferedReader</code>。这些资源的声明语句出现在 <code>try</code> 关键字后的括号内。在 Java SE 7 及更高版本中，<code>FileReader</code> 和 <code>BufferedReader</code> 类实现了接口 <code>java.lang.AutoCloseable</code>。由于 <code>FileReader</code> 和 <code>BufferedReader</code> 实例是在 <code>try</code>-with-resource 语句中声明的，因此无论 <code>try</code> 语句是正常完成还是异常完成（例如，由于方法 <code>BufferedReader.readLine</code> 抛出 <code>IOException</code>），它们都会被关闭。</p>
+
+<p>在 Java SE 7 之前，您可以使用 <code>finally</code> 块来确保无论 <code>try</code> 语句正常完成还是异常完成，资源都会被关闭。以下示例使用 <code>finally</code> 块而不是 <code>try</code>-with-resources 语句：</p>
+
+<div class="codeblock"><pre>static String readFirstLineFromFileWithFinallyBlock(String path) throws IOException {
+   
+    FileReader fr = new FileReader(path);
+    BufferedReader br = new BufferedReader(fr);
+    try {
+        return br.readLine();
+    } finally {
+        br.close();
+        fr.close();
+    }
+}
+</pre></div>
+
+<p>然而，此示例可能存在资源泄漏。程序在完成对资源的使用后，不能仅仅依赖垃圾收集器（GC）来回收资源的内存。程序还必须将资源释放回操作系统，通常是通过调用资源的 <code>close</code> 方法。然而，如果程序在 GC 回收资源之前未能执行此操作，那么释放资源所需的信息就会丢失。该资源仍被操作系统视为正在使用中，从而导致了资源泄漏。</p>
+
+<p>在此示例中，如果 <code>readLine</code> 方法抛出异常，且 <code>finally</code> 块中的语句 <code>br.close()</code> 也抛出异常，则 <code>FileReader</code> 就发生了泄漏。因此，请使用 <code>try</code>-with-resources 语句而不是 <code>finally</code> 块来关闭程序的资源。</p>
+
+<p>如果方法 <code>readLine</code> 和 <code>close</code> 都抛出异常，那么方法 <code>readFirstLineFromFileWithFinallyBlock</code> 将抛出来自 <code>finally</code> 块的异常；来自 <code>try</code> 块的异常将被抑制。相比之下，在示例 <code>readFirstLineFromFile</code> 中，如果来自 <code>try</code> 块和 <code>try</code>-with-resources 语句的异常都被抛出，那么方法 <code>readFirstLineFromFile</code> 将抛出来自 <code>try</code> 块的异常；来自 <code>try</code>-with-resources 块的异常将被抑制。从 Java SE 7 开始，您可以获取被抑制的异常；有关更多信息，请参阅<a href="#suppressed-exceptions">被抑制的异常</a>一节。</p>
+
+<p>以下示例检索打包在 zip 文件 <code>zipFileName</code> 中的文件名并创建一个文本文件，其中包含这些文件的名称：</p>
+
+<div class="codeblock"><pre>public static void writeToFileZipFileContents(String zipFileName,
+                                           String outputFileName)
+                                           throws java.io.IOException {
+
+    java.nio.charset.Charset charset =
+         java.nio.charset.StandardCharsets.US_ASCII;
+    java.nio.file.Path outputFilePath =
+         java.nio.file.Paths.get(outputFileName);
+
+    // Open zip file and create output file with 
+    // try-with-resources statement
+
+    <strong>try (
+        java.util.zip.ZipFile zf =
+             new java.util.zip.ZipFile(zipFileName);
+        java.io.BufferedWriter writer = 
+            java.nio.file.Files.newBufferedWriter(outputFilePath, charset)
+    )</strong> {
+        // Enumerate each entry
+        for (java.util.Enumeration entries =
+                                zf.entries(); entries.hasMoreElements();) {
+            // Get the entry name and write it to the output file
+            String newLine = System.getProperty("line.separator");
+            String zipEntryName =
+                 ((java.util.zip.ZipEntry)entries.nextElement()).getName() +
+                 newLine;
+            writer.write(zipEntryName, 0, zipEntryName.length());
+        }
+    }
+}
+</pre></div>
+
+<p>在此示例中，<code>try</code>-with-resources 语句包含两个由分号分隔的声明：<code>ZipFile</code> 和 <code>BufferedWriter</code>。当紧随其后的代码块终止时，无论是正常终止还是因异常而终止，<code>BufferedWriter</code> 和 <code>ZipFile</code> 对象的 <code>close</code> 方法将按此顺序自动调用。请注意，资源的 <code>close</code> 方法是按与它们创建顺序相反的顺序被调用的。</p>
+
+<p>以下示例使用 <code>try</code>-with-resources 语句自动关闭 <code>java.sql.Statement</code> 对象：</p>
+
+<div class="codeblock"><pre>public static void viewTable(Connection con) throws SQLException {
+
+    String query = "select COF_NAME, SUP_ID, PRICE, SALES, TOTAL from COFFEES";
+
+    <strong>try (Statement stmt = con.createStatement())</strong> {
+        ResultSet rs = stmt.executeQuery(query);
+
+        while (rs.next()) {
+            String coffeeName = rs.getString("COF_NAME");
+            int supplierID = rs.getInt("SUP_ID");
+            float price = rs.getFloat("PRICE");
+            int sales = rs.getInt("SALES");
+            int total = rs.getInt("TOTAL");
+
+            System.out.println(coffeeName + ", " + supplierID + ", " + 
+                               price + ", " + sales + ", " + total);
+        }
+    } catch (SQLException e) {
+        JDBCTutorialUtilities.printSQLException(e);
+    }
+}
+</pre></div>
+
+<p>此示例中使用的资源 <code>java.sql.Statement</code> 是 JDBC 4.1 及更高版本 API 的一部分。</p>
+
+<p><strong>注意</strong>：`try`-with-resources 语句可以像普通 `try` 语句一样包含 `catch` 和 `finally` 块。在 `try`-with-resources 语句中，任何 `catch` 或 `finally` 块都会在声明的资源被关闭后执行。</p>
+
+<!-- ************************************** -->
+<h2><a id="suppressed-exceptions" name="suppressed-exceptions">被抑制的异常</a></h2>
+
+<p>可以从与 <code>try</code>-with-resources 语句关联的代码块中抛出异常。在示例 <code>writeToFileZipFileContents</code> 中，<code>try</code> 块中可能抛出异常，而当尝试关闭 <code>ZipFile</code> 和 <code>BufferedWriter</code> 对象时，<code>try</code>-with-resources 语句最多可能抛出两个异常。如果从 <code>try</code> 块抛出异常，并且从 <code>try</code>-with-resources 语句抛出一个或多个异常，则这些从 <code>try</code>-with-resources 语句抛出的异常将被抑制，最终由 <code>writeToFileZipFileContents</code> 方法抛出的异常是来自 <code>try</code> 块的异常。您可以通过调用由 <code>try</code> 块抛出的异常的 <code>Throwable.getSuppressed</code> 方法来获取这些被抑制的异常。</p>
+
+<h2>实现 AutoCloseable 或 Closeable 接口的类</h2>
+<p>查看<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/lang/AutoCloseable.html" target="_blank"><code>AutoCloseable</code></a> 和 <a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/io/Closeable.html" target="_blank"><code>Closeable</code></a> 接口的 Javadoc，了解实现这两个接口之一的类列表。<code>Closeable</code> 接口扩展了 <code>AutoCloseable</code> 接口。<code>Closeable</code> 接口的 <code>close</code> 方法抛出 <code>IOException</code> 类型的异常，而 <code>AutoCloseable</code> 接口的 <code>close</code> 方法抛出 <code>Exception</code> 类型的异常。因此，<code>AutoCloseable</code> 接口的子类可以重写 <code>close</code> 方法的行为，以抛出特定的异常，例如 <code>IOException</code>，或者根本不抛出异常。</p>
+
+
+        </div>
+        <div class="NavBit">
+            <a href="finally.html" target="_top">« Previous</a>
+            •
+            <a href="../TOC.html" target="_top">Trail</a>
+            •
+            <a href="putItTogether.html" target="_top">Next »</a>
+        </div>
+    </div>
+    
+<hr class="clearfloat"/>
+
+<div id="Footer">
+
+<p class="footertext"><a href="https://www.oracle.com/corporate/">关于 Oracle</a> | 
+<a href="https://www.oracle.com/corporate/contact/">联系我们</a> | 
+<a href="https://www.oracle.com/legal/">法律声明</a> | 
+<a href="https://www.oracle.com/legal/terms.html">使用条款</a> | 
+<a href="https://www.oracle.com/legal/privacy/">您的隐私权</a></p>
+
+<p class="footertext"><a href="http://www.oracle.com/pls/topic/lookup?ctx=cpyr&amp;id=en-US">
+版权所有 © 1995, 2022  Oracle 及其附属公司。保留所有权利。</a></p>
+       
+</div>    
+    <div class="PrintHeaders"><b>上一页：</b> finally 块
+        <br/><b>下一页：</b> 将所有内容整合在一起</div>
+
+ 
+</body></html>

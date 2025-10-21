@@ -1,0 +1,667 @@
+<!--?xml version="1.0" encoding="utf-8"?--><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en-US" xmlns="http://www.w3.org/1999/xhtml"><head>
+        <title>与遗留代码互操作（Java™ 教程 &gt; 附加内容 &gt; 泛型）</title>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+     <meta content="This Java tutorial describes generics, full screen mode API, and Java certification related resources" name="description"/>
+     <meta content="java programming, learn java, java sample code, java generics, full screen mode API, certification" name="keywords"/>
+        
+<style type="text/css">
+    body {
+        margin-left:10px;
+        margin-right:10px;
+        line-height: 1.5;
+        FONT-FAMILY: Arial, Helvetica, sans-serif; 
+        font-size: 0.8em;
+    }
+    
+    a:link{text-decoration:none; color:#09569d;}
+    a:visited{text-decoration:none; color: #3a87cf;}
+    a:hover{text-decoration:underline; }
+        
+    code{
+        font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .header-container {
+        background-color: #fff;
+        border-bottom: 1px solid #C1CFDA;
+        -webkit-box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+        box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+    }
+    
+    .bookwrapper {
+        width: auto;
+        margin: auto;
+    }
+    
+    .clearfix {
+    }
+    
+    .clearfloat {
+        clear: both;
+        overflow: auto;
+        height: 0px;
+        font-size: 1px;
+        line-height: 0px;
+    }
+    
+    #brandProdName {
+        width: auto;
+        height: auto;
+    }
+    
+    #logocover {
+        display: block;
+        background: transparent url(../../images/oracle-java-logo.png) 0px 0px no-repeat;
+        height: 50px;
+        width: 229px;
+        float: left;
+    }
+    
+    #productName {
+        font-size: 16px;
+        position: relative;
+        top: 19px;
+        padding-left: 3px;
+        color: #457798;
+        white-space: nowrap;
+        width: 340px;
+    }
+
+
+    .FigureCaption   { 
+        font-family: sans-serif; 
+        text-align: center;
+    }
+    
+    #TopBar_bl {        
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_br {
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_tl {
+        margin-left: -110px;
+        margin-right: -100px;       
+		align: left;
+        height: 60px;
+    }
+    #TopBar_tr {
+        width: 100%;
+        height: 60px;
+    }
+    
+    #TopBar {
+        min-width:700px;
+        padding:25px 100px 10px;
+        margin-bottom:25px;
+        clear:both;
+        
+        border-bottom:1px solid #d2dde5;
+        border-radius: 3px;
+    
+        background:#efefef; /* Old browsers */
+        /* IE9 SVG, needs conditional override of 'filter' to 'none' */
+        background: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiA/Pgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgdmlld0JveD0iMCAwIDEgMSIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJncmFkLXVjZ2ctZ2VuZXJhdGVkIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjAlIiB5MT0iMCUiIHgyPSIwJSIgeTI9IjEwMCUiPgogICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIgc3RvcC1vcGFjaXR5PSIxIi8+CiAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNlMmVmZjkiIHN0b3Atb3BhY2l0eT0iMSIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0idXJsKCNncmFkLXVjZ2ctZ2VuZXJhdGVkKSIgLz4KPC9zdmc+);
+        background: -moz-linear-gradient(top,  #ffffff 0%, #e2eff9 100%); /* FF3.6+ */
+        background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#ffffff), color-stop(100%,#e2eff9)); /* Chrome,Safari4+ */
+        background: -webkit-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Chrome10+,Safari5.1+ */
+        background: -o-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Opera 11.10+ */
+        background: -ms-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* IE10+ */
+        background: linear-gradient(to bottom,  #ffffff 0%,#e2eff9 100%); /* W3C */
+        filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ffffff', endColorstr='#e2eff9',GradientType=0 ); /* IE6-8 */
+        
+    }
+    
+    #TopBar_left {
+        line-height: 14px;
+        position: absolute;
+        padding-top: 30px;
+        padding-right: 30px;
+        padding-left: 30px;
+        text-align: left;
+        font: 13px/20px Arial, Helvetica, sans-serif;
+        font-weight: bold;
+        font-size: 20px;
+        color: #333;
+    }
+    
+    #TopBar_right {
+        line-height: 12px;
+        float: right;
+        padding-top: 10px;
+        padding-right: 30px;
+        text-align: left;
+    }
+    
+
+    @media print {
+        #BreadCrumbs, #Download {
+            display: none;
+        }
+    }
+    
+     
+    @media print {
+        #TopBar_right {
+            display: none;
+        }
+    }
+    #TopBar_right a {
+        font-size: 10px;
+        margin: 3px;
+        padding: 0;
+    }
+ 
+    #BreadCrumbs {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+        float: right;
+    }
+    
+    #BreadCrumbs a {
+        color:#09569d;
+    }
+    
+    #BreadCrumbs a:visited, #BreadCrumbs a:link {
+        text-decoration: none;
+    }
+    
+    #BreadCrumbs a:hover, #BreadCrumbs a:active {
+        text-decoration: underline;
+    }
+    
+    #PageTitle {
+        margin: 0 5px 0.5em 0;
+        color: #F90000;
+    }
+    
+    #PageContent{
+        margin: 0 5px 0 20px;
+    }
+    
+    .LeftBar_shown {
+        width: 13em;
+        float: left;
+    }
+    
+    @media print {
+        .LeftBar_shown {
+            display: none;
+        }
+    }
+    
+    .LeftBar_hidden {
+        display: none;
+    }
+    
+    #Footer {
+        padding-top: 10px;
+        padding-left: 10px;
+        margin-right: 10px;       
+    }
+    
+    .footertext {
+        font-size: 10px;
+        font-family: sans-serif; 
+        margin-top: 1px;
+    }
+
+    .NavBit  {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+    }
+    
+    @media print {
+        .NavBit {
+            display: none;
+        }
+    }
+    
+    #TagNotes {
+        text-align: right;        
+    }
+    
+    @media print {
+        #TagNotes a:visited, #TagNotes a:link {
+            color: #35556B;
+            text-decoration: none;
+        }
+    }
+    
+    #Contents a, .NavBit a, #TagNotes a {
+        color:#09569d;
+    }
+    
+    #TagNotes a:visited, #TagNotes a:link,
+    #Contents a:visited, #Contents a:link,
+    .NavBit a:visited, .NavBit a:link {
+        text-decoration: none;
+    }
+    
+    #TagNotes a:hover, #TagNotes a:active,   
+    #Contents a:hover, #Contents a:active,   
+    .NavBit a:hover, .NavBit a:active {  
+        text-decoration: underline;
+    }
+    
+    #Contents {
+        float: left;
+        font-family: sans-serif; 
+    }
+    @media print {
+        #Contents {
+            display: none;
+        }
+    }
+    @media screen {
+        div.PrintHeaders {
+            display: none;
+        }
+    }
+    .linkLESSON, .nolinkLESSON {
+        margin-left: 0.5em;
+        text-indent: -0.5em;
+    }
+    .linkAHEAD, .nolinkAHEAD, .linkQUESTIONS, .nolinkQUESTIONS   {
+        margin-left: 1.5em; 
+        text-indent: -0.5em
+    }
+    .linkBHEAD, .nolinkBHEAD   {
+        margin-left: 2.5em;
+        text-indent: -0.5em
+    }
+    .linkCHEAD, .nolinkCHEAD   {
+        margin-left: 3.5em;
+        text-indent: -0.5em
+    }
+    .nolinkLESSON, .nolinkAHEAD, .nolinkBHEAD, .nolinkCHEAD,
+    .nolinkQUESTIONS {
+        font-weight: bold;
+        color: #333;
+		
+		
+    }
+    .MainFlow_indented {
+        margin-right: 10px;
+        margin-left: 15em;
+        margin-bottom: 2em;
+
+    }
+    .MainFlow_wide {
+	
+        margin-right: 10px;
+        margin-left: 10px;
+        margin-bottom: 2em;
+
+    }
+    @media print {
+        .MainFlow_indented, .MainFlow_wide {
+            padding-top: 0;
+            margin-top: 10px;
+            margin-right: 10px;
+            margin-left: 0;
+        }
+    }
+    h1, h2, h3, h4, h5 {
+        color: #333;
+        
+    }
+
+    h1 {
+        font-weight: bold;
+        font-size: 20px;
+    }
+
+    h2 {
+        font-weight: bold;
+        font-size: 17px;
+    }
+
+    h3 {
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    h4 {
+        font-size: 15px;
+    }
+
+    h5 {
+        font-size: 12px;
+    }
+
+
+    #ToggleLeft {
+        display: none;
+    }
+    
+    .note {
+        margin: 0 30px 0px 30px;
+    }
+    
+    .codeblock {
+        margin: 0 30px 0px 30px;
+		font-size:12px;
+		font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .tocli {
+        list-style-type:none;
+    }
+
+    .betadraft {
+        color: red;
+    }
+
+</style>
+<script type="text/javascript">
+/* <![CDATA[ */
+    function leftBar() {
+        var nameq = 'tutorial_showLeftBar='
+        var cookies = document.cookie.split(';');
+        for (var i = 0; i < cookies.length; i++) {
+            var cookieString = cookies[i];
+            while (cookieString.charAt(0) == ' ') {
+                cookieString = cookieString.substring(1, cookieString.length);
+            }
+            if (cookieString.indexOf(nameq) == 0) {
+                cookieValue =  cookieString.substring(nameq.length,
+                        cookieString.length);
+                return cookieValue == 'yes';
+            }
+        }
+        return true;
+    }
+
+    function showLeft(b) {
+        var contents = document.getElementById("LeftBar");
+        var main = document.getElementById("MainFlow");
+        var toggle = document.getElementById("ToggleLeft");
+        if (b) {
+            contents.className = "LeftBar_shown";
+            main.className = "MainFlow_indented";
+            toggle.innerHTML = "Hide TOC";
+            document.cookie = 'tutorial_showLeftBar=yes; path=/';
+        } else {
+            contents.className = "LeftBar_hidden";
+            main.className = "MainFlow_wide";
+            toggle.innerHTML = "Show the TOC";
+            document.cookie = 'tutorial_showLeftBar=no; path=/';
+        }
+    }
+
+    function toggleLeft() {
+        showLeft(document.getElementById("LeftBar").className ==
+                "LeftBar_hidden");
+        document.getElementById("ToggleLeft").blur();
+    }
+
+    function load() {
+        showLeft(leftBar());
+        document.getElementById("ToggleLeft").style.display="inline";
+    }
+
+    function showCode(displayCodePage, codePath) {
+        var codePathEls = codePath.split("/");
+        var currDocPathEls = location.href.split("/");
+        //alert ("codePathEls = " + codePathEls + "\n" + "currDocPathEls = " + currDocPathEls);
+        currDocPathEls.pop(); // remove file name at the end
+        while (codePathEls.length > 0) {
+            if (codePathEls[0] == "..") {
+                codePathEls.shift();
+                currDocPathEls.pop();
+            } else {
+                break;
+            }
+        }
+        var fullCodePath = currDocPathEls.join("/") + "/" + codePathEls.join("/");
+        //alert ("fullCodePath = " + fullCodePath );
+        if (codePath.indexOf(".java") != -1 || codePath.indexOf(".jnlp") != -1) {
+            window.location.href = displayCodePage + "?code=" + encodeURI(fullCodePath);
+        } else {
+            window.location.href = fullCodePath;
+        }
+    }
+/* ]]> */    
+</script>
+
+
+    </head>
+<body onload="load()">
+    <noscript>
+        A browser with JavaScript enabled is required for this page to operate properly.
+    </noscript>
+        <!-- header -->
+    <div class="header-container">
+        <div class="bookwrapper clearfix">       
+            <div id="brandProdName">
+                <div id="logocover"></div>
+                <div id="productName">Documentation</div>
+            </div> 
+            <br class="clearfloat"/>
+        </div>
+    </div>
+    
+    <div id="TopBar">
+        <div id="TopBar_tr">
+            <div id="TopBar_tl">
+                <div id="TopBar_br"> <div id="TopBar_bl"> 
+                    <div id="TopBar_left">Java™ 教程</div>
+                        <div id="TopBar_right"><!--
+                            <a href="URL" target="_blank">外部链接</a><br/>
+                            -->
+<script type="text/javascript">function search() { var sform = document.getElementById("searchForm"); var srchelem = document.getElementById("searchField"); var srchelemreal = document.getElementById("keywordreal"); var srchval = srchelem.value; if (srchval.length == 0) { return false; } srchelemreal.value = srchval; sform.action = "http://docs.oracle.com/apps/search/search.jsp"; sform.method = "get"; sform.target = "_blank"; sform.submit(); }</script><form id="searchForm" onsubmit="return search()"><input name="category" type="hidden" value="java"/><input name="product" type="hidden" value="e25407-01"/><input id="keywordreal" name="q" type="hidden" value=""/><label for="searchField"><input id="searchField" onclick="this.value='';" size="30" type="text"/></label><input type="submit" value="搜索"/></form>
+<a href="javascript:toggleLeft()" id="ToggleLeft">隐藏目录</a></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="LeftBar_shown" id="LeftBar">
+        <div id="Contents">
+            <div class="linkLESSON"><a href="index.html">Generics</a></div>
+<div class="linkAHEAD"><a href="intro.html">Introduction</a></div>
+<div class="linkAHEAD"><a href="simple.html">定义简单泛型</a></div>
+<div class="linkAHEAD"><a href="subtype.html">泛型与子类型</a></div>
+<div class="linkAHEAD"><a href="wildcards.html">Wildcards</a></div>
+<div class="linkAHEAD"><a href="methods.html">泛型方法</a></div>
+<div class="nolinkAHEAD">与遗留代码互操作</div>
+<div class="linkAHEAD"><a href="fineprint.html">细则</a></div>
+<div class="linkAHEAD"><a href="literals.html">类字面量作为运行时类型标记</a></div>
+<div class="linkAHEAD"><a href="morefun.html">通配符的更多玩法</a></div>
+<div class="linkAHEAD"><a href="convert.html">将遗留代码转换为使用泛型</a></div>
+<div class="linkAHEAD"><a href="acknowledgements.html">Acknowledgements</a></div>
+</div>
+    </div>
+    <div class="MainFlow_indented" id="MainFlow">
+    <div class="PrintHeaders">
+        <b>Trail:</b> Bonus
+        <br/><b>Lesson:</b> Generics
+    </div>
+            <div id="BreadCrumbs"><a href="../../index.html" target="_top">首页</a>
+                &gt;
+                <a href="../index.html" target="_top">附加功能</a>
+                &gt;
+                <a href="index.html" target="_top">泛型</a></div>
+            <div class="NavBit">
+                <a href="methods.html" target="_top">« Previous</a> • <a href="../TOC.html" target="_top">Trail</a> • <a href="fineprint.html" target="_top">Next »</a>
+            </div>
+            <div class="Banner"><p style="background-color: rgb(247, 248, 249); border-width: 1px; padding: 10px; font-style: italic; border-style: solid; border-color: rgb(64, 74, 91);">Java 教程是为 JDK 8 编写的。本页面中描述的示例和实践并未利用后续版本引入的改进，可能使用了现已不可用的技术。<br/>有关 Java SE 9 及后续版本中更新的语言特性的摘要，请参见<a href="https://docs.oracle.com/pls/topic/lookup?ctx=en/java/javase&amp;id=java_language_changes">Java 语言变更</a>。<br/>有关所有 JDK 版本的新功能、增强功能以及已移除或已弃用选项的信息，请参见<a href="https://www.oracle.com/technetwork/java/javase/jdk-relnotes-index-2162236.html">JDK 版本说明</a>。</p></div>
+            <div id="PageTitle"><h1>与遗留代码互操作</h1></div>
+            <div id="PageContent">
+
+<!--Interoperating with Legacy Code-->
+<p>到目前为止，我们所有的示例都假设了一个理想化的世界，在这个世界中，每个人都使用最新版本的 Java 编程语言，该版本支持泛型。</p>
+<p>唉，现实中情况并非如此。此前版本的语言中已经编写了数百万行代码，它们不会一夜之间全部被转换。</p>
+<p>稍后，在  
+<a class="TutorialLink" href="convert.html" target="_top">将遗留代码转换为使用泛型</a>  
+一节中，我们将解决将旧代码转换为使用泛型的问题。在本节中，我们将专注于一个更简单的问题：遗留代码和泛型代码如何协同工作？这个问题有两个方面：从泛型代码中使用遗留代码，以及在遗留代码中使用泛型代码。</p>
+<h2>在泛型代码中使用遗留代码</h2>
+<p>如何使用旧代码，同时仍能在自己的代码中享受泛型的好处？</p>
+<p>例如，假设您想要使用包 <code>com.Example.widgets</code>。Example.com 的人员推广了一套库存控制系统，其主要特点如下所示：</p>
+<div class="codeblock"><pre><b>package</b> com.Example.widgets;
+
+<b>public interface</b> Part {...}
+
+<b>public class</b> Inventory {
+    /**
+     * Adds a new Assembly to the inventory database.
+     * The assembly is given the name name, and 
+     * consists of a set parts specified by parts. 
+     * All elements of the collection parts
+     * must support the Part interface.
+     **/ 
+    <b>public static void</b> addAssembly(String name, Collection parts) {...}
+    <b>public static</b> Assembly getAssembly(String name) {...}
+}
+
+<b>public interface</b> Assembly {
+    // <i>Returns a collection of Parts</i>
+    Collection getParts();
+}
+</pre></div>
+<p>现在，您希望添加使用上述 API 的新代码。如果能确保始终以正确的参数调用 <code>addAssembly()</code> 就太好了——也就是说，传入的集合确实是一个 <code>Part</code> 的 <code>Collection</code>。当然，泛型正是为此而设计的：</p>
+<div class="codeblock"><pre><b>package</b> com.mycompany.inventory;
+
+<b>import</b> com.Example.widgets.*;
+
+<b>public class</b> Blade implements Part {
+    ...
+}
+
+<b>public class</b> Guillotine implements Part {
+}
+
+<b>public class</b> Main {
+    <b>public static void</b> main(String[] args) {
+        Collection&lt;Part&gt; c = new ArrayList&lt;Part&gt;();
+        c.add(new Guillotine()) ;
+        c.add(new Blade());
+        Inventory.addAssembly("thingee", c);
+        Collection&lt;Part&gt; k = Inventory.getAssembly("thingee").getParts();
+    }
+}
+</pre></div>
+<p>当我们调用 <code>addAssembly</code> 时，它期望第二个参数的类型是 <code>Collection</code>。实际传入的参数类型是 <code>Collection&lt;Part&gt;</code>。这虽然可行，但为什么呢？毕竟大多数集合并不包含 <code>Part</code> 对象，因此一般来说，编译器无法知道类型 <code>Collection</code> 到底指的是哪种集合。</p>
+<p>在正确的泛型代码中，<code>Collection</code> 始终会带有类型参数。当像 <code>Collection</code> 这样的泛型类型未带类型参数使用时，它被称为 <i>原始类型</i>。</p>
+<p>大多数人的第一反应是 <code>Collection</code> 实际上指的是 <code>Collection&lt;Object&gt;</code>。然而，正如我们之前看到的，将一个 <code>Collection&lt;Part&gt;</code> 传入需要 <code>Collection&lt;Object&gt;</code> 的位置并不安全。更准确的说法是，类型 <code>Collection</code> 表示的是某种未知类型的集合，就像 <code>Collection&lt;?&gt;</code> 一样。</p>
+<p>但等等，这也不对！考虑对 <code>getParts()</code> 的调用，它返回一个 <code>Collection</code>。这个结果被赋值给 <code>k</code>，而 <code>k</code> 是一个 <code>Collection&lt;Part&gt;</code>。如果调用的结果是 <code>Collection&lt;?&gt;</code>，那么这个赋值就会出错。</p>
+<p>实际上，这个赋值是合法的，但会生成一个<i>未检查警告</i>。需要这个警告，因为编译器无法保证其正确性。我们无法检查<code>getAssembly()</code>中的遗留代码，以确保返回的集合确实是<code>Part</code>类型的集合。代码中使用的类型是<code>Collection</code>，而人们可以合法地向此类集合中插入各种对象。</p>
+<p>那么，这不应该是错误吗？从理论上讲，是的；但从实际角度来说，如果泛型代码要调用遗留代码，就必须允许这种情况。这取决于你，程序员，要自己确认在这种情况下赋值是安全的，因为 <code>getAssembly()</code> 的契约说明它返回的是 <code>Part</code> 的集合，尽管类型签名并未显示这一点。</p>
+<p>因此，原始类型非常类似于通配符类型，但它们的类型检查并不那么严格。这是一个有意的设计决定，旨在让泛型能够与现有的遗留代码互操作。</p>
+<p>从泛型代码调用遗留代码本质上是危险的；一旦你将泛型代码与非泛型的遗留代码混合使用，泛型类型系统通常提供的所有安全保证都将失效。然而，与完全不使用泛型相比，你仍然处于更有利的位置。至少你知道自己这一端的代码是一致的。</p>
+<p>目前，非泛型代码比泛型代码多得多，不可避免地会出现两者混合使用的情况。</p>
+<p>如果发现必须混合使用旧式代码和泛型代码，请密切关注未检查警告。仔细思考如何证明产生警告的代码是安全的。</p>
+<p>如果你仍然犯了错误，而引发警告的代码确实不安全，会发生什么情况呢？让我们来看一个这样的例子。在这个过程中，我们将对编译器的工作原理有更深入的理解。</p>
+<h2>擦除与转换</h2>
+<div class="codeblock"><pre><b>public</b> String loophole(Integer x) {
+    List&lt;String&gt; ys = new LinkedList&lt;String&gt;();
+    List xs = ys;
+    xs.add(x); // <i>Compile-time unchecked warning</i>
+    <b>return</b> ys.iterator().next();
+}
+</pre></div>
+<p>在这里，我们别名化了一个字符串列表和一个普通的列表。我们向列表中插入了一个 <code>Integer</code>，并试图提取一个 <code>String</code>。这显然是错误的。如果我们忽略警告并尝试执行这段代码，它将在我们使用错误类型的地方恰好失败。在运行时，这段代码的行为如下：</p>
+<div class="codeblock"><pre><b>public</b> String loophole(Integer x) {
+    List ys = new LinkedList;
+    List xs = ys;
+    xs.add(x); 
+    <b>return</b>(String) ys.iterator().next(); // <i>run time error</i>
+}
+</pre></div>
+<p>当我们从列表中提取一个元素并尝试将其强制转换为 <code>String</code> 以当作字符串处理时，我们会得到一个 <code>ClassCastException</code>。<code>loophole()</code> 的泛型版本也会发生完全相同的情况。</p>
+<p>这样做的原因是，泛型由 Java 编译器作为前端转换实现，称为 <i>擦除</i>。你可以（几乎）将其视为一种源到源的转换，即泛型版本的 <code>loophole()</code> 被转换为非泛型版本。</p>
+<p>因此，<b>即使存在未检查的警告，Java 虚拟机的类型安全性和完整性也永远不会受到威胁</b>。</p>
+<p>基本上，擦除会消除（或<i>擦除</i>）所有泛型类型信息。所有尖括号之间的类型信息都被丢弃，因此，例如，一个参数化类型 <code>List&lt;String&gt;</code> 会被转换为 <code>List</code>。所有剩余的类型变量用其上界（通常是 <code>Object</code>）替换。并且，当生成的代码类型不正确时，会插入适当的类型转换，如 <code>loophole</code> 的最后一行所示。</p>
+<p>擦除的完整细节超出了本教程的范围，但我们刚才给出的简单描述并不离真相太远。了解一些这方面的知识是很有帮助的，特别是如果你想进行更复杂的事情，比如将现有 API 转换为使用泛型（参见<a class="TutorialLink" href="convert.html" target="_top">将遗留代码转换为使用泛型</a>部分），或者仅仅想理解事物为何如此。<!-- inverse: 从遗留代码调用泛型库--></p>
+<h2>在旧代码中使用泛型代码</h2>
+<p>现在让我们考虑相反的情况。假设 Example.com 选择将其 API 转换为使用泛型，但其一些客户端尚未完成转换。因此代码现在看起来像：</p>
+<div class="codeblock"><pre><b>package</b> com.Example.widgets;
+
+<b>public interface</b> Part { 
+    ...
+}
+
+<b>public class</b> Inventory {
+    /**
+     * Adds a new Assembly to the inventory database.
+     * The assembly is given the name name, and 
+     * consists of a set parts specified by parts. 
+     * All elements of the collection parts
+     * must support the Part interface.
+     **/ 
+    <b>public static void</b> addAssembly(String name, Collection&lt;Part&gt; parts) {...}
+    <b>public static</b> Assembly getAssembly(String name) {...}
+}
+
+<b>public interface</b> Assembly {
+    // <i>Returns a collection of Parts</i>
+    Collection&lt;Part&gt; getParts();
+}
+</pre></div>
+<p>客户端代码如下：</p>
+<div class="codeblock"><pre><b>package</b> com.mycompany.inventory;
+
+<b>import</b> com.Example.widgets.*;
+
+<b>public class</b> Blade implements Part {
+...
+}
+
+<b>public class</b> Guillotine implements Part {
+}
+
+<b>public class</b> Main {
+    <b>public static void</b> main(String[] args) {
+        Collection c = new ArrayList();
+        c.add(new Guillotine()) ;
+        c.add(new Blade());
+
+        // <i>1: unchecked warning</i>
+        Inventory.addAssembly("thingee", c);
+
+        Collection k = Inventory.getAssembly("thingee").getParts();
+    }
+}
+</pre></div>
+<p>客户端代码是在泛型引入之前编写的，但它使用了包 <code>com.Example.widgets</code> 和集合库，这两个都使用了泛型类型。客户端代码中所有泛型类型声明的用法都是原始类型。</p>
+<p>第 1 行会产生一个未经检查的警告，因为传入了一个原始的 <code>Collection</code>，而预期的是一个 <code>Part</code> 的 <code>Collection</code>，编译器无法确保这个原始的 <code>Collection</code> 真的是一个 <code>Part</code> 的 <code>Collection</code>。</p>
+<p>作为替代方案，您可以使用源 1.4 标志编译客户端代码，以确保不生成任何警告。但是，在这种情况下，您将无法使用 JDK 5.0 引入的任何新语言特性。</p>
+<hr/>
+<p><!--restrictions - on casts, instanceOf, reflection, arrays--></p>
+
+
+        </div>
+        <div class="NavBit">
+            <a href="methods.html" target="_top">« Previous</a>
+            •
+            <a href="../TOC.html" target="_top">Trail</a>
+            •
+            <a href="fineprint.html" target="_top">Next »</a>
+        </div>
+    </div>
+    
+<hr class="clearfloat"/>
+
+<div id="Footer">
+
+<p class="footertext"><a href="https://www.oracle.com/corporate/">关于 Oracle</a> | 
+<a href="https://www.oracle.com/corporate/contact/">联系我们</a> | 
+<a href="https://www.oracle.com/legal/">法律声明</a> | 
+<a href="https://www.oracle.com/legal/terms.html">使用条款</a> | 
+<a href="https://www.oracle.com/legal/privacy/">您的隐私权</a></p>
+
+<p class="footertext"><a href="http://www.oracle.com/pls/topic/lookup?ctx=cpyr&amp;id=en-US">
+版权所有 © 1995, 2022  Oracle 及其附属公司。保留所有权利。</a></p>
+       
+</div>    
+    <div class="PrintHeaders"><b>上一页：</b>泛型方法
+        <br/><b>下一页：</b>注意事项</div>
+
+ 
+</body></html>

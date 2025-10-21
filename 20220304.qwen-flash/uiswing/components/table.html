@@ -1,0 +1,1400 @@
+<!--?xml version="1.0" encoding="utf-8"?--><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en-US" xmlns="http://www.w3.org/1999/xhtml"><head>
+        <title>如何使用表格（Java™ 教程 &gt; 使用 Swing 创建 GUI &gt; 使用 Swing 组件）</title>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+     <meta content="This Swing Java Tutorial describes developing graphical user interfaces (GUIs) for applications and applets using Swing components" name="description"/>
+     <meta content="java programming, learn java, java sample code, java swing, java ui, java user interface, swing components, swing events, swing layout, jfc, look and feel" name="keywords"/>
+        
+<style type="text/css">
+    body {
+        margin-left:10px;
+        margin-right:10px;
+        line-height: 1.5;
+        FONT-FAMILY: Arial, Helvetica, sans-serif; 
+        font-size: 0.8em;
+    }
+    
+    a:link{text-decoration:none; color:#09569d;}
+    a:visited{text-decoration:none; color: #3a87cf;}
+    a:hover{text-decoration:underline; }
+        
+    code{
+        font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .header-container {
+        background-color: #fff;
+        border-bottom: 1px solid #C1CFDA;
+        -webkit-box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+        box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+    }
+    
+    .bookwrapper {
+        width: auto;
+        margin: auto;
+    }
+    
+    .clearfix {
+    }
+    
+    .clearfloat {
+        clear: both;
+        overflow: auto;
+        height: 0px;
+        font-size: 1px;
+        line-height: 0px;
+    }
+    
+    #brandProdName {
+        width: auto;
+        height: auto;
+    }
+    
+    #logocover {
+        display: block;
+        background: transparent url(../../images/oracle-java-logo.png) 0px 0px no-repeat;
+        height: 50px;
+        width: 229px;
+        float: left;
+    }
+    
+    #productName {
+        font-size: 16px;
+        position: relative;
+        top: 19px;
+        padding-left: 3px;
+        color: #457798;
+        white-space: nowrap;
+        width: 340px;
+    }
+
+
+    .FigureCaption   { 
+        font-family: sans-serif; 
+        text-align: center;
+    }
+    
+    #TopBar_bl {        
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_br {
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_tl {
+        margin-left: -110px;
+        margin-right: -100px;       
+		align: left;
+        height: 60px;
+    }
+    #TopBar_tr {
+        width: 100%;
+        height: 60px;
+    }
+    
+    #TopBar {
+        min-width:700px;
+        padding:25px 100px 10px;
+        margin-bottom:25px;
+        clear:both;
+        
+        border-bottom:1px solid #d2dde5;
+        border-radius: 3px;
+    
+        background:#efefef; /* Old browsers */
+        /* IE9 SVG, needs conditional override of 'filter' to 'none' */
+        background: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiA/Pgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgdmlld0JveD0iMCAwIDEgMSIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJncmFkLXVjZ2ctZ2VuZXJhdGVkIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjAlIiB5MT0iMCUiIHgyPSIwJSIgeTI9IjEwMCUiPgogICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIgc3RvcC1vcGFjaXR5PSIxIi8+CiAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNlMmVmZjkiIHN0b3Atb3BhY2l0eT0iMSIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0idXJsKCNncmFkLXVjZ2ctZ2VuZXJhdGVkKSIgLz4KPC9zdmc+);
+        background: -moz-linear-gradient(top,  #ffffff 0%, #e2eff9 100%); /* FF3.6+ */
+        background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#ffffff), color-stop(100%,#e2eff9)); /* Chrome,Safari4+ */
+        background: -webkit-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Chrome10+,Safari5.1+ */
+        background: -o-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Opera 11.10+ */
+        background: -ms-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* IE10+ */
+        background: linear-gradient(to bottom,  #ffffff 0%,#e2eff9 100%); /* W3C */
+        filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ffffff', endColorstr='#e2eff9',GradientType=0 ); /* IE6-8 */
+        
+    }
+    
+    #TopBar_left {
+        line-height: 14px;
+        position: absolute;
+        padding-top: 30px;
+        padding-right: 30px;
+        padding-left: 30px;
+        text-align: left;
+        font: 13px/20px Arial, Helvetica, sans-serif;
+        font-weight: bold;
+        font-size: 20px;
+        color: #333;
+    }
+    
+    #TopBar_right {
+        line-height: 12px;
+        float: right;
+        padding-top: 10px;
+        padding-right: 30px;
+        text-align: left;
+    }
+    
+
+    @media print {
+        #BreadCrumbs, #Download {
+            display: none;
+        }
+    }
+    
+     
+    @media print {
+        #TopBar_right {
+            display: none;
+        }
+    }
+    #TopBar_right a {
+        font-size: 10px;
+        margin: 3px;
+        padding: 0;
+    }
+ 
+    #BreadCrumbs {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+        float: right;
+    }
+    
+    #BreadCrumbs a {
+        color:#09569d;
+    }
+    
+    #BreadCrumbs a:visited, #BreadCrumbs a:link {
+        text-decoration: none;
+    }
+    
+    #BreadCrumbs a:hover, #BreadCrumbs a:active {
+        text-decoration: underline;
+    }
+    
+    #PageTitle {
+        margin: 0 5px 0.5em 0;
+        color: #F90000;
+    }
+    
+    #PageContent{
+        margin: 0 5px 0 20px;
+    }
+    
+    .LeftBar_shown {
+        width: 13em;
+        float: left;
+    }
+    
+    @media print {
+        .LeftBar_shown {
+            display: none;
+        }
+    }
+    
+    .LeftBar_hidden {
+        display: none;
+    }
+    
+    #Footer {
+        padding-top: 10px;
+        padding-left: 10px;
+        margin-right: 10px;       
+    }
+    
+    .footertext {
+        font-size: 10px;
+        font-family: sans-serif; 
+        margin-top: 1px;
+    }
+
+    .NavBit  {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+    }
+    
+    @media print {
+        .NavBit {
+            display: none;
+        }
+    }
+    
+    #TagNotes {
+        text-align: right;        
+    }
+    
+    @media print {
+        #TagNotes a:visited, #TagNotes a:link {
+            color: #35556B;
+            text-decoration: none;
+        }
+    }
+    
+    #Contents a, .NavBit a, #TagNotes a {
+        color:#09569d;
+    }
+    
+    #TagNotes a:visited, #TagNotes a:link,
+    #Contents a:visited, #Contents a:link,
+    .NavBit a:visited, .NavBit a:link {
+        text-decoration: none;
+    }
+    
+    #TagNotes a:hover, #TagNotes a:active,   
+    #Contents a:hover, #Contents a:active,   
+    .NavBit a:hover, .NavBit a:active {  
+        text-decoration: underline;
+    }
+    
+    #Contents {
+        float: left;
+        font-family: sans-serif; 
+    }
+    @media print {
+        #Contents {
+            display: none;
+        }
+    }
+    @media screen {
+        div.PrintHeaders {
+            display: none;
+        }
+    }
+    .linkLESSON, .nolinkLESSON {
+        margin-left: 0.5em;
+        text-indent: -0.5em;
+    }
+    .linkAHEAD, .nolinkAHEAD, .linkQUESTIONS, .nolinkQUESTIONS   {
+        margin-left: 1.5em; 
+        text-indent: -0.5em
+    }
+    .linkBHEAD, .nolinkBHEAD   {
+        margin-left: 2.5em;
+        text-indent: -0.5em
+    }
+    .linkCHEAD, .nolinkCHEAD   {
+        margin-left: 3.5em;
+        text-indent: -0.5em
+    }
+    .nolinkLESSON, .nolinkAHEAD, .nolinkBHEAD, .nolinkCHEAD,
+    .nolinkQUESTIONS {
+        font-weight: bold;
+        color: #333;
+		
+		
+    }
+    .MainFlow_indented {
+        margin-right: 10px;
+        margin-left: 15em;
+        margin-bottom: 2em;
+
+    }
+    .MainFlow_wide {
+	
+        margin-right: 10px;
+        margin-left: 10px;
+        margin-bottom: 2em;
+
+    }
+    @media print {
+        .MainFlow_indented, .MainFlow_wide {
+            padding-top: 0;
+            margin-top: 10px;
+            margin-right: 10px;
+            margin-left: 0;
+        }
+    }
+    h1, h2, h3, h4, h5 {
+        color: #333;
+        
+    }
+
+    h1 {
+        font-weight: bold;
+        font-size: 20px;
+    }
+
+    h2 {
+        font-weight: bold;
+        font-size: 17px;
+    }
+
+    h3 {
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    h4 {
+        font-size: 15px;
+    }
+
+    h5 {
+        font-size: 12px;
+    }
+
+
+    #ToggleLeft {
+        display: none;
+    }
+    
+    .note {
+        margin: 0 30px 0px 30px;
+    }
+    
+    .codeblock {
+        margin: 0 30px 0px 30px;
+		font-size:12px;
+		font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .tocli {
+        list-style-type:none;
+    }
+
+    .betadraft {
+        color: red;
+    }
+
+</style>
+<script type="text/javascript">
+/* <![CDATA[ */
+    function leftBar() {
+        var nameq = 'tutorial_showLeftBar='
+        var cookies = document.cookie.split(';');
+        for (var i = 0; i < cookies.length; i++) {
+            var cookieString = cookies[i];
+            while (cookieString.charAt(0) == ' ') {
+                cookieString = cookieString.substring(1, cookieString.length);
+            }
+            if (cookieString.indexOf(nameq) == 0) {
+                cookieValue =  cookieString.substring(nameq.length,
+                        cookieString.length);
+                return cookieValue == 'yes';
+            }
+        }
+        return true;
+    }
+
+    function showLeft(b) {
+        var contents = document.getElementById("LeftBar");
+        var main = document.getElementById("MainFlow");
+        var toggle = document.getElementById("ToggleLeft");
+        if (b) {
+            contents.className = "LeftBar_shown";
+            main.className = "MainFlow_indented";
+            toggle.innerHTML = "Hide TOC";
+            document.cookie = 'tutorial_showLeftBar=yes; path=/';
+        } else {
+            contents.className = "LeftBar_hidden";
+            main.className = "MainFlow_wide";
+            toggle.innerHTML = "Show the TOC";
+            document.cookie = 'tutorial_showLeftBar=no; path=/';
+        }
+    }
+
+    function toggleLeft() {
+        showLeft(document.getElementById("LeftBar").className ==
+                "LeftBar_hidden");
+        document.getElementById("ToggleLeft").blur();
+    }
+
+    function load() {
+        showLeft(leftBar());
+        document.getElementById("ToggleLeft").style.display="inline";
+    }
+
+    function showCode(displayCodePage, codePath) {
+        var codePathEls = codePath.split("/");
+        var currDocPathEls = location.href.split("/");
+        //alert ("codePathEls = " + codePathEls + "\n" + "currDocPathEls = " + currDocPathEls);
+        currDocPathEls.pop(); // remove file name at the end
+        while (codePathEls.length > 0) {
+            if (codePathEls[0] == "..") {
+                codePathEls.shift();
+                currDocPathEls.pop();
+            } else {
+                break;
+            }
+        }
+        var fullCodePath = currDocPathEls.join("/") + "/" + codePathEls.join("/");
+        //alert ("fullCodePath = " + fullCodePath );
+        if (codePath.indexOf(".java") != -1 || codePath.indexOf(".jnlp") != -1) {
+            window.location.href = displayCodePage + "?code=" + encodeURI(fullCodePath);
+        } else {
+            window.location.href = fullCodePath;
+        }
+    }
+/* ]]> */    
+</script>
+
+
+    </head>
+<body onload="load()">
+    <noscript>
+        A browser with JavaScript enabled is required for this page to operate properly.
+    </noscript>
+        <!-- header -->
+    <div class="header-container">
+        <div class="bookwrapper clearfix">       
+            <div id="brandProdName">
+                <div id="logocover"></div>
+                <div id="productName">Documentation</div>
+            </div> 
+            <br class="clearfloat"/>
+        </div>
+    </div>
+    
+    <div id="TopBar">
+        <div id="TopBar_tr">
+            <div id="TopBar_tl">
+                <div id="TopBar_br"> <div id="TopBar_bl"> 
+                    <div id="TopBar_left">Java™ 教程</div>
+                        <div id="TopBar_right"><!--
+                            <a href="URL" target="_blank">外部链接</a><br/>
+                            -->
+<script type="text/javascript">function search() { var sform = document.getElementById("searchForm"); var srchelem = document.getElementById("searchField"); var srchelemreal = document.getElementById("keywordreal"); var srchval = srchelem.value; if (srchval.length == 0) { return false; } srchelemreal.value = srchval; sform.action = "http://docs.oracle.com/apps/search/search.jsp"; sform.method = "get"; sform.target = "_blank"; sform.submit(); }</script><form id="searchForm" onsubmit="return search()"><input name="category" type="hidden" value="java"/><input name="product" type="hidden" value="e25407-01"/><input id="keywordreal" name="q" type="hidden" value=""/><label for="searchField"><input id="searchField" onclick="this.value='';" size="30" type="text"/></label><input type="submit" value="搜索"/></form>
+<a href="javascript:toggleLeft()" id="ToggleLeft">隐藏目录</a></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="LeftBar_shown" id="LeftBar">
+        <div id="Contents">
+            <div class="linkLESSON"><a href="index.html">使用 Swing 组件</a></div>
+<div class="linkAHEAD"><a href="toplevel.html">使用顶层容器</a></div>
+<div class="linkAHEAD"><a href="jcomponent.html">JComponent 类</a></div>
+<div class="linkAHEAD"><a href="text.html">使用文本组件</a></div>
+<div class="linkBHEAD"><a href="generaltext.html">文本组件功能</a></div>
+<div class="linkBHEAD"><a href="textapi.html">文本组件 API</a></div>
+<div class="linkAHEAD"><a href="componentlist.html">如何使用各种组件</a></div>
+<div class="linkBHEAD"><a href="applet.html">如何创建小程序</a></div>
+<div class="linkBHEAD"><a href="button.html">如何使用按钮、复选框和单选按钮</a></div>
+<div class="linkBHEAD"><a href="buttongroup.html">如何使用 ButtonGroup 组件</a></div>
+<div class="linkBHEAD"><a href="colorchooser.html">如何使用颜色选择器</a></div>
+<div class="linkBHEAD"><a href="combobox.html">如何使用组合框</a></div>
+<div class="linkBHEAD"><a href="dialog.html">如何创建对话框</a></div>
+<div class="linkBHEAD"><a href="editorpane.html">如何使用编辑窗格和文本窗格</a></div>
+<div class="linkBHEAD"><a href="filechooser.html">如何使用文件选择器</a></div>
+<div class="linkBHEAD"><a href="formattedtextfield.html">如何使用格式化文本字段</a></div>
+<div class="linkBHEAD"><a href="frame.html">如何创建框架（主窗口）</a></div>
+<div class="linkBHEAD"><a href="internalframe.html">如何使用内部框架</a></div>
+<div class="linkBHEAD"><a href="label.html">标签的使用方法</a></div>
+<div class="linkBHEAD"><a href="layeredpane.html">如何使用分层面板</a></div>
+<div class="linkBHEAD"><a href="list.html">如何使用列表</a></div>
+<div class="linkBHEAD"><a href="menu.html">如何使用菜单</a></div>
+<div class="linkBHEAD"><a href="panel.html">如何使用面板</a></div>
+<div class="linkBHEAD"><a href="passwordfield.html">如何使用密码字段</a></div>
+<div class="linkBHEAD"><a href="progress.html">如何使用进度条</a></div>
+<div class="linkBHEAD"><a href="rootpane.html">如何使用根面板</a></div>
+<div class="linkBHEAD"><a href="scrollpane.html">如何使用滚动窗格</a></div>
+<div class="linkBHEAD"><a href="separator.html">如何使用分隔符</a></div>
+<div class="linkBHEAD"><a href="slider.html">如何使用滑块</a></div>
+<div class="linkBHEAD"><a href="spinner.html">如何使用下拉框</a></div>
+<div class="linkBHEAD"><a href="splitpane.html">如何使用分隔面板</a></div>
+<div class="linkBHEAD"><a href="tabbedpane.html">如何使用选项卡面板</a></div>
+<div class="nolinkBHEAD">如何使用表格</div>
+<div class="linkBHEAD"><a href="textarea.html">如何使用文本区域</a></div>
+<div class="linkBHEAD"><a href="textfield.html">如何使用文本字段</a></div>
+<div class="linkBHEAD"><a href="toolbar.html">如何使用工具栏</a></div>
+<div class="linkBHEAD"><a href="tooltip.html">如何使用工具提示</a></div>
+<div class="linkBHEAD"><a href="tree.html">如何使用树结构</a></div>
+<div class="linkAHEAD"><a href="html.html">如何在 Swing 组件中使用 HTML</a></div>
+<div class="linkAHEAD"><a href="model.html">如何使用模型</a></div>
+<div class="linkAHEAD"><a href="icon.html">如何使用图标</a></div>
+<div class="linkAHEAD"><a href="border.html">如何使用边框</a></div>
+<div class="linkAHEAD"><a href="problems.html">解决常见组件问题</a></div>
+</div>
+    </div>
+    <div class="MainFlow_indented" id="MainFlow">
+    <div class="PrintHeaders"><b>路径：</b> 使用 Swing 创建 GUI  
+        <br/><b>课程：</b> 使用 Swing 组件  
+        <br/><b>小节：</b> 如何使用各种组件</div>
+            <div id="BreadCrumbs"><a href="../../index.html" target="_top">首页</a>
+&gt;
+<a href="../index.html" target="_top">使用 Swing 创建 GUI</a>
+&gt;
+<a href="index.html" target="_top">使用 Swing 组件</a></div>
+            <div class="NavBit">
+                <a href="tabbedpane.html" target="_top">« Previous</a> • <a href="../TOC.html" target="_top">Trail</a> • <a href="textarea.html" target="_top">Next »</a>
+            </div>
+            <div class="Banner"><p style="background-color: rgb(247, 248, 249); border-width: 1px; padding: 10px; font-style: italic; border-style: solid; border-color: rgb(64, 74, 91);">Java 教程是为 JDK 8 编写的。本页面中描述的示例和实践未利用后续版本引入的改进，可能使用了现已不可用的技术。<br/>有关 Java SE 9 及后续版本中更新的语言特性的摘要，请参见<a href="https://docs.oracle.com/pls/topic/lookup?ctx=en/java/javase&amp;id=java_language_changes">Java 语言变更</a>。<br/>有关所有 JDK 版本的新功能、改进以及已移除或已弃用选项的信息，请参见<a href="https://www.oracle.com/technetwork/java/javase/jdk-relnotes-index-2162236.html">JDK 版本说明</a>。</p></div>
+            <div id="PageTitle"><h1>如何使用表格</h1></div>
+            <div id="PageContent">
+
+<p>使用<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JTable.html" target="_blank"><code>JTable</code></a> 类可以显示数据表格，可选择性地允许用户编辑数据。<code>JTable</code> 不包含或缓存数据；它只是您数据的视图。下图展示了一个典型的表格在滚动窗格中的显示效果：</p>
+<center><img align="bottom" alt="A snapshot of TableDemo, which displays a typical table." height="145" src="../../figures/uiswing/components/BasicTable.png" width="529"/></center><p>本节的其余部分将向您展示如何完成一些常见的表格相关任务。本节涵盖的主题如下：</p>
+<ul>
+<li><a href="#simple">创建一个简单的表格</a></li>
+<li><a href="#show">向容器中添加表格</a></li>
+<li><a href="#width">设置和更改列宽</a></li>
+<li><a href="#selection">用户选择</a></li>
+<li><a href="#data">创建表模型</a></li>
+<li><a href="#modelchange">监听数据更改</a></li>
+<li><a href="#fire">触发数据更改事件</a></li>
+<li><a href="#editrender">概念：编辑器和渲染器</a></li>
+<li><a href="#renderer">使用自定义渲染器</a></li>
+<li><a href="#celltooltip">为单元格指定工具提示</a></li>
+<li><a href="#headertooltip">为列标题指定工具提示</a></li>
+<li><a href="#sorting">排序和筛选</a></li>
+<li><a href="#combobox">使用组合框作为编辑器</a></li>
+<li><a href="#editor">使用其他编辑器</a></li>
+<li><a href="#validtext">使用编辑器验证用户输入的文本</a></li>
+<li><a href="#printing">Printing</a></li>
+<li><a href="#eg">使用表格的示例</a></li>
+</ul>
+<h2><a id="simple" name="simple">创建一个简单的表格</a></h2>
+<div class="note"><hr/><strong>试试这个：</strong> <ol>
+<li>
+<p>点击启动按钮，使用<a class="OutsideLink" href="http://www.oracle.com/technetwork/java/javase/javawebstart/index.html" target="_blank">Java™ Web Start</a>运行<code>SimpleTableDemo</code>（<a href="http://www.oracle.com/technetwork/java/javase/downloads/index.html">下载 JDK 7 或更高版本</a>）。或者，若要自行编译和运行此示例，请参阅<a href="../examples/components/index.html#SimpleTableDemo">示例索引</a>。</p>
+<a href="https://docs.oracle.com/javase/tutorialJWS/samples/uiswing/SimpleTableDemoProject/SimpleTableDemo.jnlp"><img align="bottom" alt="Launches the SimpleTableDemo example" height="23" src="../../images/jws-launch-button.png" width="88"/></a><br/></li>
+<li>
+<p>点击包含“Snowboarding”的单元格。<br/>
+整行被选中，表示您已选择 Kathy Smith 的数据。特殊高亮显示表明“Snowboarding”单元格是可编辑的。通常，您通过双击文本单元格来开始编辑。</p>
+</li>
+<li>
+<p>将光标置于“名字”上。现在按住鼠标按钮并向右拖动。<br/>
+如您所见，用户可以重新排列表格中的列。</p>
+</li>
+<li>
+<p>将光标置于列标题的右侧。现在按住鼠标按钮并向右或向左拖动。<br/>
+列的大小会改变，其他列会调整以填充剩余空间。</p>
+</li>
+<li>将包含表格的窗口调整大小，使其比显示整个表格所需的尺寸更大。<br/>所有的表格单元格都变得更宽，以填充额外的水平空间。</li>
+</ol>
+<hr/></div>
+<p>表格中的 
+<a class="SourceLink" href="../examples/components/SimpleTableDemoProject/src/components/SimpleTableDemo.java" onclick="showCode('../../displayCode.html', '../examples/components/SimpleTableDemoProject/src/components/SimpleTableDemo.java'); return false;" target="_blank"><code>SimpleTableDemo.java</code></a> 使用字符串数组声明了列名：</p>
+<div class="codeblock"><pre>String[] columnNames = {"First Name",
+                        "Last Name",
+                        "Sport",
+                        "# of Years",
+                        "Vegetarian"};
+</pre></div>
+<p>其数据被初始化并存储在二维 Object 数组中：</p>
+<div class="codeblock"><pre>Object[][] data = {
+    {"Kathy", "Smith",
+     "Snowboarding", new Integer(5), new Boolean(false)},
+    {"John", "Doe",
+     "Rowing", new Integer(3), new Boolean(true)},
+    {"Sue", "Black",
+     "Knitting", new Integer(2), new Boolean(false)},
+    {"Jane", "White",
+     "Speed reading", new Integer(20), new Boolean(true)},
+    {"Joe", "Brown",
+     "Pool", new Integer(10), new Boolean(false)}
+};
+</pre></div>
+<p>然后使用这些数据和 columnNames 构建表格：</p>
+<div class="codeblock"><pre>JTable table = new JTable(data, columnNames);
+</pre></div>
+<p>有两个直接接受数据的 <code>JTable</code> 构造函数（<code>SimpleTableDemo</code> 使用的是第一个）：</p>
+<ul>
+<li><code>JTable(Object[][] rowData, Object[] columnNames)</code></li>
+<li><code>JTable(Vector rowData, Vector columnNames)</code></li>
+</ul>
+<p>这些构造函数的优点是易于使用。然而，这些构造函数也有缺点：</p>
+<ul>
+<li>它们会自动使每个单元格可编辑。</li>
+<li>它们将所有数据类型视为相同（即字符串）。例如，如果一个表列具有<code>Boolean</code>data，表格可以显示复选框中的数据。但是，如果你使用上述两种方法中的任意一种<code>JTable</code>之前列出的构造函数，您的<code>Boolean</code>数据以字符串形式显示。您可以在以下内容中看到这种差异<code>Vegetarian</code>前一个图中的列。</li>
+<li>它们要求你将表中的所有数据放入数组或向量中，这可能不适合某些数据。例如，如果你正从数据库实例化一组对象，你可能希望直接查询这些对象的值，而不是将它们的所有值复制到数组或向量中。</li>
+</ul>
+<p>如果要绕过这些限制，您需要按照<a href="#data">创建表格模型</a>中的描述实现自己的表格模型。</p>
+<h2><a id="show" name="show">向容器中添加表格</a></h2>
+<p>以下是创建用于容纳表格的<a href="scrollpane.html">滚动窗格</a>的典型代码：</p>
+<div class="codeblock"><pre>JScrollPane scrollPane = new JScrollPane(table);
+table.setFillsViewportHeight(true);
+</pre></div>
+<p>此代码片段中的两行执行以下操作：</p>
+<ul>
+<li>The <code>JScrollPane</code>构造函数被调用时传入一个指向表格对象的参数。这会创建一个滚动面板作为表格的容器；表格将自动添加到该容器中。</li>
+<li><code>JTable.setFillsViewportHeight</code>被调用来设置<code>fillsViewportHeight</code>属性。当此属性为<code>true</code>该表格使用容器的全部高度，即使表格的行数不足以占用全部垂直空间也是如此。这使得将表格用作拖放目标更加方便。</li>
+</ul>
+<p>滚动窗格会自动将表格标题置于视口顶部。当滚动表格数据时，列名仍会在查看区域的顶部保持可见。</p>
+<p>如果使用表格但不带滚动窗格，则必须获取表格标题组件并自行放置。例如：</p>
+<div class="codeblock"><pre>container.setLayout(new BorderLayout());
+container.add(table.getTableHeader(), BorderLayout.PAGE_START);
+container.add(table, BorderLayout.CENTER);
+</pre></div>
+<h2><a id="width" name="width">设置和更改列宽</a></h2>
+<p>默认情况下，表格中的所有列宽度相等，并且列会自动填满整个表格的宽度。当表格变宽或变窄时（这可能发生在用户调整包含表格的窗口大小时），所有列的宽度都会相应地进行调整。</p>
+<p>当用户通过拖动列的右边界来调整列大小时，其他列必须相应改变大小，或者表格的整体大小必须改变。默认情况下，表格的大小保持不变，拖动点右侧的所有列会调整大小，以适应拖动点左侧列所增加或减少的空间。</p>
+<p>要自定义初始列宽，可以对表格的每一列调用 <code>setPreferredWidth</code>。这会同时设置列的首选宽度及其近似的相对宽度。例如，将以下代码添加到 <code>SimpleTableDemo</code> 中，会使它的第三列比其他列更宽：</p>
+<div class="codeblock"><pre>TableColumn column = null;
+for (int i = 0; i &lt; 5; i++) {
+    column = table.getColumnModel().getColumn(i);
+    if (i == 2) {
+        column.setPreferredWidth(100); //third column is bigger
+    } else {
+        column.setPreferredWidth(50);
+    }
+}
+</pre></div>
+<p>如前面的代码所示，表格中的每一列都由一个 
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/table/TableColumn.html" target="_blank"><code>TableColumn</code></a> 对象表示。<code>TableColumn</code> 提供了获取和设置列的最小、首选和最大宽度的访问器方法，以及获取当前宽度的方法。有关根据绘制单元格内容所需空间的近似值来设置单元格宽度的示例，请参阅 
+<a class="SourceLink" href="../examples/components/TableRenderDemoProject/src/components/TableRenderDemo.java" onclick="showCode('../../displayCode.html', '../examples/components/TableRenderDemoProject/src/components/TableRenderDemo.java'); return false;" target="_blank"><code>TableRenderDemo.java</code></a> 中的 <code>initColumnSizes</code> 方法。</p>
+<p>当用户显式调整列宽时，列的<em>首选</em>宽度会被设置为用户指定的大小，从而使这些大小成为列的新<em>当前</em>宽度。然而，当表格本身被调整大小时——通常是由于窗口调整大小所致——列的首选宽度不会改变。相反，会使用现有的首选宽度来计算新的列宽以填满可用空间。</p>
+<p>您可以调用<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JTable.html#setAutoResizeMode-int-" target="_blank"><code>setAutoResizeMode</code></a>来更改表格的调整大小行为。</p>
+<p>
+</p>
+<h2><a id="selection" name="selection">用户选择</a></h2>
+<p>在默认配置下，表格支持选择一个或多个行。用户可以选择连续的行范围，也可以选择任意一组行。用户最后指定的单元格会得到特殊标记；在 Metal 外观中，该单元格会被框起来。这个单元格被称为 <em>主选中单元格</em>；它有时也被称为“具有焦点的单元格”或“当前单元格”。</p>
+<p>用户使用鼠标和/或键盘进行选择，如以下表格所述：</p>
+<table border="1" summary="keyboard and mouse actions for table operations">
+<tbody>
+<tr>
+<th id="h1">Operation</th>
+<th id="h2">鼠标操作</th>
+<th id="h3">键盘操作</th>
+</tr>
+<tr>
+<td headers="h1">选择单行。</td>
+<td headers="h2">Click.</td>
+<td headers="h3">上箭头或下箭头。</td>
+</tr>
+<tr>
+<td headers="h1">扩展连续选择。</td>
+<td headers="h2">按住 Shift 键单击或拖拽行。</td>
+<td headers="h3">Shift-上箭头或 Shift-下箭头。</td>
+</tr>
+<tr>
+<td headers="h1">将行添加到选择/切换行选择。</td>
+<td headers="h2">Control-Click</td>
+<td headers="h3">使用 Control+上箭头或 Control+下箭头移动选中行，然后按空格键将行加入选择，或按 Control+空格键切换行选择。</td>
+</tr>
+</tbody>
+</table>
+<p>要了解选择功能的工作方式，请点击启动按钮，使用<a class="OutsideLink" href="http://www.oracle.com/technetwork/java/javase/javawebstart/index.html" target="_blank">Java™ Web Start</a>运行 <code>TableSelectionDemo</code>（<a href="http://www.oracle.com/technetwork/java/javase/downloads/index.html">下载 JDK 7 或更高版本</a>）。或者，若要自行编译和运行此示例，请参阅<a href="../examples/components/index.html#TableSelectionDemo">示例索引</a>。</p>
+<a href="https://docs.oracle.com/javase/tutorialJWS/samples/uiswing/TableSelectionDemoProject/TableSelectionDemo.jnlp"><img align="bottom" alt="Launches the TableSelectionDemo example" height="23" src="../../images/jws-launch-button.png" width="88"/></a><br/>
+<p>此示例程序展示了一个常见的表格，并允许用户操作某些 `JTable` 选项。还有一个文本窗格用于记录选择事件。</p>
+<p>在下面的截图中，用户运行了程序，点击了第一行，然后在第三行按住 Control 键点击。请注意最后点击单元格周围的轮廓；这就是 Metal 外观样式突出显示主要选择的方式。</p>
+<center><img align="bottom" alt="TableSelectionDemo with a non-contiguous row selection." height="378" src="../../figures/uiswing/components/TableSelection-new.png" width="526"/></center><p>在“选择模式”下有一组单选按钮。点击标记为“单行选择”的按钮。现在你一次只能选择一行。如果你点击“连续行选择”单选按钮，就可以选择一组必须连续的行。</p>
+<p>“选择模式”下的所有单选按钮都会调用  
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JTable.html#setSelectionMode-int-" target="_blank"><code>JTable.setSelectionMode</code></a>。此方法接受一个参数，该参数必须是 <code>javax.swing.ListSelectionModel</code> 中定义的以下常量之一：<code>MULTIPLE_INTERVAL_SELECTION</code>、<code>SINGLE_INTERVAL_SELECTION</code>，以及 <code>SINGLE_SELECTION</code>。</p>
+<p>回到 <code>TableSelectionDemo</code>，请注意“选择选项”下方的三个选项复选框。每个复选框控制由 <code>JTable</code> 定义的一个 <code>boolean</code> 绑定变量的状态：</p>
+<ul>
+<li>“行选择”控件<code>rowSelectionAllowed</code>具有 setter 方法<code>setRowSelectionAllowed</code>以及 getter 方法<code>getRowSelectionAllowed</code>. 当此绑定属性被<code>true</code>（以及<code>columnSelectionAllowed</code>属性是<code>false</code>），用户可以按行选择。</li>
+<li>“列选择”控件<code>columnSelectionAllowed</code>具有 setter 方法<code>setColumnSelectionAllowed</code>以及 getter 方法<code>getColumnSelectionAllowed</code>. 当此绑定属性被<code>true</code>（以及<code>rowSelectionAllowed</code>绑定属性是<code>false</code>），用户可以按列选择。</li>
+<li>“单元格选择”控制<code>cellSelectionEnabled</code>，具有 setter 方法<code>setCellSelectionEnabled</code>以及 getter 方法<code>getCellSelectionEnabled</code>. 当此绑定属性被<code>true</code>，用户可以选择单个单元格或矩形区域的多个单元格。</li>
+</ul>
+<div class="note"><hr/><strong>注意：</strong> <code>JTable</code> 使用了一个非常简单的选择概念，即行和列的交集。它并非为处理完全独立的单元格选择而设计。
+<hr/></div>
+<p>如果清除所有三个复选框（将所有三个绑定属性设置为 <code>false</code>），则没有选择项；仅显示主要选择项。</p>
+<p>您可能会注意到，在多区间选择模式下，“单元格选择”复选框处于禁用状态。这是因为在此演示中不支持该模式下的单元格选择。虽然您可以在多区间选择模式下指定按单元格的选择，但结果是表格无法产生有用的选中效果。</p>
+<p>您可能还会注意到，更改任意一个选择选项都可能影响其他选项。这是因为允许同时进行行选择和列选择，与启用单元格选择是完全相同的。`JTable` 会自动根据需要更新这三个绑定变量以保持它们的一致性。</p>
+<div class="note"><hr/><strong>注意：</strong> 将 <code>cellSelectionEnabled</code> 设置为某个值会同时将 <code>rowSelectionEnabled</code> 和 <code>columnSelectionEnabled</code> 也设置为该值。将 <code>rowSelectionEnabled</code> 和 <code>columnSelectionEnabled</code> 都设置为某个值会同时将 <code>cellSelectionEnabled</code> 也设置为该值。将 <code>rowSelectionEnabled</code> 和 <code>columnSelectionEnabled</code> 设置为不同值会同时将 <code>cellSelectionEnabled</code> 设置为 <code>false</code>。
+<hr/></div>
+<p>要检索当前选择项，请使用  
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JTable.html#getSelectedRows--" target="_blank"><code>JTable.getSelectedRows</code></a>，它返回行索引数组，以及  
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JTable.html#getSelectedColumns--" target="_blank"><code>JTable.getSelectedColumns</code></a>，它返回列索引数组。要检索主导选择项的坐标，请参考表格本身及其列模型的选择模型。以下代码将格式化一个包含主导选择项行和列的字符串：</p>
+<div class="codeblock"><pre>String.format("Lead Selection: %d, %d. ",
+    table.getSelectionModel().getLeadSelectionIndex(),
+    table.getColumnModel().getSelectionModel().getLeadSelectionIndex());
+</pre></div>
+<p>用户的选择会生成多个事件。有关这些事件的信息，请参阅<a class="TutorialLink" href="../events/listselectionlistener.html" target="_top">如何编写列表选择监听器</a>，位于<a class="TutorialLink" href="../events/index.html" target="_top">编写事件监听器</a>一课中。</p>
+<div class="note"><hr/><strong>注意：</strong> 选择数据实际上描述的是“视图”中选中的单元格（即经过排序或过滤后显示的表格数据），而不是表格模型中的数据。除非您查看的数据因排序、过滤或用户对列的操作而重新排列，否则这种区别并不重要。在这种情况下，您必须使用<a href="#sorting">排序和过滤</a>中所述的转换方法来转换选择坐标。</div>
+<h2><a id="data" name="data">创建表模型</a></h2>
+<p>每个表格对象都使用一个 <em>表格模型对象</em> 来管理实际的表格数据。表格模型对象必须实现  
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/table/TableModel.html" target="_blank"><code>TableModel</code></a> 接口。如果程序员没有提供表格模型对象，<code>JTable</code> 会自动创建一个  
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/table/DefaultTableModel.html" target="_blank"><code>DefaultTableModel</code></a> 的实例。这种关系如下图所示。</p>
+<center><img align="bottom" alt="Relation between table, table object, model object" height="144" src="../../figures/uiswing/components/model.png" width="321"/></center><p><code>JTable</code> 构造函数在 <code>SimpleTableDemo</code> 中使用如下代码创建其表格模型：</p>
+<div class="codeblock"><pre>new AbstractTableModel() {
+    public String getColumnName(int col) {
+        return columnNames[col].toString();
+    }
+    public int getRowCount() { return rowData.length; }
+    public int getColumnCount() { return columnNames.length; }
+    public Object getValueAt(int row, int col) {
+        return rowData[row][col];
+    }
+    public boolean isCellEditable(int row, int col)
+        { return true; }
+    public void setValueAt(Object value, int row, int col) {
+        rowData[row][col] = value;
+        fireTableCellUpdated(row, col);
+    }
+}
+</pre></div>
+<p>如前面的代码所示，实现一个表格模型可以很简单。通常，您会在 <a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/table/AbstractTableModel.html" target="_blank"><code>AbstractTableModel</code></a> 类的子类中实现您的表格模型。</p>
+<p>您的模型可能会将数据存储在数组、向量或哈希映射中，也可能从外部源（如数据库）获取数据，甚至可能在运行时生成数据。</p>
+<p>此表格与 <code>SimpleTableDemo</code> 表格的不同之处在于：</p>
+<ul>
+<li><code>TableDemo</code>自定义表格模型，即使它很简单，也能轻松确定数据类型，从而帮助<code>JTable</code>以最佳格式显示数据。<code>SimpleTableDemo</code>另一方面，自动创建的表模型并不知道该<b>年数</b>列包含数字（通常应右对齐并具有特定格式）。它也不了解<code>Vegetarian</code>列包含布尔值，可以用复选框表示。</li>
+<li>自定义表格模型在<code>TableDemo</code>不允许您编辑名称列；但它允许您编辑其他列。在<code>SimpleTableDemo</code>，所有单元格均可编辑。</li>
+</ul>
+<p>查看以下来自  
+<a class="SourceLink" href="../examples/components/TableDemoProject/src/components/TableDemo.java" onclick="showCode('../../displayCode.html', '../examples/components/TableDemoProject/src/components/TableDemo.java'); return false;" target="_blank"><code>TableDemo.java</code></a> 的代码，它与  
+<a class="SourceLink" href="../examples/components/SimpleTableDemoProject/src/components/SimpleTableDemo.java" onclick="showCode('../../displayCode.html', '../examples/components/SimpleTableDemoProject/src/components/SimpleTableDemo.java'); return false;" target="_blank"><code>SimpleTableDemo.java</code></a> 不同。加粗字体表示使此表格模型不同于 <code>SimpleTableDemo</code> 自动生成的表格模型的代码。</p>
+<div class="codeblock"><pre>public TableDemo() {
+    ...
+    JTable table = new JTable(new MyTableModel());
+    ...
+}
+
+class MyTableModel extends AbstractTableModel {
+    private String[] columnNames = <em>...//same as before...</em>
+    private Object[][] data = <em>...//same as before...</em>
+
+    public int getColumnCount() {
+        return columnNames.length;
+    }
+
+    public int getRowCount() {
+        return data.length;
+    }
+
+    public String getColumnName(int col) {
+        return columnNames[col];
+    }
+
+    public Object getValueAt(int row, int col) {
+        return data[row][col];
+    }
+
+    <b>public Class getColumnClass(int c) {
+        return getValueAt(0, c).getClass();
+    }</b>
+
+    /*
+     * Don't need to implement this method unless your table's
+     * editable.
+     */
+    public boolean isCellEditable(int row, int col) {
+        //Note that the data/cell address is constant,
+        //no matter where the cell appears onscreen.
+        <b>if (col &lt; 2) {
+            return false;
+        } else {
+            return true;
+        }</b>
+    }
+
+    /*
+     * Don't need to implement this method unless your table's
+     * data can change.
+     */
+    public void setValueAt(Object value, int row, int col) {
+        data[row][col] = value;
+        fireTableCellUpdated(row, col);
+    }
+    ...
+}
+</pre></div>
+<h2><a id="modelchange" name="modelchange">监听数据更改</a></h2>
+<p>表格模型可以拥有一组监听器，当表格数据发生变化时会通知这些监听器。监听器是 <a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/event/TableModelListener.html" target="_blank"><code>TableModelListener</code></a> 的实例。在下面的示例代码中，<code>SimpleTableDemo</code> 被扩展以包含此类监听器。新增的代码用粗体标出。</p>
+<div class="codeblock"><pre><b>import javax.swing.event.*;
+import javax.swing.table.TableModel;</b>
+
+public class SimpleTableDemo ... <b>implements TableModelListener </b>{
+    ...
+    public SimpleTableDemo() {
+        ...
+        <b>table.getModel().addTableModelListener(this);</b>
+        ...
+    }
+
+    <b>public void tableChanged(TableModelEvent e) {
+        int row = e.getFirstRow();
+        int column = e.getColumn();
+        TableModel model = (TableModel)e.getSource();
+        String columnName = model.getColumnName(column);
+        Object data = model.getValueAt(row, column);
+
+        <em>...// Do something with the data...</em></b>
+    }
+    ...
+}
+</pre></div>
+<h2><a id="fire" name="fire">触发数据更改事件</a></h2>
+<p>为了触发数据更改事件，表格模型必须知道如何构造一个  
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/event/TableModelEvent.html" target="_blank"><code>TableModelEvent</code></a> 对象。这个过程可能比较复杂，但 <code>DefaultTableModel</code> 中已经实现了该功能。你可以让 <code>JTable</code> 使用其默认的 <code>DefaultTableModel</code> 实例，也可以创建自己的 <code>DefaultTableModel</code> 子类。</p>
+<p>如果 `DefaultTableModel` 不适合用作自定义表格模型类的基类，请考虑继承  
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/table/AbstractTableModel.html" target="_blank"><code>AbstractTableModel</code></a>。该类实现了一个简单的框架，用于构建 <code>TableModelEvent</code> 对象。当外部源更改表格数据时，您的自定义类只需调用以下某个 <code>AbstractTableModel</code> 方法即可。</p>
+<table border="1" summary="AbstractTableModel methods and effect">
+<tbody>
+<tr>
+<th align="left" id="h101">Method</th>
+<th align="left" id="h102">Change</th>
+</tr>
+<tr>
+<td headers="h101"><code>fireTableCellUpdated</code></td>
+<td headers="h102">指定单元格的更新。</td>
+</tr>
+<tr>
+<td headers="h101"><code>fireTableRowsUpdated</code></td>
+<td headers="h102">指定行的更新</td>
+</tr>
+<tr>
+<td headers="h101"><code>fireTableDataChanged</code></td>
+<td headers="h102">整个表的更新（仅数据）。</td>
+</tr>
+<tr>
+<td headers="h101"><code>fireTableRowsInserted</code></td>
+<td headers="h102">新行已插入。</td>
+</tr>
+<tr>
+<td headers="h101"><code>fireTableRowsDeleted</code></td>
+<td headers="h102">现有行已删除</td>
+</tr>
+<tr>
+<td headers="h101"><code>fireTableStructureChanged</code>  </td>
+<td headers="h102">使整个表失效，包括数据和结构。</td>
+</tr>
+</tbody>
+</table>
+<h2><a id="editrender" name="editrender">概念：编辑器和渲染器</a></h2>
+<p>在继续接下来的几个任务之前，你需要了解表格是如何绘制其单元格的。你可能会认为表格中的每个单元格都是一种组件，但出于性能考虑，Swing 表格的实现方式有所不同。</p>
+<p>相反，通常使用单一的<em>单元格渲染器</em>来绘制包含相同类型数据的所有单元格。你可以将渲染器视为一个可配置的印泥印章，表格使用它将格式化后的数据印制到每个单元格中。当用户开始编辑单元格的数据时，<em>单元格编辑器</em>将接管该单元格，控制单元格的编辑行为。</p>
+<p>例如，<code>TableDemo</code> 中 <b># of Years</b> 列中的每个单元格都包含 <code>Number</code> 类型的数据——具体来说是一个 <code>Integer</code> 对象。默认情况下，包含 <code>Number</code> 数据的列的单元格渲染器使用单个 <code>JLabel</code> 实例来将适当的数字右对齐绘制在该列的单元格中。如果用户开始编辑某个单元格，默认的单元格编辑器会使用一个右对齐的 <code>JTextField</code> 来控制单元格的编辑。</p>
+<p>要选择显示列中单元格的渲染器，表格首先确定您是否为该特定列指定了渲染器。如果没有指定，则表格会调用表模型的 <code>getColumnClass</code> 方法，以获取列中单元格的数据类型。接着，表格将列的数据类型与已注册单元格渲染器的数据类型列表进行比较。该列表由表格初始化，但您可以向其中添加或更改内容。目前，表格将以下类型的数据放入该列表：</p>
+<ul>
+<li><code>Boolean</code>— 以复选框形式呈现。</li>
+<li><code>Number</code>— 由右对齐的标签渲染。</li>
+<li><code>Double</code>, <code>Float</code>— 与……相同<code>Number</code>，但对象到文本的转换是由一个<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/text/NumberFormat.html" target="_blank"><code>NumberFormat</code></a>实例（使用当前区域设置的默认数字格式）。</li>
+<li><code>Date</code>— 由标签渲染，对象到文本的转换由一个完成<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/text/DateFormat.html" target="_blank"><code>DateFormat</code></a>实例（使用日期和时间的简短格式）。</li>
+<li><code>ImageIcon</code>, <code>Icon</code>— 由居中的标签渲染。</li>
+<li><code>Object</code>— 由显示对象字符串值的标签呈现。</li>
+</ul>
+<p>单元格编辑器是使用类似的算法来选择的。</p>
+<p>记住，如果你让表格自行创建其模型，它会将每一列的类型都设为 <code>Object</code>。若要指定更精确的列类型，表格模型必须适当定义 <code>getColumnClass</code> 方法，如 <a class="SourceLink" href="../examples/components/TableDemoProject/src/components/TableDemo.java" onclick="showCode('../../displayCode.html', '../examples/components/TableDemoProject/src/components/TableDemo.java'); return false;" target="_blank"><code>TableDemo.java</code></a> 所示。</p>
+<p>请记住，尽管渲染器决定了每个单元格或列标题的外观，并可以指定其工具提示文本，但渲染器并不处理事件。如果需要捕获表格内部发生的事件，您所使用的技术将根据您感兴趣的事件类型而有所不同：</p>
+<table border="1" cellspacing="2" summary="how to pick up table events">
+<tbody>
+<tr>
+<th align="left" id="h201">Situation</th>
+<th align="left" id="h202">如何获取事件</th>
+</tr>
+<tr valign="top">
+<td headers="h201">要检测正在编辑的单元格中的事件...</td>
+<td headers="h202">使用单元格编辑器（或在单元格编辑器上注册监听器）。</td>
+</tr>
+<tr valign="top">
+<td headers="h201">用于检测行/列/单元格的选择和取消选择...</td>
+<td headers="h202">使用如所述的选择监听器<a href="#selection">检测用户选择</a>.</td>
+</tr>
+<tr valign="top">
+<td headers="h201">要检测列标题上的鼠标事件...</td>
+<td headers="h202">注册适当的类型<a class="TutorialLink" href="../events/mouselistener.html " target="_top">鼠标监听器</a>在表格的<code>JTableHeader</code> object. (See 
+<a class="SourceLink" href="../examples/components/TableSorterDemoProject/src/components/TableSorter.java" onclick="showCode('../../displayCode.html', '../examples/components/TableSorterDemoProject/src/components/TableSorter.java'); return false;" target="_blank"><code>TableSorter.java</code></a>例如。</td>
+</tr>
+<tr valign="top">
+<td headers="h201">检测其他事件...</td>
+<td headers="h202">在相关监听器上注册<code>JTable</code> object.</td>
+</tr>
+</tbody>
+</table>
+<p>接下来的几个小节将介绍如何通过指定渲染器和编辑器来自定义显示和编辑。您可以按列或按数据类型指定单元格渲染器和编辑器。</p>
+<h2><a id="renderer" name="renderer">使用自定义渲染器</a></h2>
+<p>本节将介绍如何创建并指定单元格渲染器。您可以使用 <code>JTable</code> 方法 <code>setDefaultRenderer</code> 设置特定类型的单元格渲染器。若要指定某一列中的单元格应使用某个渲染器，则使用 <code>TableColumn</code> 方法 <code>setCellRenderer</code>。您甚至可以通过创建 <code>JTable</code> 的子类来指定特定单元格的渲染器。</p>
+<p>自定义默认渲染器 <code>DefaultTableCellRenderer</code> 渲染的文本或图像非常简单。你只需创建一个子类并实现 <code>setValue</code> 方法，使其调用 <code>setText</code> 或 <code>setIcon</code> 并传入适当的字符串或图像。例如，以下是默认日期渲染器的实现方式：</p>
+<div class="codeblock"><pre>static class DateRenderer extends DefaultTableCellRenderer {
+    DateFormat formatter;
+    public DateRenderer() { super(); }
+
+    public void setValue(Object value) {
+        if (formatter==null) {
+            formatter = DateFormat.getDateInstance();
+        }
+        setText((value == null) ? "" : formatter.format(value));
+    }
+}
+</pre></div>
+<p>如果扩展 <code>DefaultTableCellRenderer</code> 不够用，可以使用另一个父类来构建渲染器。最简单的方法是创建一个现有组件的子类，使你的子类实现 
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/table/TableCellRenderer.html" target="_blank"><code>TableCellRenderer</code></a> 接口。<code>TableCellRenderer</code> 只需要一个方法：<code>getTableCellRendererComponent</code>。你对此方法的实现应设置渲染组件以反映传入的状态，然后返回该组件。</p>
+<p>在 <a href="#colorRenderer">快照</a> 中的 <code>TableDialogEditDemo</code>，<b>喜爱颜色</b> 单元格所使用的渲染器是一个继承自 <code>JLabel</code> 的类，名为 <code>ColorRenderer</code>。以下是来自 
+<a class="SourceLink" href="../examples/components/TableDialogEditDemoProject/src/components/ColorRenderer.java" onclick="showCode('../../displayCode.html', '../examples/components/TableDialogEditDemoProject/src/components/ColorRenderer.java'); return false;" target="_blank"><code>ColorRenderer.java</code></a> 的代码片段，展示了其具体实现方式。</p>
+<div class="codeblock"><pre>public class ColorRenderer extends JLabel
+                           implements TableCellRenderer {
+    ...
+    public ColorRenderer(boolean isBordered) {
+        this.isBordered = isBordered;
+        setOpaque(true); //MUST do this for background to show up.
+    }
+
+    public Component getTableCellRendererComponent(
+                            JTable table, Object color,
+                            boolean isSelected, boolean hasFocus,
+                            int row, int column) {
+        Color newColor = (Color)color;
+        setBackground(newColor);
+        if (isBordered) {
+            if (isSelected) {
+                ...
+                //selectedBorder is a solid border in the color
+                //table.getSelectionBackground().
+                setBorder(selectedBorder);
+            } else {
+                ...
+                //unselectedBorder is a solid border in the color
+                //table.getBackground().
+                setBorder(unselectedBorder);
+            }
+        }
+        
+        setToolTipText(...); <em>//Discussed in the following section</em>
+        return this;
+    }
+}
+</pre></div>
+<p>以下是来自  
+<a class="SourceLink" href="../examples/components/TableDialogEditDemoProject/src/components/TableDialogEditDemo.java" onclick="showCode('../../displayCode.html', '../examples/components/TableDialogEditDemoProject/src/components/TableDialogEditDemo.java'); return false;" target="_blank"><code>TableDialogEditDemo.java</code></a> 的代码，该代码将 <code>ColorRenderer</code> 实例注册为所有 <code>Color</code> 数据的默认渲染器：</p>
+<div class="codeblock"><pre>table.setDefaultRenderer(Color.class, new ColorRenderer(true));
+</pre></div>
+<p>要指定单元格特定的渲染器，需要定义一个 <code>JTable</code> 子类并重写 <code>getCellRenderer</code> 方法。例如，以下代码使表格第一列的第一个单元格使用自定义渲染器：</p>
+<div class="codeblock"><pre>TableCellRenderer weirdRenderer = new WeirdRenderer();
+table = new JTable(...) {
+    public TableCellRenderer getCellRenderer(int row, int column) {
+        if ((row == 0) &amp;&amp; (column == 0)) {
+            return weirdRenderer;
+        }
+        // else...
+        return super.getCellRenderer(row, column);
+    }
+};
+</pre></div>
+<h2><a id="celltooltip" name="celltooltip">为单元格指定工具提示</a></h2>
+<p>默认情况下，表格单元格显示的工具提示文本由单元格的渲染器决定。然而，在某些情况下，通过重写 <code>JTable</code> 的 <code>getToolTipText(MouseEvent)</code> 方法实现来指定工具提示文本会更加简单。本节将向您展示如何使用这两种技术。</p>
+<p>要使用单元格渲染器为单元格添加工具提示，首先需要获取或创建单元格渲染器。然后，在确保渲染组件是 <code>JComponent</code> 的前提下，对其调用 <code>setToolTipText</code> 方法。</p>
+<p><code>TableRenderDemo</code> 中有一个单元格工具提示设置的示例。点击“启动”按钮，使用 <a class="OutsideLink" href="http://www.oracle.com/technetwork/java/javase/javawebstart/index.html" target="_blank">Java™ Web Start</a>（<a href="http://www.oracle.com/technetwork/java/javase/downloads/index.html">下载 JDK 7 或更高版本</a>）运行它。或者，若要自行编译和运行此示例，请参阅 <a href="../examples/components/index.html#TableRenderDemo">示例索引</a>。</p>
+<a href="https://docs.oracle.com/javase/tutorialJWS/samples/uiswing/TableRenderDemoProject/TableRenderDemo.jnlp"><img align="bottom" alt="Launches the TableRenderDemo example" height="23" src="../../images/jws-launch-button.png" width="88"/></a><br/>
+<p>源代码位于 
+<a class="SourceLink" href="../examples/components/TableRenderDemoProject/src/components/TableRenderDemo.java" onclick="showCode('../../displayCode.html', '../examples/components/TableRenderDemoProject/src/components/TableRenderDemo.java'); return false;" target="_blank"><code>TableRenderDemo.java</code></a>。它使用以下代码为 <b>Sport</b> 列的单元格添加工具提示：</p>
+<div class="codeblock"><pre>//Set up tool tips for the sport cells.
+DefaultTableCellRenderer renderer =
+        new DefaultTableCellRenderer();
+<b>renderer.setToolTipText("Click for combo box");</b>
+sportColumn.setCellRenderer(renderer);
+</pre></div>
+<p>尽管前一个示例中的工具提示文本是静态的，但你也可以实现根据单元格或程序状态变化而改变文本的工具提示。以下是几种实现方法：</p>
+<ul>
+<li>在渲染器实现中添加一些代码<code>getTableCellRendererComponent</code> method.</li>
+<li>重写<code>JTable</code> method <code>getToolTipText(MouseEvent)</code>.</li>
+</ul>
+<p><code>TableDialogEditDemo</code> 中有一个向单元格渲染器添加代码的示例。点击启动按钮，使用 <a class="OutsideLink" href="http://www.oracle.com/technetwork/java/javase/javawebstart/index.html" target="_blank">Java™ Web Start</a>（<a href="http://www.oracle.com/technetwork/java/javase/downloads/index.html">下载 JDK 7 或更高版本</a>）运行它。或者，若要自行编译和运行此示例，请参阅 <a href="../examples/components/index.html#TableDialogEditDemo">示例索引</a>。</p>
+<a href="https://docs.oracle.com/javase/tutorialJWS/samples/uiswing/TableDialogEditDemoProject/TableDialogEditDemo.jnlp"><img align="bottom" alt="Launches the TableDialogEditDemo example" height="23" src="../../images/jws-launch-button.png" width="88"/></a><br/>
+<p><code>TableDialogEditDemo</code> 使用了一个颜色渲染器，该渲染器在  
+<a class="SourceLink" href="../examples/components/TableDialogEditDemoProject/src/components/ColorRenderer.java" onclick="showCode('../../displayCode.html', '../examples/components/TableDialogEditDemoProject/src/components/ColorRenderer.java'); return false;" target="_blank"><code>ColorRenderer.java</code></a> 中实现，其使用以下代码片段中的粗体代码设置工具提示文本：</p>
+<div class="codeblock"><pre>public class ColorRenderer extends JLabel 
+                           implements TableCellRenderer {
+    ...
+    public Component getTableCellRendererComponent(
+                            JTable table, Object color,
+                            boolean isSelected, boolean hasFocus,
+                            int row, int column) {
+        Color newColor = (Color)color;
+        ...
+        <b>setToolTipText("RGB value: " + newColor.getRed() + ", "
+                                     + newColor.getGreen() + ", "
+                                     + newColor.getBlue());</b>
+        return this;
+    }
+}
+</pre></div>
+<p>以下是工具提示的外观示例：</p>
+<center><img align="bottom" alt="TableDialogEditDemo with a tool tip describing the moused-over cell's RGB value" height="119" src="../../figures/uiswing/components/TableDialogEditDemo-tooltip.png" width="526"/></center><p>您可以通过重写 <code>JTable</code> 的 <code>getToolTipText(MouseEvent)</code> 方法来指定工具提示文本。程序 <code>TableToolTipsDemo</code> 展示了具体实现方法。点击启动按钮，使用 <a class="OutsideLink" href="http://www.oracle.com/technetwork/java/javase/javawebstart/index.html" target="_blank">Java™ Web Start</a> 运行它（<a href="http://www.oracle.com/technetwork/java/javase/downloads/index.html">下载 JDK 7 或更高版本</a>）。或者，若要自行编译和运行此示例，请参阅 <a href="../examples/components/index.html#TableToolTipsDemo">示例索引</a>。</p>
+<a href="https://docs.oracle.com/javase/tutorialJWS/samples/uiswing/TableToolTipsDemoProject/TableToolTipsDemo.jnlp"><img align="bottom" alt="Launches the TableToolTipsDemo example" height="23" src="../../images/jws-launch-button.png" width="88"/></a><br/>
+<p>带有工具提示的单元格位于<b>运动</b>和<b>素食</b>列中。以下是其工具提示的图片：</p>
+<center><img align="bottom" alt="TableToolTipsDemo with a tool tip for a cell in the Sport column" height="119" src="../../figures/uiswing/components/TableToolTipsDemo-tooltip.png" width="579"/></center><p>以下是来自  
+<a class="SourceLink" href="../examples/components/TableToolTipsDemoProject/src/components/TableToolTipsDemo.java" onclick="showCode('../../displayCode.html', '../examples/components/TableToolTipsDemoProject/src/components/TableToolTipsDemo.java'); return false;" target="_blank"><code>TableToolTipsDemo.java</code></a> 的代码，该代码实现了在 <b>Sport</b> 和 <b>Vegetarian</b> 列单元格中的工具提示：</p>
+<div class="codeblock"><pre>JTable table = new JTable(new MyTableModel()) {    
+    //Implement table cell tool tips.
+    public String getToolTipText(MouseEvent e) {
+        String tip = null;
+        java.awt.Point p = e.getPoint();
+        int rowIndex = rowAtPoint(p);
+        int colIndex = columnAtPoint(p);
+        int realColumnIndex = convertColumnIndexToModel(colIndex);
+
+        if (realColumnIndex == 2) { //Sport column
+            tip = "This person's favorite sport to "
+                   + "participate in is: "
+                   + getValueAt(rowIndex, colIndex);
+
+        } else if (realColumnIndex == 4) { //Veggie column
+            TableModel model = getModel();
+            String firstName = (String)model.getValueAt(rowIndex,0);
+            String lastName = (String)model.getValueAt(rowIndex,1);
+            Boolean veggie = (Boolean)model.getValueAt(rowIndex,4);
+            if (Boolean.TRUE.equals(veggie)) {
+                tip = firstName + " " + lastName
+                      + " is a vegetarian";
+            } else {
+                tip = firstName + " " + lastName
+                      + " is not a vegetarian";
+            }
+
+        } else { //another column
+            //You can omit this part if you know you don't 
+            //have any renderers that supply their own tool 
+            //tips.
+            tip = super.getToolTipText(e);
+        }
+        return tip;
+    }
+    ...
+}
+</pre></div>
+<p>代码相当简单，只是可能对调用 <code>convertColumnIndexToModel</code> 有些困惑。之所以需要这个调用，是因为如果用户移动了列，视图中列的索引将不再与模型中列的索引一致。例如，用户可能将 <b>素食者</b> 列（模型认为其位于索引 4）拖动到最前面——即视图索引 0。由于 <code>prepareRenderer</code> 提供的是视图索引，因此你需要将视图索引转换为模型索引，以确保选中的是正确的列。</p>
+<h2><a id="headertooltip" name="headertooltip">为列标题指定工具提示</a></h2>
+<p>您可以通过设置表格的 <code>JTableHeader</code> 的工具提示文本为列标题添加工具提示。通常，不同的列标题需要不同的工具提示文本。您可以重写表格标题的 <code>getToolTipText</code> 方法来更改文本。或者，您可以调用 <code>TableColumn.setHeaderRenderer</code> 为标题提供自定义渲染器。</p>
+<p>使用相同工具提示文本作为所有列标题的示例位于  
+<a class="SourceLink" href="../examples/components/TableSorterDemoProject/src/components/TableSorterDemo.java" onclick="showCode('../../displayCode.html', '../examples/components/TableSorterDemoProject/src/components/TableSorterDemo.java'); return false;" target="_blank"><code>TableSorterDemo.java</code></a>。 以下是其设置工具提示文本的方式：</p>
+
+<div class="codeblock"><pre>table.getTableHeader().setToolTipText(
+        "Click to sort; Shift-Click to sort in reverse order");
+</pre></div>
+
+<p><a class="SourceLink" href="../examples/components/TableToolTipsDemoProject/src/components/TableToolTipsDemo.java" onclick="showCode('../../displayCode.html', '../examples/components/TableToolTipsDemoProject/src/components/TableToolTipsDemo.java'); return false;" target="_blank"><code>TableToolTipsDemo.java</code></a> 提供了一个根据列不同而变化的列标题工具提示的实现示例。如果使用 <a class="OutsideLink" href="http://www.oracle.com/technetwork/java/javase/javawebstart/index.html" target="_blank">Java™ Web Start</a>（<a href="http://www.oracle.com/technetwork/java/javase/downloads/index.html">下载 JDK 7 或更高版本</a>）运行 <code>TableToolTipsDemo</code>（点击启动按钮）。或者，若要自行编译和运行该示例，请参阅 <a href="../examples/components/index.html#TableToolTipsDemo">示例索引</a>。</p>
+<a href="https://docs.oracle.com/javase/tutorialJWS/samples/uiswing/TableToolTipsDemoProject/TableToolTipsDemo.jnlp"><img align="bottom" alt="Launches the TableToolTipsDemo example" height="23" src="../../images/jws-launch-button.png" width="88"/></a><br/>
+<p>当鼠标悬停在任意列标题上（前两个除外）时，您将看到工具提示。由于名称列看起来显而易见，因此未为其提供工具提示。以下是其中一个列标题工具提示的图片：</p>
+<center><img align="bottom" alt="TableToolTipsDemo with a tool tip for a column header" height="119" src="../../figures/uiswing/components/TableToolTipsDemo-tooltip-ch.png" width="566"/></center><p>以下代码实现了工具提示。其基本思路是创建 <code>JTableHeader</code> 的子类，并重写 <code>getToolTipText(MouseEvent)</code> 方法，使其返回当前列的文本。为了将修改后的表头与表格关联起来，重写了 <code>JTable</code> 的 <code>createDefaultTableHeader</code> 方法，使其返回 <code>JTableHeader</code> 子类的实例。</p>
+<div class="codeblock"><pre>protected String[] columnToolTips = {
+    null, // "First Name" assumed obvious
+    null, // "Last Name" assumed obvious
+    "The person's favorite sport to participate in",
+    "The number of years the person has played the sport",
+    "If checked, the person eats no meat"};
+...
+
+JTable table = new JTable(new MyTableModel()) {
+    ...
+
+    //Implement table header tool tips.
+    protected JTableHeader createDefaultTableHeader() {
+        return new JTableHeader(columnModel) {
+            public String getToolTipText(MouseEvent e) {
+                String tip = null;
+                java.awt.Point p = e.getPoint();
+                int index = columnModel.getColumnIndexAtX(p.x);
+                int realIndex = 
+                        columnModel.getColumn(index).getModelIndex();
+                return columnToolTips[realIndex];
+            }
+        };
+    }
+};
+</pre></div>
+<h2><a id="sorting" name="sorting">排序和筛选</a></h2>
+<p>表格的排序和过滤由一个 <i>sorter</i> 对象管理。提供 sorter 对象最简单的方法是将 <code>autoCreateRowSorter</code> 绑定属性设置为 <code>true</code>：</p>
+<div class="codeblock"><pre>JTable table = new JTable();
+table.setAutoCreateRowSorter(true);
+</pre></div>
+<p>此操作定义了一个行排序器，它是 
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/table/TableRowSorter.html" target="_blank"><code>javax.swing.table.TableRowSorter</code></a> 的实例。这提供了一个表格，当用户点击列标题时会进行简单的本地化排序。这在 
+<a class="SourceLink" href="../examples/components/TableSortDemoProject/src/components/TableSortDemo.java" onclick="showCode('../../displayCode.html', '../examples/components/TableSortDemoProject/src/components/TableSortDemo.java'); return false;" target="_blank"><code><code>TableSortDemo.java</code></code></a> 中有演示，如以下截图所示：</p>
+<center><img align="bottom" alt="TableSortDemo after clicking Last Name" height="119" src="../../figures/uiswing/components/TableSortDemo.png" width="526"/></center><p>若要更精确地控制排序，可以创建一个 <code>TableRowSorter</code> 的实例，并指定它作为表格的排序对象。</p>
+<div class="codeblock"><pre>TableRowSorter&lt;TableModel&gt; sorter 
+    = new TableRowSorter&lt;TableModel&gt;(table.getModel());
+table.setRowSorter(sorter);
+</pre></div>
+<p><code>TableRowSorter</code> 使用 
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/util/Comparator.html" target="_blank"><code>java.util.Comparator</code></a> 对象来排序其行。实现此接口的类必须提供一个名为 <code>compare</code> 的方法，该方法定义了任意两个对象用于排序比较的方式。例如，以下代码创建了一个 <code>Comparator</code>，它按每个字符串的最后一个单词对一组字符串进行排序：</p>
+<div class="codeblock"><pre>Comparator&lt;String&gt; comparator = new Comparator&lt;String&gt;() {
+    public int compare(String s1, String s2) {
+        String[] strings1 = s1.split("\\s");
+        String[] strings2 = s2.split("\\s");
+        return strings1[strings1.length - 1]
+            .compareTo(strings2[strings2.length - 1]);
+    }
+};
+</pre></div>
+<p>此示例相当简单；更常见的情况是，<code>Comparator</code> 的实现是 
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/text/Collator.html" target="_blank"><code>java.text.Collator</code></a> 的子类。你可以定义自己的子类，使用 <code>Collator</code> 中的工厂方法获取特定区域设置的 <code>Comparator</code>，或者使用 
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/text/RuleBasedCollator.html" target="_blank"><code>java.text.RuleBasedCollator</code></a>。</p>
+<p>要确定为某一列使用哪个<code>Comparator</code>，<code>TableRowSorter</code>会依次尝试应用以下规则。规则按以下列出的顺序执行；第一个为排序器提供<code>Comparator</code>的规则将被使用，其余规则将被忽略。</p>
+<ol>
+<li>如果通过调用已指定比较器<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/DefaultRowSorter.html#setComparator-int-java.util.Comparator-" target="_blank"><code>setComparator</code></a>，使用该比较器。</li>
+<li>如果表格模型报告列数据由字符串组成（<code>TableModel.getColumnClass</code> returns <code>String.class</code>对于该列，使用根据当前区域设置排序字符串的比较器。</li>
+<li>如果列类由<code>TableModel.getColumnClass</code> implements <code>Comparable</code>，使用一个比较器，根据返回的值对字符串进行排序<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/lang/Comparable.html#compareTo-T-" target="_blank"><code>Comparable.compareTo</code></a>.</li>
+<li>如果通过调用<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/table/TableRowSorter.html#setStringConverter-javax.swing.table.TableStringConverter-" target="_blank"><code>setStringConverter</code></a>，使用一个比较器，根据当前区域设置对结果字符串表示进行排序。</li>
+<li>如果前面的任何规则都不适用，则使用调用的比较器<code>toString</code>按列数据对结果字符串进行排序，排序依据当前区域设置。</li>
+</ol>
+<p>对于更复杂的排序类型，请继承 <code>TableRowSorter</code> 或其父类 <a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/DefaultRowSorter.html" target="_blank"><code>javax.swing.DefaultRowSorter</code></a>。</p>
+<p>要指定列的排序顺序和排序优先级，请调用<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/DefaultRowSorter.html#setSortKeys-java.util.List-" target="_blank"><code>setSortKeys</code></a>。以下示例按前两列对示例中使用的表格进行排序。列在排序中的优先级由排序键列表中排序键的顺序表示。在此情况下，第二列具有第一个排序键，因此行首先按名字排序，然后按姓氏排序。</p>
+<div class="codeblock"><pre>List &lt;RowSorter.SortKey&gt; sortKeys 
+    = new ArrayList&lt;RowSorter.SortKey&gt;();
+sortKeys.add(new RowSorter.SortKey(1, SortOrder.ASCENDING));
+sortKeys.add(new RowSorter.SortKey(0, SortOrder.ASCENDING));
+sorter.setSortKeys(sortKeys); 
+</pre></div>
+<p>除了重新排序结果外，表格排序器还可以指定显示哪些行。这被称为 <i>过滤</i>。`TableRowSorter` 使用 <a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/RowFilter.html" target="_blank"><code>javax.swing.RowFilter</code></a> 对象实现过滤。`RowFilter` 实现了多个工厂方法，用于创建常见的过滤器类型。例如，<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/RowFilter.html#regexFilter-java.lang.String-int...-" target="_blank"><code>regexFilter</code></a> 返回一个基于 <a class="TutorialLink" href="../../essential/regex/" target="_top">正则表达式</a> 进行过滤的 `RowFilter`。</p>
+<p>在下面的示例代码中，您显式创建了一个排序器对象，以便稍后使用它来指定一个过滤器：</p>
+<div class="codeblock"><pre>MyTableModel model = new MyTableModel();
+sorter = new TableRowSorter&lt;MyTableModel&gt;(model);
+table = new JTable(model);
+table.setRowSorter(sorter);
+</pre></div>
+<p>然后您根据文本字段的当前值进行筛选：</p>
+<div class="codeblock"><pre>private void newFilter() {
+    RowFilter&lt;MyTableModel, Object&gt; rf = null;
+    //If current expression doesn't parse, don't update.
+    try {
+        rf = RowFilter.regexFilter(filterText.getText(), 0);
+    } catch (java.util.regex.PatternSyntaxException e) {
+        return;
+    }
+    sorter.setRowFilter(rf);
+}
+</pre></div>
+<p>在后续的示例中，每当文本字段发生变化时就会调用 <code>newFilter()</code>。当用户输入复杂的正则表达式时，<code>try...catch</code> 可防止语法异常干扰输入。</p>
+<p>当一个表格使用了排序器时，用户所看到的数据顺序可能与数据模型中指定的顺序不同，并且可能不包含数据模型中指定的所有行。用户实际看到的数据称为 <i>视图</i>，它拥有自己的一套坐标系。`JTable` 提供了方法用于在模型坐标和视图坐标之间进行转换——  
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JTable.html#convertColumnIndexToView-int-" target="_blank"><code>convertColumnIndexToView</code></a> 和  
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JTable.html#convertRowIndexToView-int-" target="_blank"><code>convertRowIndexToView</code></a> —— 以及从视图坐标转换到模型坐标的方法——  
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JTable.html#convertColumnIndexToModel-int-" target="_blank"><code>convertColumnIndexToModel</code></a> 和  
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JTable.html#convertRowIndexToModel-int-" target="_blank"><code>convertRowIndexToModel</code></a>。</p>
+<div class="note"><hr/><strong>注意：</strong> 使用排序器时，请始终记得转换单元格坐标。
+<hr/></div>
+<p>以下示例综合了本节讨论的各种概念。  
+<a class="SourceLink" href="../examples/components/TableFilterDemoProject/src/components/TableFilterDemo.java" onclick="showCode('../../displayCode.html', '../examples/components/TableFilterDemoProject/src/components/TableFilterDemo.java'); return false;" target="_blank"><code><code>TableFilterDemo.java</code></code></a> 对 <code>TableDemo</code> 做了一些少量修改。这些修改包括本节前面提到的代码片段，它们为表格主表提供了排序功能，并使用文本字段来输入过滤正则表达式。下图显示了在进行任何排序或过滤之前 <code>TableFilterDemo</code> 的状态。请注意，模型中的第 3 行与视图中的第 3 行仍然相同：</p>
+<center><img align="bottom" alt="TableFilterDemo without sorting" height="177" src="../../figures/uiswing/components/FilterSort.png" width="526"/></center><p>如果用户双击第二列，第四行就会变成第一行——但仅在视图中如此：</p>
+<center><img align="bottom" alt="TableFilterDemo with reverse sorting in second column" height="177" src="../../figures/uiswing/components/Reverse.png" width="526"/></center><p>如前所述，用户在“过滤文本”文本框中输入的文本定义了一个过滤器，该过滤器决定显示哪些行。与排序一样，过滤可能导致视图坐标与模型坐标不一致：</p>
+<center><img align="bottom" alt="TableFilterDemo with filtering" height="177" src="../../figures/uiswing/components/FilterFilter.png" width="526"/></center><p>以下是更新状态字段以反映当前选择的代码：</p>
+<div class="codeblock"><pre>table.getSelectionModel().addListSelectionListener(
+        new ListSelectionListener() {
+            public void valueChanged(ListSelectionEvent event) {
+                int viewRow = table.getSelectedRow();
+                if (viewRow &lt; 0) {
+                    //Selection got filtered away.
+                    statusText.setText("");
+                } else {
+                    int modelRow = 
+                        table.convertRowIndexToModel(viewRow);
+                    statusText.setText(
+                        String.format("Selected Row in view: %d. " +
+                            "Selected Row in model: %d.", 
+                            viewRow, modelRow));
+                }
+            }
+        }
+);
+</pre></div>
+<h2><a id="combobox" name="combobox">使用组合框作为编辑器</a></h2>
+<p>将 <a href="combobox.html">组合框</a> 设置为编辑器非常简单，如下例所示。加粗的代码行将组合框设置为特定列的编辑器。</p>
+<div class="codeblock"><pre>TableColumn sportColumn = table.getColumnModel().getColumn(2);
+...
+JComboBox comboBox = new JComboBox();
+comboBox.addItem("Snowboarding");
+comboBox.addItem("Rowing");
+comboBox.addItem("Chasing toddlers");
+comboBox.addItem("Speed reading");
+comboBox.addItem("Teaching high school");
+comboBox.addItem("None");
+<b>sportColumn.setCellEditor(new DefaultCellEditor(comboBox));</b>
+</pre></div>
+<p>这是组合框编辑器使用时的图片：</p>
+<center><img align="bottom" alt="A combo box cell editor in use" height="188" src="../../figures/uiswing/components/TableRenderDemo.png" width="525"/></center><p>前面的代码来自<a class="SourceLink" href="../examples/components/TableRenderDemoProject/src/components/TableRenderDemo.java" onclick="showCode('../../displayCode.html', '../examples/components/TableRenderDemoProject/src/components/TableRenderDemo.java'); return false;" target="_blank"><code>TableRenderDemo.java</code></a>。您可以使用<a class="OutsideLink" href="http://www.oracle.com/technetwork/java/javase/javawebstart/index.html" target="_blank">Java™ Web Start</a>（<a href="http://www.oracle.com/technetwork/java/javase/downloads/index.html">下载 JDK 7 或更高版本</a>）运行 <code>TableRenderDemo</code>（点击启动按钮）。或者，要自行编译和运行该示例，请参阅<a href="../examples/components/index.html#TableRenderDemo">示例索引</a>。</p>
+<a href="https://docs.oracle.com/javase/tutorialJWS/samples/uiswing/TableRenderDemoProject/TableRenderDemo.jnlp"><img align="bottom" alt="Launches the TableRenderDemo example" height="23" src="../../images/jws-launch-button.png" width="88"/></a><br/>
+<h2><a id="editor" name="editor">使用其他编辑器</a></h2>
+<p>无论你是为单个单元格列设置编辑器（使用 <code>TableColumn</code> 的 <code>setCellEditor</code> 方法）还是为特定类型的数据设置编辑器（使用 <code>JTable</code> 的 <code>setDefaultEditor</code> 方法），你都需通过遵循 <code>TableCellEditor</code> 接口的参数来指定编辑器。幸运的是，<code>DefaultCellEditor</code> 类实现了该接口，并提供了构造函数，让你可以指定一个 <code>JTextField</code>、<code>JCheckBox</code> 或 <code>JComboBox</code> 作为编辑组件。通常情况下，你无需显式地将复选框指定为编辑器，因为包含 <code>Boolean</code> 数据的列会自动使用复选框渲染器和编辑器。</p>
+<p>如果你想要指定除文本字段、复选框或组合框之外的编辑器，该怎么办？由于 <code>DefaultCellEditor</code> 不支持其他类型的组件，你必须做更多的工作。你需要创建一个类来实现 
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/table/TableCellEditor.html" target="_blank"><code>TableCellEditor</code></a> 接口。使用 
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/AbstractCellEditor.html" target="_blank"><code>AbstractCellEditor</code></a> 类作为父类是个不错的选择。它实现了 <code>TableCellEditor</code> 的超接口 
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/CellEditor.html" target="_blank"><code>CellEditor</code></a>，帮你省去了实现单元格编辑器所需事件触发代码的麻烦。</p>
+<p>您的单元格编辑器类需要定义至少两个方法 —— <code>getCellEditorValue</code> 和 <code>getTableCellEditorComponent</code>。<code>getCellEditorValue</code> 方法由 <code>CellEditor</code> 要求，用于返回单元格的当前值。<code>getTableCellEditorComponent</code> 方法由 <code>TableCellEditor</code> 要求，应配置并返回您希望用作编辑器的组件。</p>
+<p>下图展示了一张表格，其中包含一个对话框，该对话框间接充当单元格编辑器。当用户开始编辑<b>最喜欢的颜色</b>列中的单元格时，会显示一个按钮（真正的单元格编辑器），并弹出对话框，用户可通过该对话框选择其他颜色。</p>
+<p><a id="colorRenderer" name="colorRenderer"></a></p>
+<center><img align="bottom" alt="The cell editor brings up a dialog" height="413" src="../../figures/uiswing/components/ColorPicker.png" width="457"/></center><p>您可以使用 <a class="OutsideLink" href="http://www.oracle.com/technetwork/java/javase/javawebstart/index.html" target="_blank">Java™ Web Start</a>（<a href="http://www.oracle.com/technetwork/java/javase/downloads/index.html">下载 JDK 7 或更高版本</a>）运行 <code>TableDialogEditDemo</code>（点击启动按钮）。或者，若要自行编译和运行该示例，请参阅 <a href="../examples/components/index.html#TableDialogEditDemo">示例索引</a>。</p>
+<a href="https://docs.oracle.com/javase/tutorialJWS/samples/uiswing/TableDialogEditDemoProject/TableDialogEditDemo.jnlp"><img align="bottom" alt="Launches the TableDialogEditDemo example" height="23" src="../../images/jws-launch-button.png" width="88"/></a><br/>
+<p>以下是代码，来自  
+<a class="SourceLink" href="../examples/components/TableDialogEditDemoProject/src/components/ColorEditor.java" onclick="showCode('../../displayCode.html', '../examples/components/TableDialogEditDemoProject/src/components/ColorEditor.java'); return false;" target="_blank"><code>ColorEditor.java</code></a>，实现了单元格编辑器。</p>
+<div class="codeblock"><pre>public class ColorEditor extends AbstractCellEditor
+                         implements TableCellEditor,
+                                    ActionListener {
+    Color currentColor;
+    JButton button;
+    JColorChooser colorChooser;
+    JDialog dialog;
+    protected static final String EDIT = "edit";
+
+    public ColorEditor() {
+        button = new JButton();
+        button.setActionCommand(EDIT);
+        button.addActionListener(this);
+        button.setBorderPainted(false);
+
+        //Set up the dialog that the button brings up.
+        colorChooser = new JColorChooser();
+        dialog = JColorChooser.createDialog(button,
+                                        "Pick a Color",
+                                        true,  //modal
+                                        colorChooser,
+                                        this,  //OK button handler
+                                        null); //no CANCEL button handler
+    }
+
+    public void actionPerformed(ActionEvent e) {
+        if (EDIT.equals(e.getActionCommand())) {
+            //The user has clicked the cell, so
+            //bring up the dialog.
+            button.setBackground(currentColor);
+            colorChooser.setColor(currentColor);
+            dialog.setVisible(true);
+
+            fireEditingStopped(); //Make the renderer reappear.
+
+        } else { //User pressed dialog's "OK" button.
+            currentColor = colorChooser.getColor();
+        }
+    }
+
+    //Implement the one CellEditor method that AbstractCellEditor doesn't.
+    public Object getCellEditorValue() {
+        return currentColor;
+    }
+
+    //Implement the one method defined by TableCellEditor.
+    public Component getTableCellEditorComponent(JTable table,
+                                                 Object value,
+                                                 boolean isSelected,
+                                                 int row,
+                                                 int column) {
+        currentColor = (Color)value;
+        return button;
+    }
+}
+</pre></div>
+<p>如你所见，这段代码相当简单。唯一稍显复杂的是编辑按钮动作处理器末尾对 <code>fireEditingStopped</code> 的调用。如果没有这行调用，编辑器将保持激活状态，即使模态对话框已不再可见。调用 <code>fireEditingStopped</code> 会通知表格可以停用编辑器，使单元格重新由渲染器处理。</p>
+<h2><a id="validtext" name="validtext">使用编辑器验证用户输入的文本</a></h2>
+<p>如果单元格的默认编辑器允许输入文本，且单元格类型指定为除 <code>String</code> 或 <code>Object</code> 以外的类型，则您可以免费获得一些错误检查。这种错误检查是将输入的文本转换为正确类型对象时产生的副作用。</p>
+<p>当默认编辑器尝试创建与单元格所在列关联的类的新实例时，会自动检查用户输入的字符串。默认编辑器使用一个以 <code>String</code> 为参数的构造函数来创建该实例。例如，在单元格类型为 <code>Integer</code> 的列中，当用户输入 "123" 时，默认编辑器会使用等效于 <code>new Integer("123")</code> 的代码创建相应的 <code>Integer</code>。如果构造函数抛出异常，则单元格的轮廓会变为红色，并拒绝让焦点移出该单元格。如果您实现了一个用作列数据类型的类，只要您的类提供一个接受单一 <code>String</code> 类型参数的构造函数，就可以使用默认编辑器。</p>
+<p>如果你希望将单元格的编辑器设为文本字段，但又想对其进行自定义——例如更严格地检查用户输入的内容，或在文本无效时采取不同的响应方式——可以将单元格编辑器改为使用<a href="formattedtextfield.html">格式化文本字段</a>。格式化文本字段可以在用户输入时持续检查值，也可以在用户表示输入结束时（例如按下 Enter 键）进行检查。</p>
+<p>以下代码取自名为 
+<a class="SourceLink" href="../examples/components/TableFTFEditDemoProject/src/components/TableFTFEditDemo.java" onclick="showCode('../../displayCode.html', '../examples/components/TableFTFEditDemoProject/src/components/TableFTFEditDemo.java'); return false;" target="_blank"><code>TableFTFEditDemo.java</code></a> 的演示程序，用于设置一个格式化文本字段作为编辑器，将所有整数值限制在 0 到 100 之间。您可以使用 
+<a class="OutsideLink" href="http://www.oracle.com/technetwork/java/javase/javawebstart/index.html" target="_blank">Java™ Web Start</a> (<a href="http://www.oracle.com/technetwork/java/javase/downloads/index.html">下载 JDK 7 或更高版本</a>) 运行 <code>TableFTFEditDemo</code>（点击启动按钮）。或者，若要自行编译和运行该示例，请参阅 <a href="../examples/components/index.html#TableFTFEditDemo">示例索引</a>。</p>
+<a href="https://docs.oracle.com/javase/tutorialJWS/samples/uiswing/TableFTFEditDemoProject/TableFTFEditDemo.jnlp"><img align="bottom" alt="Launches the TableFTFEditDemo example" height="23" src="../../images/jws-launch-button.png" width="88"/></a><br/>
+<p>以下代码使格式化文本字段成为所有包含 <code>Integer</code> 类型数据的列的编辑器。</p>
+<div class="codeblock"><pre>table.setDefaultEditor(Integer.class,
+                       new IntegerEditor(0, 100));
+</pre></div>
+<p><code>IntegerEditor</code> 类被实现为 <a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/DefaultCellEditor.html" target="_blank"><code>DefaultCellEditor</code></a> 的子类，它使用 <code>JFormattedTextField</code> 而不是 <code>DefaultCellEditor</code> 支持的 <code>JTextField</code>。它首先设置一个格式化文本字段，使其使用整数格式并具有指定的最小值和最大值，具体方法参见 <a href="formattedtextfield.html">如何使用格式化文本字段</a> 中描述的 API。然后，它重写了 <code>DefaultCellEditor</code> 的 <code>getTableCellEditorComponent</code>、<code>getCellEditorValue</code> 和 <code>stopCellEditing</code> 方法的实现，添加了用于格式化文本字段所必需的操作。</p>
+<p><code>getTableCellEditorComponent</code> 的重写在显示编辑器之前，将格式化文本字段的 <em>value</em> 属性（而不仅仅是从 <code>JTextField</code> 继承的 <em>text</em> 属性）设置为相应值。<code>getCellEditorValue</code> 的重写将单元格值保持为 <code>Integer</code> 类型，而不是格式化文本字段的解析器通常返回的 <code>Long</code> 值。最后，重写 <code>stopCellEditing</code> 可以检查文本是否有效，从而可能阻止编辑器被关闭。如果文本无效，<code>stopCellEditing</code> 的实现会弹出一个对话框，让用户选择继续编辑或恢复到上一个有效值。源代码略长，无法在此处完整展示，但你可以查看 
+<a class="SourceLink" href="../examples/components/TableFTFEditDemoProject/src/components/IntegerEditor.java" onclick="showCode('../../displayCode.html', '../examples/components/TableFTFEditDemoProject/src/components/IntegerEditor.java'); return false;" target="_blank"><code>IntegerEditor.java</code></a>。</p>
+<h2><a id="printing" name="printing">Printing</a></h2>
+<p><code>JTable</code> 提供了一个简单的 API 用于打印表格。打印表格最简单的方法是不带参数调用 
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JTable.html#print--" target="_blank"><code>JTable.print</code></a>：</p>
+<div class="codeblock"><pre>try {
+    if (! table.print()) {
+        System.err.println("User cancelled printing");
+    }
+} catch (java.awt.print.PrinterException e) {
+    System.err.format("Cannot print %s%n", e.getMessage());
+}
+</pre></div>
+<p>在普通 Swing 应用程序上调用 <code>print</code> 会弹出一个标准的打印对话框。（在无头应用程序中，表格将直接被打印。）返回值表示用户是否继续执行打印任务或取消了它。<code>JTable.print</code> 可能抛出 <code>java.awt.print.PrinterException</code>，这是一个 
+<a class="TutorialLink" href="../../essential/exceptions/catchOrDeclare.html" target="_top">受检异常</a>；因此上面的例子使用了 <code>try ... catch</code>。</p>
+<p><code>JTable</code> 提供了多个 <code>print</code> 方法重载，具有不同的选项。以下来自 
+<a class="SourceLink" href="../examples/components/TablePrintDemoProject/src/components/TablePrintDemo.java" onclick="showCode('../../displayCode.html', '../examples/components/TablePrintDemoProject/src/components/TablePrintDemo.java'); return false;" target="_blank"><code><code>TablePrintDemo.java</code></code></a> 的代码展示了如何定义页眉：</p>
+<div class="codeblock"><pre>MessageFormat header = new MessageFormat("Page {0,number,integer}");
+try {
+    table.print(JTable.PrintMode.FIT_WIDTH, header, null);
+} catch (java.awt.print.PrinterException e) {
+    System.err.format("Cannot print %s%n", e.getMessage());
+}
+</pre></div>
+<p>对于更复杂的打印应用，请使用<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/javax/swing/JTable.html#getPrintable-javax.swing.JTable.PrintMode-java.text.MessageFormat-java.text.MessageFormat-" target="_blank"><code>JTable.getPrintable</code></a>获取表格的<code>Printable</code>对象。有关<code>Printable</code>的更多信息，请参阅<a class="TutorialLink" href="../../2d/printing/index.html" target="_top">2D Graphics</a>教程中的<a class="TutorialLink" href="../../2d/index.html" target="_top">Printing</a>一课。</p>
+<h2><a id="eg" name="eg">使用表格的示例</a></h2>
+<p>此表列出了使用 <code>JTable</code> 的示例及其描述位置。</p>
+<table border="1" summary="Information about examples">
+<tbody>
+<tr>
+<th align="left" id="h301">Example</th>
+<th align="left" id="h302">在哪里描述</th>
+<th align="left" id="h303">Notes</th>
+</tr>
+<tr>
+<td headers="h301"><a href="../examples/components/index.html#SimpleTableDemo"><code>SimpleTableDemo</code></a></td>
+<td headers="h302"><a href="#simple">创建一个简单的表格</a></td>
+<td headers="h303">一个基本表格<em>no</em>自定义模型。不包含代码<a href="#width">指定列宽</a> or <a href="#modelchange">检测用户编辑</a>.</td>
+</tr>
+<tr>
+<td headers="h301"><a href="../examples/components/index.html#SimpleTableSelectionDemo"><code>SimpleTable-<br/>
+SelectionDemo</code></a></td>
+<td headers="h302"><a href="#selection">检测用户选择</a></td>
+<td headers="h303">添加单选和选中检测功能<code>SimpleTableDemo</code>. 通过修改程序的<code>ALLOW_COLUMN_SELECTION</code> and <code>ALLOW_ROW_SELECTION</code>常量，您可以尝试表格默认仅允许选择行以外的其他选项。</td>
+</tr>
+<tr>
+<td headers="h301"><a href="../examples/components/index.html#TableDemo"><code>TableDemo</code></a></td>
+<td headers="h302"><a href="#data">创建表模型</a></td>
+<td headers="h303">一个带有自定义模型的基本表格。</td>
+</tr>
+<tr>
+<td headers="h301"><a href="../examples/components/index.html#TableFTFEditDemo"><code>TableFTFEditDemo</code></a></td>
+<td headers="h302"><a href="#validtext">使用编辑器验证用户输入的文本</a></td>
+<td headers="h303">Modifies <code>TableDemo</code>用于为所有内容使用自定义编辑器（格式化文本字段的变体）<code>Integer</code> data.</td>
+</tr>
+<tr>
+<td headers="h301"><a href="../examples/components/index.html#TableRenderDemo"><code>TableRenderDemo</code></a></td>
+<td headers="h302"><a href="#combobox">使用组合框作为编辑器</a></td>
+<td headers="h303">Modifies <code>TableDemo</code>用于为所有数据使用自定义编辑器（组合框）<b>Sport</b>列。还智能地选择列的大小。使用渲染器来显示体育单元格的工具提示。</td>
+</tr>
+<tr>
+<td headers="h301"><a href="../examples/components/index.html#TableDialogEditDemo"><code>TableDialogEditDemo</code></a></td>
+<td headers="h302"><a href="#editor">使用其他编辑器</a></td>
+<td headers="h303">Modifies <code>TableDemo</code>创建一个单元格渲染器和编辑器，以显示颜色并使用颜色选择对话框让您选择新颜色。</td>
+</tr>
+<tr>
+<td headers="h301"><a href="../examples/components/index.html#TableToolTipsDemo"><code>TableToolTipsDemo</code></a></td>
+<td headers="h302"><a href="#celltooltip">为单元格指定工具提示</a>, <a href="#headertooltip">为列标题指定工具提示</a>,</td>
+<td headers="h303">演示如何使用多种技术为单元格和列标题设置工具提示文本。</td>
+</tr>
+<tr>
+<td headers="h301"><a href="../examples/components/index.html#TableSortDemo"><code>TableSortDemo</code></a></td>
+<td headers="h302"><a href="#sorting">排序和筛选</a></td>
+<td headers="h303">演示默认排序器，允许用户通过单击列标题来对列进行排序。</td>
+</tr>
+<tr>
+<td headers="h301"><a href="../examples/components/index.html#TableFilterDemo"><code>TableFilterDemo</code></a></td>
+<td headers="h302"><a href="#sorting">排序和筛选</a></td>
+<td headers="h303">演示了排序和过滤，以及这如何导致视图坐标与模型坐标偏离。</td>
+</tr>
+<tr>
+<td headers="h301"><a href="../examples/components/index.html#TablePrintDemo"><code>TablePrintDemo</code></a></td>
+<td headers="h302"><a href="#printing">Printing</a></td>
+<td headers="h303">演示表格打印。</td>
+</tr>
+<tr>
+<td headers="h301"><a href="../examples/events/index.html#ListSelectionDemo"><code>ListSelectionDemo</code></a></td>
+<td headers="h302"><a href="../events/listselectionlistener.html">如何编写列表选择监听器</a></td>
+<td headers="h303">展示如何使用所有列表选择模式，通过一个在表格和列表之间共享的列表选择监听器。</td>
+</tr>
+<tr>
+<td headers="h301"><a href="../examples/components/index.html#SharedModelDemo"><code>SharedModelDemo</code></a></td>
+<td headers="h302">Nowhere</td>
+<td headers="h303">基于<code>ListSelectionDemo</code>使数据模型在表格和列表之间共享。如果您编辑表格第一列中的项目，列表中的新值将得到反映。</td>
+</tr>
+</tbody>
+</table>
+
+
+        </div>
+        <div class="NavBit">
+            <a href="tabbedpane.html" target="_top">« Previous</a>
+            •
+            <a href="../TOC.html" target="_top">Trail</a>
+            •
+            <a href="textarea.html" target="_top">Next »</a>
+        </div>
+    </div>
+    
+<hr class="clearfloat"/>
+
+<div id="Footer">
+
+<p class="footertext"><a href="https://www.oracle.com/corporate/">关于 Oracle</a> | 
+<a href="https://www.oracle.com/corporate/contact/">联系我们</a> | 
+<a href="https://www.oracle.com/legal/">法律声明</a> | 
+<a href="https://www.oracle.com/legal/terms.html">使用条款</a> | 
+<a href="https://www.oracle.com/legal/privacy/">您的隐私权</a></p>
+
+<p class="footertext"><a href="http://www.oracle.com/pls/topic/lookup?ctx=cpyr&amp;id=en-US">
+版权所有 © 1995, 2022  Oracle 和/或其附属公司。保留所有权利。</a></p>
+       
+</div>    
+    <div class="PrintHeaders"><b>上一页：</b>如何使用选项卡窗格
+        <br/><b>下一页：</b>如何使用文本区域</div>
+
+ 
+</body></html>

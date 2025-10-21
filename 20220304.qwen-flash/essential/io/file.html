@@ -1,0 +1,793 @@
+<!--?xml version="1.0" encoding="utf-8"?--><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en-US" xmlns="http://www.w3.org/1999/xhtml"><head>
+        <title>读取、写入和创建文件（Java™ 教程 &gt; 核心 Java 类 &gt; 基本 I/O）</title>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+     <meta content="This Java tutorial describes exceptions, basic input/output, concurrency, regular expressions, and the platform environment" name="description"/>
+     <meta content="java programming, learn java, java sample code, java exception, java input output, java threads, java regex, regular expressions, path, classpath, environment variable, try catch, stream, path, file, directory, concurrency, pattern, regular expression" name="keywords"/>
+        
+<style type="text/css">
+    body {
+        margin-left:10px;
+        margin-right:10px;
+        line-height: 1.5;
+        FONT-FAMILY: Arial, Helvetica, sans-serif; 
+        font-size: 0.8em;
+    }
+    
+    a:link{text-decoration:none; color:#09569d;}
+    a:visited{text-decoration:none; color: #3a87cf;}
+    a:hover{text-decoration:underline; }
+        
+    code{
+        font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .header-container {
+        background-color: #fff;
+        border-bottom: 1px solid #C1CFDA;
+        -webkit-box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+        box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+    }
+    
+    .bookwrapper {
+        width: auto;
+        margin: auto;
+    }
+    
+    .clearfix {
+    }
+    
+    .clearfloat {
+        clear: both;
+        overflow: auto;
+        height: 0px;
+        font-size: 1px;
+        line-height: 0px;
+    }
+    
+    #brandProdName {
+        width: auto;
+        height: auto;
+    }
+    
+    #logocover {
+        display: block;
+        background: transparent url(../../images/oracle-java-logo.png) 0px 0px no-repeat;
+        height: 50px;
+        width: 229px;
+        float: left;
+    }
+    
+    #productName {
+        font-size: 16px;
+        position: relative;
+        top: 19px;
+        padding-left: 3px;
+        color: #457798;
+        white-space: nowrap;
+        width: 340px;
+    }
+
+
+    .FigureCaption   { 
+        font-family: sans-serif; 
+        text-align: center;
+    }
+    
+    #TopBar_bl {        
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_br {
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_tl {
+        margin-left: -110px;
+        margin-right: -100px;       
+		align: left;
+        height: 60px;
+    }
+    #TopBar_tr {
+        width: 100%;
+        height: 60px;
+    }
+    
+    #TopBar {
+        min-width:700px;
+        padding:25px 100px 10px;
+        margin-bottom:25px;
+        clear:both;
+        
+        border-bottom:1px solid #d2dde5;
+        border-radius: 3px;
+    
+        background:#efefef; /* Old browsers */
+        /* IE9 SVG, needs conditional override of 'filter' to 'none' */
+        background: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiA/Pgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgdmlld0JveD0iMCAwIDEgMSIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJncmFkLXVjZ2ctZ2VuZXJhdGVkIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjAlIiB5MT0iMCUiIHgyPSIwJSIgeTI9IjEwMCUiPgogICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIgc3RvcC1vcGFjaXR5PSIxIi8+CiAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNlMmVmZjkiIHN0b3Atb3BhY2l0eT0iMSIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0idXJsKCNncmFkLXVjZ2ctZ2VuZXJhdGVkKSIgLz4KPC9zdmc+);
+        background: -moz-linear-gradient(top,  #ffffff 0%, #e2eff9 100%); /* FF3.6+ */
+        background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#ffffff), color-stop(100%,#e2eff9)); /* Chrome,Safari4+ */
+        background: -webkit-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Chrome10+,Safari5.1+ */
+        background: -o-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Opera 11.10+ */
+        background: -ms-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* IE10+ */
+        background: linear-gradient(to bottom,  #ffffff 0%,#e2eff9 100%); /* W3C */
+        filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ffffff', endColorstr='#e2eff9',GradientType=0 ); /* IE6-8 */
+        
+    }
+    
+    #TopBar_left {
+        line-height: 14px;
+        position: absolute;
+        padding-top: 30px;
+        padding-right: 30px;
+        padding-left: 30px;
+        text-align: left;
+        font: 13px/20px Arial, Helvetica, sans-serif;
+        font-weight: bold;
+        font-size: 20px;
+        color: #333;
+    }
+    
+    #TopBar_right {
+        line-height: 12px;
+        float: right;
+        padding-top: 10px;
+        padding-right: 30px;
+        text-align: left;
+    }
+    
+
+    @media print {
+        #BreadCrumbs, #Download {
+            display: none;
+        }
+    }
+    
+     
+    @media print {
+        #TopBar_right {
+            display: none;
+        }
+    }
+    #TopBar_right a {
+        font-size: 10px;
+        margin: 3px;
+        padding: 0;
+    }
+ 
+    #BreadCrumbs {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+        float: right;
+    }
+    
+    #BreadCrumbs a {
+        color:#09569d;
+    }
+    
+    #BreadCrumbs a:visited, #BreadCrumbs a:link {
+        text-decoration: none;
+    }
+    
+    #BreadCrumbs a:hover, #BreadCrumbs a:active {
+        text-decoration: underline;
+    }
+    
+    #PageTitle {
+        margin: 0 5px 0.5em 0;
+        color: #F90000;
+    }
+    
+    #PageContent{
+        margin: 0 5px 0 20px;
+    }
+    
+    .LeftBar_shown {
+        width: 13em;
+        float: left;
+    }
+    
+    @media print {
+        .LeftBar_shown {
+            display: none;
+        }
+    }
+    
+    .LeftBar_hidden {
+        display: none;
+    }
+    
+    #Footer {
+        padding-top: 10px;
+        padding-left: 10px;
+        margin-right: 10px;       
+    }
+    
+    .footertext {
+        font-size: 10px;
+        font-family: sans-serif; 
+        margin-top: 1px;
+    }
+
+    .NavBit  {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+    }
+    
+    @media print {
+        .NavBit {
+            display: none;
+        }
+    }
+    
+    #TagNotes {
+        text-align: right;        
+    }
+    
+    @media print {
+        #TagNotes a:visited, #TagNotes a:link {
+            color: #35556B;
+            text-decoration: none;
+        }
+    }
+    
+    #Contents a, .NavBit a, #TagNotes a {
+        color:#09569d;
+    }
+    
+    #TagNotes a:visited, #TagNotes a:link,
+    #Contents a:visited, #Contents a:link,
+    .NavBit a:visited, .NavBit a:link {
+        text-decoration: none;
+    }
+    
+    #TagNotes a:hover, #TagNotes a:active,   
+    #Contents a:hover, #Contents a:active,   
+    .NavBit a:hover, .NavBit a:active {  
+        text-decoration: underline;
+    }
+    
+    #Contents {
+        float: left;
+        font-family: sans-serif; 
+    }
+    @media print {
+        #Contents {
+            display: none;
+        }
+    }
+    @media screen {
+        div.PrintHeaders {
+            display: none;
+        }
+    }
+    .linkLESSON, .nolinkLESSON {
+        margin-left: 0.5em;
+        text-indent: -0.5em;
+    }
+    .linkAHEAD, .nolinkAHEAD, .linkQUESTIONS, .nolinkQUESTIONS   {
+        margin-left: 1.5em; 
+        text-indent: -0.5em
+    }
+    .linkBHEAD, .nolinkBHEAD   {
+        margin-left: 2.5em;
+        text-indent: -0.5em
+    }
+    .linkCHEAD, .nolinkCHEAD   {
+        margin-left: 3.5em;
+        text-indent: -0.5em
+    }
+    .nolinkLESSON, .nolinkAHEAD, .nolinkBHEAD, .nolinkCHEAD,
+    .nolinkQUESTIONS {
+        font-weight: bold;
+        color: #333;
+		
+		
+    }
+    .MainFlow_indented {
+        margin-right: 10px;
+        margin-left: 15em;
+        margin-bottom: 2em;
+
+    }
+    .MainFlow_wide {
+	
+        margin-right: 10px;
+        margin-left: 10px;
+        margin-bottom: 2em;
+
+    }
+    @media print {
+        .MainFlow_indented, .MainFlow_wide {
+            padding-top: 0;
+            margin-top: 10px;
+            margin-right: 10px;
+            margin-left: 0;
+        }
+    }
+    h1, h2, h3, h4, h5 {
+        color: #333;
+        
+    }
+
+    h1 {
+        font-weight: bold;
+        font-size: 20px;
+    }
+
+    h2 {
+        font-weight: bold;
+        font-size: 17px;
+    }
+
+    h3 {
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    h4 {
+        font-size: 15px;
+    }
+
+    h5 {
+        font-size: 12px;
+    }
+
+
+    #ToggleLeft {
+        display: none;
+    }
+    
+    .note {
+        margin: 0 30px 0px 30px;
+    }
+    
+    .codeblock {
+        margin: 0 30px 0px 30px;
+		font-size:12px;
+		font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .tocli {
+        list-style-type:none;
+    }
+
+    .betadraft {
+        color: red;
+    }
+
+</style>
+<script type="text/javascript">
+/* <![CDATA[ */
+    function leftBar() {
+        var nameq = 'tutorial_showLeftBar='
+        var cookies = document.cookie.split(';');
+        for (var i = 0; i < cookies.length; i++) {
+            var cookieString = cookies[i];
+            while (cookieString.charAt(0) == ' ') {
+                cookieString = cookieString.substring(1, cookieString.length);
+            }
+            if (cookieString.indexOf(nameq) == 0) {
+                cookieValue =  cookieString.substring(nameq.length,
+                        cookieString.length);
+                return cookieValue == 'yes';
+            }
+        }
+        return true;
+    }
+
+    function showLeft(b) {
+        var contents = document.getElementById("LeftBar");
+        var main = document.getElementById("MainFlow");
+        var toggle = document.getElementById("ToggleLeft");
+        if (b) {
+            contents.className = "LeftBar_shown";
+            main.className = "MainFlow_indented";
+            toggle.innerHTML = "Hide TOC";
+            document.cookie = 'tutorial_showLeftBar=yes; path=/';
+        } else {
+            contents.className = "LeftBar_hidden";
+            main.className = "MainFlow_wide";
+            toggle.innerHTML = "Show the TOC";
+            document.cookie = 'tutorial_showLeftBar=no; path=/';
+        }
+    }
+
+    function toggleLeft() {
+        showLeft(document.getElementById("LeftBar").className ==
+                "LeftBar_hidden");
+        document.getElementById("ToggleLeft").blur();
+    }
+
+    function load() {
+        showLeft(leftBar());
+        document.getElementById("ToggleLeft").style.display="inline";
+    }
+
+    function showCode(displayCodePage, codePath) {
+        var codePathEls = codePath.split("/");
+        var currDocPathEls = location.href.split("/");
+        //alert ("codePathEls = " + codePathEls + "\n" + "currDocPathEls = " + currDocPathEls);
+        currDocPathEls.pop(); // remove file name at the end
+        while (codePathEls.length > 0) {
+            if (codePathEls[0] == "..") {
+                codePathEls.shift();
+                currDocPathEls.pop();
+            } else {
+                break;
+            }
+        }
+        var fullCodePath = currDocPathEls.join("/") + "/" + codePathEls.join("/");
+        //alert ("fullCodePath = " + fullCodePath );
+        if (codePath.indexOf(".java") != -1 || codePath.indexOf(".jnlp") != -1) {
+            window.location.href = displayCodePage + "?code=" + encodeURI(fullCodePath);
+        } else {
+            window.location.href = fullCodePath;
+        }
+    }
+/* ]]> */    
+</script>
+
+
+    </head>
+<body onload="load()">
+    <noscript>
+        A browser with JavaScript enabled is required for this page to operate properly.
+    </noscript>
+        <!-- header -->
+    <div class="header-container">
+        <div class="bookwrapper clearfix">       
+            <div id="brandProdName">
+                <div id="logocover"></div>
+                <div id="productName">Documentation</div>
+            </div> 
+            <br class="clearfloat"/>
+        </div>
+    </div>
+    
+    <div id="TopBar">
+        <div id="TopBar_tr">
+            <div id="TopBar_tl">
+                <div id="TopBar_br"> <div id="TopBar_bl"> 
+                    <div id="TopBar_left">Java™ 教程</div>
+                        <div id="TopBar_right"><!--
+                            <a href="URL" target="_blank">外部链接</a><br/>
+                            -->
+<script type="text/javascript">function search() { var sform = document.getElementById("searchForm"); var srchelem = document.getElementById("searchField"); var srchelemreal = document.getElementById("keywordreal"); var srchval = srchelem.value; if (srchval.length == 0) { return false; } srchelemreal.value = srchval; sform.action = "http://docs.oracle.com/apps/search/search.jsp"; sform.method = "get"; sform.target = "_blank"; sform.submit(); }</script><form id="searchForm" onsubmit="return search()"><input name="category" type="hidden" value="java"/><input name="product" type="hidden" value="e25407-01"/><input id="keywordreal" name="q" type="hidden" value=""/><label for="searchField"><input id="searchField" onclick="this.value='';" size="30" type="text"/></label><input type="submit" value="搜索"/></form>
+<a href="javascript:toggleLeft()" id="ToggleLeft">隐藏目录</a></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="LeftBar_shown" id="LeftBar">
+        <div id="Contents">
+            <div class="linkLESSON"><a href="index.html">基本输入输出</a></div>
+<div class="linkAHEAD"><a href="streams.html">I/O 流</a></div>
+<div class="linkBHEAD"><a href="bytestreams.html">字节流</a></div>
+<div class="linkBHEAD"><a href="charstreams.html">字符流</a></div>
+<div class="linkBHEAD"><a href="buffers.html">缓冲流</a></div>
+<div class="linkBHEAD"><a href="scanfor.html">扫描和格式化</a></div>
+<div class="linkCHEAD"><a href="scanning.html">Scanning</a></div>
+<div class="linkCHEAD"><a href="formatting.html">Formatting</a></div>
+<div class="linkBHEAD"><a href="cl.html">从命令行进行输入输出</a></div>
+<div class="linkBHEAD"><a href="datastreams.html">数据流</a></div>
+<div class="linkBHEAD"><a href="objectstreams.html">对象流</a></div>
+<div class="linkAHEAD"><a href="fileio.html">文件 I/O（支持 NIO.2）</a></div>
+<div class="linkBHEAD"><a href="path.html">什么是路径？（以及其他文件系统知识）</a></div>
+<div class="linkBHEAD"><a href="pathClass.html">Path 类</a></div>
+<div class="linkCHEAD"><a href="pathOps.html">路径操作</a></div>
+<div class="linkBHEAD"><a href="fileOps.html">文件操作</a></div>
+<div class="linkBHEAD"><a href="check.html">检查文件或目录</a></div>
+<div class="linkBHEAD"><a href="delete.html">删除文件或目录</a></div>
+<div class="linkBHEAD"><a href="copy.html">复制文件或目录</a></div>
+<div class="linkBHEAD"><a href="move.html">移动文件或目录</a></div>
+<div class="linkBHEAD"><a href="fileAttr.html">管理元数据（文件和文件存储属性）</a></div>
+<div class="nolinkBHEAD">读取、写入和创建文件</div>
+<div class="linkBHEAD"><a href="rafs.html">随机访问文件</a></div>
+<div class="linkBHEAD"><a href="dirs.html">创建和读取目录</a></div>
+<div class="linkBHEAD"><a href="links.html">链接，无论是符号的还是其他形式的</a></div>
+<div class="linkBHEAD"><a href="walk.html">遍历文件树</a></div>
+<div class="linkBHEAD"><a href="find.html">查找文件</a></div>
+<div class="linkBHEAD"><a href="notification.html">监视目录的更改</a></div>
+<div class="linkBHEAD"><a href="misc.html">其他有用的方法</a></div>
+<div class="linkBHEAD"><a href="legacy.html">旧版文件 I/O 代码</a></div>
+<div class="linkAHEAD"><a href="summary.html">Summary</a></div>
+<div class="linkQUESTIONS"><a href="QandE/questions.html">问题与练习</a></div>
+</div>
+    </div>
+    <div class="MainFlow_indented" id="MainFlow">
+    <div class="PrintHeaders"><b>路径：</b> Java 核心类  
+        <br/><b>课程：</b> 基本 I/O  
+        <br/><b>小节：</b> 文件 I/O（介绍 NIO.2）</div>
+            <div id="BreadCrumbs"><a href="../../index.html" target="_top">首页</a>
+                &gt;
+                <a href="../index.html" target="_top">核心 Java 类</a>
+                &gt;
+                <a href="index.html" target="_top">基本 I/O</a></div>
+            <div class="NavBit">
+                <a href="fileAttr.html" target="_top">« Previous</a> • <a href="../TOC.html" target="_top">Trail</a> • <a href="rafs.html" target="_top">Next »</a>
+            </div>
+            <div class="Banner"><p style="background-color: rgb(247, 248, 249); border-width: 1px; padding: 10px; font-style: italic; border-style: solid; border-color: rgb(64, 74, 91);">Java 教程是为 JDK 8 编写的。本页面中描述的示例和实践未利用后续版本引入的改进，可能使用了现已不可用的技术。<br/>有关 Java SE 9 及后续版本中更新的语言特性的摘要，请参见<a href="https://docs.oracle.com/pls/topic/lookup?ctx=en/java/javase&amp;id=java_language_changes">Java 语言变更</a>。<br/>有关所有 JDK 版本的新功能、增强功能以及已移除或已弃用选项的信息，请参见<a href="https://www.oracle.com/technetwork/java/javase/jdk-relnotes-index-2162236.html">JDK 版本说明</a>。</p></div>
+            <div id="PageTitle"><h1>读取、写入和创建文件</h1></div>
+            <div id="PageContent">
+
+<!-- Reading, Writing and Creating Files -->
+<p>此页面讨论了读取、写入、创建和打开文件的详细信息。可供选择的文件 I/O 方法种类繁多。为了帮助理解 API，下图按复杂程度对文件 I/O 方法进行了分类。</p>
+<center><img align="bottom" alt="Line drawing with file I/O methods arranged from least complex (on the left) to most complex (on the right)." height="236" src="../../figures/essential/io-fileiomethods.gif" width="455"/><p></p><p class="FigureCaption"></p><center>文件 I/O 方法从简单到复杂的排列</center><p></p></center><p>在图的最左侧是实用方法 <code>readAllBytes</code>、<code>readAllLines</code> 和 <code>write</code> 方法，专为简单常见的场景设计。这些方法右侧是用于遍历流或文本行的方法，例如 <code>newBufferedReader</code>、<code>newBufferedWriter</code>，然后是 <code>newInputStream</code> 和 <code>newOutputStream</code>。这些方法与 <code>java.io</code> 包兼容。再往右是处理 <code>ByteChannels</code>、<code>SeekableByteChannels</code> 和 <code>ByteBuffers</code> 的方法，例如 <code>newByteChannel</code> 方法。最后，在最右侧的是使用 <code>FileChannel</code> 的方法，适用于需要文件锁定或内存映射 I/O 的高级应用。</p>
+<div class="note"><hr/><strong>注意：</strong> 创建新文件的方法允许您指定可选的初始属性集。例如，在支持 POSIX 标准集的文件系统（如 UNIX）上，您可以在创建文件时指定文件所有者、组所有者或文件权限。有关文件属性以及如何访问和设置它们的详细信息，请参阅<a class="TutorialLink" href="fileAttr.html" target="_top">管理元数据</a>页面。
+<hr/></div>
+<p>本页面包含以下主题：</p>
+<ul>
+<li><a href="#openOptions">The <code>OpenOptions</code> Parameter</a></li>
+<li><a href="#common">小文件常用方法</a></li>
+<li><a href="#textfiles">文本文件的缓冲 I/O 方法</a></li>
+<li><a href="#streams">用于无缓冲流的方法以及可互操作的<code>java.io</code> APIs</a></li>
+<li><a href="#channels">通道的方法<code>ByteBuffers</code></a></li>
+<li><a href="#creating">创建常规文件和临时文件的方法</a></li>
+</ul>
+<hr/>
+<h2><a id="openOptions" name="openOptions">The <code>OpenOptions</code> Parameter</a></h2>
+<p>本节中的若干方法接受一个可选的 <code>OpenOptions</code> 参数。该参数为可选，API 会告知你在未指定时该方法的默认行为。</p>
+<p>以下 <code>StandardOpenOptions</code> 枚举受到支持：</p>
+<ul>
+<li><code>WRITE</code>– 以写入访问权限打开文件。</li>
+<li><code>APPEND</code>– 将新数据追加到文件末尾。此选项与<code>WRITE</code> or <code>CREATE</code> options.</li>
+<li><code>TRUNCATE_EXISTING</code>– 将文件截断为零字节。此选项与<code>WRITE</code> option.</li>
+<li><code>CREATE_NEW</code>– 创建一个新文件，如果文件已存在则抛出异常。</li>
+<li><code>CREATE</code>– 如果文件存在则打开它，如果不存在则创建一个新文件。</li>
+<li><code>DELETE_ON_CLOSE</code>– 当流关闭时删除文件。此选项适用于临时文件。</li>
+<li><code>SPARSE</code>– 提示新创建的文件将是稀疏的。此高级选项在某些文件系统（如 NTFS）中会被尊重，这些文件系统可以更高效地存储具有数据“间隙”的大文件，其中这些空隙不会占用磁盘空间。</li>
+<li><code>SYNC</code>– 保持文件（内容和元数据）与底层存储设备同步。</li>
+<li><code>DSYNC</code>– 保持文件内容与底层存储设备同步。</li>
+</ul>
+<hr/>
+<h2><a id="common" name="common">小文件常用方法</a></h2>
+<h3><a id="readAllLines" name="readAllLines">从文件中读取所有字节或行</a></h3>
+<p>如果你有一个较小的文件并且希望一次性读取其全部内容，可以使用  
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/nio/file/Files.html#readAllBytes-java.nio.file.Path-" target="_blank"><code>readAllBytes(Path)</code></a> 或  
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/nio/file/Files.html#readAllLines-java.nio.file.Path-java.nio.charset.Charset-" target="_blank"><code>readAllLines(Path, Charset)</code></a> 方法。这些方法会为你处理大部分工作，例如打开和关闭流，但不适用于处理大文件。以下代码展示了如何使用 <code>readAllBytes</code> 方法：</p>
+<div class="codeblock"><pre>Path file = ...;
+byte[] fileArray;
+fileArray = Files.readAllBytes(file);
+</pre></div>
+<h3><a id="writeAllLines" name="writeAllLines">将所有字节或行写入文件</a></h3>
+<p>您可以使用其中一个写入方法将字节或行写入文件。</p>
+<ul>
+<li>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/nio/file/Files.html#write-java.nio.file.Path-byte:A-java.nio.file.OpenOption...-" target="_blank"><code>write(Path, byte[], OpenOption...)</code></a></li>
+<li>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/nio/file/Files.html#write-java.nio.file.Path-java.lang.Iterable-java.nio.charset.Charset-java.nio.file.OpenOption...-" target="_blank"><code>write(Path, Iterable&lt; extends CharSequence&gt;, Charset, OpenOption...)</code></a></li>
+</ul>
+<p>以下代码片段展示了如何使用 <code>write</code> 方法。</p>
+<div class="codeblock"><pre>Path file = ...;
+byte[] buf = ...;
+Files.write(file, buf);
+
+</pre></div>
+<hr/>
+<h2><a id="textfiles" name="textfiles">文本文件的缓冲 I/O 方法</a></h2>
+<p><code>java.nio.file</code> 包支持通道 I/O，该方式通过缓冲区传输数据，绕过了可能成为流 I/O 性能瓶颈的一些层次。</p>
+<h3><a id="readBufferedStream" name="readBufferedStream">使用缓冲流 I/O 读取文件</a></h3>
+<p><a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/nio/file/Files.html#newBufferedReader-java.nio.file.Path-java.nio.charset.Charset-" target="_blank"><code>newBufferedReader(Path, Charset)</code></a> 方法用于打开文件以供读取，返回一个 <code>BufferedReader</code>，可用于高效地从文件中读取文本。</p>
+<p>以下代码片段展示了如何使用 <code>newBufferedReader</code> 方法从文件读取内容。该文件编码为 "US-ASCII"。</p>
+<div class="codeblock"><pre>Charset charset = Charset.forName("US-ASCII");
+try (BufferedReader reader = Files.newBufferedReader(file, charset)) {
+    String line = null;
+    while ((line = reader.readLine()) != null) {
+        System.out.println(line);
+    }
+} catch (IOException x) {
+    System.err.format("IOException: %s%n", x);
+}
+</pre></div>
+<h3><a id="writeBufferedStream" name="writeBufferedStream">使用缓冲流 I/O 写入文件</a></h3>
+<p>您可以使用<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/nio/file/Files.html#newBufferedWriter-java.nio.file.Path-java.nio.charset.Charset-java.nio.file.OpenOption...-" target="_blank"><code>newBufferedWriter(Path, Charset, OpenOption...)</code></a> 方法，通过 <code>BufferedWriter</code> 写入文件。</p>
+<p>以下代码片段展示了如何使用此方法创建以 "US-ASCII" 编码的文件：</p>
+<div class="codeblock"><pre>Charset charset = Charset.forName("US-ASCII");
+String s = ...;
+try (BufferedWriter writer = Files.newBufferedWriter(file, charset)) {
+    writer.write(s, 0, s.length());
+} catch (IOException x) {
+    System.err.format("IOException: %s%n", x);
+}
+</pre></div>
+<hr/>
+<h2><a id="streams" name="streams">用于无缓冲流的方法以及可互操作的<code>java.io</code> APIs</a></h2>
+<h3><a id="readStream" name="readStream">通过使用流 I/O 读取文件</a></h3>
+<p>要打开文件以供读取，可以使用<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/nio/file/Files.html#newInputStream-java.nio.file.Path-java.nio.file.OpenOption...-" target="_blank"><code>newInputStream(Path, OpenOption...)</code></a>方法。此方法返回一个用于从文件读取字节的未缓冲输入流。</p>
+<div class="codeblock"><pre>Path file = ...;
+try (InputStream in = Files.newInputStream(file);
+    BufferedReader reader =
+      new BufferedReader(new InputStreamReader(in))) {
+    String line = null;
+    while ((line = reader.readLine()) != null) {
+        System.out.println(line);
+    }
+} catch (IOException x) {
+    System.err.println(x);
+}
+</pre></div>
+<h3><a id="createStream" name="createStream">使用流 I/O 创建和写入文件</a></h3>
+<p>您可以使用<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/nio/file/Files.html#newOutputStream-java.nio.file.Path-java.nio.file.OpenOption...-" target="_blank"><code>newOutputStream(Path, OpenOption...)</code></a>方法创建文件、向文件追加内容或写入文件。该方法会打开或创建一个用于写入字节的文件并返回一个未缓冲的输出流。</p>
+<p>该方法接受一个可选的 <code>OpenOption</code> 参数。如果未指定任何打开选项，且文件不存在，则创建一个新文件。如果文件已存在，则将其截断。此选项等效于使用 <code>CREATE</code> 和 <code>TRUNCATE_EXISTING</code> 选项调用该方法。</p>
+<p>以下示例打开一个日志文件。如果该文件不存在，则创建它。如果该文件已存在，则将其打开以进行追加。</p>
+<div class="codeblock"><pre>import static java.nio.file.StandardOpenOption.*;
+import java.nio.file.*;
+import java.io.*;
+
+public class LogFileTest {
+
+  public static void main(String[] args) {
+
+    // Convert the string to a
+    // byte array.
+    String s = "Hello World! ";
+    byte data[] = s.getBytes();
+    Path p = Paths.get("./logfile.txt");
+
+    try (OutputStream out = new BufferedOutputStream(
+      Files.newOutputStream(p, CREATE, APPEND))) {
+      out.write(data, 0, data.length);
+    } catch (IOException x) {
+      System.err.println(x);
+    }
+  }
+}
+</pre></div>
+<hr/>
+<h2><a id="channels" name="channels">通道的方法<code>ByteBuffers</code></a></h2>
+<h3><a id="channelio" name="channelio">使用通道 I/O 读写文件</a></h3>
+<p>虽然流 I/O 一次读取一个字符，但通道 I/O 一次读取一个缓冲区。  
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/nio/channels/ByteChannel.html" target="_blank"><code>ByteChannel</code></a> 接口提供了基本的 <code>read</code> 和 <code>write</code> 功能。  
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/nio/channels/SeekableByteChannel.html" target="_blank"><code>SeekableByteChannel</code></a> 是一种可以维护通道中位置并更改该位置的 <code>ByteChannel</code>。  
+<code>SeekableByteChannel</code> 还支持截断与通道关联的文件并查询文件的大小。</p>
+<p>能够移动到文件的不同位置，然后从该位置读取或写入数据，使得文件的随机访问成为可能。有关更多信息，请参见<a class="TutorialLink" href="rafs.html" target="_top">随机访问文件</a>。</p>
+<p>读写通道 I/O 有两种方法。</p>
+<ul>
+<li>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/nio/file/Files.html#newByteChannel-java.nio.file.Path-java.nio.file.OpenOption...-" target="_blank"><code>newByteChannel(Path, OpenOption...)</code></a></li>
+<li>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/nio/file/Files.html#newByteChannel-java.nio.file.Path-java.util.Set-java.nio.file.attribute.FileAttribute...-" target="_blank"><code>newByteChannel(Path, Set&lt;? extends OpenOption&gt;, FileAttribute&lt;?&gt;...)</code></a></li>
+</ul>
+<div class="note"><hr/><strong>注意：</strong> <code>newByteChannel</code> 方法返回一个 <code>SeekableByteChannel</code> 的实例。在默认文件系统中，可以将此可定位字节通道转换为 
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/nio/channels/FileChannel.html" target="_blank"><code>FileChannel</code></a>，从而访问更多高级功能，例如直接将文件的某个区域映射到内存以实现更快的访问，锁定文件的某个区域以防止其他进程访问，或从绝对位置读写字节而不影响通道的当前位置。
+<hr/></div>
+<p>两个 <code>newByteChannel</code> 方法都允许你指定一个 <code>OpenOption</code> 选项列表。除了 <code>newOutputStream</code> 方法所使用的相同 <a href="#openOptions">打开选项</a> 外，还支持一个额外的选项：由于 <code>SeekableByteChannel</code> 同时支持读取和写入，因此必须指定 <code>READ</code>。</p>
+<p>指定 <code>READ</code> 会将通道打开以供读取。指定 <code>WRITE</code> 或 <code>APPEND</code> 会将通道打开以供写入。如果未指定这些选项中的任何一项，则通道将以读取模式打开。</p>
+<p>以下代码片段用于读取文件并将其打印到标准输出：</p>
+<div class="codeblock"><pre>public static void readFile(Path path) throws IOException {
+
+    // Files.newByteChannel() defaults to StandardOpenOption.READ
+    try (SeekableByteChannel sbc = Files.newByteChannel(path)) {
+        final int BUFFER_CAPACITY = 10;
+        ByteBuffer buf = ByteBuffer.allocate(BUFFER_CAPACITY);
+
+        // Read the bytes with the proper encoding for this platform. If
+        // you skip this step, you might see foreign or illegible
+        // characters.
+        String encoding = System.getProperty("file.encoding");
+        while (sbc.read(buf) &gt; 0) {
+            buf.flip();
+            System.out.print(Charset.forName(encoding).decode(buf));
+            buf.clear();
+        }
+    }    
+}
+</pre></div>
+<p>以下示例针对 UNIX 和其他 POSIX 文件系统编写，创建一个具有特定文件权限的日志文件。此代码会创建日志文件，如果日志文件已存在则追加内容。日志文件对所有者具有读写权限，对组仅具有读取权限。</p>
+<div class="codeblock"><pre>import static java.nio.file.StandardOpenOption.*;
+import java.nio.*;
+import java.nio.channels.*;
+import java.nio.file.*;
+import java.nio.file.attribute.*;
+import java.io.*;
+import java.util.*;
+
+public class LogFilePermissionsTest {
+
+  public static void main(String[] args) {
+  
+    // Create the set of options for appending to the file.
+    Set&lt;OpenOption&gt; options = new HashSet&lt;OpenOption&gt;();
+    options.add(APPEND);
+    options.add(CREATE);
+
+    // Create the custom permissions attribute.
+    Set&lt;PosixFilePermission&gt; perms =
+      PosixFilePermissions.fromString("rw-r-----");
+    FileAttribute&lt;Set&lt;PosixFilePermission&gt;&gt; attr =
+      PosixFilePermissions.asFileAttribute(perms);
+
+    // Convert the string to a ByteBuffer.
+    String s = "Hello World! ";
+    byte data[] = s.getBytes();
+    ByteBuffer bb = ByteBuffer.wrap(data);
+    
+    Path file = Paths.get("./permissions.log");
+
+    try (SeekableByteChannel sbc =
+      Files.newByteChannel(file, options, attr)) {
+      sbc.write(bb);
+    } catch (IOException x) {
+      System.out.println("Exception thrown: " + x);
+    }
+  }
+}
+</pre></div>
+<hr/>
+<h2><a id="creating" name="creating">创建常规文件和临时文件的方法</a></h2>
+<h3><a id="createFile" name="createFile">创建文件</a></h3>
+<p>您可以使用 <a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/nio/file/Files.html#createFile-java.nio.file.Path-java.nio.file.attribute.FileAttribute...-" target="_blank"><code>createFile(Path, FileAttribute&lt;?&gt;)</code></a> 方法创建一个初始属性集为空的文件。例如，如果在创建时希望文件具有特定的文件权限，请使用 <code>createFile</code> 方法来实现。如果不指定任何属性，文件将使用默认属性创建。如果文件已存在，<code>createFile</code> 将抛出异常。</p>
+<p>在单个原子操作中，<code>createFile</code> 方法会检查文件是否存在，并使用指定属性创建该文件，这使得该过程对恶意代码更具安全性。</p>
+<p>以下代码片段创建一个具有默认属性的文件：</p>
+<div class="codeblock"><pre>Path file = ...;
+try {
+    // Create the empty file with default permissions, etc.
+    Files.createFile(file);
+} catch (FileAlreadyExistsException x) {
+    System.err.format("file named %s" +
+        " already exists%n", file);
+} catch (IOException x) {
+    // Some other sort of failure, such as permissions.
+    System.err.format("createFile error: %s%n", x);
+}
+</pre></div>
+<p><a class="TutorialLink" href="fileAttr.html#posix" target="_top">POSIX 文件权限</a> 提供了一个示例，该示例使用 <code>createFile(Path, FileAttribute&lt;?&gt;)</code> 创建具有预设权限的文件。</p>
+<p>您还可以使用 <code>newOutputStream</code> 方法创建新文件，具体请参见  
+<a class="TutorialLink" href="file.html#createStream" target="_top">使用流 I/O 创建和写入文件</a>。如果您打开一个新输出流并立即关闭它，就会创建一个空文件。</p>
+<h3><a id="createTempFile" name="createTempFile">创建临时文件</a></h3>
+<p>您可以使用以下某个 <code>createTempFile</code> 方法创建一个临时文件：</p>
+<ul>
+<li>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/nio/file/Files.html#createTempFile-java.nio.file.Path-java.lang.String-java.lang.String-java.nio.file.attribute.FileAttribute...-" target="_blank"><code>createTempFile(Path, String, String, FileAttribute&lt;?&gt;)</code></a></li>
+<li>
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/nio/file/Files.html#createTempFile-java.lang.String-java.lang.String-java.nio.file.attribute.FileAttribute...-" target="_blank"><code>createTempFile(String, String, FileAttribute&lt;?&gt;)</code></a></li>
+</ul>
+<p>第一个方法允许代码指定临时文件的目录，第二个方法则在默认的临时文件目录中创建一个新文件。两种方法都允许你为文件名指定后缀，而第一个方法还允许你指定前缀。下面的代码片段展示了第二种方法的示例：</p>
+<div class="codeblock"><pre>try {
+    Path tempFile = Files.createTempFile(null, ".myapp");
+    System.out.format("The temporary file" +
+        " has been created: %s%n", tempFile)
+;
+} catch (IOException x) {
+    System.err.format("IOException: %s%n", x);
+}
+</pre></div>
+<p>运行此文件的结果将类似于以下内容：</p>
+<div class="codeblock"><pre>The temporary file has been created: /tmp/509668702974537184.myapp
+</pre></div>
+<p>临时文件名的具体格式是平台相关的。</p>
+
+
+        </div>
+        <div class="NavBit">
+            <a href="fileAttr.html" target="_top">« Previous</a>
+            •
+            <a href="../TOC.html" target="_top">Trail</a>
+            •
+            <a href="rafs.html" target="_top">Next »</a>
+        </div>
+    </div>
+    
+<hr class="clearfloat"/>
+
+<div id="Footer">
+
+<p class="footertext"><a href="https://www.oracle.com/corporate/">关于 Oracle</a> | 
+<a href="https://www.oracle.com/corporate/contact/">联系我们</a> | 
+<a href="https://www.oracle.com/legal/">法律声明</a> | 
+<a href="https://www.oracle.com/legal/terms.html">使用条款</a> | 
+<a href="https://www.oracle.com/legal/privacy/">您的隐私权利</a></p>
+
+<p class="footertext"><a href="http://www.oracle.com/pls/topic/lookup?ctx=cpyr&amp;id=en-US">
+版权所有 © 1995, 2022  Oracle 及其附属公司。保留所有权利。</a></p>
+       
+</div>    
+    <div class="PrintHeaders"><b>上一页：</b>管理元数据（文件和文件存储属性）
+        <br/><b>下一页：</b>随机访问文件</div>
+
+ 
+</body></html>

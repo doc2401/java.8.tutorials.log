@@ -1,0 +1,847 @@
+<!--?xml version="1.0" encoding="utf-8"?--><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en-US" xmlns="http://www.w3.org/1999/xhtml"><head>
+        <title>如何创建半透明和非矩形窗口（Java™ 教程 &gt; 使用 Swing 创建 GUI &gt; 使用其他 Swing 功能）</title>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+     <meta content="This Swing Java Tutorial describes developing graphical user interfaces (GUIs) for applications and applets using Swing components" name="description"/>
+     <meta content="java programming, learn java, java sample code, java swing, java ui, java user interface, swing components, swing events, swing layout, jfc, look and feel" name="keywords"/>
+        
+<style type="text/css">
+    body {
+        margin-left:10px;
+        margin-right:10px;
+        line-height: 1.5;
+        FONT-FAMILY: Arial, Helvetica, sans-serif; 
+        font-size: 0.8em;
+    }
+    
+    a:link{text-decoration:none; color:#09569d;}
+    a:visited{text-decoration:none; color: #3a87cf;}
+    a:hover{text-decoration:underline; }
+        
+    code{
+        font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .header-container {
+        background-color: #fff;
+        border-bottom: 1px solid #C1CFDA;
+        -webkit-box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+        box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+    }
+    
+    .bookwrapper {
+        width: auto;
+        margin: auto;
+    }
+    
+    .clearfix {
+    }
+    
+    .clearfloat {
+        clear: both;
+        overflow: auto;
+        height: 0px;
+        font-size: 1px;
+        line-height: 0px;
+    }
+    
+    #brandProdName {
+        width: auto;
+        height: auto;
+    }
+    
+    #logocover {
+        display: block;
+        background: transparent url(../../images/oracle-java-logo.png) 0px 0px no-repeat;
+        height: 50px;
+        width: 229px;
+        float: left;
+    }
+    
+    #productName {
+        font-size: 16px;
+        position: relative;
+        top: 19px;
+        padding-left: 3px;
+        color: #457798;
+        white-space: nowrap;
+        width: 340px;
+    }
+
+
+    .FigureCaption   { 
+        font-family: sans-serif; 
+        text-align: center;
+    }
+    
+    #TopBar_bl {        
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_br {
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_tl {
+        margin-left: -110px;
+        margin-right: -100px;       
+		align: left;
+        height: 60px;
+    }
+    #TopBar_tr {
+        width: 100%;
+        height: 60px;
+    }
+    
+    #TopBar {
+        min-width:700px;
+        padding:25px 100px 10px;
+        margin-bottom:25px;
+        clear:both;
+        
+        border-bottom:1px solid #d2dde5;
+        border-radius: 3px;
+    
+        background:#efefef; /* Old browsers */
+        /* IE9 SVG, needs conditional override of 'filter' to 'none' */
+        background: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiA/Pgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgdmlld0JveD0iMCAwIDEgMSIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJncmFkLXVjZ2ctZ2VuZXJhdGVkIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjAlIiB5MT0iMCUiIHgyPSIwJSIgeTI9IjEwMCUiPgogICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIgc3RvcC1vcGFjaXR5PSIxIi8+CiAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNlMmVmZjkiIHN0b3Atb3BhY2l0eT0iMSIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0idXJsKCNncmFkLXVjZ2ctZ2VuZXJhdGVkKSIgLz4KPC9zdmc+);
+        background: -moz-linear-gradient(top,  #ffffff 0%, #e2eff9 100%); /* FF3.6+ */
+        background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#ffffff), color-stop(100%,#e2eff9)); /* Chrome,Safari4+ */
+        background: -webkit-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Chrome10+,Safari5.1+ */
+        background: -o-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Opera 11.10+ */
+        background: -ms-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* IE10+ */
+        background: linear-gradient(to bottom,  #ffffff 0%,#e2eff9 100%); /* W3C */
+        filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ffffff', endColorstr='#e2eff9',GradientType=0 ); /* IE6-8 */
+        
+    }
+    
+    #TopBar_left {
+        line-height: 14px;
+        position: absolute;
+        padding-top: 30px;
+        padding-right: 30px;
+        padding-left: 30px;
+        text-align: left;
+        font: 13px/20px Arial, Helvetica, sans-serif;
+        font-weight: bold;
+        font-size: 20px;
+        color: #333;
+    }
+    
+    #TopBar_right {
+        line-height: 12px;
+        float: right;
+        padding-top: 10px;
+        padding-right: 30px;
+        text-align: left;
+    }
+    
+
+    @media print {
+        #BreadCrumbs, #Download {
+            display: none;
+        }
+    }
+    
+     
+    @media print {
+        #TopBar_right {
+            display: none;
+        }
+    }
+    #TopBar_right a {
+        font-size: 10px;
+        margin: 3px;
+        padding: 0;
+    }
+ 
+    #BreadCrumbs {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+        float: right;
+    }
+    
+    #BreadCrumbs a {
+        color:#09569d;
+    }
+    
+    #BreadCrumbs a:visited, #BreadCrumbs a:link {
+        text-decoration: none;
+    }
+    
+    #BreadCrumbs a:hover, #BreadCrumbs a:active {
+        text-decoration: underline;
+    }
+    
+    #PageTitle {
+        margin: 0 5px 0.5em 0;
+        color: #F90000;
+    }
+    
+    #PageContent{
+        margin: 0 5px 0 20px;
+    }
+    
+    .LeftBar_shown {
+        width: 13em;
+        float: left;
+    }
+    
+    @media print {
+        .LeftBar_shown {
+            display: none;
+        }
+    }
+    
+    .LeftBar_hidden {
+        display: none;
+    }
+    
+    #Footer {
+        padding-top: 10px;
+        padding-left: 10px;
+        margin-right: 10px;       
+    }
+    
+    .footertext {
+        font-size: 10px;
+        font-family: sans-serif; 
+        margin-top: 1px;
+    }
+
+    .NavBit  {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+    }
+    
+    @media print {
+        .NavBit {
+            display: none;
+        }
+    }
+    
+    #TagNotes {
+        text-align: right;        
+    }
+    
+    @media print {
+        #TagNotes a:visited, #TagNotes a:link {
+            color: #35556B;
+            text-decoration: none;
+        }
+    }
+    
+    #Contents a, .NavBit a, #TagNotes a {
+        color:#09569d;
+    }
+    
+    #TagNotes a:visited, #TagNotes a:link,
+    #Contents a:visited, #Contents a:link,
+    .NavBit a:visited, .NavBit a:link {
+        text-decoration: none;
+    }
+    
+    #TagNotes a:hover, #TagNotes a:active,   
+    #Contents a:hover, #Contents a:active,   
+    .NavBit a:hover, .NavBit a:active {  
+        text-decoration: underline;
+    }
+    
+    #Contents {
+        float: left;
+        font-family: sans-serif; 
+    }
+    @media print {
+        #Contents {
+            display: none;
+        }
+    }
+    @media screen {
+        div.PrintHeaders {
+            display: none;
+        }
+    }
+    .linkLESSON, .nolinkLESSON {
+        margin-left: 0.5em;
+        text-indent: -0.5em;
+    }
+    .linkAHEAD, .nolinkAHEAD, .linkQUESTIONS, .nolinkQUESTIONS   {
+        margin-left: 1.5em; 
+        text-indent: -0.5em
+    }
+    .linkBHEAD, .nolinkBHEAD   {
+        margin-left: 2.5em;
+        text-indent: -0.5em
+    }
+    .linkCHEAD, .nolinkCHEAD   {
+        margin-left: 3.5em;
+        text-indent: -0.5em
+    }
+    .nolinkLESSON, .nolinkAHEAD, .nolinkBHEAD, .nolinkCHEAD,
+    .nolinkQUESTIONS {
+        font-weight: bold;
+        color: #333;
+		
+		
+    }
+    .MainFlow_indented {
+        margin-right: 10px;
+        margin-left: 15em;
+        margin-bottom: 2em;
+
+    }
+    .MainFlow_wide {
+	
+        margin-right: 10px;
+        margin-left: 10px;
+        margin-bottom: 2em;
+
+    }
+    @media print {
+        .MainFlow_indented, .MainFlow_wide {
+            padding-top: 0;
+            margin-top: 10px;
+            margin-right: 10px;
+            margin-left: 0;
+        }
+    }
+    h1, h2, h3, h4, h5 {
+        color: #333;
+        
+    }
+
+    h1 {
+        font-weight: bold;
+        font-size: 20px;
+    }
+
+    h2 {
+        font-weight: bold;
+        font-size: 17px;
+    }
+
+    h3 {
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    h4 {
+        font-size: 15px;
+    }
+
+    h5 {
+        font-size: 12px;
+    }
+
+
+    #ToggleLeft {
+        display: none;
+    }
+    
+    .note {
+        margin: 0 30px 0px 30px;
+    }
+    
+    .codeblock {
+        margin: 0 30px 0px 30px;
+		font-size:12px;
+		font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .tocli {
+        list-style-type:none;
+    }
+
+    .betadraft {
+        color: red;
+    }
+
+</style>
+<script type="text/javascript">
+/* <![CDATA[ */
+    function leftBar() {
+        var nameq = 'tutorial_showLeftBar='
+        var cookies = document.cookie.split(';');
+        for (var i = 0; i < cookies.length; i++) {
+            var cookieString = cookies[i];
+            while (cookieString.charAt(0) == ' ') {
+                cookieString = cookieString.substring(1, cookieString.length);
+            }
+            if (cookieString.indexOf(nameq) == 0) {
+                cookieValue =  cookieString.substring(nameq.length,
+                        cookieString.length);
+                return cookieValue == 'yes';
+            }
+        }
+        return true;
+    }
+
+    function showLeft(b) {
+        var contents = document.getElementById("LeftBar");
+        var main = document.getElementById("MainFlow");
+        var toggle = document.getElementById("ToggleLeft");
+        if (b) {
+            contents.className = "LeftBar_shown";
+            main.className = "MainFlow_indented";
+            toggle.innerHTML = "Hide TOC";
+            document.cookie = 'tutorial_showLeftBar=yes; path=/';
+        } else {
+            contents.className = "LeftBar_hidden";
+            main.className = "MainFlow_wide";
+            toggle.innerHTML = "Show the TOC";
+            document.cookie = 'tutorial_showLeftBar=no; path=/';
+        }
+    }
+
+    function toggleLeft() {
+        showLeft(document.getElementById("LeftBar").className ==
+                "LeftBar_hidden");
+        document.getElementById("ToggleLeft").blur();
+    }
+
+    function load() {
+        showLeft(leftBar());
+        document.getElementById("ToggleLeft").style.display="inline";
+    }
+
+    function showCode(displayCodePage, codePath) {
+        var codePathEls = codePath.split("/");
+        var currDocPathEls = location.href.split("/");
+        //alert ("codePathEls = " + codePathEls + "\n" + "currDocPathEls = " + currDocPathEls);
+        currDocPathEls.pop(); // remove file name at the end
+        while (codePathEls.length > 0) {
+            if (codePathEls[0] == "..") {
+                codePathEls.shift();
+                currDocPathEls.pop();
+            } else {
+                break;
+            }
+        }
+        var fullCodePath = currDocPathEls.join("/") + "/" + codePathEls.join("/");
+        //alert ("fullCodePath = " + fullCodePath );
+        if (codePath.indexOf(".java") != -1 || codePath.indexOf(".jnlp") != -1) {
+            window.location.href = displayCodePage + "?code=" + encodeURI(fullCodePath);
+        } else {
+            window.location.href = fullCodePath;
+        }
+    }
+/* ]]> */    
+</script>
+
+
+    </head>
+<body onload="load()">
+    <noscript>
+        A browser with JavaScript enabled is required for this page to operate properly.
+    </noscript>
+        <!-- header -->
+    <div class="header-container">
+        <div class="bookwrapper clearfix">       
+            <div id="brandProdName">
+                <div id="logocover"></div>
+                <div id="productName">Documentation</div>
+            </div> 
+            <br class="clearfloat"/>
+        </div>
+    </div>
+    
+    <div id="TopBar">
+        <div id="TopBar_tr">
+            <div id="TopBar_tl">
+                <div id="TopBar_br"> <div id="TopBar_bl"> 
+                    <div id="TopBar_left">Java™ 教程</div>
+                        <div id="TopBar_right"><!--
+                            <a href="URL" target="_blank">外部链接</a><br/>
+                            -->
+<script type="text/javascript">function search() { var sform = document.getElementById("searchForm"); var srchelem = document.getElementById("searchField"); var srchelemreal = document.getElementById("keywordreal"); var srchval = srchelem.value; if (srchval.length == 0) { return false; } srchelemreal.value = srchval; sform.action = "http://docs.oracle.com/apps/search/search.jsp"; sform.method = "get"; sform.target = "_blank"; sform.submit(); }</script><form id="searchForm" onsubmit="return search()"><input name="category" type="hidden" value="java"/><input name="product" type="hidden" value="e25407-01"/><input id="keywordreal" name="q" type="hidden" value=""/><label for="searchField"><input id="searchField" onclick="this.value='';" size="30" type="text"/></label><input type="submit" value="搜索"/></form>
+<a href="javascript:toggleLeft()" id="ToggleLeft">隐藏目录</a></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="LeftBar_shown" id="LeftBar">
+        <div id="Contents">
+            <div class="linkLESSON"><a href="index.html">使用其他 Swing 功能</a></div>
+<div class="linkAHEAD"><a href="desktop.html">如何与 Desktop 类集成</a></div>
+<div class="nolinkAHEAD">如何创建透明和非矩形窗口</div>
+<div class="linkAHEAD"><a href="jlayer.html">如何使用 JLayer 类装饰组件</a></div>
+<div class="linkAHEAD"><a href="action.html">如何使用操作</a></div>
+<div class="linkAHEAD"><a href="timer.html">如何使用 Swing 定时器</a></div>
+<div class="linkAHEAD"><a href="access.html">如何支持辅助技术</a></div>
+<div class="linkAHEAD"><a href="focus.html">如何使用 Focus 子系统</a></div>
+<div class="linkAHEAD"><a href="keybinding.html">如何使用快捷键</a></div>
+<div class="linkAHEAD"><a href="modality.html">对话框中如何使用模态</a></div>
+<div class="linkAHEAD"><a href="printtable.html">如何打印表格</a></div>
+<div class="linkAHEAD"><a href="printtext.html">如何打印文本</a></div>
+<div class="linkAHEAD"><a href="splashscreen.html">如何创建启动画面</a></div>
+<div class="linkAHEAD"><a href="systemtray.html">如何使用系统托盘</a></div>
+<div class="linkAHEAD"><a href="problems.html">使用其他 Swing 功能解决常见问题</a></div>
+</div>
+    </div>
+    <div class="MainFlow_indented" id="MainFlow">
+    <div class="PrintHeaders"><b>路径：</b> 使用 Swing 创建 GUI  
+        <br/><b>课程：</b> 使用其他 Swing 功能</div>
+            <div id="BreadCrumbs"><a href="../../index.html" target="_top">主页</a>
+                &gt;
+                <a href="../index.html" target="_top">使用 Swing 创建 GUI</a>
+                &gt;
+                <a href="index.html" target="_top">使用其他 Swing 功能</a></div>
+            <div class="NavBit">
+                <a href="desktop.html" target="_top">« Previous</a> • <a href="../TOC.html" target="_top">Trail</a> • <a href="jlayer.html" target="_top">Next »</a>
+            </div>
+            <div class="Banner"><p style="background-color: rgb(247, 248, 249); border-width: 1px; padding: 10px; font-style: italic; border-style: solid; border-color: rgb(64, 74, 91);">Java 教程是为 JDK 8 编写的。本页面中描述的示例和实践未利用后续版本引入的改进，可能使用了现已不可用的技术。<br/>有关 Java SE 9 及后续版本中更新的语言特性的摘要，请参见<a href="https://docs.oracle.com/pls/topic/lookup?ctx=en/java/javase&amp;id=java_language_changes">Java 语言变更</a>。<br/>有关所有 JDK 版本的新功能、增强功能以及已移除或已弃用选项的信息，请参见<a href="https://www.oracle.com/technetwork/java/javase/jdk-relnotes-index-2162236.html">JDK 版本说明</a>。</p></div>
+            <div id="PageTitle"><h1>如何创建透明和非矩形窗口</h1></div>
+            <div id="PageContent">
+
+<!-- How to Create Translucent and Shaped Windows -->
+<p>从 Java 平台标准版 6（Java SE 6）更新 10 版本开始，您可以在 Swing 应用程序中添加半透明和非矩形窗口。本页面涵盖以下主题：</p>
+<ul>
+<li><a href="#supported">支持的功能</a></li>
+<li><a href="#capability">确定平台的功能</a></li>
+<li><a href="#uniform">如何实现统一的透明度</a></li>
+<li><a href="#per-pixel">如何实现逐像素透明度</a></li>
+<li><a href="#shaped">如何实现一个形状窗口</a></li>
+<li><a href="#6u10">Java SE 发布 6 更新 10 API</a></li>
+</ul>
+
+<!-- ====================================================== -->
+<h2><a id="supported" name="supported">支持的功能</a></h2>
+<p>此功能是 JDK 7 版本中公共 AWT 包的一部分，具有以下三种形式：</p>
+<ul>
+<li>您可以创建一个窗口，使用<em>uniform</em>透明度，其中每个像素具有相同的透明度（或 alpha）值。以下屏幕截图显示了一个透明度为 45% 的窗口。<center><img align="bottom" alt="A translucent window" height="225" src="../../figures/uiswing/misc/TranslucentWindow.png" width="331"/></center>
+<!-- ************************ -->
+
+<div class="note"><hr/><strong>试试这个：</strong> <p>点击“启动”按钮，使用<a class="OutsideLink" href="http://www.oracle.com/technetwork/java/javase/javawebstart/index.html" target="_blank">Java™ Web Start</a>运行透明窗口示例。此示例需要<a href="http://www.oracle.com/technetwork/java/javase/downloads/index.html">JDK 7</a>或更高版本。或者，若要自行编译和运行该示例，请参阅<a href="../examples/misc/index.html#TranslucentWindowDemo">示例索引</a>。</p>
+<a href="https://docs.oracle.com/javase/tutorialJWS/samples/uiswing/TranslucentWindowDemoProject/TranslucentWindowDemo.jnlp"><img align="bottom" alt="Launches the TranslucentWindowDemo example" height="23" src="../../images/jws-launch-button.png" width="88"/></a>
+<hr/></div>
+
+<!-- ************************ -->
+
+
+</li>
+<li>您可以创建一个窗口，使用<em>per-pixel</em>透明度，其中每个像素都有自己的 alpha 值。利用此功能，您可以定义 alpha 值的渐变来创建一个逐渐消失的窗口。以下屏幕截图显示了一个具有从顶部（完全透明）到底部（完全不透明）的渐变透明度的窗口。<center><img align="bottom" alt="A window with per-pixel translucency." height="222" src="../../figures/uiswing/misc/GradientWindow.png" width="333"/></center>
+<!-- ************************ -->
+
+<div class="note"><hr/><strong>试试这个：</strong> <p>点击“启动”按钮，使用<a class="OutsideLink" href="http://www.oracle.com/technetwork/java/javase/javawebstart/index.html" target="_blank">Java™ Web Start</a>运行 GradientTranslucentWindowDemo 示例。此示例需要 <a href="http://www.oracle.com/technetwork/java/javase/downloads/index.html">JDK 7</a> 或更高版本。或者，要自行编译和运行该示例，请参阅 <a href="../examples/misc/index.html#GradientTranslucentWindowDemo">示例索引</a>。</p>
+<a href="https://docs.oracle.com/javase/tutorialJWS/samples/uiswing/GradientTranslucentWindowDemoProject/GradientTranslucentWindowDemo.jnlp"><img align="bottom" alt="Launches the GradientTranslucentWindowDemo example" height="23" src="../../images/jws-launch-button.png" width="88"/></a>
+<hr/></div>
+
+<!-- ************************ -->
+
+
+</li>
+
+
+<li>你可以创建任意的窗口<code>Shape</code>你可以定义的 object。形状窗口可以是不透明的，也可以使用均匀或逐像素的半透明效果。下图显示了一个椭圆形窗口，其半透明度为 30%。<center><img align="bottom" alt="A oval-shaped window." height="229" src="../../figures/uiswing/misc/ShapedWindow.png" width="339"/></center>
+<!-- ************************ -->
+
+<div class="note"><hr/><strong>试试这个：</strong> <p>点击启动按钮，使用<a class="OutsideLink" href="http://www.oracle.com/technetwork/java/javase/javawebstart/index.html" target="_blank">Java™ Web Start</a>运行 ShapedWindowDemo 示例。此示例需要<a href="http://www.oracle.com/technetwork/java/javase/downloads/index.html">JDK 7</a>或更高版本。或者，要自行编译和运行该示例，请参阅<a href="../examples/misc/index.html#ShapedWindowDemo">示例索引</a>。</p>
+<a href="https://docs.oracle.com/javase/tutorialJWS/samples/uiswing/ShapedWindowDemoProject/ShapedWindowDemo.jnlp"><img align="bottom" alt="Launches the ShapedWindowDemo example" height="23" src="../../images/jws-launch-button.png" width="88"/></a>
+<hr/></div>
+
+<!-- ************************ -->
+
+
+</li>
+
+</ul>
+
+<!-- ====================================================== -->
+<h2><a id="capability" name="capability">确定平台的功能</a></h2>并非所有平台都支持所有这些功能。<code>UnsupportedOperationException</code>当代码尝试调用时抛出异常<code>setShape</code> or <code>setOpacity</code>在不支持这些功能的平台上，方法可能无法正常工作。因此，最佳实践是在实现某个功能之前，先检查平台是否支持该功能。<code>GraphicsDevice</code>类提供<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/awt/GraphicsDevice.html#isWindowTranslucencySupported-java.awt.GraphicsDevice.WindowTranslucency-" target="_blank"><code>isWindowTranslucencySupported(GraphicsDevice.WindowTranslucency)</code></a>你可以使用此目的的方法。你传入三个枚举值之一，定义在<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/awt/GraphicsDevice.WindowTranslucency.html" target="_blank"><code>GraphicsDevice.WindowTranslucency</code></a>，到此方法：<ul>
+<li><code>TRANSLUCENT</code>– 底层平台支持具有统一透明度的窗口，其中每个像素具有相同的 alpha 值。</li>
+<li><code>PERPIXEL_TRANSLUCENT</code>– 底层平台支持具有逐像素透明度的窗口。此功能是实现渐隐窗口所必需的。</li>
+<li><code>PERPIXEL_TRANSPARENT</code>– 底层平台支持形状窗口。</li>
+</ul>
+The <code>GraphicsConfiguration</code>类还提供<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/awt/GraphicsConfiguration.html#isTranslucencyCapable--" target="_blank"><code>isTranslucencyCapable</code></a>用于确定是否的方法<code>PERPIXEL_TRANSLUCENT</code>透明度由给定的<code>GraphicsConfiguration</code> object.
+<div class="note"><hr/><strong>版本说明：</strong> 半透明和形状窗口 API 最初作为私有 API 添加到 Java SE 6 Update 10 版本中。该功能在 JDK 7 版本中被移至公开的 AWT 包中。本教程描述的是 JDK 7 版本中可用的 API。有关 Java SE 6 Update 10 版本中的私有 API 与 JDK 7 版本中的公开 API 的对应关系，请参见 
+<a class="TutorialLink" href="#6u10" target="_top">Java SE 6 Update 10 API</a>。
+<hr/></div>以下代码展示了如何检查所有三种功能：<div class="codeblock"><pre>import static java.awt.GraphicsDevice.WindowTranslucency.*;
+
+// Determine what the default GraphicsDevice can support.
+GraphicsEnvironment ge =
+    GraphicsEnvironment.getLocalGraphicsEnvironment();
+GraphicsDevice gd = ge.getDefaultScreenDevice();
+
+boolean isUniformTranslucencySupported =
+    gd.isWindowTranslucencySupported(TRANSLUCENT);
+boolean isPerPixelTranslucencySupported =
+    gd.isWindowTranslucencySupported(PERPIXEL_TRANSLUCENT);
+boolean isShapedWindowSupported =
+    gd.isWindowTranslucencySupported(PERPIXEL_TRANSPARENT);
+</pre></div>
+<div class="note"><hr/><strong>注意：</strong> 在全屏模式下，这些功能均无法在 Windows 上正常工作。在全屏模式下调用任何相关方法都会抛出 <code>IllegalComponentStateException</code> 异常。
+<hr/></div>
+
+<!-- ====================================================== -->
+<h2><a id="uniform" name="uniform">如何实现统一的透明度</a></h2>您可以调用<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/awt/Window.html#setOpacity-float-" target="_blank"><code>setOpacity(float)</code></a>方法中的<code>Window</code> class. The <code>float</code>传递给此方法的参数表示窗口的透明度，应为 0 到 1 之间的值（包含）。数值越小，窗口越透明。还存在一个对应的<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/awt/Window.html#getOpacity--" target="_blank"><code>getOpacity</code></a> method.
+<p><a class="SourceLink" href="../examples/misc/TranslucentWindowDemoProject/src/misc/TranslucentWindowDemo.java" onclick="showCode('../../displayCode.html', '../examples/misc/TranslucentWindowDemoProject/src/misc/TranslucentWindowDemo.java'); return false;" target="_blank"><code><code>TranslucentWindowDemo.java</code></code></a> 示例创建了一个不透明度为 55%（透明度为 45%）的窗口。如果底层平台不支持透明窗口，该示例将退出。与不透明度相关的代码以粗体显示。</p>
+<div class="codeblock"><pre>import java.awt.*;
+import javax.swing.*;
+import static java.awt.GraphicsDevice.WindowTranslucency.*;
+
+public class TranslucentWindowDemo extends JFrame {
+    public TranslucentWindowDemo() {
+        super("TranslucentWindow");
+        setLayout(new GridBagLayout());
+
+        setSize(300,200);
+        setLocationRelativeTo(null);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+
+        //Add a sample button.
+        add(new JButton("I am a Button"));
+    }
+
+    public static void main(String[] args) {
+        // Determine if the GraphicsDevice supports translucency.
+        <b>GraphicsEnvironment ge = 
+            GraphicsEnvironment.getLocalGraphicsEnvironment();
+        GraphicsDevice gd = ge.getDefaultScreenDevice();</b>
+
+        //If translucent windows aren't supported, exit.
+        <b>if (!gd.isWindowTranslucencySupported(TRANSLUCENT)) {
+            System.err.println(
+                "Translucency is not supported");
+                System.exit(0);
+        }</b>
+        
+        JFrame.setDefaultLookAndFeelDecorated(true);
+
+        // Create the GUI on the event-dispatching thread
+        SwingUtilities.invokeLater(new Runnable() {
+            @Override
+            public void run() {
+                TranslucentWindowDemo tw = new TranslucentWindowDemo();
+
+                // Set the window to 55% opaque (45% translucent).
+                <b>tw.setOpacity(0.55f);</b>
+
+                // Display the window.
+                tw.setVisible(true);
+            }
+        });
+    }
+}
+</pre></div>
+<p>请注意，按钮也受到统一透明度的影响。设置不透明度会影响整个窗口，包括窗口包含的任何组件。</p>
+
+<!-- ====================================================== -->
+<h2><a id="per-pixel" name="per-pixel">如何实现逐像素透明度</a></h2>创建一个使用逐像素透明度的窗口，需要在窗口占据的矩形区域内定义 alpha 值。当像素的 alpha 值为零时，该像素完全透明。当像素的 alpha 值为 255 时，该像素完全不透明。当像素的 alpha 值为 128 时，该像素透明度为 50%，以此类推。一种实现 alpha 值之间平滑插值的简便方法是使用<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/awt/GradientPaint.html" target="_blank"><code>GradientPaint</code></a>类。所包含的示例使用了这种方法。<p>在窗口上调用 
+<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/awt/Window.html#setBackground-java.awt.Color-" target="_blank"><code>setBackground(new Color(0,0,0,0))</code></a> 会使软件使用 alpha 值来渲染逐像素透明度。实际上，调用 <code>setBackground(new Color(0,0,0,alpha)</code>，其中 <code>alpha</code> 小于 255，会安装逐像素透明效果。因此，如果你调用 <code>setBackground(new Color(0,0,0,128))</code> 且不做其他操作，窗口的每个背景像素将呈现 50% 的透明度。然而，如果你要创建自己的 alpha 值范围，很可能需要一个 alpha 值为 0 的情况。</p>
+<p>虽然公开 API 并未禁止，但您通常希望在无装饰窗口上启用逐像素透明。在大多数情况下，在有装饰的窗口上使用逐像素透明没有意义。这样做可能会禁用装饰，或导致其他平台相关的副作用。</p>
+<p>要确定一个窗口是否使用逐像素透明效果，可以使用<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/awt/Window.html#isOpaque--" target="_blank"><code>isOpaque</code></a>方法。</p>
+<p>下面是一个示例。首先，以下是实现该示例所需的步骤：</p>
+<ol>
+<li>Invoke <code>setBackground(new Color(0,0,0,0))</code>在窗口上。</li>
+<li>创建一个<code>JPanel</code>覆盖该实例的<code>paintComponent</code> method.</li>
+<li>在<code>paintComponent</code>方法，创建一个<code>GradientPaint</code> instance.</li>
+<li>在该示例中，矩形的顶部具有 0 的 alpha 值（最透明），底部具有 255 的 alpha 值（最不透明）。<code>GradientPaint</code>类会平滑地在矩形的顶部到底部之间插值 alpha 值。</li>
+<li>设置<code>GradientPaint</code>作为面板的 paint 方法的实例。</li>
+</ol>
+<p>以下是
+<a class="SourceLink" href="../examples/misc/GradientTranslucentWindowDemoProject/src/misc/GradientTranslucentWindowDemo.java" onclick="showCode('../../displayCode.html', '../examples/misc/GradientTranslucentWindowDemoProject/src/misc/GradientTranslucentWindowDemo.java'); return false;" target="_blank"><code><code>GradientTranslucentWindowDemo.java</code></code></a> 示例的代码。如果底层平台不支持逐像素透明，则此示例将退出。与创建渐变窗口相关的代码以粗体显示。</p>
+<div class="codeblock"><pre>import java.awt.*;
+import javax.swing.*;
+import static java.awt.GraphicsDevice.WindowTranslucency.*;
+
+public class GradientTranslucentWindowDemo extends JFrame {
+    public GradientTranslucentWindowDemo() {
+        super("GradientTranslucentWindow");
+
+        <b>setBackground(new Color(0,0,0,0));</b>
+        setSize(new Dimension(300,200));
+        setLocationRelativeTo(null);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+
+        <b>JPanel panel = new JPanel() {</b>
+            <b>@Override
+            protected void paintComponent(Graphics g) {
+                if (g instanceof Graphics2D) {
+                    final int R = 240;
+                    final int G = 240;
+                    final int B = 240;
+
+                    Paint p =
+                        new GradientPaint(0.0f, 0.0f, new Color(R, G, B, 0),
+                            0.0f, getHeight(), new Color(R, G, B, 255), true);
+                    Graphics2D g2d = (Graphics2D)g;
+                    g2d.setPaint(p);
+                    g2d.fillRect(0, 0, getWidth(), getHeight());
+                }
+            }
+        };</b>
+        setContentPane(panel);
+        setLayout(new GridBagLayout());
+        add(new JButton("I am a Button"));
+    }
+
+    public static void main(String[] args) {
+        // Determine what the GraphicsDevice can support.
+        <b>GraphicsEnvironment ge = 
+            GraphicsEnvironment.getLocalGraphicsEnvironment();
+        GraphicsDevice gd = ge.getDefaultScreenDevice();</b>
+        boolean isPerPixelTranslucencySupported = 
+            gd.isWindowTranslucencySupported(PERPIXEL_TRANSLUCENT);
+
+        //If translucent windows aren't supported, exit.
+        <b>if (!isPerPixelTranslucencySupported) {
+            System.out.println(
+                "Per-pixel translucency is not supported");
+                System.exit(0);
+        }</b>
+
+        JFrame.setDefaultLookAndFeelDecorated(true);
+
+        // Create the GUI on the event-dispatching thread
+        SwingUtilities.invokeLater(new Runnable() {
+            @Override
+            public void run() {
+                GradientTranslucentWindowDemo gtw = new
+                    GradientTranslucentWindowDemo();
+
+                // Display the window.
+                gtw.setVisible(true);
+            }
+        });
+    }
+}
+</pre></div>
+<p>请注意，按钮不受逐像素透明度的影响。设置逐像素透明度仅影响背景像素。如果希望窗口仅对背景像素具有均匀的透明效果，可以调用 <code>setBackground(new Color(0,0,0,alpha))</code>，其中 <code>alpha</code> 指定您所需的透明度。</p>
+
+<!-- ====================================================== -->
+<h2><a id="shaped" name="shaped">如何实现一个形状窗口</a></h2>您可以调用<a class="APILink" href="https://docs.oracle.com/javase/8/docs/api/java/awt/Window.html#setShape-java.awt.Shape-" target="_blank"><code>setShape(Shape)</code></a>方法中的<code>Window</code> class. The <code>Shape</code>传递给方法的参数决定了窗口如何被裁剪。当为窗口设置形状时，窗口装饰不会重新调整为新形状，因此设置形状在无装饰窗口上效果最佳。<p>设置窗口形状的最佳实践是在组件事件监听器的 <code>componentResized</code> 方法中调用 <code>setShape</code>。这种做法可以确保形状根据窗口的实际大小正确计算。下面的例子采用了这种方法。</p>
+<p><a class="SourceLink" href="../examples/misc/ShapedWindowDemoProject/src/misc/ShapedWindowDemo.java" onclick="showCode('../../displayCode.html', '../examples/misc/ShapedWindowDemoProject/src/misc/ShapedWindowDemo.java'); return false;" target="_blank"><code><code>ShapedWindowDemo.java</code></code></a> 示例创建了一个椭圆形窗口，透明度为 70%。如果底层平台不支持形状窗口，该示例将退出。如果底层平台不支持透明度，该示例将使用标准的不透明窗口。您可以修改此示例以创建一个同时使用逐像素透明度的形状窗口。</p>
+<p>与窗口形状相关的代码以粗体显示。</p>
+<div class="codeblock"><pre>import java.awt.*;
+import java.awt.event.*;
+import javax.swing.*;
+import java.awt.geom.Ellipse2D;
+import static java.awt.GraphicsDevice.WindowTranslucency.*;
+
+public class ShapedWindowDemo extends JFrame {
+    public ShapedWindowDemo() {
+        super("ShapedWindow");
+        setLayout(new GridBagLayout());
+
+        // It is best practice to set the window's shape in
+        // the componentResized method.  Then, if the window
+        // changes size, the shape will be correctly recalculated.
+        <b>addComponentListener(new ComponentAdapter() {</b>
+            // Give the window an elliptical shape.
+            // If the window is resized, the shape is recalculated here.
+            <b>@Override
+            public void componentResized(ComponentEvent e) {
+                setShape(new Ellipse2D.Double(0,0,getWidth(),getHeight()));
+            }
+        });</b>
+
+        <b>setUndecorated(true);</b>
+        setSize(300,200);
+        setLocationRelativeTo(null);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+
+        add(new JButton("I am a Button"));
+    }
+
+    public static void main(String[] args) {
+        // Determine what the GraphicsDevice can support.
+        <b>GraphicsEnvironment ge = 
+            GraphicsEnvironment.getLocalGraphicsEnvironment();
+        GraphicsDevice gd = ge.getDefaultScreenDevice();</b>
+        final boolean isTranslucencySupported = 
+            gd.isWindowTranslucencySupported(TRANSLUCENT);
+
+        //If shaped windows aren't supported, exit.
+        <b>if (!gd.isWindowTranslucencySupported(PERPIXEL_TRANSPARENT)) {
+            System.err.println("Shaped windows are not supported");
+            System.exit(0);
+        }</b>
+
+        //If translucent windows aren't supported, 
+        //create an opaque window.
+        if (!isTranslucencySupported) {
+            System.out.println(
+                "Translucency is not supported, creating an opaque window");
+        }
+
+        // Create the GUI on the event-dispatching thread
+        SwingUtilities.invokeLater(new Runnable() {
+            @Override
+            public void run() {
+                ShapedWindowDemo sw = new ShapedWindowDemo();
+
+                // Set the window to 70% translucency, if supported.
+                if (isTranslucencySupported) {
+                    sw.setOpacity(0.7f);
+                }
+
+                // Display the window.
+                sw.setVisible(true);
+            }
+        });
+    }
+}
+</pre></div>
+
+<!-- ====================================================== -->
+<h2><a name="6u10">Java SE 6 Update 10 API</a></h2>在更新版本中更改公共 API 是不允许的，因此当 Java SE 6 Update 10 版本添加了透明和形状窗口功能时，该功能是在私有<code>com.sun.awt.AWTUtilities</code>类。在 JDK 7 版本中，此功能被移至公共 AWT 包中。下表显示了私有方法如何映射到公共方法。<table border="1" cellpadding="0" summary="This table shows what the translucent and shaped
+window functionality in Java SE 6 Update 10 maps in JDK 7.
+cellspacing=">
+<tbody><tr>
+<th id="h1">Java SE 6 Update 10 中的方法</th>
+<th id="h2">JDK 7 对应版本</th>
+</tr>
+<tr>
+<td headers="h1"><code>AWTUtilities.isTranslucencySupported(Translucency)</code></td>
+<td headers="h2"><code>GraphicsDevice.isWindowTranslucencySupported(WindowTranslucency)</code></td>
+</tr>
+<tr>
+<td headers="h1"><code>AWTUtilities.isTranslucencyCapable(GraphicsConfiguration)</code></td>
+<td headers="h2"><code>GraphicsConfiguration.isTranslucencyCapable()</code></td>
+</tr>
+<tr>
+<td headers="h1"><code>AWTUtilities.setWindowOpacity(Window, float)</code></td>
+<td headers="h2"><code>Window.setOpacity(float)</code></td>
+</tr>
+<tr>
+<td headers="h1"><code>AWTUtilities.setWindowShape(Window, Shape)</code></td>
+<td headers="h2"><code>Window.setShape(Shape)</code></td>
+</tr>
+<tr>
+<td headers="h1"><code>AWTUtilities.setWindowOpaque(boolean)</code></td>
+<td headers="h2"><code>Window.setBackground(Color)</code> Passing <code>new Color(0,0,0,alpha)</code>此方法中，其中<code>alpha</code>小于 255 时，安装每像素透明度。</td>
+</tr>
+</tbody></table>
+
+        </div>
+        <div class="NavBit">
+            <a href="desktop.html" target="_top">« Previous</a>
+            •
+            <a href="../TOC.html" target="_top">Trail</a>
+            •
+            <a href="jlayer.html" target="_top">Next »</a>
+        </div>
+    </div>
+    
+<hr class="clearfloat"/>
+
+<div id="Footer">
+
+<p class="footertext"><a href="https://www.oracle.com/corporate/">关于 Oracle</a> | 
+<a href="https://www.oracle.com/corporate/contact/">联系我们</a> | 
+<a href="https://www.oracle.com/legal/">法律声明</a> | 
+<a href="https://www.oracle.com/legal/terms.html">使用条款</a> | 
+<a href="https://www.oracle.com/legal/privacy/">您的隐私权益</a></p>
+
+<p class="footertext"><a href="http://www.oracle.com/pls/topic/lookup?ctx=cpyr&amp;id=en-US">
+版权所有 © 1995, 2022  Oracle 及其附属公司。保留所有权利。</a></p>
+       
+</div>    
+    <div class="PrintHeaders"><b>上一页：</b>如何与 Desktop 类集成
+        <br/><b>下一页：</b>如何使用 JLayer 类装饰组件</div>
+
+ 
+</body></html>

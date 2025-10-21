@@ -1,0 +1,663 @@
+<!--?xml version="1.0" encoding="utf-8"?--><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en-US" xmlns="http://www.w3.org/1999/xhtml"><head>
+        <title>一个 GroupLayout 示例（Java™ 教程 &gt; 使用 Swing 创建 GUI &gt; 在容器中布局组件）</title>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+     <meta content="This Swing Java Tutorial describes developing graphical user interfaces (GUIs) for applications and applets using Swing components" name="description"/>
+     <meta content="java programming, learn java, java sample code, java swing, java ui, java user interface, swing components, swing events, swing layout, jfc, look and feel" name="keywords"/>
+        
+<style type="text/css">
+    body {
+        margin-left:10px;
+        margin-right:10px;
+        line-height: 1.5;
+        FONT-FAMILY: Arial, Helvetica, sans-serif; 
+        font-size: 0.8em;
+    }
+    
+    a:link{text-decoration:none; color:#09569d;}
+    a:visited{text-decoration:none; color: #3a87cf;}
+    a:hover{text-decoration:underline; }
+        
+    code{
+        font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .header-container {
+        background-color: #fff;
+        border-bottom: 1px solid #C1CFDA;
+        -webkit-box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+        box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+    }
+    
+    .bookwrapper {
+        width: auto;
+        margin: auto;
+    }
+    
+    .clearfix {
+    }
+    
+    .clearfloat {
+        clear: both;
+        overflow: auto;
+        height: 0px;
+        font-size: 1px;
+        line-height: 0px;
+    }
+    
+    #brandProdName {
+        width: auto;
+        height: auto;
+    }
+    
+    #logocover {
+        display: block;
+        background: transparent url(../../images/oracle-java-logo.png) 0px 0px no-repeat;
+        height: 50px;
+        width: 229px;
+        float: left;
+    }
+    
+    #productName {
+        font-size: 16px;
+        position: relative;
+        top: 19px;
+        padding-left: 3px;
+        color: #457798;
+        white-space: nowrap;
+        width: 340px;
+    }
+
+
+    .FigureCaption   { 
+        font-family: sans-serif; 
+        text-align: center;
+    }
+    
+    #TopBar_bl {        
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_br {
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_tl {
+        margin-left: -110px;
+        margin-right: -100px;       
+		align: left;
+        height: 60px;
+    }
+    #TopBar_tr {
+        width: 100%;
+        height: 60px;
+    }
+    
+    #TopBar {
+        min-width:700px;
+        padding:25px 100px 10px;
+        margin-bottom:25px;
+        clear:both;
+        
+        border-bottom:1px solid #d2dde5;
+        border-radius: 3px;
+    
+        background:#efefef; /* Old browsers */
+        /* IE9 SVG, needs conditional override of 'filter' to 'none' */
+        background: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiA/Pgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgdmlld0JveD0iMCAwIDEgMSIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJncmFkLXVjZ2ctZ2VuZXJhdGVkIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjAlIiB5MT0iMCUiIHgyPSIwJSIgeTI9IjEwMCUiPgogICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIgc3RvcC1vcGFjaXR5PSIxIi8+CiAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNlMmVmZjkiIHN0b3Atb3BhY2l0eT0iMSIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0idXJsKCNncmFkLXVjZ2ctZ2VuZXJhdGVkKSIgLz4KPC9zdmc+);
+        background: -moz-linear-gradient(top,  #ffffff 0%, #e2eff9 100%); /* FF3.6+ */
+        background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#ffffff), color-stop(100%,#e2eff9)); /* Chrome,Safari4+ */
+        background: -webkit-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Chrome10+,Safari5.1+ */
+        background: -o-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Opera 11.10+ */
+        background: -ms-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* IE10+ */
+        background: linear-gradient(to bottom,  #ffffff 0%,#e2eff9 100%); /* W3C */
+        filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ffffff', endColorstr='#e2eff9',GradientType=0 ); /* IE6-8 */
+        
+    }
+    
+    #TopBar_left {
+        line-height: 14px;
+        position: absolute;
+        padding-top: 30px;
+        padding-right: 30px;
+        padding-left: 30px;
+        text-align: left;
+        font: 13px/20px Arial, Helvetica, sans-serif;
+        font-weight: bold;
+        font-size: 20px;
+        color: #333;
+    }
+    
+    #TopBar_right {
+        line-height: 12px;
+        float: right;
+        padding-top: 10px;
+        padding-right: 30px;
+        text-align: left;
+    }
+    
+
+    @media print {
+        #BreadCrumbs, #Download {
+            display: none;
+        }
+    }
+    
+     
+    @media print {
+        #TopBar_right {
+            display: none;
+        }
+    }
+    #TopBar_right a {
+        font-size: 10px;
+        margin: 3px;
+        padding: 0;
+    }
+ 
+    #BreadCrumbs {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+        float: right;
+    }
+    
+    #BreadCrumbs a {
+        color:#09569d;
+    }
+    
+    #BreadCrumbs a:visited, #BreadCrumbs a:link {
+        text-decoration: none;
+    }
+    
+    #BreadCrumbs a:hover, #BreadCrumbs a:active {
+        text-decoration: underline;
+    }
+    
+    #PageTitle {
+        margin: 0 5px 0.5em 0;
+        color: #F90000;
+    }
+    
+    #PageContent{
+        margin: 0 5px 0 20px;
+    }
+    
+    .LeftBar_shown {
+        width: 13em;
+        float: left;
+    }
+    
+    @media print {
+        .LeftBar_shown {
+            display: none;
+        }
+    }
+    
+    .LeftBar_hidden {
+        display: none;
+    }
+    
+    #Footer {
+        padding-top: 10px;
+        padding-left: 10px;
+        margin-right: 10px;       
+    }
+    
+    .footertext {
+        font-size: 10px;
+        font-family: sans-serif; 
+        margin-top: 1px;
+    }
+
+    .NavBit  {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+    }
+    
+    @media print {
+        .NavBit {
+            display: none;
+        }
+    }
+    
+    #TagNotes {
+        text-align: right;        
+    }
+    
+    @media print {
+        #TagNotes a:visited, #TagNotes a:link {
+            color: #35556B;
+            text-decoration: none;
+        }
+    }
+    
+    #Contents a, .NavBit a, #TagNotes a {
+        color:#09569d;
+    }
+    
+    #TagNotes a:visited, #TagNotes a:link,
+    #Contents a:visited, #Contents a:link,
+    .NavBit a:visited, .NavBit a:link {
+        text-decoration: none;
+    }
+    
+    #TagNotes a:hover, #TagNotes a:active,   
+    #Contents a:hover, #Contents a:active,   
+    .NavBit a:hover, .NavBit a:active {  
+        text-decoration: underline;
+    }
+    
+    #Contents {
+        float: left;
+        font-family: sans-serif; 
+    }
+    @media print {
+        #Contents {
+            display: none;
+        }
+    }
+    @media screen {
+        div.PrintHeaders {
+            display: none;
+        }
+    }
+    .linkLESSON, .nolinkLESSON {
+        margin-left: 0.5em;
+        text-indent: -0.5em;
+    }
+    .linkAHEAD, .nolinkAHEAD, .linkQUESTIONS, .nolinkQUESTIONS   {
+        margin-left: 1.5em; 
+        text-indent: -0.5em
+    }
+    .linkBHEAD, .nolinkBHEAD   {
+        margin-left: 2.5em;
+        text-indent: -0.5em
+    }
+    .linkCHEAD, .nolinkCHEAD   {
+        margin-left: 3.5em;
+        text-indent: -0.5em
+    }
+    .nolinkLESSON, .nolinkAHEAD, .nolinkBHEAD, .nolinkCHEAD,
+    .nolinkQUESTIONS {
+        font-weight: bold;
+        color: #333;
+		
+		
+    }
+    .MainFlow_indented {
+        margin-right: 10px;
+        margin-left: 15em;
+        margin-bottom: 2em;
+
+    }
+    .MainFlow_wide {
+	
+        margin-right: 10px;
+        margin-left: 10px;
+        margin-bottom: 2em;
+
+    }
+    @media print {
+        .MainFlow_indented, .MainFlow_wide {
+            padding-top: 0;
+            margin-top: 10px;
+            margin-right: 10px;
+            margin-left: 0;
+        }
+    }
+    h1, h2, h3, h4, h5 {
+        color: #333;
+        
+    }
+
+    h1 {
+        font-weight: bold;
+        font-size: 20px;
+    }
+
+    h2 {
+        font-weight: bold;
+        font-size: 17px;
+    }
+
+    h3 {
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    h4 {
+        font-size: 15px;
+    }
+
+    h5 {
+        font-size: 12px;
+    }
+
+
+    #ToggleLeft {
+        display: none;
+    }
+    
+    .note {
+        margin: 0 30px 0px 30px;
+    }
+    
+    .codeblock {
+        margin: 0 30px 0px 30px;
+		font-size:12px;
+		font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .tocli {
+        list-style-type:none;
+    }
+
+    .betadraft {
+        color: red;
+    }
+
+</style>
+<script type="text/javascript">
+/* <![CDATA[ */
+    function leftBar() {
+        var nameq = 'tutorial_showLeftBar='
+        var cookies = document.cookie.split(';');
+        for (var i = 0; i < cookies.length; i++) {
+            var cookieString = cookies[i];
+            while (cookieString.charAt(0) == ' ') {
+                cookieString = cookieString.substring(1, cookieString.length);
+            }
+            if (cookieString.indexOf(nameq) == 0) {
+                cookieValue =  cookieString.substring(nameq.length,
+                        cookieString.length);
+                return cookieValue == 'yes';
+            }
+        }
+        return true;
+    }
+
+    function showLeft(b) {
+        var contents = document.getElementById("LeftBar");
+        var main = document.getElementById("MainFlow");
+        var toggle = document.getElementById("ToggleLeft");
+        if (b) {
+            contents.className = "LeftBar_shown";
+            main.className = "MainFlow_indented";
+            toggle.innerHTML = "Hide TOC";
+            document.cookie = 'tutorial_showLeftBar=yes; path=/';
+        } else {
+            contents.className = "LeftBar_hidden";
+            main.className = "MainFlow_wide";
+            toggle.innerHTML = "Show the TOC";
+            document.cookie = 'tutorial_showLeftBar=no; path=/';
+        }
+    }
+
+    function toggleLeft() {
+        showLeft(document.getElementById("LeftBar").className ==
+                "LeftBar_hidden");
+        document.getElementById("ToggleLeft").blur();
+    }
+
+    function load() {
+        showLeft(leftBar());
+        document.getElementById("ToggleLeft").style.display="inline";
+    }
+
+    function showCode(displayCodePage, codePath) {
+        var codePathEls = codePath.split("/");
+        var currDocPathEls = location.href.split("/");
+        //alert ("codePathEls = " + codePathEls + "\n" + "currDocPathEls = " + currDocPathEls);
+        currDocPathEls.pop(); // remove file name at the end
+        while (codePathEls.length > 0) {
+            if (codePathEls[0] == "..") {
+                codePathEls.shift();
+                currDocPathEls.pop();
+            } else {
+                break;
+            }
+        }
+        var fullCodePath = currDocPathEls.join("/") + "/" + codePathEls.join("/");
+        //alert ("fullCodePath = " + fullCodePath );
+        if (codePath.indexOf(".java") != -1 || codePath.indexOf(".jnlp") != -1) {
+            window.location.href = displayCodePage + "?code=" + encodeURI(fullCodePath);
+        } else {
+            window.location.href = fullCodePath;
+        }
+    }
+/* ]]> */    
+</script>
+
+
+    </head>
+<body onload="load()">
+    <noscript>
+        A browser with JavaScript enabled is required for this page to operate properly.
+    </noscript>
+        <!-- header -->
+    <div class="header-container">
+        <div class="bookwrapper clearfix">       
+            <div id="brandProdName">
+                <div id="logocover"></div>
+                <div id="productName">Documentation</div>
+            </div> 
+            <br class="clearfloat"/>
+        </div>
+    </div>
+    
+    <div id="TopBar">
+        <div id="TopBar_tr">
+            <div id="TopBar_tl">
+                <div id="TopBar_br"> <div id="TopBar_bl"> 
+                    <div id="TopBar_left">Java™ 教程</div>
+                        <div id="TopBar_right"><!--
+                            <a href="URL" target="_blank">外部链接</a><br/>
+                            -->
+<script type="text/javascript">function search() { var sform = document.getElementById("searchForm"); var srchelem = document.getElementById("searchField"); var srchelemreal = document.getElementById("keywordreal"); var srchval = srchelem.value; if (srchval.length == 0) { return false; } srchelemreal.value = srchval; sform.action = "http://docs.oracle.com/apps/search/search.jsp"; sform.method = "get"; sform.target = "_blank"; sform.submit(); }</script><form id="searchForm" onsubmit="return search()"><input name="category" type="hidden" value="java"/><input name="product" type="hidden" value="e25407-01"/><input id="keywordreal" name="q" type="hidden" value=""/><label for="searchField"><input id="searchField" onclick="this.value='';" size="30" type="text"/></label><input type="submit" value="搜索"/></form>
+<a href="javascript:toggleLeft()" id="ToggleLeft">隐藏目录</a></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="LeftBar_shown" id="LeftBar">
+        <div id="Contents">
+            <div class="linkLESSON"><a href="index.html">在容器中布局组件</a></div>
+<div class="linkAHEAD"><a href="visual.html">布局管理器的视觉指南</a></div>
+<div class="linkAHEAD"><a href="using.html">使用布局管理器</a></div>
+<div class="linkAHEAD"><a href="howLayoutWorks.html">布局管理如何工作</a></div>
+<div class="linkAHEAD"><a href="layoutlist.html">如何使用各种布局管理器</a></div>
+<div class="linkAHEAD"><a href="border.html">如何使用 BorderLayout</a></div>
+<div class="linkAHEAD"><a href="box.html">如何使用 BoxLayout</a></div>
+<div class="linkAHEAD"><a href="card.html">如何使用 CardLayout</a></div>
+<div class="linkAHEAD"><a href="flow.html">如何使用 FlowLayout</a></div>
+<div class="linkAHEAD"><a href="gridbag.html">如何使用 GridBagLayout</a></div>
+<div class="linkAHEAD"><a href="grid.html">如何使用 GridLayout</a></div>
+<div class="linkAHEAD"><a href="group.html">如何使用 GroupLayout</a></div>
+<div class="nolinkBHEAD">一个 GroupLayout 示例</div>
+<div class="linkAHEAD"><a href="spring.html">如何使用 SpringLayout</a></div>
+<div class="linkAHEAD"><a href="custom.html">创建自定义布局管理器</a></div>
+<div class="linkAHEAD"><a href="none.html">无需布局管理器（绝对定位）</a></div>
+<div class="linkAHEAD"><a href="problems.html">解决常见的布局问题</a></div>
+</div>
+    </div>
+    <div class="MainFlow_indented" id="MainFlow">
+    <div class="PrintHeaders"><b>路径：</b> 使用 Swing 创建 GUI  
+        <br/><b>课程：</b> 在容器中布局组件  
+        <br/><b>小节：</b> 如何使用 GroupLayout</div>
+            <div id="BreadCrumbs"><a href="../../index.html" target="_top">首页</a>
+                &gt;
+                <a href="../index.html" target="_top">使用 Swing 创建 GUI</a>
+                &gt;
+                <a href="index.html" target="_top">在容器中布局组件</a></div>
+            <div class="NavBit">
+                <a href="group.html" target="_top">« Previous</a> • <a href="../TOC.html" target="_top">Trail</a> • <a href="spring.html" target="_top">Next »</a>
+            </div>
+            <div class="Banner"><p style="background-color: rgb(247, 248, 249); border-width: 1px; padding: 10px; font-style: italic; border-style: solid; border-color: rgb(64, 74, 91);">Java 教程是为 JDK 8 编写的。本页面中描述的示例和实践未利用后续版本引入的改进，可能使用了现已不可用的技术。<br/>有关 Java SE 9 及后续版本中更新的语言特性的摘要，请参见<a href="https://docs.oracle.com/pls/topic/lookup?ctx=en/java/javase&amp;id=java_language_changes">Java 语言变更</a>。<br/>有关所有 JDK 版本的新功能、改进以及已移除或已弃用选项的信息，请参见<a href="https://www.oracle.com/technetwork/java/javase/jdk-relnotes-index-2162236.html">JDK 版本说明</a>。</p></div>
+            <div id="PageTitle"><h1>一个 GroupLayout 示例</h1></div>
+            <div id="PageContent">
+
+
+<div class="note"><hr/><strong>注意：</strong> 本教程讲解手动编写布局代码，这可能具有挑战性。如果您不打算学习布局管理的所有细节，可以考虑使用 <code>GroupLayout</code> 布局管理器配合构建工具来布局您的 GUI。其中一个这样的构建工具是 
+<a class="TutorialLink" href="../learn/index.html" target="_top">NetBeans IDE</a>。否则，如果您希望手动编码且不想使用 <code>GroupLayout</code>，那么推荐使用 <code>GridBagLayout</code>，它是次灵活且功能强大的布局管理器。</div> 
+
+<p>如果您有兴趣使用 JavaFX 创建您的 GUI，请参阅
+<a class="OutsideLink" href="https://docs.oracle.com/javase/8/javafx/layout-tutorial/index.html" target="_blank">在 JavaFX 中使用布局</a>。</p>
+
+
+<p>作为使用 <code>GroupLayout</code> 创建 GUI 的一个示例，我们来为这个“查找”对话框创建一个布局：</p>
+<center><img align="bottom" alt="Find." height="121" src="../../figures/uiswing/layout/find.png" width="348"/></center><h2>水平布局</h2>
+<p>从左到右考察水平方向，我们可以看到有三个按顺序排列的组。第一个实际上不是一个组，只是一个组件——标签。第二个组包含文本字段和复选框（我们稍后会对其进行分解）。第三个组是两个按钮组成的组。如图所示：</p>
+<center><img align="bottom" alt="Find." height="105" src="../../figures/uiswing/layout/find_a1.PNG" width="348"/></center><p>让我们在代码中勾勒出顺序组。请注意，<code>GroupLayout.Alignment.LEADING</code> 对应于水平方向的左对齐。另外请注意，我们没有指定间隙，假设启用了<i>自动插入间隙</i>功能。</p>
+<div class="codeblock"><pre>layout.setHorizontalGroup(layout.createSequentialGroup()
+    .addComponent(label)
+    .addGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING))
+    .addGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING))
+);
+</pre></div>
+<p>现在让我们分解中间的组。这是最难的一个。有一个文本字段与两组并行的组并列，每组包含两个复选框。参见以下图示：</p>
+<center><img align="bottom" alt="Find_a2." height="111" src="../../figures/uiswing/layout/find_a2.PNG" width="210"/></center><p>让我们添加相应的代码：</p>
+<div class="codeblock"><pre>layout.setHorizontalGroup(layout.createSequentialGroup()
+    .addComponent(label)
+    .addGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)
+         .addComponent(textField)
+         .addGroup(layout.createSequentialGroup()
+              .addGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)
+                  .addComponent(caseCheckBox)
+                  .addComponent(wholeCheckBox))
+              .addGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)
+                  .addComponent(wrapCheckBox)
+                  .addComponent(backCheckBox))))
+     .addGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING))
+);
+</pre></div>
+<p>我们希望文本字段可以调整大小，但这种情况会自动发生，因为 <code>JTextField</code> 默认返回正确的最大尺寸。</p>
+<p>右侧的剩余组是简单的：它只包含两个按钮。以下是代码：</p>
+<div class="codeblock"><pre>layout.setHorizontalGroup(layout.createSequentialGroup()
+    .addComponent(label)
+    .addGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)
+        .addComponent(textField)
+        .addGroup(layout.createSequentialGroup()
+            .addGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)
+                .addComponent(caseCheckBox)
+                .addComponent(wholeCheckBox))
+            .addGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)
+                .addComponent(wrapCheckBox)
+                .addComponent(backCheckBox))))
+    .addGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)
+        .addComponent(findButton)
+        .addComponent(cancelButton))
+);
+</pre></div>
+<p>最后，我们希望按钮始终具有相同的大小，因此让我们将它们链接起来：</p>
+<div class="codeblock"><pre>layout.linkSize(SwingConstants.HORIZONTAL, findButton, cancelButton);
+</pre></div>                        
+<p>现在我们已经完成了水平方向。让我们切换到垂直方向。从现在开始，我们只需要考虑 y 轴。</p>
+<h2>垂直布局</h2>
+<p>在垂直方向上，我们从 <i>上到下</i> 检查布局。我们肯定希望第一行的所有组件都与基线对齐。因此，在垂直轴上，先是一个基线组，然后是剩余组件的组。参见下图。</p>
+<center><img align="bottom" alt="Find_a3." height="94" src="../../figures/uiswing/layout/find_a3.PNG" width="384"/></center><p>让我们来草拟一下代码。首先，我们需要定义两个并行的组。请注意，<code>GroupLayout.Alignment.LEADING</code> 对应于垂直方向上的顶部对齐。</p>
+<div class="codeblock"><pre>layout.setVerticalGroup(layout.createSequentialGroup()
+    .addGroup(layout.createParallelGroup(GroupLayout.Alignment.BASELINE))
+    .addGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING))
+);
+</pre></div>
+<p>我们可以立即填充基线组：</p>
+<div class="codeblock"><pre>layout.setVerticalGroup(layout.createSequentialGroup()
+    .addGroup(layout.createParallelGroup(GroupLayout.Alignment.BASELINE)
+        .addComponent(label)
+        .addComponent(textField)
+        .addComponent(findButton))
+    .addGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING))
+);
+</pre></div>
+<p>现在我们来看底部这一组。请注意，取消按钮与复选框不在同一基线上；它是顶部对齐的。因此，第二个并行组由按钮和两个基线组的顺序组组成，这两个基线组包含复选框：</p>
+<center><img align="bottom" alt="Find_a4." height="51" src="../../figures/uiswing/layout/find_a4.PNG" width="332"/></center><p>对应的代码如下：</p>
+<div class="codeblock"><pre>layout.setVerticalGroup(layout.createSequentialGroup()
+    .addGroup(layout.createParallelGroup(GroupLayout.Alignment.BASELINE)
+        .addComponent(label)
+        .addComponent(textField)
+        .addComponent(findButton))
+    .addGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)
+        .addGroup(layout.createSequentialGroup()
+            .addGroup(layout.createParallelGroup(GroupLayout.Alignment.BASELINE)
+                .addComponent(caseCheckBox)
+                .addComponent(wrapCheckBox))
+            .addGroup(layout.createParallelGroup(GroupLayout.Alignment.BASELINE)
+                .addComponent(wholeCheckBox)
+                .addComponent(backCheckBox)))
+        .addComponent(cancelButton))
+);
+</pre></div>
+<p>因此，我们创建了一个完整的布局，包括调整大小行为，而无需指定任何像素值——这是一个真正的跨平台布局。请注意，我们无需指定组件之间的间距，系统会自动提供正确的间距，并符合外观和感觉指南。这是查找对话框布局的完整代码：</p>
+<div class="codeblock"><pre>GroupLayout layout = new GroupLayout(getContentPane());
+getContentPane().setLayout(layout);
+layout.setAutoCreateGaps(true);
+layout.setAutoCreateContainerGaps(true);
+
+layout.setHorizontalGroup(layout.createSequentialGroup()
+    .addComponent(label)
+    .addGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)
+        .addComponent(textField)
+        .addGroup(layout.createSequentialGroup()
+            .addGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)
+                .addComponent(caseCheckBox)
+                .addComponent(wholeCheckBox))
+            .addGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)
+                .addComponent(wrapCheckBox)
+                .addComponent(backCheckBox))))
+    .addGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)
+        .addComponent(findButton)
+        .addComponent(cancelButton))
+);
+layout.linkSize(SwingConstants.HORIZONTAL, findButton, cancelButton);
+
+layout.setVerticalGroup(layout.createSequentialGroup()
+    .addGroup(layout.createParallelGroup(GroupLayout.Alignment.BASELINE)
+        .addComponent(label)
+        .addComponent(textField)
+        .addComponent(findButton))
+    .addGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)
+        .addGroup(layout.createSequentialGroup()
+            .addGroup(layout.createParallelGroup(GroupLayout.Alignment.BASELINE)
+                .addComponent(caseCheckBox)
+                .addComponent(wrapCheckBox))
+            .addGroup(layout.createParallelGroup(GroupLayout.Alignment.BASELINE)
+                .addComponent(wholeCheckBox)
+                .addComponent(backCheckBox)))
+        .addComponent(cancelButton))
+);
+</pre></div>
+<p>这是完整的<a class="SourceLink" href="../examples/layout/FindProject/src/layout/Find.java" onclick="showCode('../../displayCode.html', '../examples/layout/FindProject/src/layout/Find.java'); return false;" target="_blank"><code>Find.java </code></a>文件。你可以编译并运行它。尝试水平调整对话框大小，看看布局如何自动适应新的尺寸。</p>
+
+
+        </div>
+        <div class="NavBit">
+            <a href="group.html" target="_top">« Previous</a>
+            •
+            <a href="../TOC.html" target="_top">Trail</a>
+            •
+            <a href="spring.html" target="_top">Next »</a>
+        </div>
+    </div>
+    
+<hr class="clearfloat"/>
+
+<div id="Footer">
+
+<p class="footertext"><a href="https://www.oracle.com/corporate/">关于 Oracle</a> | 
+<a href="https://www.oracle.com/corporate/contact/">联系我们</a> | 
+<a href="https://www.oracle.com/legal/">法律声明</a> | 
+<a href="https://www.oracle.com/legal/terms.html">使用条款</a> | 
+<a href="https://www.oracle.com/legal/privacy/">您的隐私权利</a></p>
+
+<p class="footertext"><a href="http://www.oracle.com/pls/topic/lookup?ctx=cpyr&amp;id=en-US">
+版权所有 © 1995, 2022  Oracle 和/或其附属公司。保留所有权利。</a></p>
+       
+</div>    
+    <div class="PrintHeaders"><b>上一页：</b> 如何使用 GroupLayout  
+<br/><b>下一页：</b> 如何使用 SpringLayout</div>
+
+ 
+</body></html>

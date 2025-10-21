@@ -1,0 +1,757 @@
+<!--?xml version="1.0" encoding="utf-8"?--><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en-US" xmlns="http://www.w3.org/1999/xhtml"><head>
+        <title>使用文件和格式转换器（Java™ 教程 &gt; 声音）</title>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+     <meta content="This Java tutorial describes the sampled-audio system, the MIDI system, and the Java Sound API packages." name="description"/>
+     <meta content="java programming, learn java, java sample code, java sound API, sampled audio, MIDI, sequencer, audio" name="keywords"/>
+        
+<style type="text/css">
+    body {
+        margin-left:10px;
+        margin-right:10px;
+        line-height: 1.5;
+        FONT-FAMILY: Arial, Helvetica, sans-serif; 
+        font-size: 0.8em;
+    }
+    
+    a:link{text-decoration:none; color:#09569d;}
+    a:visited{text-decoration:none; color: #3a87cf;}
+    a:hover{text-decoration:underline; }
+        
+    code{
+        font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .header-container {
+        background-color: #fff;
+        border-bottom: 1px solid #C1CFDA;
+        -webkit-box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+        box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+    }
+    
+    .bookwrapper {
+        width: auto;
+        margin: auto;
+    }
+    
+    .clearfix {
+    }
+    
+    .clearfloat {
+        clear: both;
+        overflow: auto;
+        height: 0px;
+        font-size: 1px;
+        line-height: 0px;
+    }
+    
+    #brandProdName {
+        width: auto;
+        height: auto;
+    }
+    
+    #logocover {
+        display: block;
+        background: transparent url(../images/oracle-java-logo.png) 0px 0px no-repeat;
+        height: 50px;
+        width: 229px;
+        float: left;
+    }
+    
+    #productName {
+        font-size: 16px;
+        position: relative;
+        top: 19px;
+        padding-left: 3px;
+        color: #457798;
+        white-space: nowrap;
+        width: 340px;
+    }
+
+
+    .FigureCaption   { 
+        font-family: sans-serif; 
+        text-align: center;
+    }
+    
+    #TopBar_bl {        
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_br {
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_tl {
+        margin-left: -110px;
+        margin-right: -100px;       
+		align: left;
+        height: 60px;
+    }
+    #TopBar_tr {
+        width: 100%;
+        height: 60px;
+    }
+    
+    #TopBar {
+        min-width:700px;
+        padding:25px 100px 10px;
+        margin-bottom:25px;
+        clear:both;
+        
+        border-bottom:1px solid #d2dde5;
+        border-radius: 3px;
+    
+        background:#efefef; /* Old browsers */
+        /* IE9 SVG, needs conditional override of 'filter' to 'none' */
+        background: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiA/Pgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgdmlld0JveD0iMCAwIDEgMSIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJncmFkLXVjZ2ctZ2VuZXJhdGVkIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjAlIiB5MT0iMCUiIHgyPSIwJSIgeTI9IjEwMCUiPgogICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIgc3RvcC1vcGFjaXR5PSIxIi8+CiAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNlMmVmZjkiIHN0b3Atb3BhY2l0eT0iMSIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0idXJsKCNncmFkLXVjZ2ctZ2VuZXJhdGVkKSIgLz4KPC9zdmc+);
+        background: -moz-linear-gradient(top,  #ffffff 0%, #e2eff9 100%); /* FF3.6+ */
+        background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#ffffff), color-stop(100%,#e2eff9)); /* Chrome,Safari4+ */
+        background: -webkit-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Chrome10+,Safari5.1+ */
+        background: -o-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Opera 11.10+ */
+        background: -ms-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* IE10+ */
+        background: linear-gradient(to bottom,  #ffffff 0%,#e2eff9 100%); /* W3C */
+        filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ffffff', endColorstr='#e2eff9',GradientType=0 ); /* IE6-8 */
+        
+    }
+    
+    #TopBar_left {
+        line-height: 14px;
+        position: absolute;
+        padding-top: 30px;
+        padding-right: 30px;
+        padding-left: 30px;
+        text-align: left;
+        font: 13px/20px Arial, Helvetica, sans-serif;
+        font-weight: bold;
+        font-size: 20px;
+        color: #333;
+    }
+    
+    #TopBar_right {
+        line-height: 12px;
+        float: right;
+        padding-top: 10px;
+        padding-right: 30px;
+        text-align: left;
+    }
+    
+
+    @media print {
+        #BreadCrumbs, #Download {
+            display: none;
+        }
+    }
+    
+     
+    @media print {
+        #TopBar_right {
+            display: none;
+        }
+    }
+    #TopBar_right a {
+        font-size: 10px;
+        margin: 3px;
+        padding: 0;
+    }
+ 
+    #BreadCrumbs {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+        float: right;
+    }
+    
+    #BreadCrumbs a {
+        color:#09569d;
+    }
+    
+    #BreadCrumbs a:visited, #BreadCrumbs a:link {
+        text-decoration: none;
+    }
+    
+    #BreadCrumbs a:hover, #BreadCrumbs a:active {
+        text-decoration: underline;
+    }
+    
+    #PageTitle {
+        margin: 0 5px 0.5em 0;
+        color: #F90000;
+    }
+    
+    #PageContent{
+        margin: 0 5px 0 20px;
+    }
+    
+    .LeftBar_shown {
+        width: 13em;
+        float: left;
+    }
+    
+    @media print {
+        .LeftBar_shown {
+            display: none;
+        }
+    }
+    
+    .LeftBar_hidden {
+        display: none;
+    }
+    
+    #Footer {
+        padding-top: 10px;
+        padding-left: 10px;
+        margin-right: 10px;       
+    }
+    
+    .footertext {
+        font-size: 10px;
+        font-family: sans-serif; 
+        margin-top: 1px;
+    }
+
+    .NavBit  {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+    }
+    
+    @media print {
+        .NavBit {
+            display: none;
+        }
+    }
+    
+    #TagNotes {
+        text-align: right;        
+    }
+    
+    @media print {
+        #TagNotes a:visited, #TagNotes a:link {
+            color: #35556B;
+            text-decoration: none;
+        }
+    }
+    
+    #Contents a, .NavBit a, #TagNotes a {
+        color:#09569d;
+    }
+    
+    #TagNotes a:visited, #TagNotes a:link,
+    #Contents a:visited, #Contents a:link,
+    .NavBit a:visited, .NavBit a:link {
+        text-decoration: none;
+    }
+    
+    #TagNotes a:hover, #TagNotes a:active,   
+    #Contents a:hover, #Contents a:active,   
+    .NavBit a:hover, .NavBit a:active {  
+        text-decoration: underline;
+    }
+    
+    #Contents {
+        float: left;
+        font-family: sans-serif; 
+    }
+    @media print {
+        #Contents {
+            display: none;
+        }
+    }
+    @media screen {
+        div.PrintHeaders {
+            display: none;
+        }
+    }
+    .linkLESSON, .nolinkLESSON {
+        margin-left: 0.5em;
+        text-indent: -0.5em;
+    }
+    .linkAHEAD, .nolinkAHEAD, .linkQUESTIONS, .nolinkQUESTIONS   {
+        margin-left: 1.5em; 
+        text-indent: -0.5em
+    }
+    .linkBHEAD, .nolinkBHEAD   {
+        margin-left: 2.5em;
+        text-indent: -0.5em
+    }
+    .linkCHEAD, .nolinkCHEAD   {
+        margin-left: 3.5em;
+        text-indent: -0.5em
+    }
+    .nolinkLESSON, .nolinkAHEAD, .nolinkBHEAD, .nolinkCHEAD,
+    .nolinkQUESTIONS {
+        font-weight: bold;
+        color: #333;
+		
+		
+    }
+    .MainFlow_indented {
+        margin-right: 10px;
+        margin-left: 15em;
+        margin-bottom: 2em;
+
+    }
+    .MainFlow_wide {
+	
+        margin-right: 10px;
+        margin-left: 10px;
+        margin-bottom: 2em;
+
+    }
+    @media print {
+        .MainFlow_indented, .MainFlow_wide {
+            padding-top: 0;
+            margin-top: 10px;
+            margin-right: 10px;
+            margin-left: 0;
+        }
+    }
+    h1, h2, h3, h4, h5 {
+        color: #333;
+        
+    }
+
+    h1 {
+        font-weight: bold;
+        font-size: 20px;
+    }
+
+    h2 {
+        font-weight: bold;
+        font-size: 17px;
+    }
+
+    h3 {
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    h4 {
+        font-size: 15px;
+    }
+
+    h5 {
+        font-size: 12px;
+    }
+
+
+    #ToggleLeft {
+        display: none;
+    }
+    
+    .note {
+        margin: 0 30px 0px 30px;
+    }
+    
+    .codeblock {
+        margin: 0 30px 0px 30px;
+		font-size:12px;
+		font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .tocli {
+        list-style-type:none;
+    }
+
+    .betadraft {
+        color: red;
+    }
+
+</style>
+<script type="text/javascript">
+/* <![CDATA[ */
+    function leftBar() {
+        var nameq = 'tutorial_showLeftBar='
+        var cookies = document.cookie.split(';');
+        for (var i = 0; i < cookies.length; i++) {
+            var cookieString = cookies[i];
+            while (cookieString.charAt(0) == ' ') {
+                cookieString = cookieString.substring(1, cookieString.length);
+            }
+            if (cookieString.indexOf(nameq) == 0) {
+                cookieValue =  cookieString.substring(nameq.length,
+                        cookieString.length);
+                return cookieValue == 'yes';
+            }
+        }
+        return true;
+    }
+
+    function showLeft(b) {
+        var contents = document.getElementById("LeftBar");
+        var main = document.getElementById("MainFlow");
+        var toggle = document.getElementById("ToggleLeft");
+        if (b) {
+            contents.className = "LeftBar_shown";
+            main.className = "MainFlow_indented";
+            toggle.innerHTML = "Hide TOC";
+            document.cookie = 'tutorial_showLeftBar=yes; path=/';
+        } else {
+            contents.className = "LeftBar_hidden";
+            main.className = "MainFlow_wide";
+            toggle.innerHTML = "Show the TOC";
+            document.cookie = 'tutorial_showLeftBar=no; path=/';
+        }
+    }
+
+    function toggleLeft() {
+        showLeft(document.getElementById("LeftBar").className ==
+                "LeftBar_hidden");
+        document.getElementById("ToggleLeft").blur();
+    }
+
+    function load() {
+        showLeft(leftBar());
+        document.getElementById("ToggleLeft").style.display="inline";
+    }
+
+    function showCode(displayCodePage, codePath) {
+        var codePathEls = codePath.split("/");
+        var currDocPathEls = location.href.split("/");
+        //alert ("codePathEls = " + codePathEls + "\n" + "currDocPathEls = " + currDocPathEls);
+        currDocPathEls.pop(); // remove file name at the end
+        while (codePathEls.length > 0) {
+            if (codePathEls[0] == "..") {
+                codePathEls.shift();
+                currDocPathEls.pop();
+            } else {
+                break;
+            }
+        }
+        var fullCodePath = currDocPathEls.join("/") + "/" + codePathEls.join("/");
+        //alert ("fullCodePath = " + fullCodePath );
+        if (codePath.indexOf(".java") != -1 || codePath.indexOf(".jnlp") != -1) {
+            window.location.href = displayCodePage + "?code=" + encodeURI(fullCodePath);
+        } else {
+            window.location.href = fullCodePath;
+        }
+    }
+/* ]]> */    
+</script>
+
+
+    </head>
+<body onload="load()">
+    <noscript>
+        A browser with JavaScript enabled is required for this page to operate properly.
+    </noscript>
+        <!-- header -->
+    <div class="header-container">
+        <div class="bookwrapper clearfix">       
+            <div id="brandProdName">
+                <div id="logocover"></div>
+                <div id="productName">Documentation</div>
+            </div> 
+            <br class="clearfloat"/>
+        </div>
+    </div>
+    
+    <div id="TopBar">
+        <div id="TopBar_tr">
+            <div id="TopBar_tl">
+                <div id="TopBar_br"> <div id="TopBar_bl"> 
+                    <div id="TopBar_left">Java™ 教程</div>
+                        <div id="TopBar_right"><!--
+                            <a href="URL" target="_blank">外部链接</a><br/>
+                            -->
+<script type="text/javascript">function search() { var sform = document.getElementById("searchForm"); var srchelem = document.getElementById("searchField"); var srchelemreal = document.getElementById("keywordreal"); var srchval = srchelem.value; if (srchval.length == 0) { return false; } srchelemreal.value = srchval; sform.action = "http://docs.oracle.com/apps/search/search.jsp"; sform.method = "get"; sform.target = "_blank"; sform.submit(); }</script><form id="searchForm" onsubmit="return search()"><input name="category" type="hidden" value="java"/><input name="product" type="hidden" value="e25407-01"/><input id="keywordreal" name="q" type="hidden" value=""/><label for="searchField"><input id="searchField" onclick="this.value='';" size="30" type="text"/></label><input type="submit" value="搜索"/></form>
+<a href="javascript:toggleLeft()" id="ToggleLeft">隐藏目录</a></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="LeftBar_shown" id="LeftBar">
+        <div id="Contents">
+            <div class="linkAHEAD"><a href="sampled-overview.html">Sampled 包概述</a></div>
+<div class="linkAHEAD"><a href="accessing.html">访问音频系统资源</a></div>
+<div class="linkAHEAD"><a href="playing.html">播放音频</a></div>
+<div class="linkAHEAD"><a href="capturing.html">捕获音频</a></div>
+<div class="linkAHEAD"><a href="controls.html">使用控件处理音频</a></div>
+<div class="nolinkAHEAD">使用 Files 和格式转换器</div>
+<div class="linkAHEAD"><a href="overview-MIDI.html">MIDI 包概述</a></div>
+<div class="linkAHEAD"><a href="accessing-MIDI.html">访问 MIDI 系统资源</a></div>
+<div class="linkAHEAD"><a href="MIDI-messages.html">发送和接收 MIDI 消息</a></div>
+<div class="linkAHEAD"><a href="MIDI-seq-intro.html">序列器简介</a></div>
+<div class="linkAHEAD"><a href="MIDI-seq-methods.html">使用 Sequencer 方法</a></div>
+<div class="linkAHEAD"><a href="MIDI-seq-adv.html">使用高级序列器功能</a></div>
+<div class="linkAHEAD"><a href="MIDI-synth.html">合成声音</a></div>
+<div class="linkAHEAD"><a href="SPI-intro.html">服务提供者接口简介</a></div>
+<div class="linkAHEAD"><a href="SPI-providing-sampled.html">提供采样音频服务</a></div>
+<div class="linkAHEAD"><a href="SPI-providing-MIDI.html">提供 MIDI 服务</a></div>
+</div>
+    </div>
+    <div class="MainFlow_indented" id="MainFlow">
+    <div class="PrintHeaders">
+        <b>Trail:</b> Sound
+    </div>
+            <div id="BreadCrumbs"><a href="../index.html" target="_top">首页</a>
+                &gt;
+                <a href="./index.html" target="_top">声音</a></div>
+            <div class="NavBit">
+                <a href="controls.html" target="_top">« Previous</a> • <a href="./TOC.html" target="_top">Trail</a> • <a href="overview-MIDI.html" target="_top">Next »</a>
+            </div>
+            <div class="Banner"><p style="background-color: rgb(247, 248, 249); border-width: 1px; padding: 10px; font-style: italic; border-style: solid; border-color: rgb(64, 74, 91);">Java 教程是为 JDK 8 编写的。本页面中描述的示例和实践未利用后续版本引入的改进，可能使用了现已不可用的技术。<br/>有关 Java SE 9 及后续版本中更新的语言特性的摘要，请参见<a href="https://docs.oracle.com/pls/topic/lookup?ctx=en/java/javase&amp;id=java_language_changes">Java 语言变更</a>。<br/>有关所有 JDK 版本的新功能、改进以及已移除或已弃用选项的信息，请参见<a href="https://www.oracle.com/technetwork/java/javase/jdk-relnotes-index-2162236.html">JDK 版本说明</a>。</p></div>
+            <div id="PageTitle"><h1>使用文件和格式转换器</h1></div>
+            <div id="PageContent">
+
+<p><a name="117603"></a> 大多数处理声音的应用程序都需要读取声音文件或音频流。无论程序后续如何处理读取的数据（例如播放、混合或处理），这都是常见功能。同样，许多程序还需要写入声音文件（或流）。在某些情况下，读取的数据（或即将写入的数据）需要转换为其他格式。</p>
+<p><a name="117604"></a> 如在 <a class="TutorialLink" href="accessing.html" target="_top">访问音频系统资源</a> 中简要提及，Java Sound API 为应用程序开发者提供了多种用于文件输入/输出和格式转换的工具。应用程序可以读取、写入并转换多种声音文件格式和音频数据格式。</p>
+<p><a name="114517"></a>
+<a class="TutorialLink" href="sampled-overview.html" target="_top">Sampled 包概述</a> 介绍了与声音文件和音频数据格式相关的主类。作为回顾：</p>
+<ul>
+<li><a name="114884"></a>一个音频数据流，如从文件读取或写入的音频数据，由一个<code>AudioInputStream</code> object. (<code>AudioInputStream</code>继承自<code>java.io.InputStream</code>.)</li>
+<li><a name="114885"></a>此音频数据的格式由一个<code>AudioFormat</code> object.
+<p><a name="117222"></a>这种格式指定了音频样本本身的排列方式，但并未指定它们可能被存储的文件结构。换句话说，<code>AudioFormat</code> 描述的是“原始”音频数据，例如系统在从麦克风输入捕获音频或从音频文件解析音频后提供给程序的数据。<code>AudioFormat</code> 包括编码、字节顺序、声道数、采样率以及每样本位数等信息。</p>
+</li>
+<li><a name="114521"></a>有许多众所周知的标准声音文件格式，例如 WAV、AIFF 或 AU。不同类型的声音文件在存储音频数据以及音频数据的描述信息方面具有不同的结构。在 Java Sound API 中，声音文件格式由一个<code>AudioFileFormat</code> object. The <code>AudioFileFormat</code>包含<code>AudioFormat</code>用于描述文件中存储的音频数据格式，还包含有关文件类型和文件中数据长度的信息。</li>
+<li><a name="114522"></a>The <code>AudioSystem</code>类提供方法用于（1）从一个音频数据流中存储<code>AudioInputStream</code>转换为特定类型的音频文件（换句话说，写入文件），(2) 提取音频字节流（一个<code>AudioInputStream</code>) 从音频文件读取（换句话说，读取文件），以及 (3) 将音频数据从一种数据格式转换为另一种数据格式。本页分为三个部分，解释这三种活动。</li>
+</ul>
+<p><a name="114524"></a></p>
+<div class="note"><hr/><strong>Note:</strong> <p>Java Sound API 的实现并不一定提供对不同数据格式和文件格式音频的读取、写入及转换的全面支持。它可能仅支持最常见的数据格式和文件格式。然而，服务提供商可以开发并分发扩展此功能的转换服务，这一点你将在稍后阅读的<a href="SPI-providing-sampled.html">提供采样音频服务</a>中看到。<code>AudioSystem</code> 类提供了方法，使应用程序能够了解可用的转换功能，具体说明见下文<a href="#114640">转换文件和数据格式</a>部分。<a name="114527"></a></p>
+<hr/></div>
+<h2>读取声音文件</h2>
+<p><a name="114529"></a> <code>AudioSystem</code> 类提供了两种类型的文件读取服务：</p>
+<ul>
+<li><a name="114530"></a>关于存储在声音文件中的音频数据格式的信息</li>
+<li><a name="114531"></a>可从音频文件读取的格式化音频数据流</li>
+</ul>
+<p><a name="118569"></a> 这些方法中的第一个由 <code>getAudioFileFormat</code> 方法的三种变体给出：</p>
+<div class="codeblock"><pre>    static AudioFileFormat getAudioFileFormat (java.io.File file)
+    static AudioFileFormat getAudioFileFormat(java.io.InputStream stream)
+    static AudioFileFormat getAudioFileFormat (java.net.URL url)
+</pre></div>
+<p>如上所述，返回的 <code>AudioFileFormat</code> 对象会告知你文件类型、文件中数据的长度、编码方式、字节序、声道数、采样率以及每样本的位数。</p>
+<p><a name="114541"></a> 第二种文件读取功能由这些 <code>AudioSystem</code> 方法提供</p>
+<div class="codeblock"><pre>    static AudioInputStream getAudioInputStream (java.io.File file)
+    static AudioInputStream getAudioInputStream (java.net.URL url)
+    static AudioInputStream getAudioInputStream (java.io.InputStream stream)
+</pre></div>
+<p>这些方法会返回一个对象（一个 <code>AudioInputStream</code>），通过 <code>AudioInputStream</code> 的某个 read 方法，你可以读取文件的音频数据。我们马上就会看到一个例子。</p>
+<p><a name="114549"></a> 假设你正在编写一个音频编辑应用程序，允许用户从文件加载音频数据，显示相应的波形或频谱图，编辑音频，回放编辑后的数据，并将结果保存到新文件中。或者，你的程序可能读取存储在文件中的数据，应用某种信号处理（例如一种在不改变音调的情况下减慢声音速度的算法），然后播放处理后的音频。无论哪种情况，你都需要访问音频文件中的数据。假设你的程序为用户提供选择或指定输入音频文件的方法，读取该文件的音频数据涉及三个步骤：</p>
+<ol>
+<li><a name="114551"></a>获取<code>AudioInputStream</code>从文件中获取对象。</li>
+<li><a name="114552"></a>创建一个字节数组，用于存储从文件中逐个读取的数据块。</li>
+<li><a name="114553"></a>反复从音频输入流读取字节到数组中。在每次迭代中，对数组中的字节执行一些有用的操作（例如，你可以播放它们、过滤它们、分析它们、显示它们或将其写入另一个文件）。</li>
+</ol>
+<p><a name="114555"></a> 下面的代码片段概述了这些步骤：</p>
+<div class="codeblock"><pre>int totalFramesRead = 0;
+File fileIn = new File(somePathName);
+// somePathName is a pre-existing string whose value was
+// based on a user selection.
+try {
+  AudioInputStream audioInputStream = 
+    AudioSystem.getAudioInputStream(fileIn);
+  int bytesPerFrame = 
+    audioInputStream.getFormat().getFrameSize();
+    if (bytesPerFrame == AudioSystem.NOT_SPECIFIED) {
+    // some audio formats may have unspecified frame size
+    // in that case we may read any amount of bytes
+    bytesPerFrame = 1;
+  } 
+  // Set an arbitrary buffer size of 1024 frames.
+  int numBytes = 1024 * bytesPerFrame; 
+  byte[] audioBytes = new byte[numBytes];
+  try {
+    int numBytesRead = 0;
+    int numFramesRead = 0;
+    // Try to read numBytes bytes from the file.
+    while ((numBytesRead = 
+      audioInputStream.read(audioBytes)) != -1) {
+      // Calculate the number of frames actually read.
+      numFramesRead = numBytesRead / bytesPerFrame;
+      totalFramesRead += numFramesRead;
+      // Here, do something useful with the audio data that's 
+      // now in the audioBytes array...
+    }
+  } catch (Exception ex) { 
+    // Handle the error...
+  }
+} catch (Exception e) {
+  // Handle the error...
+}
+</pre></div>
+<p>让我们来看看上面代码示例中发生了什么。首先，外部的 try 语句通过调用 <code>AudioSystem.getAudioInputStream(File)</code> 方法实例化了一个 <code>AudioInputStream</code> 对象。该方法会透明地执行所有必要的测试，以确定指定文件是否确实是 Java Sound API 支持类型的音频文件。如果被检查的文件（本例中的 <code>fileIn</code>）不是音频文件，或者是某种不受支持类型的音频文件，则会抛出 <code>UnsupportedAudioFileException</code> 异常。这种行为非常方便，因为应用程序程序员无需关心测试文件属性，也不必遵循任何文件命名约定。相反，<code>getAudioInputStream</code> 方法会处理所有必需的底层解析和验证工作，以确保输入文件的有效性。<a name="114595"></a> 外部的 <code>try</code> 语句随后创建了一个长度为任意固定值的字节数组 <code>audioBytes</code>。我们确保其字节长度等于完整帧数的整数倍，这样就不会出现只读取到一帧的一部分，甚至更糟的情况——只读取到一个样本的一部分。这个字节数组将作为缓冲区，临时保存从流中读取的音频数据块。如果我们知道只会处理非常短的音频文件，就可以让这个数组的长度与文件中的数据长度相同，通过 <code>AudioInputStream</code> 的 <code>getFrameLength</code> 方法返回的帧数来推导出字节长度。（实际上，我们可能直接使用 <code>Clip</code> 对象。）但为了避免在一般情况下内存不足，我们改而按块读取文件，一次读取一个缓冲区。</p>
+<p><a name="114597"></a> 内层的 <code>try</code> 语句包含一个 <code>while</code> 循环，我们在此循环中将音频数据从 <code>AudioInputStream</code> 读取到字节数组中。你应该在此循环中添加代码，以根据程序需求对数组中的音频数据进行处理。如果你要对数据应用某种信号处理，可能需要进一步查询 <code>AudioInputStream</code> 的 <code>AudioFormat</code>，以获取每样本的位数等信息。</p>
+<p><a name="114599"></a> 请注意，方法 <code>AudioInputStream.read(byte[])</code> 返回的是读取的 <em>字节</em> 数量，而不是样本或帧的数量。当没有更多数据可读时，该方法返回 -1。检测到此情况后，我们退出 <code>while</code> 循环。</p>
+<p><a name="114602"></a></p>
+<h2>编写声音文件</h2>
+<p><a name="114604"></a> 上一节描述了使用 <code>AudioSystem</code> 和 <code>AudioInputStream</code> 类的特定方法读取音频文件的基本知识。本节将介绍如何将音频数据写入新文件。</p>
+<p><a name="114606"></a> 以下 <code>AudioSystem</code> 方法会创建指定文件类型的磁盘文件。该文件将包含指定 <code>AudioInputStream</code> 中的音频数据：</p>
+<div class="codeblock"><pre>static int write(AudioInputStream in, 
+  AudioFileFormat.Type fileType, File out)
+</pre></div>
+<p>请注意，第二个参数必须是系统支持的文件类型之一（例如 AU、AIFF 或 WAV），否则 <code>write</code> 方法将抛出 <code>IllegalArgumentException</code>。为避免这种情况，您可以调用此 <code>AudioSystem</code> 方法来测试特定的 <code>AudioInputStream</code> 是否可以写入特定类型的文件：</p>
+<div class="codeblock"><pre>static boolean isFileTypeSupported
+  (AudioFileFormat.Type fileType, AudioInputStream stream)
+</pre></div>
+<p>只有在支持特定组合时才会返回 <code>true</code>。</p>
+<p><a name="114618"></a> 更一般地，您可以通过调用以下某个 <code>AudioSystem</code> 方法来了解系统能够写入的文件类型：</p>
+<div class="codeblock"><pre>static AudioFileFormat.Type[] getAudioFileTypes() 
+static AudioFileFormat.Type[] getAudioFileTypes(AudioInputStream stream) 
+</pre></div>
+<p>前一个返回系统能够写入的所有文件类型，后一个仅返回系统能够从给定音频输入流写入的文件类型。</p>
+<p><a name="119705"></a> 下面的示例演示了使用上述 <code>write</code> 方法从 <code>AudioInputStream</code> 创建输出文件的一种技术。</p>
+<div class="codeblock"><pre>File fileOut = new File(someNewPathName);
+AudioFileFormat.Type fileType = fileFormat.getType();
+if (AudioSystem.isFileTypeSupported(fileType, 
+    audioInputStream)) {
+  AudioSystem.write(audioInputStream, fileType, fileOut);
+}
+</pre></div>
+<p>上面的第一条语句创建了一个新的 <code>File</code> 对象 <code>fileOut</code>，其路径名由用户或程序指定。第二条语句从一个已存在的 <code>AudioFileFormat</code> 对象 <code>fileFormat</code> 中获取文件类型，该对象可能来自另一个音频文件，例如前面<a href="#114527">读取音频文件</a>中读入的文件。（你也可以直接提供所需的任意支持的文件类型，而不是从其他地方获取文件类型。例如，你可以删除第二条语句，并将上面代码中的另外两处 <code>fileType</code> 替换为 <code>AudioFileFormat.Type.WAVE</code>。）</p>
+<p><a name="114635"></a> 第三个语句用于测试是否可以从指定的 <code>AudioInputStream</code> 写入指定类型的文件。与文件格式一样，该流可能源自先前读取的声音文件。（如果是这样，那么你很可能已经以某种方式处理或修改了其数据，否则直接复制文件会有更简单的方法。）或者，该流可能包含刚刚从麦克风输入捕获的字节。</p>
+<p><a name="114637"></a> 最后，将流、文件类型和输出文件传递给 <code>AudioSystem</code>。<code>write</code> 方法，以实现写入文件的目标。</p>
+<p><a name="114640"></a></p>
+<h2>转换文件和数据格式</h2>
+<p><a name="114642"></a> 回顾 <a class="TutorialLink" href="sampled-overview.html#formatted" target="_top">什么是格式化音频数据？</a>，Java Sound API 区分音频 <em>文件</em> 格式和音频 <em>数据</em> 格式。两者基本上是相互独立的。粗略地说，数据格式指的是计算机表示每个原始数据点（样本）的方式，而文件格式指的是存储在磁盘上的声音文件的组织方式。每种声音文件格式都有特定的结构，用于定义文件头中存储的信息。在某些情况下，文件格式还包含一些结构，用于存储某种形式的元数据，除了实际的“原始”音频样本之外。本页的其余部分将探讨 Java Sound API 中用于实现各种文件格式和数据格式转换的方法。</p>
+<p><a name="114644"></a></p>
+<h2>从一种文件格式转换为另一种</h2>
+<p><a name="114646"></a> 本节介绍在 Java Sound API 中转换音频文件类型的原理。再次假设一个程序，其目的是从任意输入文件读取音频数据，并将其写入 AIFF 格式的文件。当然，输入文件必须是系统能够读取的类型，输出文件必须是系统能够写入的类型。（在本例中，我们假设系统能够写入 AIFF 文件。）该示例程序不执行任何数据格式转换。如果输入文件的数据格式无法表示为 AIFF 文件，程序将简单地通知用户这一问题。另一方面，如果输入的声音文件已经是 AIFF 文件，程序将通知用户无需进行转换。</p>
+<p><a name="114648"></a> 下面的函数实现了上述逻辑：</p>
+<div class="codeblock"><pre>public void ConvertFileToAIFF(String inputPath, 
+  String outputPath) {
+  AudioFileFormat inFileFormat;
+  File inFile;
+  File outFile;
+  try {
+    inFile = new File(inputPath);
+    outFile = new File(outputPath);     
+  } catch (NullPointerException ex) {
+    System.out.println("Error: one of the 
+      ConvertFileToAIFF" +" parameters is null!");
+    return;
+  }
+  try {
+    // query file type
+    inFileFormat = AudioSystem.getAudioFileFormat(inFile);
+    if (inFileFormat.getType() != AudioFileFormat.Type.AIFF) 
+    {
+      // inFile is not AIFF, so let's try to convert it.
+      AudioInputStream inFileAIS = 
+        AudioSystem.getAudioInputStream(inFile);
+      inFileAIS.reset(); // rewind
+      if (AudioSystem.isFileTypeSupported(
+             AudioFileFormat.Type.AIFF, inFileAIS)) {
+         // inFileAIS can be converted to AIFF. 
+         // so write the AudioInputStream to the
+         // output file.
+         AudioSystem.write(inFileAIS,
+           AudioFileFormat.Type.AIFF, outFile);
+         System.out.println("Successfully made AIFF file, "
+           + outFile.getPath() + ", from "
+           + inFileFormat.getType() + " file, " +
+           inFile.getPath() + ".");
+         inFileAIS.close();
+         return; // All done now
+       } else
+         System.out.println("Warning: AIFF conversion of " 
+           + inFile.getPath()
+           + " is not currently supported by AudioSystem.");
+    } else
+      System.out.println("Input file " + inFile.getPath() +
+          " is AIFF." + " Conversion is unnecessary.");
+  } catch (UnsupportedAudioFileException e) {
+    System.out.println("Error: " + inFile.getPath()
+        + " is not a supported audio file type!");
+    return;
+  } catch (IOException e) {
+    System.out.println("Error: failure attempting to read " 
+      + inFile.getPath() + "!");
+    return;
+  }
+}
+</pre></div>
+<p><a name="114706"></a> 如前所述，此示例函数 <code>ConvertFileToAIFF</code> 的目的是查询输入文件以确定它是否为 AIFF 音频文件，如果不是，则尝试将其转换为 AIFF 格式，生成一个新副本，其路径名由第二个参数指定。（作为练习，你可以尝试使该函数更具通用性，使其不再总是转换为 AIFF 格式，而是根据新增的函数参数指定的目标文件类型进行转换。）请注意，新副本的音频数据格式——即新文件——与原始输入文件的音频数据格式保持一致。</p>
+<p><a name="114708"></a> 此函数的大部分内容不言自明，且与 Java Sound API 无关。然而，该例程使用了几个对声音文件类型转换至关重要的 Java Sound API 方法。这些方法调用均位于上方第二个 <code>try</code> 代码块中，包括以下内容：</p>
+<ul>
+<li><a name="114710"></a><code>AudioSystem.getAudioFileFormat</code>: 在此处用于判断输入文件是否已经是 AIFF 类型。如果是，则函数会快速返回；否则，将继续进行转换尝试。</li>
+<li><a name="114712"></a><code>AudioSystem.isFileTypeSupported</code>: 表示系统是否可以创建指定类型的文件，该文件包含来自指定源的音频数据<code>AudioInputStream.</code>在我们的示例中，此方法返回<code>true</code>如果指定的音频输入文件可以转换为 AIFF 音频文件格式。如果<code>AudioFileFormat.Type.AIFF</code>不支持，<code>ConvertFileToAIFF</code>发出警告，指出输入文件无法转换，然后返回。</li>
+<li><a name="114714"></a><code>AudioSystem.write</code>: 在此处用于从 AudioInputStream 写入音频数据<code>inFileAIS</code>输出到文件<code>outFile</code>.</li>
+</ul>
+<p><a name="114716"></a> 这些方法中的第二个，<code>isFileTypeSupported</code>，有助于在写入之前确定特定的输入音频文件是否可以转换为特定的输出音频文件类型。在下一节中，我们将看到如何对这个 <code>ConvertFileToAIFF</code> 示例例程进行少量修改，从而转换音频数据格式以及音频文件类型。</p>
+<p><a name="114718"></a></p>
+<h2>在不同数据格式之间转换音频</h2>
+<p><a name="114720"></a> 上一节展示了如何使用 Java Sound API 将文件从一种 <em>文件</em> 格式（即一种类型的音频文件）转换为另一种。本节将探讨一些实现音频 <em>数据</em> 格式转换的方法。</p>
+<p><a name="114722"></a> 在上一节中，我们从任意类型的文件中读取数据并将其保存为 AIFF 文件。请注意，尽管我们改变了存储数据的文件类型，但音频数据本身的格式并未改变。（大多数常见的音频文件类型，包括 AIFF，都可以包含各种格式的音频数据。）因此，如果原始文件包含 CD 音质的音频数据（16 位采样大小，44.1 千赫采样率，双声道），那么我们的输出 AIFF 文件也包含相同格式的音频数据。</p>
+<p><a name="114724"></a> 现在假设我们想要指定输出文件的<em>数据</em>格式以及文件类型。例如，也许我们正在为互联网使用保存许多大型文件，并且担心文件所需的磁盘空间和下载时间。我们可以选择创建更小的 AIFF 文件，其中包含较低分辨率的数据——例如，采样位数为 8 位、采样率为 8 kHz 且只有一个声道的数据。</p>
+<p><a name="114726"></a> 不再像之前那样深入编码细节，让我们来探讨一些用于数据格式转换的方法，并考虑为了实现新目标，我们需要对 <code>ConvertFileToAIFF</code> 函数做出哪些修改。</p>
+<p><a name="118599"></a> 音频数据转换的主要方法再次位于 <code>AudioSystem</code> 类中。此方法是 <code>getAudioInputStream</code> 的一种变体：</p>
+<div class="codeblock"><pre>AudioInputStream getAudioInputStream(AudioFormat
+    format, AudioInputStream stream)
+</pre></div>
+<p>此函数返回一个 <code>AudioInputStream</code>，它是通过使用指定的 <code>AudioFormat</code>，<code>format</code> 将 <code>AudioInputStream</code>，<code>stream</code> 转换后得到的结果。如果 <code>AudioSystem</code> 不支持该转换，则此函数抛出 <code>IllegalArgumentException</code>。</p>
+<p><a name="114734"></a> 为了避免这种情况，我们可以先通过调用此 <code>AudioSystem</code> 方法来检查系统是否能够执行所需的转换：</p>
+<div class="codeblock"><pre>boolean isConversionSupported(AudioFormat targetFormat,
+    AudioFormat sourceFormat)
+</pre></div>
+<p>在这种情况下，我们将 <code>stream.getFormat()</code> 作为第二个参数传递。</p>
+<p><a name="119726"></a> 要创建特定的 <code>AudioFormat</code> 对象，我们使用下面所示的两个 <code>AudioFormat</code> 构造函数中的一个，即：</p>
+<div class="codeblock"><pre>AudioFormat(float sampleRate, int sampleSizeInBits,
+    int channels, boolean signed, boolean bigEndian)
+</pre></div>
+<p>构造一个具有线性 PCM 编码和给定参数的 <code>AudioFormat</code>，或者：</p>
+<div class="codeblock"><pre>AudioFormat(AudioFormat.Encoding encoding, 
+    float sampleRate, int sampleSizeInBits, int channels,
+    int frameSize, float frameRate, boolean bigEndian) 
+</pre></div>
+<p>这也构造一个 <code>AudioFormat</code>，但除了其他参数外，还允许您指定编码、帧大小和帧率。</p>
+<p><a name="114751"></a> 现在，借助上述方法，让我们看看如何扩展我们的 <code>ConvertFileToAIFF</code> 函数以执行所需的“低分辨率”音频数据格式转换。首先，我们将构造一个描述所需输出音频数据格式的 <code>AudioFormat</code> 对象。以下语句即可满足需求，可以插入到函数的顶部附近：</p>
+<div class="codeblock"><pre>AudioFormat outDataFormat = new AudioFormat((float) 8000.0,
+(int) 8, (int) 1, true, false);
+</pre></div>
+<p>由于上面的 <code>AudioFormat</code> 构造函数描述的是 8 位采样格式，因此构造函数的最后一个参数（指定样本是大端还是小端）无关紧要。（大端与小端的区别仅在样本大小超过一个字节时才存在。）</p>
+<p><a name="114758"></a> 以下示例展示了我们如何使用这个新的 <code>AudioFormat</code> 来转换由输入文件创建的 <code>AudioInputStream</code>，<code>inFileAIS</code>：</p>
+<div class="codeblock"><pre>AudioInputStream lowResAIS;         
+  if (AudioSystem.isConversionSupported(outDataFormat,   
+    inFileAIS.getFormat())) {
+    lowResAIS = AudioSystem.getAudioInputStream
+      (outDataFormat, inFileAIS);
+  }
+</pre></div>
+<p>只要在构造完 <code>inFileAIS</code> 之后插入这段代码，位置影响不大。如果没有 <code>isConversionSupported</code> 测试，当请求的特定转换不被支持时，调用将失败并抛出 <code>IllegalArgumentException</code>。（在这种情况下，控制权将转移到我们函数中的相应 <code>catch</code> 代码块。）</p>
+<p><a name="114769"></a> 到此为止，我们已经生成了一个新的 <code>AudioInputStream</code>，它是将原始输入文件（以 <code>AudioInputStream</code> 形式）转换为由 <code>outDataFormat</code> 定义的目标低分辨率音频数据格式的结果。</p>
+<p><a name="114771"></a> 生成所需的低分辨率 AIFF 音频文件的最后一步是将对 <code>AudioSystem.write</code> 的调用中的 <code>AudioInputStream</code> 参数（即第一个参数）替换为我们的转换后的流 <code>lowResAIS</code>，如下所示：</p>
+<div class="codeblock"><pre>AudioSystem.write(lowResAIS, AudioFileFormat.Type.AIFF, 
+  outFile);
+</pre></div>
+<p>对我们之前函数的这几处修改，生成了一个能够转换任意指定输入文件的音频数据和文件格式的功能，当然前提是系统支持这种转换。 <a name="114777"></a></p>
+<h2>了解可用的转换</h2>
+<p><a name="114779"></a> 一些 <code>AudioSystem</code> 方法会测试其参数以确定系统是否支持特定的数据格式转换或文件写入操作。（通常，每个方法都与另一个执行数据转换或写入文件的方法配对。）在我们的示例函数 <code>ConvertFileToAIFF</code> 中使用了其中一个查询方法 <code>AudioSystem.isFileTypeSupported</code>，以确定系统是否能够将音频数据写入 AIFF 文件。另一个相关的 <code>AudioSystem</code> 方法 <code>getAudioFileTypes(AudioInputStream)</code> 返回给定流支持的完整文件类型列表，作为一个 <code>AudioFileFormat.Type</code> 实例数组。该方法：BEGINCODE boolean isConversionSupported(AudioFormat.Encoding encoding,<br/> AudioFormat format)</p></div>用于确定是否可以从具有指定音频格式的音频输入流中获取指定编码的音频输入流。类似地，该方法：<p></p>
+<div class="codeblock"><pre>boolean isConversionSupported(AudioFormat newFormat,
+                              AudioFormat oldFormat) 
+</pre></div>
+<p><a name="114790"></a> 告诉我们是否可以通过将具有音频格式 <code>oldFormat</code> 的 <code>AudioInputStream</code> 转换为指定音频格式 <code>newFormat</code> 的 <code>AudioInputStream</code> 来获得。 （此方法在前一节代码片段中被调用，用于创建低分辨率音频输入流 <code>lowResAIS</code>。）</p>
+<p><a name="114792"></a> 这些与格式相关的查询有助于在尝试使用 Java Sound API 执行格式转换时防止错误。</p>
+
+
+        </div>
+        <div class="NavBit">
+            <a href="controls.html" target="_top">« Previous</a>
+            •
+            <a href="./TOC.html" target="_top">Trail</a>
+            •
+            <a href="overview-MIDI.html" target="_top">Next »</a>
+        </div>
+    
+    
+<hr class="clearfloat"/>
+
+<div id="Footer">
+
+<p class="footertext"><a href="https://www.oracle.com/corporate/">关于 Oracle</a> | 
+<a href="https://www.oracle.com/corporate/contact/">联系我们</a> | 
+<a href="https://www.oracle.com/legal/">法律声明</a> | 
+<a href="https://www.oracle.com/legal/terms.html">使用条款</a> | 
+<a href="https://www.oracle.com/legal/privacy/">您的隐私权</a></p>
+
+<p class="footertext"><a href="http://www.oracle.com/pls/topic/lookup?ctx=cpyr&amp;id=en-US">
+版权所有 © 1995, 2022  Oracle 及其附属公司。保留所有权利。</a></p>
+       
+</div>    
+    <div class="PrintHeaders"><b>上一页：</b> 使用控件处理音频
+        <br/><b>下一页：</b> MIDI 包概述</div>
+
+ 
+</body></html>

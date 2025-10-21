@@ -1,0 +1,638 @@
+<!--?xml version="1.0" encoding="utf-8"?--><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en-US" xmlns="http://www.w3.org/1999/xhtml"><head>
+        <title>PATH 和 CLASSPATH（Java™ 教程 &gt; 核心 Java 类 &gt; 平台环境）</title>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+     <meta content="This Java tutorial describes exceptions, basic input/output, concurrency, regular expressions, and the platform environment" name="description"/>
+     <meta content="java programming, learn java, java sample code, java exception, java input output, java threads, java regex, regular expressions, path, classpath, environment variable, try catch, stream, path, file, directory, concurrency, pattern, regular expression" name="keywords"/>
+        
+<style type="text/css">
+    body {
+        margin-left:10px;
+        margin-right:10px;
+        line-height: 1.5;
+        FONT-FAMILY: Arial, Helvetica, sans-serif; 
+        font-size: 0.8em;
+    }
+    
+    a:link{text-decoration:none; color:#09569d;}
+    a:visited{text-decoration:none; color: #3a87cf;}
+    a:hover{text-decoration:underline; }
+        
+    code{
+        font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .header-container {
+        background-color: #fff;
+        border-bottom: 1px solid #C1CFDA;
+        -webkit-box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+        box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+    }
+    
+    .bookwrapper {
+        width: auto;
+        margin: auto;
+    }
+    
+    .clearfix {
+    }
+    
+    .clearfloat {
+        clear: both;
+        overflow: auto;
+        height: 0px;
+        font-size: 1px;
+        line-height: 0px;
+    }
+    
+    #brandProdName {
+        width: auto;
+        height: auto;
+    }
+    
+    #logocover {
+        display: block;
+        background: transparent url(../../images/oracle-java-logo.png) 0px 0px no-repeat;
+        height: 50px;
+        width: 229px;
+        float: left;
+    }
+    
+    #productName {
+        font-size: 16px;
+        position: relative;
+        top: 19px;
+        padding-left: 3px;
+        color: #457798;
+        white-space: nowrap;
+        width: 340px;
+    }
+
+
+    .FigureCaption   { 
+        font-family: sans-serif; 
+        text-align: center;
+    }
+    
+    #TopBar_bl {        
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_br {
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_tl {
+        margin-left: -110px;
+        margin-right: -100px;       
+		align: left;
+        height: 60px;
+    }
+    #TopBar_tr {
+        width: 100%;
+        height: 60px;
+    }
+    
+    #TopBar {
+        min-width:700px;
+        padding:25px 100px 10px;
+        margin-bottom:25px;
+        clear:both;
+        
+        border-bottom:1px solid #d2dde5;
+        border-radius: 3px;
+    
+        background:#efefef; /* Old browsers */
+        /* IE9 SVG, needs conditional override of 'filter' to 'none' */
+        background: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiA/Pgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgdmlld0JveD0iMCAwIDEgMSIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJncmFkLXVjZ2ctZ2VuZXJhdGVkIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjAlIiB5MT0iMCUiIHgyPSIwJSIgeTI9IjEwMCUiPgogICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIgc3RvcC1vcGFjaXR5PSIxIi8+CiAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNlMmVmZjkiIHN0b3Atb3BhY2l0eT0iMSIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0idXJsKCNncmFkLXVjZ2ctZ2VuZXJhdGVkKSIgLz4KPC9zdmc+);
+        background: -moz-linear-gradient(top,  #ffffff 0%, #e2eff9 100%); /* FF3.6+ */
+        background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#ffffff), color-stop(100%,#e2eff9)); /* Chrome,Safari4+ */
+        background: -webkit-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Chrome10+,Safari5.1+ */
+        background: -o-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Opera 11.10+ */
+        background: -ms-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* IE10+ */
+        background: linear-gradient(to bottom,  #ffffff 0%,#e2eff9 100%); /* W3C */
+        filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ffffff', endColorstr='#e2eff9',GradientType=0 ); /* IE6-8 */
+        
+    }
+    
+    #TopBar_left {
+        line-height: 14px;
+        position: absolute;
+        padding-top: 30px;
+        padding-right: 30px;
+        padding-left: 30px;
+        text-align: left;
+        font: 13px/20px Arial, Helvetica, sans-serif;
+        font-weight: bold;
+        font-size: 20px;
+        color: #333;
+    }
+    
+    #TopBar_right {
+        line-height: 12px;
+        float: right;
+        padding-top: 10px;
+        padding-right: 30px;
+        text-align: left;
+    }
+    
+
+    @media print {
+        #BreadCrumbs, #Download {
+            display: none;
+        }
+    }
+    
+     
+    @media print {
+        #TopBar_right {
+            display: none;
+        }
+    }
+    #TopBar_right a {
+        font-size: 10px;
+        margin: 3px;
+        padding: 0;
+    }
+ 
+    #BreadCrumbs {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+        float: right;
+    }
+    
+    #BreadCrumbs a {
+        color:#09569d;
+    }
+    
+    #BreadCrumbs a:visited, #BreadCrumbs a:link {
+        text-decoration: none;
+    }
+    
+    #BreadCrumbs a:hover, #BreadCrumbs a:active {
+        text-decoration: underline;
+    }
+    
+    #PageTitle {
+        margin: 0 5px 0.5em 0;
+        color: #F90000;
+    }
+    
+    #PageContent{
+        margin: 0 5px 0 20px;
+    }
+    
+    .LeftBar_shown {
+        width: 13em;
+        float: left;
+    }
+    
+    @media print {
+        .LeftBar_shown {
+            display: none;
+        }
+    }
+    
+    .LeftBar_hidden {
+        display: none;
+    }
+    
+    #Footer {
+        padding-top: 10px;
+        padding-left: 10px;
+        margin-right: 10px;       
+    }
+    
+    .footertext {
+        font-size: 10px;
+        font-family: sans-serif; 
+        margin-top: 1px;
+    }
+
+    .NavBit  {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+    }
+    
+    @media print {
+        .NavBit {
+            display: none;
+        }
+    }
+    
+    #TagNotes {
+        text-align: right;        
+    }
+    
+    @media print {
+        #TagNotes a:visited, #TagNotes a:link {
+            color: #35556B;
+            text-decoration: none;
+        }
+    }
+    
+    #Contents a, .NavBit a, #TagNotes a {
+        color:#09569d;
+    }
+    
+    #TagNotes a:visited, #TagNotes a:link,
+    #Contents a:visited, #Contents a:link,
+    .NavBit a:visited, .NavBit a:link {
+        text-decoration: none;
+    }
+    
+    #TagNotes a:hover, #TagNotes a:active,   
+    #Contents a:hover, #Contents a:active,   
+    .NavBit a:hover, .NavBit a:active {  
+        text-decoration: underline;
+    }
+    
+    #Contents {
+        float: left;
+        font-family: sans-serif; 
+    }
+    @media print {
+        #Contents {
+            display: none;
+        }
+    }
+    @media screen {
+        div.PrintHeaders {
+            display: none;
+        }
+    }
+    .linkLESSON, .nolinkLESSON {
+        margin-left: 0.5em;
+        text-indent: -0.5em;
+    }
+    .linkAHEAD, .nolinkAHEAD, .linkQUESTIONS, .nolinkQUESTIONS   {
+        margin-left: 1.5em; 
+        text-indent: -0.5em
+    }
+    .linkBHEAD, .nolinkBHEAD   {
+        margin-left: 2.5em;
+        text-indent: -0.5em
+    }
+    .linkCHEAD, .nolinkCHEAD   {
+        margin-left: 3.5em;
+        text-indent: -0.5em
+    }
+    .nolinkLESSON, .nolinkAHEAD, .nolinkBHEAD, .nolinkCHEAD,
+    .nolinkQUESTIONS {
+        font-weight: bold;
+        color: #333;
+		
+		
+    }
+    .MainFlow_indented {
+        margin-right: 10px;
+        margin-left: 15em;
+        margin-bottom: 2em;
+
+    }
+    .MainFlow_wide {
+	
+        margin-right: 10px;
+        margin-left: 10px;
+        margin-bottom: 2em;
+
+    }
+    @media print {
+        .MainFlow_indented, .MainFlow_wide {
+            padding-top: 0;
+            margin-top: 10px;
+            margin-right: 10px;
+            margin-left: 0;
+        }
+    }
+    h1, h2, h3, h4, h5 {
+        color: #333;
+        
+    }
+
+    h1 {
+        font-weight: bold;
+        font-size: 20px;
+    }
+
+    h2 {
+        font-weight: bold;
+        font-size: 17px;
+    }
+
+    h3 {
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    h4 {
+        font-size: 15px;
+    }
+
+    h5 {
+        font-size: 12px;
+    }
+
+
+    #ToggleLeft {
+        display: none;
+    }
+    
+    .note {
+        margin: 0 30px 0px 30px;
+    }
+    
+    .codeblock {
+        margin: 0 30px 0px 30px;
+		font-size:12px;
+		font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .tocli {
+        list-style-type:none;
+    }
+
+    .betadraft {
+        color: red;
+    }
+
+</style>
+<script type="text/javascript">
+/* <![CDATA[ */
+    function leftBar() {
+        var nameq = 'tutorial_showLeftBar='
+        var cookies = document.cookie.split(';');
+        for (var i = 0; i < cookies.length; i++) {
+            var cookieString = cookies[i];
+            while (cookieString.charAt(0) == ' ') {
+                cookieString = cookieString.substring(1, cookieString.length);
+            }
+            if (cookieString.indexOf(nameq) == 0) {
+                cookieValue =  cookieString.substring(nameq.length,
+                        cookieString.length);
+                return cookieValue == 'yes';
+            }
+        }
+        return true;
+    }
+
+    function showLeft(b) {
+        var contents = document.getElementById("LeftBar");
+        var main = document.getElementById("MainFlow");
+        var toggle = document.getElementById("ToggleLeft");
+        if (b) {
+            contents.className = "LeftBar_shown";
+            main.className = "MainFlow_indented";
+            toggle.innerHTML = "Hide TOC";
+            document.cookie = 'tutorial_showLeftBar=yes; path=/';
+        } else {
+            contents.className = "LeftBar_hidden";
+            main.className = "MainFlow_wide";
+            toggle.innerHTML = "Show the TOC";
+            document.cookie = 'tutorial_showLeftBar=no; path=/';
+        }
+    }
+
+    function toggleLeft() {
+        showLeft(document.getElementById("LeftBar").className ==
+                "LeftBar_hidden");
+        document.getElementById("ToggleLeft").blur();
+    }
+
+    function load() {
+        showLeft(leftBar());
+        document.getElementById("ToggleLeft").style.display="inline";
+    }
+
+    function showCode(displayCodePage, codePath) {
+        var codePathEls = codePath.split("/");
+        var currDocPathEls = location.href.split("/");
+        //alert ("codePathEls = " + codePathEls + "\n" + "currDocPathEls = " + currDocPathEls);
+        currDocPathEls.pop(); // remove file name at the end
+        while (codePathEls.length > 0) {
+            if (codePathEls[0] == "..") {
+                codePathEls.shift();
+                currDocPathEls.pop();
+            } else {
+                break;
+            }
+        }
+        var fullCodePath = currDocPathEls.join("/") + "/" + codePathEls.join("/");
+        //alert ("fullCodePath = " + fullCodePath );
+        if (codePath.indexOf(".java") != -1 || codePath.indexOf(".jnlp") != -1) {
+            window.location.href = displayCodePage + "?code=" + encodeURI(fullCodePath);
+        } else {
+            window.location.href = fullCodePath;
+        }
+    }
+/* ]]> */    
+</script>
+
+
+    </head>
+<body onload="load()">
+    <noscript>
+        A browser with JavaScript enabled is required for this page to operate properly.
+    </noscript>
+        <!-- header -->
+    <div class="header-container">
+        <div class="bookwrapper clearfix">       
+            <div id="brandProdName">
+                <div id="logocover"></div>
+                <div id="productName">Documentation</div>
+            </div> 
+            <br class="clearfloat"/>
+        </div>
+    </div>
+    
+    <div id="TopBar">
+        <div id="TopBar_tr">
+            <div id="TopBar_tl">
+                <div id="TopBar_br"> <div id="TopBar_bl"> 
+                    <div id="TopBar_left">Java™ 教程</div>
+                        <div id="TopBar_right"><!--
+                            <a href="URL" target="_blank">外部链接</a><br/>
+                            -->
+<script type="text/javascript">function search() { var sform = document.getElementById("searchForm"); var srchelem = document.getElementById("searchField"); var srchelemreal = document.getElementById("keywordreal"); var srchval = srchelem.value; if (srchval.length == 0) { return false; } srchelemreal.value = srchval; sform.action = "http://docs.oracle.com/apps/search/search.jsp"; sform.method = "get"; sform.target = "_blank"; sform.submit(); }</script><form id="searchForm" onsubmit="return search()"><input name="category" type="hidden" value="java"/><input name="product" type="hidden" value="e25407-01"/><input id="keywordreal" name="q" type="hidden" value=""/><label for="searchField"><input id="searchField" onclick="this.value='';" size="30" type="text"/></label><input type="submit" value="搜索"/></form>
+<a href="javascript:toggleLeft()" id="ToggleLeft">隐藏目录</a></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="LeftBar_shown" id="LeftBar">
+        <div id="Contents">
+            <div class="linkLESSON"><a href="index.html">平台环境</a></div>
+<div class="linkAHEAD"><a href="config.html">配置工具</a></div>
+<div class="linkBHEAD"><a href="properties.html">Properties</a></div>
+<div class="linkBHEAD"><a href="cmdLineArgs.html">命令行参数</a></div>
+<div class="linkBHEAD"><a href="env.html">环境变量</a></div>
+<div class="linkBHEAD"><a href="other.html">其他配置工具</a></div>
+<div class="linkAHEAD"><a href="system.html">系统工具</a></div>
+<div class="linkBHEAD"><a href="cl.html">命令行 I/O 对象</a></div>
+<div class="linkBHEAD"><a href="sysprop.html">系统属性</a></div>
+<div class="linkBHEAD"><a href="security.html">安全管理器</a></div>
+<div class="linkBHEAD"><a href="sysmisc.html">System 中的其他方法</a></div>
+<div class="nolinkAHEAD">PATH 和 CLASSPATH</div>
+<div class="linkQUESTIONS"><a href="QandE/questions.html">问题与练习</a></div>
+</div>
+    </div>
+    <div class="MainFlow_indented" id="MainFlow">
+    <div class="PrintHeaders"><b>路径：</b>核心 Java 类  
+        <br/><b>课程：</b>平台环境</div>
+            <div id="BreadCrumbs"><a href="../../index.html" target="_top">首页</a>
+                &gt;
+                <a href="../index.html" target="_top">核心 Java 类</a>
+                &gt;
+                <a href="index.html" target="_top">平台环境</a></div>
+            <div class="NavBit">
+                <a href="sysmisc.html" target="_top">« Previous</a> • <a href="../TOC.html" target="_top">Trail</a> • <a href="QandE/questions.html" target="_top">Next »</a>
+            </div>
+            <div class="Banner"><p style="background-color: rgb(247, 248, 249); border-width: 1px; padding: 10px; font-style: italic; border-style: solid; border-color: rgb(64, 74, 91);">Java 教程是为 JDK 8 编写的。本页面中描述的示例和实践未利用后续版本引入的改进，可能使用了已不再可用的技术。<br/>有关 Java SE 9 及后续版本中更新的语言特性的概要，请参见<a href="https://docs.oracle.com/pls/topic/lookup?ctx=en/java/javase&amp;id=java_language_changes">Java 语言变更</a>。<br/>有关所有 JDK 版本的新功能、改进以及已移除或已弃用选项的信息，请参见<a href="https://www.oracle.com/technetwork/java/javase/jdk-relnotes-index-2162236.html">JDK 版本说明</a>。</p></div>
+            <div id="PageTitle"><h1>PATH 和 CLASSPATH</h1></div>
+            <div id="PageContent">
+
+<p>本节说明如何在 Microsoft Windows、Solaris 和 Linux 上使用 <code>PATH</code> 和 <code>CLASSPATH</code> 环境变量。请参阅随 Java 开发工具包（JDK）软件包一起提供的安装说明以获取最新信息。</p>
+
+<p>安装软件后，JDK 目录将具有如下所示的结构。</p>
+
+<center><img align="bottom" alt="JDK directory structure" height="208" src="../../figures/essential/environment-directories.gif" width="382"/></center>
+<p><code>bin</code> 目录包含编译器和启动程序。</p>
+
+<h2>更新 PATH 环境变量（Microsoft Windows）</h2>
+
+<p>你可以不设置 <code>PATH</code> 环境变量也能正常运行 Java 应用程序。或者，你可以选择性地设置它以方便使用。</p>
+
+<p>如果要能够方便地从任意目录运行可执行文件（如 <code>javac.exe</code>、<code>java.exe</code>、<code>javadoc.exe</code> 等）而无需输入命令的完整路径，请设置 <code>PATH</code> 环境变量。如果不设置 <code>PATH</code> 变量，则每次运行时都需要指定可执行文件的完整路径，例如：</p>
+
+<div class="codeblock"><pre>C:\Java\jdk1.7.0\bin\javac MyClass.java
+</pre></div>
+
+<p><code>PATH</code> 环境变量是一系列由分号 (<code>;</code>) 分隔的目录。Microsoft Windows 会按从左到右的顺序在 <code>PATH</code> 目录中查找程序。您在同一时间应仅在路径中包含一个 JDK 的 <code>bin</code> 目录（后续的目录将被忽略），因此如果已存在一个，您可以更新该特定条目。</p>
+
+<p>以下是 <code>PATH</code> 环境变量的一个示例：</p>
+
+<div class="codeblock"><pre>C:\Java\jdk1.7.0\bin;C:\Windows\System32\;C:\Windows\;C:\Windows\System32\Wbem
+</pre></div>
+
+<p>将 <code>PATH</code> 环境变量永久设置很有用，这样在重启后仍能保持。要永久更改 <code>PATH</code> 变量，请使用控制面板中的 <strong>系统</strong> 图标。具体步骤因 Windows 版本不同而有所差异：</p>
+
+<strong>Windows XP</strong>
+
+<ol>
+  <li>Select <strong>Start</strong>, select <strong>控制面板</strong>双击<strong>System</strong>，然后选择<strong>Advanced</strong> tab.</li>
+
+  <li>Click <strong>环境变量</strong>. 在本节中<strong>系统变量</strong>，查找<code>PATH</code>环境变量并选择它。点击<strong>Edit</strong>。如果<code>PATH</code>环境变量不存在，请点击<code>New</code>.</li>
+
+  <li>在<strong>编辑系统变量</strong> (or <strong>新系统变量</strong>) 窗口，指定值<code>PATH</code>环境变量。点击<strong>OK</strong>. 通过单击关闭所有剩余的窗口<strong>OK</strong>.</li>
+
+</ol>
+
+<strong>Windows Vista:</strong>
+
+<ol>
+  <li>从桌面，右键单击<strong>我的电脑</strong> icon.</li>
+  <li>Choose <strong>Properties</strong>从上下文菜单中。</li>
+  <li>点击<strong>Advanced</strong> tab (<strong>高级系统设置</strong>Vista 中的链接。</li>
+  <li>Click <strong>环境变量</strong>. 在本节中<strong>系统变量</strong>，查找<code>PATH</code>环境变量并选择它。点击<strong>Edit</strong>。如果<code>PATH</code>环境变量不存在，请点击<code>New</code>.</li>
+
+  <li>在<strong>编辑系统变量</strong> (or <strong>新系统变量</strong>) 窗口，指定值<code>PATH</code>环境变量。点击<strong>OK</strong>. 通过单击关闭所有剩余的窗口<strong>OK</strong>.</li>
+
+</ol>
+
+<strong>Windows 7:</strong>
+
+<ol>
+  <li>从桌面，右键单击<strong>Computer</strong> icon.</li>
+  <li>Choose <strong>Properties</strong>从上下文菜单中。</li>
+  <li>点击<strong>高级系统设置</strong> link.</li>
+  <li>Click <strong>环境变量</strong>. 在本节中<strong>系统变量</strong>，查找<code>PATH</code>环境变量并选择它。点击<strong>Edit</strong>。如果<code>PATH</code>环境变量不存在，请点击<code>New</code>.</li>
+  <li>在<strong>编辑系统变量</strong> (or <strong>新系统变量</strong>) 窗口，指定值<code>PATH</code>环境变量。点击<strong>OK</strong>. 通过单击关闭所有剩余的窗口<strong>OK</strong>.</li>
+</ol>
+
+<div class="note"><hr/><strong>Note:</strong>您可能会看到一个<code>PATH</code>从控制面板编辑时，类似于以下的环境变量：<div class="codeblock"><pre>%JAVA_HOME%\bin;%SystemRoot%\system32;%SystemRoot%;%SystemRoot%\System32\Wbem
+</pre></div>用百分号括起来的变量（<code>%</code>) 是现有的环境变量。如果这些变量中的一个列在<strong>环境变量</strong>控制面板中的窗口（例如<code>JAVA_HOME</code>），然后你可以编辑它的值。如果它没有出现，那么它是一个操作系统定义的特殊环境变量。例如，<code>SystemRoot</code>是 Microsoft Windows 系统文件夹的位置。要获取环境变量的值，请在命令提示符下输入以下内容。（此示例获取）<code>SystemRoot</code>环境变量）：<div class="codeblock"><pre>echo %SystemRoot%
+</pre></div>
+<hr/></div>
+
+<h2>更新 PATH 变量（Solaris 和 Linux）</h2>
+
+<p>你可以不设置 <code>PATH</code> 变量也能正常运行 JDK，或者可选地将其设置以方便使用。但如果你想能够从任意目录运行可执行文件（<code>javac</code>、<code>java</code>、<code>javadoc</code> 等）而无需输入命令的完整路径，就应该设置路径变量。如果不设置 <code>PATH</code> 变量，每次运行时都需要指定可执行文件的完整路径，例如：</p>
+
+<div class="codeblock"><pre>% /usr/local/jdk1.7.0/bin/javac MyClass.java
+</pre></div>
+<p>要检查路径是否正确设置，请执行：</p>
+<div class="codeblock"><pre>% java -version
+</pre></div>
+<p>这将打印 <code>java</code> 工具的版本，如果能找到的话。如果版本过旧或出现错误 <b>java: Command not found</b>，则说明路径未正确设置。</p>
+<p>要永久设置路径，请在启动文件中设置路径。</p>
+<p>对于 C shell（<code>csh</code>），编辑启动文件 <code>(~/.cshrc</code>)：</p>
+<div class="codeblock"><pre>set path=(/usr/local/jdk1.7.0/bin $path)
+</pre></div>
+<p>对于 <code>bash</code>，编辑启动文件 (<code>~/.bashrc</code>)：</p>
+<div class="codeblock"><pre>PATH=/usr/local/jdk1.7.0/bin:$PATH
+export PATH
+</pre></div>
+<p>对于 <code>ksh</code>，启动文件由环境变量 <code>ENV</code> 命名。要设置路径：</p>
+<div class="codeblock"><pre>PATH=/usr/local/jdk1.7.0/bin:$PATH
+export PATH
+</pre></div>
+<p>对于 <code>sh</code>，编辑配置文件 (<code>~/.profile</code>)：</p>
+<div class="codeblock"><pre>PATH=/usr/local/jdk1.7.0/bin:$PATH
+export PATH
+</pre></div>
+<p>然后加载启动文件并重复执行 <code>java</code> 命令以验证路径已设置。</p>
+<p>对于 C shell（<code>csh</code>）：</p>
+<div class="codeblock"><pre>% source ~/.cshrc
+% java -version
+</pre></div>
+<p>For <code>ksh</code>, <code>bash</code>, or <code>sh</code>:</p>
+<div class="codeblock"><pre>% . /.profile
+% java -version
+</pre></div>
+<h2><a id="classpath" name="classpath">检查 CLASSPATH 变量（所有平台）</a></h2>
+<p><code>CLASSPATH</code> 变量是告诉应用程序（包括 JDK 工具）在何处查找用户类的一种方式。（JRE、JDK 平台和扩展部分的类应通过其他方式定义，例如引导类路径或扩展目录。）</p>
+<p>指定类路径的首选方法是使用 <code>-cp</code> 命令行开关。这允许为每个应用程序单独设置 <code>CLASSPATH</code> 而不会影响其他应用程序。<em>设置 <code>CLASSPATH</code> 可能比较棘手，应谨慎操作。</em></p>
+<p>类路径的默认值是 "."，表示仅搜索当前目录。指定 CLASSPATH 变量或 <code>-cp</code> 命令行开关将覆盖此值。</p>
+<p>要检查 Microsoft Windows NT/2000/XP 上是否设置了 <code>CLASSPATH</code>，请执行以下操作：</p>
+<div class="codeblock"><pre>C:&gt; echo %CLASSPATH%
+</pre></div>
+<p>在 Solaris 或 Linux 上，执行以下命令：</p>
+<div class="codeblock"><pre>% echo $CLASSPATH
+</pre></div>
+<p>如果未设置 <code>CLASSPATH</code>，您将收到一个 <b>CLASSPATH: Undefined variable</b> 错误（Solaris 或 Linux）或仅仅是 <b>%CLASSPATH%</b>（Microsoft Windows NT/2000/XP）。</p>
+<p>要修改 <code>CLASSPATH</code>，请使用与修改 <code>PATH</code> 变量相同的步骤。</p>
+<p>类路径通配符允许你将整个目录下的 <code>.jar</code> 文件包含在类路径中而无需逐个指定它们。有关更多信息，包括类路径通配符的说明以及如何清理 <code>CLASSPATH</code> 环境变量的详细描述，请参阅
+<a class="OutsideLink" href="https://docs.oracle.com/javase/8/docs/technotes/tools/windows/classpath.html" target="_blank">设置类路径</a> 技术说明。</p>
+
+        </div>
+        <div class="NavBit">
+            <a href="sysmisc.html" target="_top">« Previous</a>
+            •
+            <a href="../TOC.html" target="_top">Trail</a>
+            •
+            <a href="QandE/questions.html" target="_top">Next »</a>
+        </div>
+    </div>
+    
+<hr class="clearfloat"/>
+
+<div id="Footer">
+
+<p class="footertext"><a href="https://www.oracle.com/corporate/">关于 Oracle</a> | 
+<a href="https://www.oracle.com/corporate/contact/">联系我们</a> | 
+<a href="https://www.oracle.com/legal/">法律声明</a> | 
+<a href="https://www.oracle.com/legal/terms.html">使用条款</a> | 
+<a href="https://www.oracle.com/legal/privacy/">您的隐私权</a></p>
+
+<p class="footertext"><a href="http://www.oracle.com/pls/topic/lookup?ctx=cpyr&amp;id=en-US">
+版权所有 © 1995, 2022  Oracle 和/或其附属公司。保留所有权利。</a></p>
+       
+</div>    
+    <div class="PrintHeaders"><b>上一页：</b> System 中的其他方法
+        <br/><b>下一页：</b> 问题与练习：平台环境</div>
+
+ 
+</body></html>

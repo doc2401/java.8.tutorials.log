@@ -1,0 +1,890 @@
+<!--?xml version="1.0" encoding="utf-8"?--><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en-US" xmlns="http://www.w3.org/1999/xhtml"><head>
+        <title>在容器中布局组件：示例（Java™ 教程 &gt; 使用 Swing 创建 GUI &gt; 在容器中布局组件）</title>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+     <meta content="This Swing Java Tutorial describes developing graphical user interfaces (GUIs) for applications and applets using Swing components" name="description"/>
+     <meta content="java programming, learn java, java sample code, java swing, java ui, java user interface, swing components, swing events, swing layout, jfc, look and feel" name="keywords"/>
+        
+<style type="text/css">
+    body {
+        margin-left:10px;
+        margin-right:10px;
+        line-height: 1.5;
+        FONT-FAMILY: Arial, Helvetica, sans-serif; 
+        font-size: 0.8em;
+    }
+    
+    a:link{text-decoration:none; color:#09569d;}
+    a:visited{text-decoration:none; color: #3a87cf;}
+    a:hover{text-decoration:underline; }
+        
+    code{
+        font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .header-container {
+        background-color: #fff;
+        border-bottom: 1px solid #C1CFDA;
+        -webkit-box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+        box-shadow: 0 2px 2px rgba(117, 163, 231, 0.1);
+    }
+    
+    .bookwrapper {
+        width: auto;
+        margin: auto;
+    }
+    
+    .clearfix {
+    }
+    
+    .clearfloat {
+        clear: both;
+        overflow: auto;
+        height: 0px;
+        font-size: 1px;
+        line-height: 0px;
+    }
+    
+    #brandProdName {
+        width: auto;
+        height: auto;
+    }
+    
+    #logocover {
+        display: block;
+        background: transparent url(../../../images/oracle-java-logo.png) 0px 0px no-repeat;
+        height: 50px;
+        width: 229px;
+        float: left;
+    }
+    
+    #productName {
+        font-size: 16px;
+        position: relative;
+        top: 19px;
+        padding-left: 3px;
+        color: #457798;
+        white-space: nowrap;
+        width: 340px;
+    }
+
+
+    .FigureCaption   { 
+        font-family: sans-serif; 
+        text-align: center;
+    }
+    
+    #TopBar_bl {        
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_br {
+        width: 100%;
+        height: 60px;
+    }
+    #TopBar_tl {
+        margin-left: -110px;
+        margin-right: -100px;       
+		align: left;
+        height: 60px;
+    }
+    #TopBar_tr {
+        width: 100%;
+        height: 60px;
+    }
+    
+    #TopBar {
+        min-width:700px;
+        padding:25px 100px 10px;
+        margin-bottom:25px;
+        clear:both;
+        
+        border-bottom:1px solid #d2dde5;
+        border-radius: 3px;
+    
+        background:#efefef; /* Old browsers */
+        /* IE9 SVG, needs conditional override of 'filter' to 'none' */
+        background: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiA/Pgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgdmlld0JveD0iMCAwIDEgMSIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJncmFkLXVjZ2ctZ2VuZXJhdGVkIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjAlIiB5MT0iMCUiIHgyPSIwJSIgeTI9IjEwMCUiPgogICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIgc3RvcC1vcGFjaXR5PSIxIi8+CiAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNlMmVmZjkiIHN0b3Atb3BhY2l0eT0iMSIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0idXJsKCNncmFkLXVjZ2ctZ2VuZXJhdGVkKSIgLz4KPC9zdmc+);
+        background: -moz-linear-gradient(top,  #ffffff 0%, #e2eff9 100%); /* FF3.6+ */
+        background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#ffffff), color-stop(100%,#e2eff9)); /* Chrome,Safari4+ */
+        background: -webkit-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Chrome10+,Safari5.1+ */
+        background: -o-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* Opera 11.10+ */
+        background: -ms-linear-gradient(top,  #ffffff 0%,#e2eff9 100%); /* IE10+ */
+        background: linear-gradient(to bottom,  #ffffff 0%,#e2eff9 100%); /* W3C */
+        filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ffffff', endColorstr='#e2eff9',GradientType=0 ); /* IE6-8 */
+        
+    }
+    
+    #TopBar_left {
+        line-height: 14px;
+        position: absolute;
+        padding-top: 30px;
+        padding-right: 30px;
+        padding-left: 30px;
+        text-align: left;
+        font: 13px/20px Arial, Helvetica, sans-serif;
+        font-weight: bold;
+        font-size: 20px;
+        color: #333;
+    }
+    
+    #TopBar_right {
+        line-height: 12px;
+        float: right;
+        padding-top: 10px;
+        padding-right: 30px;
+        text-align: left;
+    }
+    
+
+    @media print {
+        #BreadCrumbs, #Download {
+            display: none;
+        }
+    }
+    
+     
+    @media print {
+        #TopBar_right {
+            display: none;
+        }
+    }
+    #TopBar_right a {
+        font-size: 10px;
+        margin: 3px;
+        padding: 0;
+    }
+ 
+    #BreadCrumbs {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+        float: right;
+    }
+    
+    #BreadCrumbs a {
+        color:#09569d;
+    }
+    
+    #BreadCrumbs a:visited, #BreadCrumbs a:link {
+        text-decoration: none;
+    }
+    
+    #BreadCrumbs a:hover, #BreadCrumbs a:active {
+        text-decoration: underline;
+    }
+    
+    #PageTitle {
+        margin: 0 5px 0.5em 0;
+        color: #F90000;
+    }
+    
+    #PageContent{
+        margin: 0 5px 0 20px;
+    }
+    
+    .LeftBar_shown {
+        width: 13em;
+        float: left;
+    }
+    
+    @media print {
+        .LeftBar_shown {
+            display: none;
+        }
+    }
+    
+    .LeftBar_hidden {
+        display: none;
+    }
+    
+    #Footer {
+        padding-top: 10px;
+        padding-left: 10px;
+        margin-right: 10px;       
+    }
+    
+    .footertext {
+        font-size: 10px;
+        font-family: sans-serif; 
+        margin-top: 1px;
+    }
+
+    .NavBit  {
+        padding: 15px 5px 0.5em 0;
+        font-family: sans-serif; 
+    }
+    
+    @media print {
+        .NavBit {
+            display: none;
+        }
+    }
+    
+    #TagNotes {
+        text-align: right;        
+    }
+    
+    @media print {
+        #TagNotes a:visited, #TagNotes a:link {
+            color: #35556B;
+            text-decoration: none;
+        }
+    }
+    
+    #Contents a, .NavBit a, #TagNotes a {
+        color:#09569d;
+    }
+    
+    #TagNotes a:visited, #TagNotes a:link,
+    #Contents a:visited, #Contents a:link,
+    .NavBit a:visited, .NavBit a:link {
+        text-decoration: none;
+    }
+    
+    #TagNotes a:hover, #TagNotes a:active,   
+    #Contents a:hover, #Contents a:active,   
+    .NavBit a:hover, .NavBit a:active {  
+        text-decoration: underline;
+    }
+    
+    #Contents {
+        float: left;
+        font-family: sans-serif; 
+    }
+    @media print {
+        #Contents {
+            display: none;
+        }
+    }
+    @media screen {
+        div.PrintHeaders {
+            display: none;
+        }
+    }
+    .linkLESSON, .nolinkLESSON {
+        margin-left: 0.5em;
+        text-indent: -0.5em;
+    }
+    .linkAHEAD, .nolinkAHEAD, .linkQUESTIONS, .nolinkQUESTIONS   {
+        margin-left: 1.5em; 
+        text-indent: -0.5em
+    }
+    .linkBHEAD, .nolinkBHEAD   {
+        margin-left: 2.5em;
+        text-indent: -0.5em
+    }
+    .linkCHEAD, .nolinkCHEAD   {
+        margin-left: 3.5em;
+        text-indent: -0.5em
+    }
+    .nolinkLESSON, .nolinkAHEAD, .nolinkBHEAD, .nolinkCHEAD,
+    .nolinkQUESTIONS {
+        font-weight: bold;
+        color: #333;
+		
+		
+    }
+    .MainFlow_indented {
+        margin-right: 10px;
+        margin-left: 15em;
+        margin-bottom: 2em;
+
+    }
+    .MainFlow_wide {
+	
+        margin-right: 10px;
+        margin-left: 10px;
+        margin-bottom: 2em;
+
+    }
+    @media print {
+        .MainFlow_indented, .MainFlow_wide {
+            padding-top: 0;
+            margin-top: 10px;
+            margin-right: 10px;
+            margin-left: 0;
+        }
+    }
+    h1, h2, h3, h4, h5 {
+        color: #333;
+        
+    }
+
+    h1 {
+        font-weight: bold;
+        font-size: 20px;
+    }
+
+    h2 {
+        font-weight: bold;
+        font-size: 17px;
+    }
+
+    h3 {
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    h4 {
+        font-size: 15px;
+    }
+
+    h5 {
+        font-size: 12px;
+    }
+
+
+    #ToggleLeft {
+        display: none;
+    }
+    
+    .note {
+        margin: 0 30px 0px 30px;
+    }
+    
+    .codeblock {
+        margin: 0 30px 0px 30px;
+		font-size:12px;
+		font-family:Monaco,Courier,"Courier New";
+    }
+    
+    .tocli {
+        list-style-type:none;
+    }
+
+    .betadraft {
+        color: red;
+    }
+
+</style>
+<script type="text/javascript">
+/* <![CDATA[ */
+    function leftBar() {
+        var nameq = 'tutorial_showLeftBar='
+        var cookies = document.cookie.split(';');
+        for (var i = 0; i < cookies.length; i++) {
+            var cookieString = cookies[i];
+            while (cookieString.charAt(0) == ' ') {
+                cookieString = cookieString.substring(1, cookieString.length);
+            }
+            if (cookieString.indexOf(nameq) == 0) {
+                cookieValue =  cookieString.substring(nameq.length,
+                        cookieString.length);
+                return cookieValue == 'yes';
+            }
+        }
+        return true;
+    }
+
+    function showLeft(b) {
+        var contents = document.getElementById("LeftBar");
+        var main = document.getElementById("MainFlow");
+        var toggle = document.getElementById("ToggleLeft");
+        if (b) {
+            contents.className = "LeftBar_shown";
+            main.className = "MainFlow_indented";
+            toggle.innerHTML = "Hide TOC";
+            document.cookie = 'tutorial_showLeftBar=yes; path=/';
+        } else {
+            contents.className = "LeftBar_hidden";
+            main.className = "MainFlow_wide";
+            toggle.innerHTML = "Show the TOC";
+            document.cookie = 'tutorial_showLeftBar=no; path=/';
+        }
+    }
+
+    function toggleLeft() {
+        showLeft(document.getElementById("LeftBar").className ==
+                "LeftBar_hidden");
+        document.getElementById("ToggleLeft").blur();
+    }
+
+    function load() {
+        showLeft(leftBar());
+        document.getElementById("ToggleLeft").style.display="inline";
+    }
+
+    function showCode(displayCodePage, codePath) {
+        var codePathEls = codePath.split("/");
+        var currDocPathEls = location.href.split("/");
+        //alert ("codePathEls = " + codePathEls + "\n" + "currDocPathEls = " + currDocPathEls);
+        currDocPathEls.pop(); // remove file name at the end
+        while (codePathEls.length > 0) {
+            if (codePathEls[0] == "..") {
+                codePathEls.shift();
+                currDocPathEls.pop();
+            } else {
+                break;
+            }
+        }
+        var fullCodePath = currDocPathEls.join("/") + "/" + codePathEls.join("/");
+        //alert ("fullCodePath = " + fullCodePath );
+        if (codePath.indexOf(".java") != -1 || codePath.indexOf(".jnlp") != -1) {
+            window.location.href = displayCodePage + "?code=" + encodeURI(fullCodePath);
+        } else {
+            window.location.href = fullCodePath;
+        }
+    }
+/* ]]> */    
+</script>
+
+
+    </head>
+<body onload="load()">
+    <noscript>
+        A browser with JavaScript enabled is required for this page to operate properly.
+    </noscript>
+        <!-- header -->
+    <div class="header-container">
+        <div class="bookwrapper clearfix">       
+            <div id="brandProdName">
+                <div id="logocover"></div>
+                <div id="productName">Documentation</div>
+            </div> 
+            <br class="clearfloat"/>
+        </div>
+    </div>
+    
+    <div id="TopBar">
+        <div id="TopBar_tr">
+            <div id="TopBar_tl">
+                <div id="TopBar_br"> <div id="TopBar_bl"> 
+                    <div id="TopBar_left">Java™ 教程</div>
+                        <div id="TopBar_right"><!--
+                            <a href="URL" target="_blank">外部链接</a><br/>
+                            -->
+<script type="text/javascript">function search() { var sform = document.getElementById("searchForm"); var srchelem = document.getElementById("searchField"); var srchelemreal = document.getElementById("keywordreal"); var srchval = srchelem.value; if (srchval.length == 0) { return false; } srchelemreal.value = srchval; sform.action = "http://docs.oracle.com/apps/search/search.jsp"; sform.method = "get"; sform.target = "_blank"; sform.submit(); }</script><form id="searchForm" onsubmit="return search()"><input name="category" type="hidden" value="java"/><input name="product" type="hidden" value="e25407-01"/><input id="keywordreal" name="q" type="hidden" value=""/><label for="searchField"><input id="searchField" onclick="this.value='';" size="30" type="text"/></label><input type="submit" value="搜索"/></form>
+<a href="javascript:toggleLeft()" id="ToggleLeft">隐藏目录</a></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="MainFlow_wide">
+    <div class="PrintHeaders"><b>路径：</b> 使用 Swing 创建 GUI  
+        <br/><b>课程：</b> 在容器中布局组件</div>
+            <div id="BreadCrumbs"><a href="../../../index.html" target="_top">首页</a>
+                &gt;
+                <a href="../../index.html" target="_top">使用 Swing 创建 GUI</a>
+                &gt;
+                <a href="index.html" target="_top">在容器中布局组件</a></div>
+            <div class="NavBit">
+                <a href="../../examples/misc/index.html" target="_top">« Previous</a> • <a href="../../TOC.html" target="_top">Trail</a> • <a href="../../examples/events/index.html" target="_top">Next »</a>
+            </div>
+            <div class="Banner"><p style="background-color: rgb(247, 248, 249); border-width: 1px; padding: 10px; font-style: italic; border-style: solid; border-color: rgb(64, 74, 91);">Java 教程是为 JDK 8 编写的。本页面中描述的示例和实践未利用后续版本引入的改进，可能使用了现已不可用的技术。<br/>有关 Java SE 9 及后续版本中更新的语言特性的摘要，请参见<a href="https://docs.oracle.com/pls/topic/lookup?ctx=en/java/javase&amp;id=java_language_changes">Java 语言变更</a>。<br/>有关所有 JDK 版本的新功能、增强功能以及已移除或已弃用选项的信息，请参见<a href="https://www.oracle.com/technetwork/java/javase/jdk-relnotes-index-2162236.html">JDK 版本说明</a>。</p></div>
+            <div id="PageTitle"><h1>在容器中布局组件：示例</h1></div>
+            <div id="PageContent">
+
+<p>接下来的<a href="#table">表格</a>列出了在“在容器中布局组件”教程中的每个示例，并附有相关文件链接以及每个示例的讨论位置。该表格的第一列包含链接到 JNLP 文件，您可以通过 Java™ Web Start 运行这些示例。</p>
+<div class="note"><hr/><strong>注意：</strong> 运行所有小程序和 Java Web Start 示例需要使用 7.0 版本。大多数示例在较早版本上也能运行，但您必须在本地进行编译和运行。
+<hr/></div>
+<p>要使用 Java Web Start 运行一个示例，请点击<a href="#table">表格</a>第一列中的<em>[启动]</em>链接。首次运行示例时，Java Web Start 将下载包含本课示例类文件的 JAR 文件，这会带来一段延迟。之后，示例的执行速度将更快。</p>
+
+
+<h2>在本地编译和运行示例</h2>
+<p>下表的第二列包含指向每个示例的 zip 文件链接，您可以在 NetBeans IDE 中打开并运行这些示例。有关更多信息，请参阅<a class="TutorialLink" href="../../../information/examples.html" target="_top">在 NetBeans IDE 中运行教程示例</a>。</p>
+
+<p>如果下载单个示例，请注意在编译和运行时确保所有必要的文件都位于正确的目录结构中。Swing 教程中的所有示例都放置在一个包中。例如，组件示例被放置在 <code>components</code> 包中。参见下图了解完整的结构。请注意，使用图像的任何示例都要求其图像文件位于一个名为 <code>images</code> 的目录中，该目录与示例的 src 文件位于同一目录下。</p>
+
+
+<p>您可以通过查阅下表或查看每个源文件开头的注释来了解每个示例所需的文件。</p>
+<h2><a id="table" name="table">示例表</a></h2>
+<table border="1" summary="Table of layout examples">
+<tbody><tr>
+<th id="h1">Example</th>
+<th id="h2">压缩文件<br/>
+<em>（包含示例所需的所有文件以及 NetBeans IDE 项目元数据）</em></th>
+<th id="h3"><strong>源文件<br/>
+<em>(第一个文件包含 main 方法)</em></strong></th>
+<th id="h4"><strong>图像和其他文件</strong></th>
+<th id="h5">在哪里描述</th>
+</tr>
+<tr>
+<td headers="h1"><a id="AbsoluteLayoutDemo" name="AbsoluteLayoutDemo"></a>
+AbsoluteLayoutDemo <a href="https://docs.oracle.com/javase/tutorialJWS/samples/uiswing/AbsoluteLayoutDemoProject/AbsoluteLayoutDemo.jnlp"><em>[Launch]</em></a>
+</td>
+<td headers="h2"><a href="../zipfiles/layout-AbsoluteLayoutDemoProject.zip">绝对布局演示项目</a></td>
+<td headers="h3">
+<a class="SourceLink" href="AbsoluteLayoutDemoProject/src/layout/AbsoluteLayoutDemo.java" onclick="showCode('../../../displayCode.html', 'AbsoluteLayoutDemoProject/src/layout/AbsoluteLayoutDemo.java'); return false;" target="_blank"><code>AbsoluteLayoutDemo.java</code></a></td>
+<td headers="h4"> </td>
+<td headers="h5"><a href="../../layout/none.html">无需布局管理器</a></td>
+</tr>
+<tr>
+<td headers="h1"><a id="BorderLayoutDemo" name="BorderLayoutDemo"></a>
+BorderLayoutDemo <a href="https://docs.oracle.com/javase/tutorialJWS/samples/uiswing/BorderLayoutDemoProject/BorderLayoutDemo.jnlp"><em>[Launch]</em></a>
+</td>
+<td headers="h2"><a href="../zipfiles/layout-BorderLayoutDemoProject.zip">边界布局演示项目</a></td>
+<td headers="h3">
+<a class="SourceLink" href="BorderLayoutDemoProject/src/layout/BorderLayoutDemo.java" onclick="showCode('../../../displayCode.html', 'BorderLayoutDemoProject/src/layout/BorderLayoutDemo.java'); return false;" target="_blank"><code>BorderLayoutDemo.java</code></a></td>
+<td headers="h4"> </td>
+<td headers="h5"><a href="../../layout/border.html">How to Use BorderLayout</a></td>
+</tr>
+<tr>
+<td headers="h1"><a id="BoxAlignmentDemo" name="BoxAlignmentDemo"></a>
+BoxAlignmentDemo <a href="https://docs.oracle.com/javase/tutorialJWS/samples/uiswing/BoxAlignmentDemoProject/BoxAlignmentDemo.jnlp"><em>[Launch]</em></a>
+</td>
+<td headers="h2"><a href="../zipfiles/layout-BoxAlignmentDemoProject.zip">框对齐演示项目</a></td>
+<td headers="h3">
+<a class="SourceLink" href="BoxAlignmentDemoProject/src/layout/BoxAlignmentDemo.java" onclick="showCode('../../../displayCode.html', 'BoxAlignmentDemoProject/src/layout/BoxAlignmentDemo.java'); return false;" target="_blank"><code>BoxAlignmentDemo.java</code></a></td>
+<td headers="h4"><a href="BoxAlignmentDemoProject/src/layout/images/geek-cght.gif"><code>geek-cght.gif</code></a> <a href="BoxAlignmentDemoProject/src/layout/images/middle.gif"><code>middle.gif</code></a></td>
+<td headers="h5"><a href="../../layout/box.html">How to Use BoxLayout
+
+BoxLayout is a layout manager that arranges components in a single row or column. It is useful for creating simple, linear layouts.
+
+To use BoxLayout, follow these steps:
+
+1. Create a container (such as a JPanel).
+2. Set the layout of the container to `BoxLayout` using the `setLayout()` method.
+3. Add components to the container using the `add()` method.
+4. Optionally, set the alignment and spacing between components.
+
+For example:
+
+```java
+JPanel panel = new JPanel();
+panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
+panel.add(new JButton("Button 1"));
+panel.add(new JButton("Button 2"));
+panel.add(new JButton("Button 3"));
+```
+
+This code creates a vertical stack of buttons. The `BoxLayout.Y_AXIS` parameter specifies that components should be arranged vertically. Use `BoxLayout.X_AXIS` for horizontal arrangement.
+
+You can also use `Box.createHorizontalBox()` or `Box.createVerticalBox()` to create a box container with default layout settings. These methods return a `Box` object, which is a subclass of `Container` and uses `BoxLayout` internally.
+
+For example:
+
+```java
+Box box = Box.createVerticalBox();
+box.add(new JButton("Button 1"));
+box.add(new JButton("Button 2"));
+box.add(new JButton("Button 3"));
+```
+
+This creates a vertical box with buttons stacked on top of each other.
+
+BoxLayout provides flexibility in arranging components and is commonly used in GUI applications where a simple linear layout is needed.</a></td>
+</tr>
+<tr>
+<td headers="h1"><a id="BoxLayoutDemo" name="BoxLayoutDemo"></a>
+BoxLayoutDemo <a href="https://docs.oracle.com/javase/tutorialJWS/samples/uiswing/BoxLayoutDemoProject/BoxLayoutDemo.jnlp"><em>[Launch]</em></a>
+</td>
+<td headers="h2"><a href="../zipfiles/layout-BoxLayoutDemoProject.zip">盒布局演示项目</a></td>
+<td headers="h3">
+<a class="SourceLink" href="BoxLayoutDemoProject/src/layout/BoxLayoutDemo.java" onclick="showCode('../../../displayCode.html', 'BoxLayoutDemoProject/src/layout/BoxLayoutDemo.java'); return false;" target="_blank"><code>BoxLayoutDemo.java</code></a></td>
+<td headers="h4"> </td>
+<td headers="h5"><a href="../../layout/box.html">How to Use BoxLayout
+
+BoxLayout is a layout manager that arranges components in a single row or column. It is useful for creating simple, linear layouts.
+
+To use BoxLayout, follow these steps:
+
+1. Create a container (such as a JPanel).
+2. Set the layout of the container to `BoxLayout` using the `setLayout()` method.
+3. Add components to the container using the `add()` method.
+4. Optionally, set the alignment and spacing between components.
+
+For example:
+
+```java
+JPanel panel = new JPanel();
+panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
+panel.add(new JButton("Button 1"));
+panel.add(new JButton("Button 2"));
+panel.add(new JButton("Button 3"));
+```
+
+This code creates a vertical stack of buttons. The `BoxLayout.Y_AXIS` parameter specifies that components should be arranged vertically. Use `BoxLayout.X_AXIS` for horizontal arrangement.
+
+You can also use `Box.createHorizontalBox()` or `Box.createVerticalBox()` to create a box container with default layout settings. These methods return a `Box` object, which is a subclass of `Container` and uses `BoxLayout` internally.
+
+For example:
+
+```java
+Box box = Box.createVerticalBox();
+box.add(new JButton("Button 1"));
+box.add(new JButton("Button 2"));
+box.add(new JButton("Button 3"));
+```
+
+This creates a vertical box with buttons stacked on top of each other.
+
+BoxLayout provides flexibility in arranging components and is commonly used in GUI applications where a simple linear layout is needed.</a></td>
+</tr>
+<tr>
+<td headers="h1"><a id="BoxLayoutDemo2" name="BoxLayoutDemo2"></a>
+BoxLayoutDemo2 <a href="https://docs.oracle.com/javase/tutorialJWS/samples/uiswing/BoxLayoutDemo2Project/BoxLayoutDemo2.jnlp"><em>[Launch]</em></a>
+</td>
+<td headers="h2"><a href="../zipfiles/layout-BoxLayoutDemo2Project.zip">Box 布局演示 2 项目</a></td>
+<td headers="h3">
+<a class="SourceLink" href="BoxLayoutDemo2Project/src/layout/BoxLayoutDemo2.java" onclick="showCode('../../../displayCode.html', 'BoxLayoutDemo2Project/src/layout/BoxLayoutDemo2.java'); return false;" target="_blank"><code>BoxLayoutDemo2.java</code></a> , 
+<a class="SourceLink" href="BoxLayoutDemo2Project/src/layout/BoxLayoutDemo.java" onclick="showCode('../../../displayCode.html', 'BoxLayoutDemo2Project/src/layout/BoxLayoutDemo.java'); return false;" target="_blank"><code>BoxLayoutDemo.java</code></a> , 
+<a class="SourceLink" href="BoxLayoutDemo2Project/src/layout/BLDComponent.java" onclick="showCode('../../../displayCode.html', 'BoxLayoutDemo2Project/src/layout/BLDComponent.java'); return false;" target="_blank"><code>BLDComponent.java</code></a></td>
+<td headers="h4"> </td>
+<td headers="h5"><a href="../../layout/box.html">How to Use BoxLayout
+
+BoxLayout is a layout manager that arranges components in a single row or column. It is useful for creating simple, linear layouts.
+
+To use BoxLayout, follow these steps:
+
+1. Create a container (such as a JPanel).
+2. Set the layout of the container to `BoxLayout` using the `setLayout()` method.
+3. Add components to the container using the `add()` method.
+4. Optionally, set the alignment and spacing between components.
+
+For example:
+
+```java
+JPanel panel = new JPanel();
+panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
+panel.add(new JButton("Button 1"));
+panel.add(new JButton("Button 2"));
+panel.add(new JButton("Button 3"));
+```
+
+This code creates a vertical stack of buttons. The `BoxLayout.Y_AXIS` parameter specifies that components should be arranged vertically. Use `BoxLayout.X_AXIS` for horizontal arrangement.
+
+You can also use `Box.createHorizontalBox()` or `Box.createVerticalBox()` to create a box container with default layout settings. These methods return a `Box` object, which is a subclass of `Container` and uses `BoxLayout` internally.
+
+For example:
+
+```java
+Box box = Box.createVerticalBox();
+box.add(new JButton("Button 1"));
+box.add(new JButton("Button 2"));
+box.add(new JButton("Button 3"));
+```
+
+This creates a vertical box with buttons stacked on top of each other.
+
+BoxLayout provides flexibility in arranging components and is commonly used in GUI applications where a simple linear layout is needed.</a></td>
+</tr>
+<tr>
+<td headers="h1"><a id="CardLayoutDemo" name="CardLayoutDemo"></a>
+CardLayoutDemo <a href="https://docs.oracle.com/javase/tutorialJWS/samples/uiswing/CardLayoutDemoProject/CardLayoutDemo.jnlp"><em>[Launch]</em></a>
+</td>
+<td headers="h2"><a href="../zipfiles/layout-CardLayoutDemoProject.zip">卡片布局演示项目</a></td>
+<td headers="h3">
+<a class="SourceLink" href="CardLayoutDemoProject/src/layout/CardLayoutDemo.java" onclick="showCode('../../../displayCode.html', 'CardLayoutDemoProject/src/layout/CardLayoutDemo.java'); return false;" target="_blank"><code>CardLayoutDemo.java</code></a></td>
+<td headers="h4"> </td>
+<td headers="h5"><a href="../../layout/card.html">如何使用 CardLayout</a></td>
+</tr>
+<tr>
+<td headers="h1"><a id="CustomLayoutDemo" name="CustomLayoutDemo"></a>
+CustomLayoutDemo <a href="https://docs.oracle.com/javase/tutorialJWS/samples/uiswing/CustomLayoutDemoProject/CustomLayoutDemo.jnlp"><em>[Launch]</em></a>
+</td>
+<td headers="h2"><a href="../zipfiles/layout-CustomLayoutDemoProject.zip">自定义布局演示项目</a></td>
+<td headers="h3">
+<a class="SourceLink" href="CustomLayoutDemoProject/src/layout/CustomLayoutDemo.java" onclick="showCode('../../../displayCode.html', 'CustomLayoutDemoProject/src/layout/CustomLayoutDemo.java'); return false;" target="_blank"><code>CustomLayoutDemo.java</code></a></td>
+<td headers="h4"> </td>
+<td headers="h5"><a href="../../layout/custom.html">创建自定义布局管理器</a></td>
+</tr>
+<tr>
+<td headers="h1"><a id="FlowLayoutDemo" name="FlowLayoutDemo"></a>
+FlowLayoutDemo <a href="https://docs.oracle.com/javase/tutorialJWS/samples/uiswing/FlowLayoutDemoProject/FlowLayoutDemo.jnlp"><em>[Launch]</em></a>
+</td>
+<td headers="h2"><a href="../zipfiles/layout-FlowLayoutDemoProject.zip">流布局演示项目</a></td>
+<td headers="h3">
+<a class="SourceLink" href="FlowLayoutDemoProject/src/layout/FlowLayoutDemo.java" onclick="showCode('../../../displayCode.html', 'FlowLayoutDemoProject/src/layout/FlowLayoutDemo.java'); return false;" target="_blank"><code>FlowLayoutDemo.java</code></a></td>
+<td headers="h4"> </td>
+<td headers="h5"><a href="../../layout/flow.html">How to Use FlowLayout
+
+FlowLayout is one of the simplest layout managers in Java Swing. It arranges components in a left-to-right flow, similar to how words are arranged in a paragraph. When a component cannot fit on the current line, it wraps to the next line.
+
+To use FlowLayout, you can set it as the layout manager for a container such as a JPanel:
+
+```java
+JPanel panel = new JPanel(new FlowLayout());
+```
+
+You can also specify alignment options such as `FlowLayout.LEFT`, `FlowLayout.CENTER`, or `FlowLayout.RIGHT`:
+
+```java
+JPanel panel = new JPanel(new FlowLayout(FlowLayout.CENTER));
+```
+
+Components added to the panel will be laid out according to the specified flow and alignment.
+
+For example:
+
+```java
+JButton button1 = new JButton("Button 1");
+JButton button2 = new JButton("Button 2");
+JButton button3 = new JButton("Button 3");
+
+panel.add(button1);
+panel.add(button2);
+panel.add(button3);
+```
+
+This will display the buttons in a row, centered within the panel if `FlowLayout.CENTER` is used.
+
+FlowLayout is ideal for simple forms or toolbars where components need to be arranged in a natural flow without complex positioning.</a></td>
+</tr>
+<!-- REMOVED GRAPHPAPERTEST EXAMPLE FROM CUSTOM CHAPTER PER SCOTT VIOLET'S
+INSTRUCTIONS 
+<tr>
+<td><a name="GraphPaperTest"></a>
+GraphcPaperTest <a href="https://docs.oracle.com/javase/tutorialJWS/samples/uiswing/GraphPaperTestProject/GraphPaperTest.jnlp"><em>[Launch]</em></a>
+</td>
+
+<td><a href="../zipfiles/layout-GraphPaperTestProject.zip">Graph Paper Test Project</a></td>
+
+<td>
+<a class="SourceLink" target="_blank" href="GraphPaperTestProject/src/layout/GraphPaperTest.java" onclick="showCode('../../../displayCode.html', 'GraphPaperTestProject/src/layout/GraphPaperTest.java'); return false;"><code>GraphPaperTest.java</code></a><br />
+&nbsp;&nbsp;
+<a class="SourceLink" target="_blank" href="GraphPaperTestProject/src/layout/GraphPaperLayout.java" onclick="showCode('../../../displayCode.html', 'GraphPaperTestProject/src/layout/GraphPaperLayout.java'); return false;"><code>GraphPaperLayout.java</code></a>    </a></td>
+<td>&nbsp;</td>
+<td><a href="../../layout/custom.html">
+    Creating a Custom Layout Manager</a></td>
+</tr>
+-->
+<tr>
+<td headers="h1"><a id="GridBagLayoutDemo" name="GridBagLayoutDemo"></a>
+GridBagLayoutDemo <a href="https://docs.oracle.com/javase/tutorialJWS/samples/uiswing/GridBagLayoutDemoProject/GridBagLayoutDemo.jnlp"><em>[Launch]</em></a>
+</td>
+<td headers="h2"><a href="../zipfiles/layout-GridBagLayoutDemoProject.zip">网格袋布局演示项目</a></td>
+<td headers="h3">
+<a class="SourceLink" href="GridBagLayoutDemoProject/src/layout/GridBagLayoutDemo.java" onclick="showCode('../../../displayCode.html', 'GridBagLayoutDemoProject/src/layout/GridBagLayoutDemo.java'); return false;" target="_blank"><code>GridBagLayoutDemo.java</code></a></td>
+<td headers="h4"> </td>
+<td headers="h5"><a href="../../layout/gridbag.html">如何使用 GridBagLayout</a></td>
+</tr>
+<tr>
+<td headers="h1"><a id="GridLayoutDemo" name="GridLayoutDemo"></a>
+GridLayoutDemo <a href="https://docs.oracle.com/javase/tutorialJWS/samples/uiswing/GridLayoutDemoProject/GridLayoutDemo.jnlp"><em>[Launch]</em></a>
+</td>
+<td headers="h2"><a href="../zipfiles/layout-GridLayoutDemoProject.zip">网格布局演示项目</a></td>
+<td headers="h3">
+<a class="SourceLink" href="GridLayoutDemoProject/src/layout/GridLayoutDemo.java" onclick="showCode('../../../displayCode.html', 'GridLayoutDemoProject/src/layout/GridLayoutDemo.java'); return false;" target="_blank"><code>GridLayoutDemo.java</code></a></td>
+<td headers="h4"> </td>
+<td headers="h5"><a href="../../layout/grid.html">如何使用 GridLayout</a></td>
+</tr>
+<tr>
+<td headers="h1"><a id="SpringBox" name="SpringBox"></a>
+SpringBox <a href="https://docs.oracle.com/javase/tutorialJWS/samples/uiswing/SpringBoxProject/SpringBox.jnlp"><em>[Launch]</em></a>
+</td>
+<td headers="h2"><a href="../zipfiles/layout-SpringBoxProject.zip">Spring Box 项目</a></td>
+<td headers="h3">
+<a class="SourceLink" href="SpringBoxProject/src/layout/SpringBox.java" onclick="showCode('../../../displayCode.html', 'SpringBoxProject/src/layout/SpringBox.java'); return false;" target="_blank"><code>SpringBox.java</code></a><br/>
+   
+<a class="SourceLink" href="SpringBoxProject/src/layout/SpringUtilities.java" onclick="showCode('../../../displayCode.html', 'SpringBoxProject/src/layout/SpringUtilities.java'); return false;" target="_blank"><code>SpringUtilities.java</code></a></td>
+<td headers="h4"> </td>
+<td headers="h5"><a href="../../layout/spring.html">How to Use SpringLayout</a></td>
+</tr>
+<tr>
+<td headers="h1"><a id="SpringCompactGrid" name="SpringCompactGrid"></a>
+SpringCompactGrid <a href="https://docs.oracle.com/javase/tutorialJWS/samples/uiswing/SpringCompactGridProject/SpringCompactGrid.jnlp"><em>[Launch]</em></a>
+</td>
+<td headers="h2"><a href="../zipfiles/layout-SpringCompactGridProject.zip">Spring Compact Grid 项目</a></td>
+<td headers="h3">
+<a class="SourceLink" href="SpringCompactGridProject/src/layout/SpringCompactGrid.java" onclick="showCode('../../../displayCode.html', 'SpringCompactGridProject/src/layout/SpringCompactGrid.java'); return false;" target="_blank"><code>SpringCompactGrid.java</code></a><br/>
+   
+<a class="SourceLink" href="SpringCompactGridProject/src/layout/SpringUtilities.java" onclick="showCode('../../../displayCode.html', 'SpringCompactGridProject/src/layout/SpringUtilities.java'); return false;" target="_blank"><code>SpringUtilities.java</code></a></td>
+<td headers="h4"> </td>
+<td headers="h5"><a href="../../layout/spring.html">How to Use SpringLayout</a></td>
+</tr>
+<tr>
+<td headers="h1"><a id="SpringDemo1" name="SpringDemo1">SpringDemo1</a> <a href="#dontrun">*</a></td>
+<td headers="h2"><a href="../zipfiles/layout-SpringDemo1Project.zip">Spring Demo 1 项目</a></td>
+<td headers="h3">
+<a class="SourceLink" href="SpringDemo1Project/src/layout/SpringDemo1.java" onclick="showCode('../../../displayCode.html', 'SpringDemo1Project/src/layout/SpringDemo1.java'); return false;" target="_blank"><code>SpringDemo1.java</code></a></td>
+<td headers="h4"> </td>
+<td headers="h5"><a href="../../layout/spring.html">How to Use SpringLayout</a></td>
+</tr>
+<tr>
+<td headers="h1"><a id="SpringDemo2" name="SpringDemo2">SpringDemo2</a> <a href="#dontrun">*</a></td>
+<td headers="h2"><a href="../zipfiles/layout-SpringDemo2Project.zip">Spring Demo 2 项目</a></td>
+<td headers="h3">
+<a class="SourceLink" href="SpringDemo2Project/src/layout/SpringDemo2.java" onclick="showCode('../../../displayCode.html', 'SpringDemo2Project/src/layout/SpringDemo2.java'); return false;" target="_blank"><code>SpringDemo2.java</code></a></td>
+<td headers="h4"> </td>
+<td headers="h5"><a href="../../layout/spring.html">How to Use SpringLayout</a></td>
+</tr>
+<tr>
+<td headers="h1"><a id="SpringDemo3" name="SpringDemo3"></a>
+SpringDemo3 <a href="https://docs.oracle.com/javase/tutorialJWS/samples/uiswing/SpringDemo3Project/SpringDemo3.jnlp"><em>[Launch]</em></a>
+</td>
+<td headers="h2"><a href="../zipfiles/layout-SpringDemo3Project.zip">Spring Demo 3 项目</a></td>
+<td headers="h3">
+<a class="SourceLink" href="SpringDemo3Project/src/layout/SpringDemo3.java" onclick="showCode('../../../displayCode.html', 'SpringDemo3Project/src/layout/SpringDemo3.java'); return false;" target="_blank"><code>SpringDemo3.java</code></a></td>
+<td headers="h4"> </td>
+<td headers="h5"><a href="../../layout/spring.html">How to Use SpringLayout</a></td>
+</tr>
+<tr>
+<td headers="h1"><a id="SpringDemo4" name="SpringDemo4"></a>
+SpringDemo4 <a href="https://docs.oracle.com/javase/tutorialJWS/samples/uiswing/SpringDemo4Project/SpringDemo4.jnlp"><em>[Launch]</em></a>
+</td>
+<td headers="h2"><a href="../zipfiles/layout-SpringDemo4Project.zip">Spring Demo 4 项目</a></td>
+<td headers="h3">
+<a class="SourceLink" href="SpringDemo4Project/src/layout/SpringDemo4.java" onclick="showCode('../../../displayCode.html', 'SpringDemo4Project/src/layout/SpringDemo4.java'); return false;" target="_blank"><code>SpringDemo4.java</code></a></td>
+<td headers="h4"> </td>
+<td headers="h5"><a href="../../layout/spring.html">How to Use SpringLayout</a></td>
+</tr>
+<tr>
+<td headers="h1"><a id="SpringForm" name="SpringForm"></a>
+SpringForm <a href="https://docs.oracle.com/javase/tutorialJWS/samples/uiswing/SpringFormProject/SpringForm.jnlp"><em>[Launch]</em></a>
+</td>
+<td headers="h2"><a href="../zipfiles/layout-SpringFormProject.zip">Spring 表单项目</a></td>
+<td headers="h3">
+<a class="SourceLink" href="SpringFormProject/src/layout/SpringForm.java" onclick="showCode('../../../displayCode.html', 'SpringFormProject/src/layout/SpringForm.java'); return false;" target="_blank"><code>SpringForm.java</code></a><br/>
+   
+<a class="SourceLink" href="SpringFormProject/src/layout/SpringUtilities.java" onclick="showCode('../../../displayCode.html', 'SpringFormProject/src/layout/SpringUtilities.java'); return false;" target="_blank"><code>SpringUtilities.java</code></a></td>
+<td headers="h4"> </td>
+<td headers="h5"><a href="../../layout/spring.html">How to Use SpringLayout</a></td>
+</tr>
+<tr>
+<td headers="h1"><a id="SpringGrid" name="SpringGrid"></a>
+SpringGrid <a href="https://docs.oracle.com/javase/tutorialJWS/samples/uiswing/SpringGridProject/SpringGrid.jnlp"><em>[Launch]</em></a>
+</td>
+<td headers="h2"><a href="../zipfiles/layout-SpringGridProject.zip">Spring Grid 项目</a></td>
+<td headers="h3">
+<a class="SourceLink" href="SpringGridProject/src/layout/SpringGrid.java" onclick="showCode('../../../displayCode.html', 'SpringGridProject/src/layout/SpringGrid.java'); return false;" target="_blank"><code>SpringGrid.java</code></a><br/>
+   
+<a class="SourceLink" href="SpringGridProject/src/layout/SpringUtilities.java" onclick="showCode('../../../displayCode.html', 'SpringGridProject/src/layout/SpringUtilities.java'); return false;" target="_blank"><code>SpringUtilities.java</code></a></td>
+<td headers="h4"> </td>
+<td headers="h5"><a href="../../layout/spring.html">How to Use SpringLayout</a></td>
+</tr>
+<tr>
+<td headers="h1"><a id="TabDemo" name="TabDemo"></a>
+TabDemoProject <a href="https://docs.oracle.com/javase/tutorialJWS/samples/uiswing/TabDemoProject/TabDemo.jnlp"><em>[Launch]</em></a>
+</td>
+<td headers="h2"><a href="../zipfiles/layout-TabDemoProject.zip">标签页演示项目</a></td>
+<td headers="h3">
+<a class="SourceLink" href="TabDemoProject/src/layout/TabDemo.java" onclick="showCode('../../../displayCode.html', 'TabDemoProject/src/layout/TabDemo.java'); return false;" target="_blank"><code>TabDemo.java</code></a></td>
+<td headers="h4"> </td>
+<td headers="h5"><a href="../../layout/card.html">如何使用 CardLayout</a></td>
+</tr>
+</tbody></table>
+<p><a id="dontrun" name="dontrun">*</a> SpringDemo1 和 SpringDemo2 有意被破坏，我们不建议使用 Java Web Start 运行它们。</p>
+        </div>
+        <div class="NavBit">
+            <a href="../../examples/misc/index.html" target="_top">« Previous</a>
+            •
+            <a href="../../TOC.html" target="_top">Trail</a>
+            •
+            <a href="../../examples/events/index.html" target="_top">Next »</a>
+        </div>
+    </div>
+    
+<hr class="clearfloat"/>
+
+<div id="Footer">
+
+<p class="footertext"><a href="https://www.oracle.com/corporate/">关于 Oracle</a> | 
+<a href="https://www.oracle.com/corporate/contact/">联系我们</a> | 
+<a href="https://www.oracle.com/legal/">法律声明</a> | 
+<a href="https://www.oracle.com/legal/terms.html">使用条款</a> | 
+<a href="https://www.oracle.com/legal/privacy/">您的隐私权益</a></p>
+
+<p class="footertext"><a href="http://www.oracle.com/pls/topic/lookup?ctx=cpyr&amp;id=en-US">
+版权所有 © 1995, 2022  Oracle 及其附属公司。保留所有权利。</a></p>
+       
+</div>    
+    <div class="PrintHeaders"><b>上一页：</b>
+<br/><b>下一页：</b></div>
+
+ 
+
+
+</body></html>
